@@ -123,6 +123,7 @@ body[data-mood="fallen"] .mascot-bubble::after{background:rgba(42,25,30,.96);bor
 .quote-card{margin-top:16px;padding:18px 20px;display:flex;gap:14px;align-items:flex-start}
 .quote-bar{flex:none;width:3px;align-self:stretch;border-radius:2px;background:linear-gradient(180deg,var(--green),#8fd8b4)}
 .quote-card p{font-family:var(--serif);font-size:.86rem;font-weight:600;color:var(--sub);line-height:1.95}
+.quote-card p .qc{display:inline-block;max-width:100%}
 
 /* ============ 打卡按钮 ============ */
 .checkin-area{margin-top:16px;display:flex;flex-direction:column;gap:12px}
@@ -361,6 +362,20 @@ body[data-mood="fallen"] .tabbar{box-shadow:var(--glass-inset),0 10px 26px rgba(
 /* ============ 账号登录 ============ */
 .me-info{flex:1;min-width:0}
 .me-name{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.me-avatar{overflow:hidden;cursor:pointer}
+.me-avatar img{width:100%;height:100%;display:block;object-fit:contain;padding:3px}
+.me-avatar.has-photo img{object-fit:cover;padding:0}
+/* 头像设置弹层 */
+.av-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:10px}
+.av-opt{display:flex;flex-direction:column;align-items:center;gap:6px;padding:9px 4px 8px;border-radius:16px;border:1.5px solid var(--hairline);background:rgba(255,255,255,.5);font-size:.68rem;color:var(--sub)}
+.av-opt img{width:46px;height:48px;object-fit:contain;display:block}
+.av-opt.on{border-color:var(--green);background:var(--green-soft);color:var(--green-deep);font-weight:600}
+.av-actions{display:flex;gap:10px;margin-top:14px}
+.av-actions button,.av-actions label{flex:1;text-align:center;padding:12px 8px;border-radius:999px;font-size:.8rem;font-weight:600;cursor:pointer}
+.av-upload{background:linear-gradient(135deg,#17b877,#0c8a54);color:#fff;box-shadow:0 8px 18px rgba(12,138,84,.22)}
+.av-reset{background:var(--hairline);color:var(--sub)}
+.av-tip{font-size:.66rem;color:var(--faint);line-height:1.7;margin-top:12px}
+body[data-mood="fallen"] .av-opt{background:rgba(0,0,0,.2)}
 .acct-btn{flex:none;padding:8px 12px;border-radius:999px;font-size:.7rem;font-weight:600;color:var(--green-deep);background:var(--green-soft);border:1px solid var(--green-line)}
 .acct-btn:active{transform:scale(.96)}
 
@@ -413,6 +428,7 @@ body[data-mood="fallen"] .tabbar{box-shadow:var(--glass-inset),0 10px 26px rgba(
 .friend-ava.bad{background:var(--red-soft);border-color:var(--red-line)}
 .friend-ava.muted{background:var(--hairline);border-color:var(--hairline)}
 .friend-ava img{width:42px;height:44px;object-fit:contain;display:block}
+.friend-ava img.photo{width:100%;height:100%;object-fit:cover}
 .friend-info{flex:1;min-width:0}
 .friend-name{font-size:.9rem;font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .friend-line{font-size:.7rem;color:var(--sub);margin-top:3px;line-height:1.5}
@@ -507,10 +523,9 @@ body[data-mood="fallen"] .tabbar{box-shadow:var(--glass-inset),0 10px 26px rgba(
   <div class="view" id="view-me">
     <div class="page-head">
       <div class="page-title">我的</div>
-      <div class="page-sub" id="mePageSub">数据仅存于本机，隐私不出设备</div>
     </div>
     <div class="me-card glass">
-      <div class="me-avatar" id="meAvatar">戒</div>
+      <div class="me-avatar" id="meAvatar" role="button" title="设置头像" tabindex="0">戒</div>
       <div class="me-info">
         <div class="me-name" id="meName">修行者</div>
         <div class="me-sub" id="meSub"></div>
@@ -519,6 +534,7 @@ body[data-mood="fallen"] .tabbar{box-shadow:var(--glass-inset),0 10px 26px rgba(
     </div>
     <div class="me-list glass">
       <button class="me-item" id="friendsEntry"><span>好友与支援</span><span class="val" id="friendVal">›</span></button>
+      <button class="me-item" id="editAvatar"><span>头像设置</span><span class="val" id="avatarVal">修改 ›</span></button>
       <button class="me-item" id="editName"><span>修改昵称</span><span class="val" id="nameVal"></span></button>
       <button class="me-item" id="editGoal"><span>目标天数</span><span class="val" id="goalVal"></span></button>
       <button class="me-item" id="editStart"><span>起始日期</span><span class="val" id="startVal"></span></button>
@@ -526,7 +542,7 @@ body[data-mood="fallen"] .tabbar{box-shadow:var(--glass-inset),0 10px 26px rgba(
       <button class="me-item danger" id="resetData"><span>清空全部数据</span><span class="val">不可恢复</span></button>
     </div>
     <div class="about">
-      <div>自持 v3.0 · 本机账号</div>
+      <div>自持 v3.1 · 本机账号</div>
       <div class="serif">戒色不是不摔跤，是摔得一次比一次远。</div>
     </div>
   </div>
@@ -768,6 +784,11 @@ function latestRecord(){
   const keys=Object.keys(DB.records).filter(k=>k<=todayStr()).sort();
   return keys.length ? DB.records[keys[keys.length-1]] : null;
 }
+/* 按标点切成小句、整句换行，避免中文词语被拆开或末行孤字 */
+function formatQuote(text){
+  const parts = String(text).match(/[^，,。.！!？?；;、]+[，,。.！!？?；;、]?/g) || [text];
+  return parts.map(s=>`<span class="qc">${esc(s)}</span>`).join("");
+}
 function pick(arr){ return arr[Math.floor(Math.random()*arr.length)]; }
 function esc(s){
   return String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
@@ -819,7 +840,7 @@ function renderHome(){
   ring.style.strokeDasharray=RING_C;
   ring.style.strokeDashoffset=RING_C*(1-pct);
   document.getElementById("heroGoal").textContent = "目标 "+DB.goal+" 天 · 已完成 "+Math.round(pct*100)+"%";
-  document.getElementById("homeQuote").textContent = pick(DAILY_QUOTES);
+  document.getElementById("homeQuote").innerHTML = formatQuote(pick(DAILY_QUOTES));
   const status=document.getElementById("homeStatus");
   const area=document.getElementById("checkinArea");
   const rec=DB.records[todayStr()];
@@ -1059,26 +1080,25 @@ document.getElementById("calNext").onclick=()=>{calCursor.setMonth(calCursor.get
 /* ================= 我的页 ================= */
 function renderMe(){
   document.getElementById("meName").textContent=DB.name;
-  document.getElementById("meAvatar").textContent=DB.name[0]||"戒";
+  renderMeAvatar();
   document.getElementById("nameVal").textContent=DB.name;
   document.getElementById("goalVal").textContent=DB.goal+" 天";
   document.getElementById("startVal").textContent=DB.startDate;
   document.getElementById("soundVal").textContent=DB.sound===false?"已关闭":"已开启";
+  const av=DB.avatar;
+  document.getElementById("avatarVal").textContent=(av?(av.type==="image"?"照片":"小人"):"文字")+" ›";
   const u=curUser();
   const sub=document.getElementById("meSub");
-  const pageSub=document.getElementById("mePageSub");
   const btn=document.getElementById("acctBtn");
   const friendVal=document.getElementById("friendVal");
   if(u){
     sub.textContent="@"+u.account+" · 好友码 "+u.code;
-    pageSub.textContent="本机账号已登录 · 云端同步下阶段接入";
     btn.textContent="退出登录";
     const pending=AUTH.requests.filter(r=>r.to===u.uid).length;
     const n=myFriends().length;
     friendVal.textContent=(n?n+" 位好友":pending?pending+" 条新申请":"未添加")+" ›";
   }else{
     sub.textContent="游客模式 · 数据仅存于本机";
-    pageSub.textContent="数据仅存于本机，登录后可使用好友";
     btn.textContent="登录 / 注册";
     friendVal.textContent="登录后使用 ›";
   }
@@ -1086,6 +1106,65 @@ function renderMe(){
 function openSheet(html){ document.getElementById("sheetBody").innerHTML=html; document.getElementById("sheetMask").classList.add("show"); }
 function closeSheet(){ document.getElementById("sheetMask").classList.remove("show"); }
 document.getElementById("sheetMask").addEventListener("click",e=>{ if(e.target.id==="sheetMask") closeSheet(); });
+
+/* ================= 头像设置 ================= */
+function renderMeAvatar(){
+  const el=document.getElementById("meAvatar");
+  el.classList.remove("has-img","has-photo");
+  const a=DB.avatar;
+  if(a && a.type==="preset" && MASCOT[a.key]){
+    el.innerHTML=`<img src="${MASCOT[a.key]}" alt="">`; el.classList.add("has-img");
+  }else if(a && a.type==="image" && a.data){
+    el.innerHTML=`<img src="${esc(a.data)}" alt="头像">`; el.classList.add("has-img","has-photo");
+  }else{
+    el.textContent=DB.name[0]||"戒";
+  }
+}
+function openAvatarSheet(){
+  const cur=DB.avatar||{};
+  const names={tired:"蓄力",normal:"平常",energy:"高能",fallen:"低谷"};
+  const presets=["tired","normal","energy","fallen"].map(k=>`
+    <button type="button" class="av-opt ${cur.type==="preset"&&cur.key===k?"on":""}" onclick="setAvatarPreset('${k}')">
+      <img src="${MASCOT[k]}" alt=""><span>${names[k]}</span></button>`).join("");
+  openSheet(`<h3>头像设置</h3>
+    <div class="av-grid">${presets}</div>
+    <div class="av-actions">
+      <label class="av-upload"><input type="file" id="avatarFile" accept="image/*" hidden>上传照片</label>
+      <button type="button" class="av-reset" onclick="clearAvatar()">恢复文字头像</button>
+    </div>
+    <p class="av-tip">照片只保存在本机，会自动裁切压缩成 200×200 头像；好友看到的将是你的头像。</p>`);
+  const inp=document.getElementById("avatarFile");
+  if(inp) inp.onchange=e=>handleAvatarFile(e.target.files && e.target.files[0]);
+}
+function setAvatarPreset(k){
+  if(!MASCOT[k]) return;
+  DB.avatar={type:"preset",key:k}; save(); closeSheet(); renderMe();
+}
+function clearAvatar(){
+  DB.avatar=null; save(); closeSheet(); renderMe();
+}
+function handleAvatarFile(file){
+  if(!file || !/^image\//.test(file.type)) return;
+  const reader=new FileReader();
+  reader.onload=()=>{
+    const img=new Image();
+    img.onload=()=>{
+      try{
+        const S=200, c=document.createElement("canvas"); c.width=S; c.height=S;
+        const ctx=c.getContext("2d");
+        const side=Math.min(img.width,img.height);
+        const sx=(img.width-side)/2, sy=(img.height-side)/2;
+        ctx.drawImage(img,sx,sy,side,side,0,0,S,S);
+        DB.avatar={type:"image",data:c.toDataURL("image/jpeg",0.84)};
+        save(); closeSheet(); renderMe();
+      }catch(err){}
+    };
+    img.src=reader.result;
+  };
+  reader.readAsDataURL(file);
+}
+document.getElementById("editAvatar").onclick=openAvatarSheet;
+document.getElementById("meAvatar").onclick=openAvatarSheet;
 
 document.getElementById("editName").onclick=()=>{
   openSheet(`<h3>修改昵称</h3><input id="inpName" maxlength="10" value="${DB.name}">
@@ -1237,7 +1316,13 @@ function friendState(uid){
   let line=text;
   if(privacy.showStreak && privacy.showStatus) line="已连续 "+streak+" 天 · "+text;
   else if(privacy.showStreak) line="已连续 "+streak+" 天";
-  return {name:(d && d.name) || u.account, tone, text:line, mascot:MASCOT[mascot]};
+  let avatarHTML=`<img src="${MASCOT[mascot]}" alt="">`;
+  if(d && d.avatar && d.avatar.type==="image" && d.avatar.data){
+    avatarHTML=`<img class="photo" src="${esc(d.avatar.data)}" alt="">`;
+  }else if(d && d.avatar && d.avatar.type==="preset" && MASCOT[d.avatar.key]){
+    avatarHTML=`<img src="${MASCOT[d.avatar.key]}" alt="">`;
+  }
+  return {name:(d && d.name) || u.account, tone, text:line, avatarHTML};
 }
 function renderFriends(note){
   const body=document.getElementById("friendsBody");
@@ -1284,7 +1369,7 @@ function renderFriends(note){
   }else{
     friends.forEach(uid=>{
       const s=friendState(uid);
-      html+=`<div class="friend-card glass"><div class="friend-ava ${s.tone}"><img src="${s.mascot}" alt=""></div>
+      html+=`<div class="friend-card glass"><div class="friend-ava ${s.tone}">${s.avatarHTML}</div>
         <div class="friend-info"><div class="friend-name">${esc(s.name)}</div><div class="friend-line ${s.tone}">${esc(s.text)}</div></div>
         <button type="button" class="friend-remove" onclick="removeFriend('${uid}')">移除</button></div>`;
     });
