@@ -357,6 +357,87 @@ body[data-mood="fallen"] .tabbar{box-shadow:var(--glass-inset),0 10px 26px rgba(
   .theater-btn{margin-top:22px}
   .trigger-panel{margin-top:16px}
 }
+
+/* ============ 账号登录 ============ */
+.me-info{flex:1;min-width:0}
+.me-name{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.acct-btn{flex:none;padding:8px 12px;border-radius:999px;font-size:.7rem;font-weight:600;color:var(--green-deep);background:var(--green-soft);border:1px solid var(--green-line)}
+.acct-btn:active{transform:scale(.96)}
+
+.auth{position:fixed;inset:0;z-index:300;display:none;flex-direction:column;justify-content:center;padding:30px 24px;max-width:480px;margin:0 auto;overflow-y:auto;
+  background:linear-gradient(168deg,#f5fcf8 0%,#def4e7 55%,#ccecdb 100%)}
+.auth.show{display:flex}
+.auth-brand{text-align:center;margin-bottom:22px}
+.auth-logo{width:68px;height:68px;margin:0 auto 12px;border-radius:50%;display:flex;align-items:center;justify-content:center;border:1.5px solid rgba(12,138,84,.32);background:rgba(255,255,255,.5);box-shadow:inset 0 1px 0 rgba(255,255,255,.9),0 8px 22px rgba(12,138,84,.10)}
+.auth-logo svg{width:30px;height:42px}
+.auth-title{font-family:var(--serif);font-size:1.66rem;font-weight:900;letter-spacing:.22em;text-indent:.22em;color:#14532d}
+.auth-slogan{font-size:.76rem;color:#4d6e5b;margin-top:8px;letter-spacing:.06em}
+.auth-card{padding:20px 18px 16px;border-radius:26px}
+.auth-tabs{display:flex;background:rgba(15,169,104,.08);border-radius:999px;padding:4px;margin-bottom:14px}
+.auth-tabs button{flex:1;padding:9px;border-radius:999px;font-size:.82rem;font-weight:600;color:#5b6a61}
+.auth-tabs button.on{background:#fff;color:var(--green-deep);box-shadow:0 3px 10px rgba(12,138,84,.14)}
+.auth-field{display:block;margin-top:11px}
+.auth-field span{display:block;font-size:.68rem;color:#6a7a70;margin:0 4px 6px;letter-spacing:.08em}
+.auth-field input{width:100%;padding:13px 15px;border-radius:15px;border:1.5px solid rgba(22,50,38,.10);background:rgba(255,255,255,.72);font-size:.92rem;color:#15211b;outline:none;font-family:var(--sans)}
+.auth-field input:focus{border-color:var(--green)}
+.auth-field input::placeholder{color:#a4b1a9;font-size:.8rem}
+.auth-error{min-height:1.4em;font-size:.7rem;color:var(--red);margin:8px 4px 0;line-height:1.4}
+.auth-submit{width:100%;padding:14px;border-radius:999px;margin-top:6px;background:linear-gradient(135deg,#17b877,#0c8a54);color:#fff;font-size:.92rem;font-weight:700;letter-spacing:.14em;box-shadow:0 10px 24px rgba(12,138,84,.26)}
+.auth-submit:disabled{opacity:.6}
+.auth-tip{font-size:.64rem;color:#7a8c81;line-height:1.7;text-align:center;margin-top:14px}
+.auth-guest{display:block;margin:18px auto 0;font-size:.76rem;color:#5b6a61;padding:8px 14px;text-decoration:underline;text-underline-offset:3px}
+
+/* ============ 好友与支援 ============ */
+.friend-head{display:flex;align-items:flex-start;gap:12px;padding-top:2px}
+.friend-back{width:36px;height:36px;flex:none;border-radius:12px;display:flex;align-items:center;justify-content:center;color:var(--sub);background:var(--glass);border:1px solid var(--glass-border);box-shadow:var(--glass-inset);margin-top:2px}
+.friend-back svg{width:18px;height:18px}
+.friend-code-card{margin-top:16px;padding:17px 18px;display:flex;align-items:center;gap:14px}
+.friend-code-label{font-size:.66rem;color:var(--faint);letter-spacing:.12em;margin-bottom:5px}
+.friend-code{font-family:var(--serif);font-size:1.44rem;font-weight:900;letter-spacing:.12em;color:var(--green-deep);line-height:1.1}
+.copy-btn{margin-left:auto;flex:none;padding:8px 13px;border-radius:999px;font-size:.7rem;font-weight:600;color:var(--green-deep);background:var(--green-soft);border:1px solid var(--green-line)}
+.friend-add{display:flex;gap:9px;margin-top:12px}
+.friend-add input{flex:1;min-width:0;padding:12px 15px;border-radius:14px;border:1.5px solid var(--glass-border);background:var(--glass);backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px);box-shadow:var(--glass-inset);
+  font-size:.86rem;color:var(--ink);outline:none;text-transform:uppercase;letter-spacing:.08em;font-family:var(--sans)}
+.friend-add input:focus{border-color:var(--green)}
+.friend-add input::placeholder{color:var(--faint);text-transform:none;letter-spacing:0;font-size:.78rem}
+.friend-add button{flex:none;padding:0 18px;border-radius:14px;background:linear-gradient(135deg,#17b877,#0c8a54);color:#fff;font-size:.84rem;font-weight:700;box-shadow:0 8px 18px rgba(12,138,84,.25)}
+.friend-add button:active{transform:scale(.97)}
+.friend-note{font-size:.68rem;color:var(--faint);line-height:1.8;margin-top:8px;padding:0 3px;min-height:1.2em}
+.friend-note.good{color:var(--green-deep)}
+.friend-note.bad{color:var(--red)}
+.friend-sec{margin-top:16px}
+.friend-sec-title{font-size:.7rem;font-weight:600;color:var(--faint);letter-spacing:.14em;padding:0 4px;margin-bottom:8px;display:flex;justify-content:space-between;align-items:baseline}
+.friend-sec-title small{font-size:.64rem;font-weight:400;letter-spacing:.04em}
+.friend-card{margin-top:9px;padding:12px 14px;display:flex;align-items:center;gap:12px}
+.friend-ava{width:46px;height:46px;flex:none;border-radius:15px;display:flex;align-items:center;justify-content:center;background:var(--green-soft);border:1px solid var(--green-line);overflow:hidden}
+.friend-ava.bad{background:var(--red-soft);border-color:var(--red-line)}
+.friend-ava.muted{background:var(--hairline);border-color:var(--hairline)}
+.friend-ava img{width:42px;height:44px;object-fit:contain;display:block}
+.friend-info{flex:1;min-width:0}
+.friend-name{font-size:.9rem;font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.friend-line{font-size:.7rem;color:var(--sub);margin-top:3px;line-height:1.5}
+.friend-line.good{color:var(--green-deep)}
+.friend-line.bad{color:var(--red)}
+.friend-remove{flex:none;font-size:.66rem;color:var(--faint);padding:6px 9px;border-radius:10px;border:1px solid var(--hairline)}
+.friend-remove:active{color:var(--red);border-color:var(--red-line);background:var(--red-soft)}
+.req-card{margin-top:8px;padding:12px 14px;display:flex;align-items:center;gap:10px}
+.req-card .req-info{flex:1;min-width:0;font-size:.8rem;line-height:1.5;overflow:hidden;text-overflow:ellipsis}
+.req-card .req-info small{display:block;color:var(--faint);font-size:.66rem;margin-top:2px}
+.req-card button{padding:7px 12px;border-radius:999px;font-size:.72rem;font-weight:700;flex:none}
+.req-accept{background:var(--green);color:#fff}
+.req-reject{background:var(--hairline);color:var(--sub)}
+.friend-empty{text-align:center;padding:22px 16px;line-height:1.9;color:var(--faint);font-size:.76rem}
+.friend-empty b{display:block;font-family:var(--serif);font-size:.9rem;color:var(--sub);margin-bottom:4px}
+.friend-privacy{margin-top:16px}
+.friend-privacy .me-item{font-size:.84rem}
+.friend-login-card{margin-top:20px;padding:24px 20px;text-align:center}
+.friend-login-card .fl-title{font-family:var(--serif);font-size:1rem;font-weight:700;margin-bottom:8px}
+.friend-login-card p{font-size:.76rem;color:var(--faint);line-height:1.8;margin-bottom:16px}
+.friend-login-card button{padding:12px 30px;border-radius:999px;background:linear-gradient(135deg,#17b877,#0c8a54);color:#fff;font-size:.84rem;font-weight:700;box-shadow:0 8px 18px rgba(12,138,84,.25)}
+@media (max-height:800px){
+  .friend-code-card{margin-top:12px;padding:14px 16px}
+  .friend-sec{margin-top:12px}
+}
 </style>
 </head>
 <body data-mood="light">
@@ -426,16 +507,18 @@ body[data-mood="fallen"] .tabbar{box-shadow:var(--glass-inset),0 10px 26px rgba(
   <div class="view" id="view-me">
     <div class="page-head">
       <div class="page-title">我的</div>
-      <div class="page-sub">数据仅存于本机，隐私不出设备</div>
+      <div class="page-sub" id="mePageSub">数据仅存于本机，隐私不出设备</div>
     </div>
     <div class="me-card glass">
       <div class="me-avatar" id="meAvatar">戒</div>
-      <div>
+      <div class="me-info">
         <div class="me-name" id="meName">修行者</div>
         <div class="me-sub" id="meSub"></div>
       </div>
+      <button class="acct-btn" id="acctBtn">登录</button>
     </div>
     <div class="me-list glass">
+      <button class="me-item" id="friendsEntry"><span>好友与支援</span><span class="val" id="friendVal">›</span></button>
       <button class="me-item" id="editName"><span>修改昵称</span><span class="val" id="nameVal"></span></button>
       <button class="me-item" id="editGoal"><span>目标天数</span><span class="val" id="goalVal"></span></button>
       <button class="me-item" id="editStart"><span>起始日期</span><span class="val" id="startVal"></span></button>
@@ -443,9 +526,23 @@ body[data-mood="fallen"] .tabbar{box-shadow:var(--glass-inset),0 10px 26px rgba(
       <button class="me-item danger" id="resetData"><span>清空全部数据</span><span class="val">不可恢复</span></button>
     </div>
     <div class="about">
-      <div>自持 v2.12 · 本地存储</div>
+      <div>自持 v3.0 · 本机账号</div>
       <div class="serif">戒色不是不摔跤，是摔得一次比一次远。</div>
     </div>
+  </div>
+
+  <!-- ===== 好友与支援 ===== -->
+  <div class="view" id="view-friends">
+    <div class="friend-head">
+      <button class="friend-back" id="friendsBack" aria-label="返回我的">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg>
+      </button>
+      <div>
+        <div class="page-title">好友</div>
+        <div class="page-sub">互相守望，不独自硬扛</div>
+      </div>
+    </div>
+    <div id="friendsBody"></div>
   </div>
 
   <!-- ===== 悬浮玻璃底栏 ===== -->
@@ -462,6 +559,27 @@ body[data-mood="fallen"] .tabbar{box-shadow:var(--glass-inset),0 10px 26px rgba(
       </button>
     </div>
   </div>
+</div>
+
+<!-- ===== 账号登录 ===== -->
+<div class="auth" id="authScreen">
+  <div class="auth-brand">
+    <div class="auth-logo"><svg viewBox="0 0 46 62" fill="none"><path d="M23 3C36 20 42 33 23 59C4 33 10 20 23 3Z" fill="#0fa968"/><path d="M23 20V48" stroke="#e6faf0" stroke-width="2" stroke-linecap="round"/></svg></div>
+    <div class="auth-title">自 持</div>
+    <div class="auth-slogan">一个人守得住，两个人拉得住。</div>
+  </div>
+  <div class="auth-card glass">
+    <div class="auth-tabs">
+      <button type="button" data-authmode="login" class="on">登录</button>
+      <button type="button" data-authmode="register">注册</button>
+    </div>
+    <label class="auth-field"><span>账号</span><input id="authUser" autocomplete="username" maxlength="16" placeholder="2–16 位字母、数字、下划线或中文"></label>
+    <label class="auth-field"><span>密码</span><input id="authPass" type="password" autocomplete="current-password" maxlength="32" placeholder="至少 6 位"></label>
+    <div class="auth-error" id="authError"></div>
+    <button type="button" class="auth-submit" id="authSubmit">登录</button>
+    <div class="auth-tip">账号与数据目前保存在本机；好友与云端同步将在接入服务端后启用。</div>
+  </div>
+  <button type="button" class="auth-guest" id="authGuest">先以游客身份体验</button>
 </div>
 
 <!-- ===== 情绪剧场 ===== -->
@@ -596,23 +714,48 @@ const DAILY_QUOTES = [
 ];
 const TRIGGERS = ["深夜独处","压力大","无聊","刷到刺激内容","情绪低落","其他"];
 
+/* ================= 账号层（本机多账号；接入云端后仅需替换此层的存取实现） ================= */
+const BASE_KEY = "zichi_data_v1";
+const AUTH_KEY = "zichi_auth_v1";
+function loadAuth(){
+  try{
+    const a = JSON.parse(localStorage.getItem(AUTH_KEY));
+    if(a && a.users && typeof a.users==="object"){
+      a.order = Array.isArray(a.order) ? a.order : Object.keys(a.users);
+      a.friends = a.friends || {};
+      a.requests = Array.isArray(a.requests) ? a.requests : [];
+      a.session = a.session || null;
+      a.guest = !!a.guest;
+      return a;
+    }
+  }catch(e){}
+  return {users:{}, order:[], session:null, guest:false, friends:{}, requests:[]};
+}
+let AUTH = loadAuth();
+function saveAuth(){ localStorage.setItem(AUTH_KEY, JSON.stringify(AUTH)); }
+function curUser(){ return AUTH.session ? (AUTH.users[AUTH.session] || null) : null; }
+function dbKey(){ return AUTH.session ? BASE_KEY+"@"+AUTH.session : BASE_KEY; }
+
 /* ================= 数据层 ================= */
-const KEY = "zichi_data_v1";
+const KEY = dbKey();
 function todayStr(d){ d=d||new Date(); return d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0"); }
 function load(){ try{ return JSON.parse(localStorage.getItem(KEY)) || null; }catch(e){ return null; } }
 function save(){ localStorage.setItem(KEY, JSON.stringify(DB)); }
-let DB = load() || { name:"修行者", goal:100, startDate: todayStr(), records:{}, pendingComfort:false, createdAt: Date.now() };
+let DB = load() || { name:"修行者", goal:100, startDate: todayStr(), records:{}, pendingComfort:false, createdAt: Date.now(), privacy:{showStatus:true, showStreak:true} };
+if(!DB.privacy) DB.privacy = {showStatus:true, showStreak:true};
 save();
 
-function calcStreak(){
-  let streak=0, d=new Date();
-  if(!DB.records[todayStr()]) d.setDate(d.getDate()-1);
+function streakOf(d){
+  const records = (d && d.records) || {};
+  let streak=0, dt=new Date();
+  if(!records[todayStr()]) dt.setDate(dt.getDate()-1);
   for(let i=0;i<3700;i++){
-    const r=DB.records[todayStr(d)];
-    if(r && r.r==="good"){ streak++; d.setDate(d.getDate()-1); } else break;
+    const r=records[todayStr(dt)];
+    if(r && r.r==="good"){ streak++; dt.setDate(dt.getDate()-1); } else break;
   }
   return streak;
 }
+function calcStreak(){ return streakOf(DB); }
 function longestStreak(){
   let best=0,cur=0;
   Object.keys(DB.records).sort().forEach(k=>{
@@ -921,7 +1064,24 @@ function renderMe(){
   document.getElementById("goalVal").textContent=DB.goal+" 天";
   document.getElementById("startVal").textContent=DB.startDate;
   document.getElementById("soundVal").textContent=DB.sound===false?"已关闭":"已开启";
-  document.getElementById("meSub").textContent="加入于 "+DB.startDate+" · 目标 "+DB.goal+" 天";
+  const u=curUser();
+  const sub=document.getElementById("meSub");
+  const pageSub=document.getElementById("mePageSub");
+  const btn=document.getElementById("acctBtn");
+  const friendVal=document.getElementById("friendVal");
+  if(u){
+    sub.textContent="@"+u.account+" · 好友码 "+u.code;
+    pageSub.textContent="本机账号已登录 · 云端同步下阶段接入";
+    btn.textContent="退出登录";
+    const pending=AUTH.requests.filter(r=>r.to===u.uid).length;
+    const n=myFriends().length;
+    friendVal.textContent=(n?n+" 位好友":pending?pending+" 条新申请":"未添加")+" ›";
+  }else{
+    sub.textContent="游客模式 · 数据仅存于本机";
+    pageSub.textContent="数据仅存于本机，登录后可使用好友";
+    btn.textContent="登录 / 注册";
+    friendVal.textContent="登录后使用 ›";
+  }
 }
 function openSheet(html){ document.getElementById("sheetBody").innerHTML=html; document.getElementById("sheetMask").classList.add("show"); }
 function closeSheet(){ document.getElementById("sheetMask").classList.remove("show"); }
@@ -954,6 +1114,264 @@ document.getElementById("resetData").onclick=()=>{
     <button class="b-danger" onclick="localStorage.removeItem('${KEY}');location.reload();">确认清空</button></div>`);
 };
 
+/* ================= 账号：登录 / 注册 / 退出（本机多账号） ================= */
+let authMode="login";
+function openAuth(mode){
+  authMode=mode||(AUTH.order.length?"login":"register");
+  document.getElementById("authScreen").classList.add("show");
+  document.querySelectorAll(".auth-tabs button").forEach(x=>x.classList.toggle("on",x.dataset.authmode===authMode));
+  document.getElementById("authSubmit").textContent=authMode==="login"?"登录":"注册并登录";
+  document.getElementById("authError").textContent="";
+  document.getElementById("authPass").autocomplete=authMode==="login"?"current-password":"new-password";
+  setTimeout(()=>{ try{ document.getElementById("authUser").focus(); }catch(e){} },80);
+}
+function closeAuth(){ document.getElementById("authScreen").classList.remove("show"); }
+document.querySelectorAll(".auth-tabs button").forEach(b=>{
+  b.onclick=()=>{
+    authMode=b.dataset.authmode;
+    document.querySelectorAll(".auth-tabs button").forEach(x=>x.classList.toggle("on",x===b));
+    document.getElementById("authSubmit").textContent=authMode==="login"?"登录":"注册并登录";
+    document.getElementById("authError").textContent="";
+  };
+});
+document.getElementById("authGuest").onclick=()=>{ AUTH.guest=true; saveAuth(); closeAuth(); renderHome(); renderMe(); };
+
+function randHex(n){
+  try{
+    const a=new Uint8Array(n); crypto.getRandomValues(a);
+    return Array.from(a,b=>b.toString(16).padStart(2,"0")).join("");
+  }catch(e){
+    let s=""; for(let i=0;i<n*2;i++) s+=Math.floor(Math.random()*16).toString(16); return s;
+  }
+}
+async function hashPw(pw,salt){
+  const raw=salt+"|"+pw;
+  try{
+    if(window.crypto && crypto.subtle){
+      const buf=await crypto.subtle.digest("SHA-256", new TextEncoder().encode(raw));
+      return Array.from(new Uint8Array(buf)).map(b=>b.toString(16).padStart(2,"0")).join("");
+    }
+  }catch(e){}
+  let h1=2166136261,h2=0x9e3779b9;
+  for(let i=0;i<raw.length;i++){ const c=raw.charCodeAt(i); h1=Math.imul(h1^c,16777619); h2=Math.imul(h2^c,2654435761); }
+  return (h1>>>0).toString(16)+(h2>>>0).toString(16);
+}
+const CODE_CHARS="ABCDEFGHJKLMNPQRSTUVWXYZ23456789";
+function genFriendCode(){
+  for(let t=0;t<80;t++){
+    let c=""; for(let i=0;i<6;i++) c+=CODE_CHARS[Math.floor(Math.random()*CODE_CHARS.length)];
+    if(!Object.values(AUTH.users).some(u=>u.code===c)) return c;
+  }
+  return "Z"+Date.now().toString(36).toUpperCase().slice(-5);
+}
+async function submitAuth(){
+  const err=document.getElementById("authError");
+  const btn=document.getElementById("authSubmit");
+  const account=document.getElementById("authUser").value.trim();
+  const pass=document.getElementById("authPass").value;
+  err.textContent="";
+  if(!/^[A-Za-z0-9_\u4e00-\u9fa5]{2,16}$/.test(account)){ err.textContent="账号需为 2–16 位字母、数字、下划线或中文"; return; }
+  if(pass.length<6){ err.textContent="密码至少 6 位"; return; }
+  btn.disabled=true;
+  try{
+    const lower=account.toLowerCase();
+    const found=Object.values(AUTH.users).find(u=>u.account.toLowerCase()===lower);
+    if(authMode==="login"){
+      if(!found){ err.textContent="没有找到这个账号，可以先注册"; return; }
+      const h=await hashPw(pass,found.salt);
+      if(h!==found.passHash){ err.textContent="密码不对，再试一次"; return; }
+      AUTH.session=found.uid; AUTH.guest=false; saveAuth();
+      location.reload();
+    }else{
+      if(found){ err.textContent="这个账号名已被注册，换一个或直接登录"; return; }
+      const salt=randHex(8);
+      const passHash=await hashPw(pass,salt);
+      const uid="u_"+Date.now().toString(36)+randHex(2);
+      AUTH.users[uid]={uid,account,passHash,salt,code:genFriendCode(),createdAt:Date.now()};
+      AUTH.order.push(uid);
+      AUTH.friends[uid]=[];
+      // 把游客状态下已有的打卡数据带入新账号，避免注册后记录丢失
+      const legacy=localStorage.getItem(BASE_KEY);
+      if(legacy && !localStorage.getItem(BASE_KEY+"@"+uid)){ localStorage.setItem(BASE_KEY+"@"+uid,legacy); localStorage.removeItem(BASE_KEY); }
+      AUTH.session=uid; AUTH.guest=false; saveAuth();
+      location.reload();
+    }
+  }catch(e){ err.textContent="操作失败，请重试"; }
+  finally{ btn.disabled=false; }
+}
+document.getElementById("authSubmit").onclick=submitAuth;
+["authUser","authPass"].forEach(id=>{
+  document.getElementById(id).addEventListener("keydown",e=>{ if(e.key==="Enter") submitAuth(); });
+});
+
+document.getElementById("acctBtn").onclick=()=>{
+  const u=curUser();
+  if(!u){ openAuth("login"); return; }
+  openSheet(`<h3>账号</h3><p>已登录 <b>@${esc(u.account)}</b><br>好友码 ${u.code} · 本机账号<br><span style="font-size:.72rem;color:var(--faint)">云同步接入后，可用同一账号在换机后恢复数据</span></p>
+    <div class="sheet-btns"><button class="b-cancel" onclick="closeSheet()">取消</button><button class="b-danger" onclick="logoutAccount()">退出登录</button></div>`);
+};
+function logoutAccount(){
+  AUTH.session=null; AUTH.guest=false; saveAuth(); closeSheet();
+  location.reload();
+}
+
+/* ================= 好友（本机联调版；云端接入后替换这组数据函数即可） ================= */
+function myFriends(){
+  if(!AUTH.session) return [];
+  return (AUTH.friends[AUTH.session]||[]).filter(uid=>AUTH.users[uid]);
+}
+function getFriendDB(uid){
+  try{ return JSON.parse(localStorage.getItem(BASE_KEY+"@"+uid)) || null; }catch(e){ return null; }
+}
+function friendState(uid){
+  const u=AUTH.users[uid];
+  const d=getFriendDB(uid) || {records:{}};
+  const privacy=Object.assign({showStatus:true,showStreak:true}, d.privacy||{});
+  const rec=(d.records||{})[todayStr()];
+  const streak=streakOf(d);
+  let tone="neutral", text="今日还没打卡", mascot="normal";
+  if(!privacy.showStatus){ tone="muted"; text="对方未公开今日状态"; mascot="normal"; }
+  else if(rec && rec.r==="good"){ tone="good"; text="今日已守住"; mascot="energy"; }
+  else if(rec && rec.r==="bad"){ tone="bad"; text="今天状态不好，多给他一点空间"; mascot="fallen"; }
+  else{ mascot = streak<3 ? "tired" : (streak<=20 ? "normal" : "energy"); }
+  let line=text;
+  if(privacy.showStreak && privacy.showStatus) line="已连续 "+streak+" 天 · "+text;
+  else if(privacy.showStreak) line="已连续 "+streak+" 天";
+  return {name:(d && d.name) || u.account, tone, text:line, mascot:MASCOT[mascot]};
+}
+function renderFriends(note){
+  const body=document.getElementById("friendsBody");
+  const u=curUser();
+  if(!u){
+    body.innerHTML=`<div class="friend-login-card glass"><div class="fl-title">登录后，和同伴互相守望</div>
+      <p>登录后获得专属好友码，添加好友后能看到彼此今天有没有守住。<br>目前为本机账号，云端同步与联网好友将在下阶段接入。</p>
+      <button type="button" onclick="openAuth('login')">登录 / 注册</button></div>`;
+    return;
+  }
+  const friends=myFriends();
+  const incoming=AUTH.requests.filter(r=>r.to===u.uid);
+  const outgoing=AUTH.requests.filter(r=>r.from===u.uid);
+  const privacy=DB.privacy||{showStatus:true,showStreak:true};
+  const noteText=note&&note.text ? note.text : "在本机注册另一个账号即可互相添加、预览好友状态；联网好友将在接入云端后启用。";
+  const noteCls=note&&note.cls ? note.cls : "";
+  let html=`
+    <div class="friend-code-card glass">
+      <div><div class="friend-code-label">我的好友码</div><div class="friend-code">${u.code}</div></div>
+      <button type="button" class="copy-btn" onclick="copyFriendCode()">复制</button>
+    </div>
+    <div class="friend-add">
+      <input id="friendCodeInput" maxlength="6" placeholder="输入好友的 6 位好友码" autocomplete="off" value="${note&&note.keep?esc(note.keep):""}">
+      <button type="button" id="addFriendBtn">添加</button>
+    </div>
+    <div class="friend-note ${noteCls}" id="friendNote">${esc(noteText)}</div>`;
+  if(outgoing.length){
+    html+=`<div class="friend-note" style="margin-top:-2px">已发出申请：${outgoing.map(r=>AUTH.users[r.to]?AUTH.users[r.to].code:"").join("、")}，等待对方同意。</div>`;
+  }
+  if(incoming.length){
+    html+=`<div class="friend-sec"><div class="friend-sec-title">新的申请 <small>${incoming.length} 条</small></div>`;
+    incoming.forEach(r=>{
+      const from=AUTH.users[r.from]; if(!from) return;
+      const fromDB=getFriendDB(r.from);
+      html+=`<div class="req-card glass"><div class="req-info">${esc((fromDB&&fromDB.name)||from.account)} 想加你为好友<small>好友码 ${from.code}</small></div>
+        <button type="button" class="req-reject" onclick="rejectFriend('${r.id}')">忽略</button>
+        <button type="button" class="req-accept" onclick="acceptFriend('${r.id}')">同意</button></div>`;
+    });
+    html+=`</div>`;
+  }
+  html+=`<div class="friend-sec"><div class="friend-sec-title">我的好友 <small>${friends.length} 位</small></div>`;
+  if(!friends.length){
+    html+=`<div class="friend-empty glass"><b>还没有好友</b>把好友码发给对方，或输入对方的好友码。<br>好友之间只看今日状态与连续天数，看不到你的诱因和隐私。</div>`;
+  }else{
+    friends.forEach(uid=>{
+      const s=friendState(uid);
+      html+=`<div class="friend-card glass"><div class="friend-ava ${s.tone}"><img src="${s.mascot}" alt=""></div>
+        <div class="friend-info"><div class="friend-name">${esc(s.name)}</div><div class="friend-line ${s.tone}">${esc(s.text)}</div></div>
+        <button type="button" class="friend-remove" onclick="removeFriend('${uid}')">移除</button></div>`;
+    });
+  }
+  html+=`</div>
+    <div class="me-list glass friend-privacy">
+      <button type="button" class="me-item" onclick="toggleFriendPrivacy('showStatus')"><span>好友可见我的今日状态</span><span class="val">${privacy.showStatus?"已开启":"已关闭"}</span></button>
+      <button type="button" class="me-item" onclick="toggleFriendPrivacy('showStreak')"><span>好友可见我的连续天数</span><span class="val">${privacy.showStreak?"已开启":"已关闭"}</span></button>
+    </div>`;
+  body.innerHTML=html;
+  const btn=document.getElementById("addFriendBtn"), inp=document.getElementById("friendCodeInput");
+  if(btn) btn.onclick=submitFriendCode;
+  if(inp) inp.addEventListener("keydown",e=>{ if(e.key==="Enter") submitFriendCode(); });
+}
+function submitFriendCode(){
+  const inp=document.getElementById("friendCodeInput");
+  const code=((inp&&inp.value)||"").trim().toUpperCase();
+  if(!code){ renderFriends({text:"先输入对方的好友码",cls:"bad"}); return; }
+  const target=Object.values(AUTH.users).find(x=>x.code===code);
+  if(!target){ renderFriends({keep:code,text:"没找到这个好友码。当前为本机联调版，只能添加本机已注册的账号。",cls:"bad"}); return; }
+  if(target.uid===AUTH.session){ renderFriends({keep:code,text:"这是你自己的好友码",cls:"bad"}); return; }
+  if(myFriends().includes(target.uid)){ renderFriends({text:"你们已经是好友了",cls:""}); return; }
+  if(AUTH.requests.some(r=>r.from===AUTH.session && r.to===target.uid)){ renderFriends({keep:code,text:"已经发过申请了，等对方同意即可",cls:""}); return; }
+  AUTH.requests.push({id:"r_"+Date.now().toString(36)+Math.floor(Math.random()*1e4),from:AUTH.session,to:target.uid,at:Date.now()});
+  saveAuth();
+  renderFriends({text:"申请已发出。本机联调：退出并登录对方账号，在「好友与支援」里同意即可。",cls:"good"});
+  renderMe();
+}
+function acceptFriend(id){
+  const idx=AUTH.requests.findIndex(r=>r.id===id && r.to===AUTH.session);
+  if(idx<0) return;
+  const r=AUTH.requests[idx];
+  AUTH.requests.splice(idx,1);
+  AUTH.friends[AUTH.session]=AUTH.friends[AUTH.session]||[];
+  AUTH.friends[r.from]=AUTH.friends[r.from]||[];
+  if(!AUTH.friends[AUTH.session].includes(r.from)) AUTH.friends[AUTH.session].push(r.from);
+  if(!AUTH.friends[r.from].includes(AUTH.session)) AUTH.friends[r.from].push(AUTH.session);
+  saveAuth(); renderFriends({text:"已同意，成为好友",cls:"good"}); renderMe();
+}
+function rejectFriend(id){
+  AUTH.requests=AUTH.requests.filter(r=>!(r.id===id && r.to===AUTH.session));
+  saveAuth(); renderFriends({text:"已忽略该申请",cls:""}); renderMe();
+}
+function removeFriend(uid){
+  const f=AUTH.users[uid]; if(!f) return;
+  openSheet(`<h3>移除好友</h3><p>确定不再和 <b>${esc((getFriendDB(uid)||{}).name||f.account)}</b> 互相查看状态吗？</p>
+    <div class="sheet-btns"><button class="b-cancel" onclick="closeSheet()">取消</button><button class="b-danger" onclick="confirmRemoveFriend('${uid}')">移除</button></div>`);
+}
+function confirmRemoveFriend(uid){
+  if(AUTH.session){
+    AUTH.friends[AUTH.session]=(AUTH.friends[AUTH.session]||[]).filter(x=>x!==uid);
+    AUTH.friends[uid]=(AUTH.friends[uid]||[]).filter(x=>x!==AUTH.session);
+    AUTH.requests=AUTH.requests.filter(r=>!(r.from===AUTH.session&&r.to===uid));
+  }
+  saveAuth(); closeSheet(); renderFriends({text:"已移除好友",cls:""}); renderMe();
+}
+function toggleFriendPrivacy(k){
+  DB.privacy=DB.privacy||{showStatus:true,showStreak:true};
+  DB.privacy[k]=!DB.privacy[k];
+  save(); renderFriends({text:"隐私设置已更新",cls:"good"});
+}
+function copyFriendCode(){
+  const u=curUser(); if(!u) return;
+  const done=ok=>renderFriends({text:ok?"好友码已复制，发给朋友即可":"复制失败，请手动记下 "+u.code,cls:ok?"good":"bad"});
+  if(navigator.clipboard && navigator.clipboard.writeText){
+    navigator.clipboard.writeText(u.code).then(()=>done(true)).catch(()=>done(false));
+  }else{
+    try{
+      const ta=document.createElement("textarea"); ta.value=u.code; ta.style.position="fixed"; ta.style.opacity="0";
+      document.body.appendChild(ta); ta.select(); const ok=document.execCommand("copy"); ta.remove(); done(ok);
+    }catch(e){ done(false); }
+  }
+}
+function openFriendsView(){
+  document.querySelectorAll(".view").forEach(v=>v.classList.remove("active"));
+  document.getElementById("view-friends").classList.add("active");
+  document.querySelectorAll(".tabbar button").forEach(x=>x.classList.toggle("on",x.dataset.view==="view-me"));
+  renderFriends();
+  const v=document.getElementById("view-friends"); try{ v.scrollTop=0; }catch(e){}
+}
+document.getElementById("friendsEntry").onclick=openFriendsView;
+document.getElementById("friendsBack").onclick=()=>{
+  document.getElementById("view-friends").classList.remove("active");
+  document.getElementById("view-me").classList.add("active");
+  renderMe();
+};
+
 /* ================= 启动 ================= */
 const mascotImg=document.getElementById("mascotImg");
 mascotImg.addEventListener("click",(e)=>{e.stopPropagation();pokeMascot();});
@@ -970,6 +1388,7 @@ document.addEventListener("scroll",dismissBubbleOnMove,true);
 document.addEventListener("touchmove",dismissBubbleOnMove,{passive:true,capture:true});
 document.addEventListener("wheel",dismissBubbleOnMove,{passive:true,capture:true});
 renderHome();
+if(!AUTH.session && !AUTH.guest){ openAuth(AUTH.order.length ? "login" : "register"); }
 if(DB.pendingComfort && !DB.records[todayStr()]){
   DB.pendingComfort=false; save();
   setTimeout(()=>showTheater("comfort"), 600);
