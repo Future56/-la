@@ -1,0 +1,7 @@
+{
+  "name": "zichi-api",
+  "version": "4.0.1",
+  "description": "自持 v4.0 云端接口：账号、打卡同步、在线好友（HTTP 网关触发，PostgreSQL）",
+  "main": "index.js",
+  "dependencies": {}
+}
