@@ -1,0 +1,979 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="theme-color" content="#fbfdfb">
+<title>自持 · 每日打卡</title>
+<link rel="stylesheet" href="https://miaoda.feishu.cn/fonts/css2?family=Noto+Serif+SC:wght@600;700;900&family=Noto+Sans+SC:wght@300;400;500;700;800&display=swap">
+<style>
+/* ============ 设计变量：白昼玻璃 ============ */
+:root{
+  --bg0:#fbfdfb; --bg1:#eef6f0;
+  --glass:rgba(255,255,255,.58);
+  --glass-strong:rgba(255,255,255,.82);
+  --glass-border:rgba(255,255,255,.85);
+  --glass-inset:inset 0 1px 0 rgba(255,255,255,.9);
+  --hairline:rgba(22,50,38,.08);
+  --ink:#15211b; --sub:#5b6a61; --faint:#98a59d;
+  --green:#0fa968; --green-deep:#0c7a4b; --green-soft:rgba(15,169,104,.13); --green-line:rgba(15,169,104,.28);
+  --red:#e0244e; --red-deep:#a31236; --red-soft:rgba(224,36,78,.10); --red-line:rgba(224,36,78,.28);
+  --amber:#f59e0b;
+  --orb1:rgba(52,211,153,.30); --orb2:rgba(96,165,250,.22); --orb3:rgba(251,191,36,.18);
+  --shadow:0 10px 30px rgba(20,60,42,.08),0 2px 8px rgba(20,60,42,.05);
+  --serif:"Noto Serif SC","Songti SC",serif;
+  --sans:"Noto Sans SC","PingFang SC","Microsoft YaHei",sans-serif;
+  --r:26px;
+}
+/* ============ 失败黑暗态：整个App坠入暗夜玻璃 ============ */
+body[data-mood="fallen"]{
+  --bg0:#120e11; --bg1:#0a080a;
+  --glass:rgba(38,27,32,.55);
+  --glass-strong:rgba(44,31,37,.85);
+  --glass-border:rgba(255,255,255,.09);
+  --glass-inset:inset 0 1px 0 rgba(255,255,255,.10);
+  --hairline:rgba(255,255,255,.08);
+  --ink:#f4ecee; --sub:#bdaeb4; --faint:#85767d;
+  --green:#34d399; --green-deep:#6ee7b7; --green-soft:rgba(52,211,153,.14); --green-line:rgba(52,211,153,.3);
+  --red:#fb4d6d; --red-deep:#fda4af; --red-soft:rgba(251,77,109,.14); --red-line:rgba(251,77,109,.32);
+  --orb1:rgba(159,18,57,.34); --orb2:rgba(80,20,40,.30); --orb3:rgba(120,30,50,.20);
+  --shadow:0 12px 34px rgba(0,0,0,.45),0 2px 8px rgba(0,0,0,.3);
+}
+*{margin:0;padding:0;box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{height:100%}
+body{background:var(--bg1);color:var(--ink);font-family:var(--sans);min-height:100vh;display:flex;justify-content:center;transition:background .6s ease,color .6s ease}
+#app{width:100%;max-width:480px;min-height:100vh;min-height:100dvh;position:relative;display:flex;flex-direction:column;overflow:hidden}
+
+/* 渐变光斑 mesh，玻璃模糊的底色来源 */
+.mesh{position:fixed;inset:0;max-width:480px;margin:0 auto;z-index:0;overflow:hidden;pointer-events:none;transition:opacity .6s}
+.mesh i{position:absolute;border-radius:50%;filter:blur(64px);opacity:.9;transition:background .6s}
+.mesh .o1{width:340px;height:340px;top:-90px;left:-80px;background:var(--orb1)}
+.mesh .o2{width:300px;height:300px;top:120px;right:-110px;background:var(--orb2)}
+.mesh .o3{width:280px;height:280px;bottom:-80px;left:40px;background:var(--orb3)}
+
+button{font-family:inherit;cursor:pointer;border:none;background:none;color:inherit}
+::-webkit-scrollbar{width:0}
+
+.view{flex:1;display:none;padding:20px 20px 22px;overflow-y:auto;position:relative;z-index:2;animation:fadeIn .35s ease both}
+#view-home.active{display:flex;flex-direction:column;justify-content:center;gap:0}
+.view.active{display:block}
+@keyframes fadeIn{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+
+/* 玻璃卡片基类 */
+.glass{background:var(--glass);backdrop-filter:blur(22px) saturate(180%);-webkit-backdrop-filter:blur(22px) saturate(180%);
+  border:1px solid var(--glass-border);box-shadow:var(--glass-inset),var(--shadow);border-radius:var(--r)}
+
+/* ============ 顶部 ============ */
+.home-top{display:flex;justify-content:space-between;align-items:baseline;padding:4px 6px 0;margin-bottom:16px;flex:none}
+.home-date{font-size:.72rem;font-weight:500;color:var(--faint);letter-spacing:.18em}
+.home-brand{font-family:var(--serif);font-size:.92rem;font-weight:700;letter-spacing:.55em;text-indent:.1em;color:var(--sub)}
+
+/* ============ 主英雄卡 ============ */
+.hero-card{position:relative;padding:28px 22px 118px;text-align:center;overflow:hidden;flex:none}
+.hero-card::after{content:"";position:absolute;top:0;left:24px;right:24px;height:1px;
+  background:linear-gradient(90deg,transparent,rgba(255,255,255,.9),transparent)}
+body[data-mood="fallen"] .hero-card::after{background:linear-gradient(90deg,transparent,rgba(255,255,255,.18),transparent)}
+.ring-wrap{position:relative;width:154px;height:154px;margin:0 auto}
+.ring-wrap svg{display:block;width:100%;height:100%;transform:rotate(-90deg)}
+.ring-bg{fill:none;stroke:var(--hairline);stroke-width:7}
+.ring-fg{fill:none;stroke:url(#ringGrad);stroke-width:7;stroke-linecap:round;transition:stroke-dashoffset 1.1s cubic-bezier(.22,1,.36,1)}
+.ring-center{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;text-align:center}
+.ring-center>*{width:100%;text-align:center}
+.ring-label{font-size:.66rem;font-weight:500;letter-spacing:.28em;text-indent:.28em;color:var(--faint)}
+.ring-num{font-family:var(--serif);font-size:3.05rem;font-weight:900;line-height:1.08;color:var(--ink);font-variant-numeric:tabular-nums}
+.ring-unit{font-size:.78rem;font-weight:600;letter-spacing:.26em;text-indent:.26em;color:var(--green)}
+.hero-status{margin:14px auto 0;font-size:.86rem;color:var(--sub);min-height:1.35em;position:relative;z-index:2}
+.hero-goal{margin-top:10px;display:inline-flex;font-size:.7rem;font-weight:600;color:var(--green-deep);
+  background:var(--green-soft);border:1px solid var(--green-line);padding:7px 15px;border-radius:999px;position:relative;z-index:2}
+
+/* 成长小人 */
+.mascot{position:absolute;right:-14px;bottom:0;width:134px;height:152px;z-index:3}
+.mascot .stage{position:absolute;left:50%;bottom:6px;transform:translateX(-50%);width:106px;height:25px;border-radius:50%;
+  background:radial-gradient(ellipse,rgba(15,169,104,.20),transparent 70%)}
+body[data-mood="fallen"] .mascot .stage{background:radial-gradient(ellipse,rgba(224,36,78,.22),transparent 70%)}
+.mascot img{position:absolute;bottom:14px;left:50%;transform:translateX(-50%);height:130px;width:auto;max-width:122px;cursor:pointer;
+  filter:drop-shadow(0 10px 14px rgba(20,50,38,.18));animation:floaty 3.4s ease-in-out infinite;transition:transform .15s}
+.mascot img:active{transform:translateX(-50%) scale(.94)}
+.mascot.is-fallen img{animation:none;filter:drop-shadow(0 8px 12px rgba(0,0,0,.35)) saturate(.85)}
+@keyframes floaty{0%,100%{transform:translateX(-50%) translateY(0)}50%{transform:translateX(-50%) translateY(-7px)}}
+/* 小人对话气泡（紧贴小人头顶） */
+.mascot-bubble{position:absolute;right:8px;bottom:146px;width:202px;max-width:66%;z-index:8;pointer-events:none;
+  padding:11px 14px;border-radius:17px;font-size:.76rem;line-height:1.7;color:var(--ink);text-align:left;
+  background:rgba(255,255,255,.95);-webkit-backdrop-filter:blur(22px) saturate(180%);backdrop-filter:blur(22px) saturate(180%);
+  border:1px solid rgba(255,255,255,.9);box-shadow:0 14px 32px rgba(20,50,38,.18),0 2px 8px rgba(20,50,38,.08);
+  opacity:0;transform:translateY(10px) scale(.94);transform-origin:82% 100%;transition:.28s cubic-bezier(.22,1,.36,1)}
+body[data-mood="fallen"] .mascot-bubble{background:rgba(42,25,30,.96);border-color:rgba(255,255,255,.12);
+  box-shadow:0 14px 32px rgba(0,0,0,.5)}
+.mascot-bubble.show{opacity:1;transform:none;animation:bubblePop .34s cubic-bezier(.22,1,.36,1)}
+@keyframes bubblePop{0%{transform:translateY(10px) scale(.9)}60%{transform:translateY(-2px) scale(1.02)}100%{transform:none}}
+.mascot-bubble::after{content:"";position:absolute;right:30px;bottom:-6px;width:12px;height:12px;transform:rotate(45deg);
+  background:rgba(255,255,255,.95);border-right:1px solid rgba(255,255,255,.9);border-bottom:1px solid rgba(255,255,255,.9)}
+body[data-mood="fallen"] .mascot-bubble::after{background:rgba(42,25,30,.96);border-color:rgba(255,255,255,.12)}
+/* 气泡展开时淡化其余信息（保留可见，仅突出对话） */
+.ring-wrap,.hero-status,.hero-goal{transition:opacity .25s ease,filter .25s ease}
+.hero-card.speaking .ring-wrap,
+.hero-card.speaking .hero-status,
+.hero-card.speaking .hero-goal{opacity:.26;filter:saturate(.7)}
+/* 给右下角小人预留空间，避免压住目标胶囊 */
+.hero-status,.hero-goal{max-width:64%}
+
+/* ============ 引言玻璃卡 ============ */
+.quote-card{margin-top:16px;padding:18px 20px;display:flex;gap:14px;align-items:flex-start}
+.quote-bar{flex:none;width:3px;align-self:stretch;border-radius:2px;background:linear-gradient(180deg,var(--green),#8fd8b4)}
+.quote-card p{font-family:var(--serif);font-size:.86rem;font-weight:600;color:var(--sub);line-height:1.95}
+
+/* ============ 打卡按钮 ============ */
+.checkin-area{margin-top:16px;display:flex;flex-direction:column;gap:12px}
+.btn-row{display:flex;gap:13px}
+.btn-hold{position:relative;flex:1;padding:16px 6px;border-radius:19px;overflow:hidden;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none;touch-action:manipulation;
+  display:flex;align-items:center;justify-content:center;font-size:.9rem;font-weight:700;letter-spacing:.1em;
+  transition:transform .12s}
+.btn-hold:active{transform:scale(.97)}
+.btn-good{color:#fff;background:linear-gradient(135deg,#17b877,#0c8a54);
+  box-shadow:0 10px 24px rgba(12,138,84,.34),inset 0 1px 0 rgba(255,255,255,.35)}
+.btn-bad{--hold:1.5s;color:var(--red);background:var(--glass);backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px);
+  border:1.5px solid var(--red-line);box-shadow:var(--glass-inset)}
+.btn-bad .fill{position:absolute;inset:0;background:linear-gradient(135deg,var(--red),var(--red-deep));transform:scaleX(0);transform-origin:left;pointer-events:none;z-index:1}
+.btn-bad.holding .fill{transition:transform var(--hold) linear;transform:scaleX(1)}
+.btn-bad .txt{position:relative;z-index:2}
+.btn-bad .txt-white{position:absolute;inset:0;z-index:3;display:flex;align-items:center;justify-content:center;color:#fff;
+  clip-path:inset(0 100% 0 0);pointer-events:none}
+.btn-bad.holding .txt-white{transition:clip-path var(--hold) linear;clip-path:inset(0 0 0 0)}
+.hold-hint{text-align:center;font-size:.66rem;color:var(--faint);margin-top:11px;letter-spacing:.05em;line-height:1.6}
+.done-mask{margin-top:0;padding:18px 20px;display:flex;align-items:center;gap:16px;text-align:left;color:var(--sub);font-size:.82rem;line-height:1.65}
+.done-mask .done-text{min-width:0}
+.done-mask .big{font-size:1.08rem;font-weight:800;letter-spacing:.04em;margin-bottom:3px}
+.done-mask .ico{width:58px;height:58px;flex:none;border-radius:19px;display:flex;align-items:center;justify-content:center;
+  background:radial-gradient(circle at 50% 34%,rgba(255,255,255,.95),var(--green-soft));border:1px solid var(--green-line);
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.8),0 8px 18px rgba(12,138,84,.10);overflow:hidden}
+.done-mask .ico.bad{background:radial-gradient(circle at 50% 34%,rgba(255,255,255,.9),var(--red-soft));border-color:var(--red-line);
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.7),0 8px 18px rgba(190,18,60,.10)}
+.done-mask .ico img{width:100%;height:100%;object-fit:contain;display:block;padding:3px}
+
+/* ============ 情绪剧场（全屏强干预） ============ */
+.theater{position:fixed;inset:0;z-index:100;display:none;flex-direction:column;justify-content:center;padding:clamp(22px,4vh,36px) 28px;margin:0 auto;max-width:480px;overflow-y:auto;-webkit-overflow-scrolling:touch}
+.theater.show{display:flex}
+.theater-shame{background:#080608}
+.theater-shame::before{content:"";position:absolute;inset:0;background:radial-gradient(ellipse at 50% 26%,rgba(159,18,57,.45),transparent 60%);animation:bloodPulse 2.6s ease-in-out infinite;pointer-events:none}
+.theater-shame::after{content:"";position:absolute;inset:0;box-shadow:inset 0 0 150px rgba(0,0,0,.95);pointer-events:none}
+@keyframes bloodPulse{0%,100%{opacity:.5}50%{opacity:1}}
+.shake{animation:shake .5s cubic-bezier(.36,.07,.19,.97) .1s}
+@keyframes shake{10%,90%{transform:translate(-2px,1px)}20%,80%{transform:translate(4px,-2px)}30%,50%,70%{transform:translate(-7px,3px)}40%,60%{transform:translate(7px,-3px)}}
+.seal{position:relative;align-self:center;width:104px;height:104px;border:3px solid var(--red);border-radius:10px;display:none;align-items:center;justify-content:center;transform:rotate(-8deg);opacity:0;margin-bottom:32px;box-shadow:0 0 44px rgba(224,36,78,.4),inset 0 0 22px rgba(224,36,78,.28);z-index:2}
+.seal span{font-family:var(--serif);font-size:4rem;font-weight:900;color:var(--red);text-shadow:0 0 26px rgba(224,36,78,.65)}
+.seal::after{content:"";position:absolute;inset:5px;border:1px solid rgba(224,36,78,.5);border-radius:5px}
+.seal.stamp{animation:stampIn .45s cubic-bezier(.2,2.2,.4,1) .25s forwards}
+@keyframes stampIn{0%{opacity:0;transform:rotate(-8deg) scale(2.4)}60%{opacity:1;transform:rotate(-8deg) scale(.92)}100%{opacity:1;transform:rotate(-8deg) scale(1)}}
+.shame-tag{font-size:.68rem;font-weight:500;letter-spacing:.7em;text-indent:.7em;color:#c0475e;text-align:center;margin-bottom:26px;opacity:0;position:relative;z-index:2}
+.theater-main{font-family:var(--serif);font-size:clamp(1.55rem,6.1vw,1.92rem);font-weight:900;line-height:1.55;opacity:0;letter-spacing:.04em;position:relative;z-index:2;white-space:pre-line;text-wrap:balance;line-break:strict;overflow-wrap:break-word;width:100%}
+.theater-sub{margin-top:22px;font-size:.88rem;line-height:2;opacity:0;position:relative;z-index:2;white-space:pre-line;text-wrap:balance;line-break:strict;width:100%}
+/* 中文句读自带较大右侧字面留白，居中时做光学补偿，避免标题相对图标偏左 */
+.punct-end{margin-right:-.7em}
+.theater-sub .punct-end{margin-right:-.42em}
+.theater-shame .theater-main{color:#f6eeee;text-align:center;text-shadow:0 2px 34px rgba(224,36,78,.5)}
+.theater-shame .theater-sub{color:#a08b92;text-align:center}
+.theater-stat{margin-top:24px;font-size:.9rem;font-weight:600;letter-spacing:.18em;opacity:0;align-self:center;position:relative;z-index:2}
+.theater-shame .theater-stat{color:#8a4a56}
+.theater-stat .strike{position:relative}
+.theater-stat .strike::after{content:"";position:absolute;left:-6%;right:-6%;top:52%;height:2px;background:var(--red);transform:scaleX(0);transform-origin:left;animation:strikeIn .5s ease .3s forwards}
+@keyframes strikeIn{to{transform:scaleX(1)}}
+.theater-anim{animation:lineIn .8s ease forwards}
+@keyframes lineIn{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:none}}
+.theater-btn{margin-top:32px;align-self:center;padding:15px 52px;border-radius:999px;font-size:.9rem;font-weight:600;letter-spacing:.28em;text-indent:.28em;opacity:0;position:relative;z-index:2}
+.theater-shame .theater-btn{border:1.5px solid #6b1d2d;color:#d08d97;background:rgba(163,18,54,.14)}
+.theater-btn:active{transform:scale(.97)}
+.theater-encourage{background:linear-gradient(170deg,#eefaf2 0%,#dcf3e5 55%,#c8ecd7 100%)}
+.theater-encourage::before{content:"";position:absolute;top:-22%;left:50%;width:620px;height:620px;transform:translateX(-50%);background:radial-gradient(circle,rgba(255,255,240,.95),transparent 62%);animation:sunRise 2.4s ease forwards;pointer-events:none}
+@keyframes sunRise{from{transform:translateX(-50%) translateY(130px);opacity:0}to{transform:translateX(-50%) translateY(0);opacity:1}}
+.leaf-ring{position:relative;align-self:center;width:92px;height:92px;margin-bottom:30px;opacity:0;display:none;z-index:2}
+.leaf-ring svg{width:100%;height:100%}
+.theater-encourage .theater-main{color:#14532d;text-align:center;font-size:clamp(1.42rem,5.5vw,1.72rem)}
+.theater-encourage .theater-sub{color:#3f6b4f;text-align:center}
+.theater-encourage .theater-stat{color:#4c7a5b}
+.theater-encourage .theater-btn{background:linear-gradient(135deg,#17b877,#0c8a54);color:#fff;box-shadow:0 10px 26px rgba(12,138,84,.35)}
+.theater-comfort{background:linear-gradient(175deg,#161d2e 0%,#232e46 55%,#39415a 100%)}
+.theater-comfort::before{content:"";position:absolute;bottom:0;left:0;right:0;height:38%;background:linear-gradient(to top,rgba(251,191,36,.16),transparent);pointer-events:none}
+.theater-comfort .theater-main{color:#ece5d3;font-size:clamp(1.34rem,5.2vw,1.55rem);text-align:center}
+.theater-comfort .theater-sub{color:#9aa4ba;text-align:center}
+.theater-comfort .theater-btn{border:1.5px solid #4d5b7c;color:#bcc8de}
+.trigger-panel{margin-top:24px;opacity:0;width:100%;position:relative;z-index:2}
+.trigger-panel p{font-size:.7rem;color:#8a5a64;letter-spacing:.22em;text-align:center;margin-bottom:14px}
+.trigger-tags{display:flex;flex-wrap:wrap;gap:10px;justify-content:center}
+.trigger-tags button{padding:9px 16px;border-radius:999px;border:1px solid #4d2129;color:#a58288;font-size:.8rem;background:rgba(26,11,15,.6)}
+.trigger-tags button.on{border-color:var(--red);color:#f2a3ad;background:rgba(224,36,78,.18)}
+.trigger-custom{display:none;gap:9px;margin-top:14px;justify-content:center;align-items:center}
+.trigger-custom.show{display:flex}
+.trigger-custom input{flex:1;max-width:220px;min-width:0;background:rgba(26,11,15,.72);border:1px solid #4d2129;border-radius:999px;
+  padding:10px 16px;color:#f3d7db;font-size:.8rem;outline:none;transition:border-color .2s}
+.trigger-custom input::placeholder{color:#8a5a64}
+.trigger-custom input:focus{border-color:var(--red)}
+.trigger-custom button{flex:none;padding:10px 18px;border-radius:999px;border:none;font-size:.8rem;font-weight:700;
+  color:#fff;background:linear-gradient(135deg,var(--red),var(--red-deep));box-shadow:0 8px 18px rgba(224,36,78,.3)}
+.trigger-row .t-name{width:84px;flex:none;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+
+/* ============ 内页标题 ============ */
+.page-head{padding:2px 6px 0}
+.page-title{font-family:var(--serif);font-size:1.34rem;font-weight:700;letter-spacing:.04em}
+.page-sub{margin-top:4px;font-size:.68rem;color:var(--faint);letter-spacing:.12em}
+
+/* ============ 统计 ============ */
+.stat-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:12px}
+.stat-card{padding:14px 16px}
+.stat-ico{width:34px;height:34px;border-radius:11px;display:flex;align-items:center;justify-content:center;font-size:.92rem;margin-bottom:9px;
+  background:var(--glass-strong);border:1px solid var(--glass-border);box-shadow:var(--glass-inset)}
+.stat-ico svg{width:18px;height:18px;display:block}
+.stat-ico.tone-fire{color:#f97316;background:rgba(249,115,22,.10);border-color:rgba(249,115,22,.18)}
+.stat-ico.tone-gold{color:#d97706;background:rgba(217,119,6,.10);border-color:rgba(217,119,6,.18)}
+.stat-ico.tone-green{color:var(--green-deep);background:var(--green-soft);border-color:var(--green-line)}
+.stat-ico.tone-red{color:var(--red);background:var(--red-soft);border-color:var(--red-line)}
+.stat-card .num{font-size:1.58rem;font-weight:800;letter-spacing:-.02em;font-variant-numeric:tabular-nums}
+.stat-card .num small{font-size:.7rem;font-weight:500;color:var(--faint);margin-left:4px}
+.stat-card .name{margin-top:3px;font-size:.68rem;font-weight:500;color:var(--sub);letter-spacing:.14em}
+
+/* ============ 日历 ============ */
+.card{padding:16px;margin-top:12px}
+.cal-head{display:flex;justify-content:space-between;align-items:center;margin-bottom:10px}
+.cal-head span{font-family:var(--serif);font-size:.94rem;font-weight:700}
+.cal-head button{color:var(--sub);font-size:1.15rem;padding:3px 11px;border-radius:10px}
+.cal-head button:active{background:var(--green-soft)}
+.cal-grid{display:grid;grid-template-columns:repeat(7,1fr);gap:4px}
+.cal-grid .wd{text-align:center;font-size:.62rem;font-weight:500;color:var(--faint);padding:2px 0}
+.cal-cell{aspect-ratio:1;display:flex;align-items:center;justify-content:center;font-size:.72rem;border-radius:10px;color:var(--faint);background:var(--hairline)}
+.cal-cell.good{background:var(--green-soft);color:var(--green-deep);font-weight:700;border:1px solid var(--green-line)}
+.cal-cell.bad{background:var(--red-soft);color:var(--red);font-weight:700;border:1px solid var(--red-line)}
+.cal-cell.today{outline:2px solid var(--green);outline-offset:-2px}
+.cal-cell.future{background:transparent}
+.cal-legend{display:flex;gap:18px;justify-content:center;margin-top:10px;font-size:.64rem;color:var(--faint)}
+.cal-legend i{display:inline-block;width:9px;height:9px;border-radius:3px;margin-right:5px;vertical-align:-1px}
+.trigger-stat{display:flex;flex-direction:column;gap:13px}
+.trigger-row{display:flex;align-items:center;gap:10px;font-size:.8rem;color:var(--sub)}
+.trigger-row .bar{flex:1;height:8px;border-radius:4px;background:var(--hairline);overflow:hidden}
+.trigger-row .bar i{display:block;height:100%;background:linear-gradient(90deg,#fb7185,var(--red));border-radius:4px}
+.trigger-row .cnt{width:36px;text-align:right;font-weight:600;color:var(--faint)}
+.empty-tip{text-align:center;color:var(--faint);font-size:.78rem;padding:10px 0;line-height:1.9}
+
+/* ============ 我的 ============ */
+.me-card{padding:17px 18px;display:flex;align-items:center;gap:15px;margin-top:12px}
+.me-avatar{width:54px;height:54px;border-radius:18px;display:flex;align-items:center;justify-content:center;
+  font-family:var(--serif);font-size:1.5rem;font-weight:800;color:var(--green-deep);
+  background:var(--green-soft);border:1px solid var(--green-line);box-shadow:var(--glass-inset)}
+.me-name{font-size:1.15rem;font-weight:800}
+.me-sub{font-size:.7rem;color:var(--faint);margin-top:6px}
+.me-list{margin-top:14px;overflow:hidden}
+.me-item{display:flex;justify-content:space-between;align-items:center;width:100%;padding:15px 20px;font-size:.9rem;font-weight:500;border-bottom:1px solid var(--hairline);text-align:left}
+.me-item:last-child{border-bottom:none}
+.me-item .val{color:var(--faint);font-size:.8rem;font-weight:400}
+.me-item.danger{color:var(--red)}
+.about{margin-top:26px;text-align:center;font-size:.66rem;color:var(--faint);line-height:2.1}
+.about .serif{font-family:var(--serif);font-weight:600}
+
+/* ============ 弹层 ============ */
+.sheet-mask{position:fixed;inset:0;z-index:200;background:rgba(10,14,12,.42);backdrop-filter:blur(4px);display:none;align-items:flex-end;justify-content:center}
+.sheet-mask.show{display:flex}
+.sheet{width:100%;max-width:480px;background:var(--glass-strong);backdrop-filter:blur(28px) saturate(180%);
+  border:1px solid var(--glass-border);border-bottom:none;border-radius:28px 28px 0 0;padding:28px 24px 38px;
+  animation:sheetUp .3s cubic-bezier(.22,1,.36,1)}
+@keyframes sheetUp{from{transform:translateY(60px);opacity:0}to{transform:none;opacity:1}}
+.sheet h3{font-family:var(--serif);font-size:1.05rem;font-weight:700;margin-bottom:20px;text-align:center}
+.sheet p{text-align:center;color:var(--sub);font-size:.85rem;line-height:2}
+.sheet input{width:100%;padding:14px 16px;border-radius:15px;border:1.5px solid var(--hairline);background:rgba(255,255,255,.6);color:var(--ink);font-size:.95rem;outline:none;font-family:var(--sans)}
+body[data-mood="fallen"] .sheet input{background:rgba(0,0,0,.25)}
+.sheet input:focus{border-color:var(--green)}
+.sheet .sheet-btns{display:flex;gap:12px;margin-top:24px}
+.sheet .sheet-btns button{flex:1;padding:14px;border-radius:999px;font-size:.9rem;font-weight:700}
+.sheet .b-cancel{background:var(--hairline);color:var(--sub)}
+.sheet .b-ok{background:linear-gradient(135deg,#17b877,#0c8a54);color:#fff}
+.sheet .b-danger{background:linear-gradient(135deg,#f43f5e,#be123c);color:#fff}
+
+/* ============ 悬浮玻璃底栏（紧凑） ============ */
+.tabbar-wrap{position:sticky;bottom:0;z-index:10;padding:0 20px calc(8px + env(safe-area-inset-bottom));pointer-events:none}
+.tabbar{pointer-events:auto;display:flex;background:var(--glass-strong);backdrop-filter:blur(24px) saturate(180%);-webkit-backdrop-filter:blur(24px) saturate(180%);
+  border:1px solid var(--glass-border);box-shadow:var(--glass-inset),0 10px 26px rgba(20,50,38,.13);
+  border-radius:999px;padding:5px 6px}
+body[data-mood="fallen"] .tabbar{box-shadow:var(--glass-inset),0 10px 26px rgba(0,0,0,.5)}
+.tabbar button{flex:1;display:flex;flex-direction:column;align-items:center;gap:2px;padding:5px 4px;border-radius:999px;color:var(--faint);font-size:.6rem;font-weight:600;letter-spacing:.12em;transition:.25s}
+.tabbar button .ico{width:28px;height:28px;border-radius:10px;display:flex;align-items:center;justify-content:center;font-size:.92rem;line-height:1;
+  background:transparent;transition:.25s}
+.tabbar button .ico svg{width:21px;height:21px;display:block}
+.tabbar button.on{color:var(--green-deep)}
+.tabbar button.on .ico{background:var(--green-soft);border:1px solid var(--green-line);box-shadow:var(--glass-inset);transform:translateY(-1px)}
+
+/* 文案避免孤字换行 */
+.quote-card p,.hero-status,.done-mask .done-text{text-wrap:balance;line-break:strict}
+
+/* ============ 记录/我的：信息密度高，矮屏优先压缩 ============ */
+@media (max-height:800px){
+  #view-records,#view-me{padding-top:12px;padding-bottom:14px}
+  .page-head{padding-top:0}
+  .page-title{font-size:1.28rem}
+  .page-sub{margin-top:3px}
+  .stat-grid{margin-top:10px;gap:9px}
+  .stat-card{padding:12px 14px}
+  .stat-ico{width:29px;height:29px;margin-bottom:7px}
+  .stat-card .num{font-size:1.46rem}
+  .card{padding:14px;margin-top:10px}
+  .cal-head{margin-bottom:8px}
+  .cal-grid{gap:3px}
+  .cal-grid .wd{padding:1px 0}
+  .cal-cell{aspect-ratio:auto;height:34px;border-radius:9px}
+  .cal-legend{margin-top:9px}
+  .me-card{padding:15px 16px;margin-top:10px}
+  .me-list{margin-top:10px}
+  .me-item{padding:13px 18px}
+}
+
+/* 首页保留呼吸感；只有更矮的屏幕才压缩主圆环和间距 */
+@media (max-height:720px){
+  #view-home.active{justify-content:flex-start;padding-top:12px;padding-bottom:14px}
+  .home-top{margin-bottom:8px}
+  .hero-card{padding-top:16px;padding-bottom:88px}
+  .ring-wrap{width:122px;height:122px}
+  .ring-num{font-size:2.5rem}
+  .hero-status{margin-top:8px}
+  .hero-goal{margin-top:6px}
+  .mascot{width:108px;height:124px}
+  .mascot img{height:106px;max-width:98px}
+  .mascot-bubble{bottom:120px;width:184px}
+  .quote-card{margin-top:10px;padding:12px 16px}
+  .quote-card p{font-size:.8rem;line-height:1.75}
+  .checkin-area{margin-top:10px;gap:9px}
+  .btn-hold{padding:13px 6px}
+  .hold-hint{margin-top:8px}
+  .done-mask{padding:14px 16px;gap:13px}
+  .done-mask .ico{width:50px;height:50px;border-radius:16px}
+}
+@media (max-height:680px){
+  .mascot{opacity:.92}
+  .quote-card{padding:10px 14px}
+  .quote-card p{font-size:.78rem;line-height:1.65}
+  .cal-cell{height:30px}
+  .theater{padding-top:18px;padding-bottom:18px}
+  .seal{width:78px;height:78px;margin-bottom:18px}
+  .seal span{font-size:3rem}
+  .shame-tag{margin-bottom:14px}
+  .theater-sub{margin-top:14px;line-height:1.8}
+  .theater-btn{margin-top:22px}
+  .trigger-panel{margin-top:16px}
+}
+</style>
+</head>
+<body data-mood="light">
+<div id="app">
+  <div class="mesh"><i class="o1"></i><i class="o2"></i><i class="o3"></i></div>
+
+  <!-- ===== 首页 ===== -->
+  <div class="view active" id="view-home">
+    <div class="home-top">
+      <div class="home-date" id="homeDate"></div>
+      <div class="home-brand">自 持</div>
+    </div>
+    <div class="hero-card glass">
+      <div class="ring-wrap">
+        <svg width="158" height="158" viewBox="0 0 196 196">
+          <defs><linearGradient id="ringGrad" x1="0" y1="0" x2="1" y2="1">
+            <stop offset="0%" stop-color="#34d399"/><stop offset="100%" stop-color="#0c8a54"/>
+          </linearGradient></defs>
+          <circle class="ring-bg" cx="98" cy="98" r="76"/>
+          <circle class="ring-fg" id="ringFg" cx="98" cy="98" r="76"/>
+        </svg>
+        <div class="ring-center">
+          <div class="ring-label">已连续自持</div>
+          <div class="ring-num" id="streakNum">0</div>
+          <div class="ring-unit">天</div>
+        </div>
+      </div>
+      <div class="hero-status" id="homeStatus"></div>
+      <div><span class="hero-goal" id="heroGoal"></span></div>
+      <div class="mascot" id="mascotBox">
+        <span class="stage"></span>
+        <img id="mascotImg" alt="自持小人">
+      </div>
+      <div class="mascot-bubble" id="mascotBubble"></div>
+    </div>
+    <div class="quote-card glass"><span class="quote-bar"></span><p id="homeQuote"></p></div>
+    <div id="checkinArea" class="checkin-area"></div>
+  </div>
+
+  <!-- ===== 记录 ===== -->
+  <div class="view" id="view-records">
+    <div class="page-head">
+      <div class="page-title">记录</div>
+      <div class="page-sub">每一次诚实，都算数</div>
+    </div>
+    <div class="stat-grid" id="statGrid"></div>
+    <div class="card glass">
+      <div class="cal-head">
+        <button id="calPrev">‹</button>
+        <span id="calTitle"></span>
+        <button id="calNext">›</button>
+      </div>
+      <div class="cal-grid" id="calGrid"></div>
+      <div class="cal-legend">
+        <span><i style="background:var(--green-line)"></i>守住</span>
+        <span><i style="background:var(--red-line)"></i>破戒</span>
+        <span><i style="background:var(--hairline)"></i>未打卡</span>
+      </div>
+    </div>
+    <div class="card glass" id="triggerCard">
+      <div style="font-family:var(--serif);font-size:.94rem;font-weight:700;margin-bottom:12px">破戒诱因分析</div>
+      <div class="trigger-stat" id="triggerStat"></div>
+    </div>
+  </div>
+
+  <!-- ===== 我的 ===== -->
+  <div class="view" id="view-me">
+    <div class="page-head">
+      <div class="page-title">我的</div>
+      <div class="page-sub">数据仅存于本机，隐私不出设备</div>
+    </div>
+    <div class="me-card glass">
+      <div class="me-avatar" id="meAvatar">戒</div>
+      <div>
+        <div class="me-name" id="meName">修行者</div>
+        <div class="me-sub" id="meSub"></div>
+      </div>
+    </div>
+    <div class="me-list glass">
+      <button class="me-item" id="editName"><span>修改昵称</span><span class="val" id="nameVal"></span></button>
+      <button class="me-item" id="editGoal"><span>目标天数</span><span class="val" id="goalVal"></span></button>
+      <button class="me-item" id="editStart"><span>起始日期</span><span class="val" id="startVal"></span></button>
+      <button class="me-item" id="toggleSound"><span>打卡音效</span><span class="val" id="soundVal"></span></button>
+      <button class="me-item danger" id="resetData"><span>清空全部数据</span><span class="val">不可恢复</span></button>
+    </div>
+    <div class="about">
+      <div>自持 v2.12 · 本地存储</div>
+      <div class="serif">戒色不是不摔跤，是摔得一次比一次远。</div>
+    </div>
+  </div>
+
+  <!-- ===== 悬浮玻璃底栏 ===== -->
+  <div class="tabbar-wrap">
+    <div class="tabbar">
+      <button class="on" data-view="view-home">
+        <span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3.5 10.8 12 3.5l8.5 7.3"/><path d="M5.5 9.8V20h13V9.8"/><path d="M9.8 20v-5.8h4.4V20"/></svg></span><span>首页</span>
+      </button>
+      <button data-view="view-records">
+        <span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M5 20v-7"/><path d="M12 20V5"/><path d="M19 20v-10"/></svg></span><span>记录</span>
+      </button>
+      <button data-view="view-me">
+        <span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8" r="3.6"/><path d="M4.8 20c1.4-3.7 13-3.7 14.4 0"/></svg></span><span>我的</span>
+      </button>
+    </div>
+  </div>
+</div>
+
+<!-- ===== 情绪剧场 ===== -->
+<div class="theater" id="theater">
+  <div class="seal" id="seal"><span>破</span></div>
+  <div class="leaf-ring" id="leafRing">
+    <svg viewBox="0 0 92 92" fill="none">
+      <circle cx="46" cy="46" r="42" stroke="#0c8a54" stroke-width="1.5" opacity=".35"/>
+      <path d="M46 18 C56 32 60 42 46 62 C32 42 36 32 46 18Z" fill="#0fa968" opacity=".9"/>
+      <path d="M46 28 L46 56" stroke="#dcf3e5" stroke-width="1.5"/>
+    </svg>
+  </div>
+  <div class="shame-tag" id="theaterTag">审 判</div>
+  <div class="theater-main" id="theaterMain"></div>
+  <div class="theater-sub" id="theaterSub"></div>
+  <div class="theater-stat" id="theaterStat"></div>
+  <div class="trigger-panel" id="triggerPanel">
+    <p>这次是因为什么？（可选，直面它）</p>
+    <div class="trigger-tags" id="triggerTags"></div>
+    <div class="trigger-custom" id="triggerCustom">
+      <input id="triggerInput" maxlength="12" placeholder="其他诱因，手动输入…">
+      <button id="triggerCustomOk" type="button">确定</button>
+    </div>
+  </div>
+  <button class="theater-btn" id="theaterBtn">我记住了</button>
+</div>
+
+<div class="sheet-mask" id="sheetMask"><div class="sheet" id="sheetBody"></div></div>
+
+<audio id="sfxGood" preload="auto" src="assets/sfx-good-nature.wav"></audio>
+<audio id="sfxBad" preload="auto" src="assets/sfx-bad-loud.wav"></audio>
+<div hidden aria-hidden="true">
+  <img src="assets/mascot1.png" alt="">
+  <img src="assets/mascot2.png" alt="">
+  <img src="assets/mascot3.png" alt="">
+  <img src="assets/mascot4.png" alt="">
+</div>
+
+<script>
+/* ================= 小人素材（平台托管） ================= */
+const MASCOT = {
+  fallen:"assets/mascot1.png",
+  tired: "assets/mascot2.png",
+  normal:"assets/mascot3.png",
+  energy:"assets/mascot4.png"
+};
+/* 小人互动台词：按当前状态区分 */
+const MASCOT_WORDS = {
+  fallen:[
+    "我知道你现在很难受。但今晚别做任何决定，先去睡一觉。",
+    "摔都摔了，自责没用。想想这次是被什么勾住的，明天我们躲开它。",
+    "清零的是数字，不是你这个人。洗把脸，从下一次选择重新计数。",
+    "你不是懦夫，你只是又一次没忍住。但你还愿意回来打卡，这就没输。"
+  ],
+  tired:[
+    "累了就早点睡，深夜是最危险的时候。",
+    "不用赢一整天，先赢下接下来这 10 分钟。",
+    "那股劲上来的时候别硬扛：喝水、洗脸、出门走一圈，等它过去。",
+    "手别伸。你只是无聊了，不是真的想要。"
+  ],
+  normal:[
+    "今天也稳住了，继续。",
+    "欲望会来，也会走，你只要不回应它。",
+    "把注意力放回手头的事，忙起来就赢了。",
+    "每一次忍住，都是在给未来的自己攒底气。"
+  ],
+  energy:[
+    "看到你越来越有劲儿，我也燃起来了！",
+    "这股气势保持住，你正在脱胎换骨。",
+    "今天的你，比昨天更自由。",
+    "记住现在的感觉，这就是赢的滋味。"
+  ]
+};
+let mascotKey="normal", bubbleTimer=null;
+function hideMascotBubble(){
+  const b=document.getElementById("mascotBubble");
+  if(b) b.classList.remove("show");
+  const hc=document.querySelector(".hero-card");
+  if(hc) hc.classList.remove("speaking");
+}
+function pokeMascot(){
+  const b=document.getElementById("mascotBubble");
+  const hc=document.querySelector(".hero-card");
+  b.textContent=pick(MASCOT_WORDS[mascotKey]||MASCOT_WORDS.normal);
+  b.classList.remove("show");
+  void b.offsetWidth; /* 重放弹出动画 */
+  b.classList.add("show");
+  if(hc) hc.classList.add("speaking");
+  clearTimeout(bubbleTimer);
+  bubbleTimer=setTimeout(hideMascotBubble,4500);
+}
+
+/* ================= 文案库 ================= */
+const SHAME = [
+  {m:"懦夫。", s:"不是因为你破戒了。\n是因为你明知道自己会破戒，还是把手伸了过去。"},
+  {m:"3秒。", s:"你用3秒的快感，换接下来三天的自我厌恶。\n这买卖，你做了多少次了？"},
+  {m:"第几次「最后一次」了？", s:"上一次，你也是这么对自己说的。\n上上次也是。"},
+  {m:"你的浏览器记录，\n比你的誓言诚实。", s:""},
+  {m:"昨天那个发誓的人，死了。", s:"是你亲手杀的。就在刚才。\n用的还是他最怕的那把刀。"},
+  {m:"你没有输给欲望。", s:"你输给了那个连10秒钟都不愿意忍耐的自己。\n10秒。就10秒。"},
+  {m:"真爽吗？", s:"爽完现在心里什么感觉？\n记住这个感觉。\n它比任何鸡汤都真实。"},
+  {m:"一事无成的味道，好受吗？", s:"不是你做不到。\n是你每次都选了最容易的那条路。"},
+  {m:"你不是在放松，\n你是在逃跑。", s:"逃进快感里，逃避那个本该变得更好的自己。\n可你逃得掉吗？一睁眼，还是他。"},
+  {m:"野兽都懂得克制。", s:"而你，一个自称有意志的人，\n控制不住自己的手。"},
+  {m:"看看你现在的样子。", s:"喘着气，盯着屏幕，心里空得发慌。\n这就是你要的人生？"},
+  {m:"你又清零了。", s:"那些天你忍过的每一次冲动，\n就在刚才，被你亲手烧了。"},
+  {m:"你对不起的不是任何人。", s:"是那个咬牙坚持了那么久、\n刚刚被你亲手出卖的自己。"},
+  {m:"你在向一个冲动下跪。", s:"跪了很多年了。\n膝盖不疼吗？"},
+  {m:"破戒只有0次和无数次。", s:"你刚刚，亲手把计数器拨回了原点。\n明天的你，会恨现在的你。"}
+];
+const COMFORT = [
+  {m:"骂完了。\n现在，听我说。", s:"数字清零了，但这些天你学到的东西没清零。\n你知道了自己在什么时候最脆弱——这比数字值钱。\n昨天挨的骂还算数。但从今天起，重新计数。"},
+  {m:"摔倒了不丢人。\n躺着不起来，才丢人。", s:"昨天的你已经挨过骂了。\n今天的你只有一个任务：把今天守住。\n就一天。能做到吗？"},
+  {m:"戒色不是不摔跤。", s:"是摔得一次比一次轻，一次比一次远。\n上次你坚持了那么久，这次的目标只有一个：\n比上次，多一天。"}
+];
+const ENCOURAGE = [
+  {m:"守住了。", s:"这种说到做到的感觉，\n比那3秒，爽一万倍。"},
+  {m:"今天的欲望来了，\n又走了。", s:"你没理它，它就什么都不是。"},
+  {m:"又多了一天。", s:"别人看不见，\n但你的意志力，正在变重。"},
+  {m:"你正在成为你发誓要成为的那种人。", s:"一天一天地，靠近。"},
+  {m:"赢了自己一次。", s:"这种胜利没有观众。\n但它最值钱。"},
+  {m:"很好。", s:"欲望今天试探过你一次，你把它挡在了门外。\n明天它还会来。\n你也会继续赢。"}
+];
+const DAILY_QUOTES = [
+  "戒色先戒心，心不动的秘密，是忙到无暇胡思乱想。",
+  "你戒的不是一个动作，是那个遇事就逃的自己。",
+  "欲望像讨债的，你理它一次，它明天还来。",
+  "真正的自由，不是想做什么就做什么，是不想做什么就能不做。",
+  "深夜里做的决定，白天要加倍偿还。",
+  "每一次忍住，意志的肌肉记忆就强一分。",
+  "别看不起一天的坚持，万丈高楼，都是一天一天盖的。"
+];
+const TRIGGERS = ["深夜独处","压力大","无聊","刷到刺激内容","情绪低落","其他"];
+
+/* ================= 数据层 ================= */
+const KEY = "zichi_data_v1";
+function todayStr(d){ d=d||new Date(); return d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0"); }
+function load(){ try{ return JSON.parse(localStorage.getItem(KEY)) || null; }catch(e){ return null; } }
+function save(){ localStorage.setItem(KEY, JSON.stringify(DB)); }
+let DB = load() || { name:"修行者", goal:100, startDate: todayStr(), records:{}, pendingComfort:false, createdAt: Date.now() };
+save();
+
+function calcStreak(){
+  let streak=0, d=new Date();
+  if(!DB.records[todayStr()]) d.setDate(d.getDate()-1);
+  for(let i=0;i<3700;i++){
+    const r=DB.records[todayStr(d)];
+    if(r && r.r==="good"){ streak++; d.setDate(d.getDate()-1); } else break;
+  }
+  return streak;
+}
+function longestStreak(){
+  let best=0,cur=0;
+  Object.keys(DB.records).sort().forEach(k=>{
+    if(DB.records[k].r==="good"){cur++; best=Math.max(best,cur);} else cur=0;
+  });
+  return best;
+}
+/* 最近一次打卡记录（用于判断是否处于破戒黑暗态） */
+function latestRecord(){
+  const keys=Object.keys(DB.records).filter(k=>k<=todayStr()).sort();
+  return keys.length ? DB.records[keys[keys.length-1]] : null;
+}
+function pick(arr){ return arr[Math.floor(Math.random()*arr.length)]; }
+function esc(s){
+  return String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+}
+function formatTheaterText(s){
+  return esc(s).replace(/([。！？!?，、；：,.])(?=[ \t]*(?:\n|$))/gm,'<span class="punct-end">$1</span>');
+}
+function vibrate(p){ try{ navigator.vibrate && navigator.vibrate(p); }catch(e){} }
+
+/* ================= 路由 ================= */
+document.querySelectorAll(".tabbar button").forEach(b=>{
+  b.onclick=()=>{
+    document.querySelectorAll(".tabbar button").forEach(x=>x.classList.remove("on"));
+    b.classList.add("on");
+    document.querySelectorAll(".view").forEach(v=>v.classList.remove("active"));
+    document.getElementById(b.dataset.view).classList.add("active");
+    if(b.dataset.view==="view-records") renderRecords();
+    if(b.dataset.view==="view-me") renderMe();
+  };
+});
+
+/* ================= 首页 ================= */
+const RING_C = 2*Math.PI*76;
+function applyMood(fallen){
+  document.body.dataset.mood = fallen ? "fallen" : "light";
+  const box=document.getElementById("mascotBox");
+  const img=document.getElementById("mascotImg");
+  const bubble=document.getElementById("mascotBubble");
+  const streak=calcStreak();
+  let key;
+  if(fallen){ key="fallen"; box.classList.add("is-fallen"); }
+  else{
+    box.classList.remove("is-fallen");
+    key = streak<3 ? "tired" : (streak<=20 ? "normal" : "energy");
+  }
+  mascotKey=key;
+  if(bubble) bubble.classList.remove("show");
+  if(img.dataset.key!==key){ img.dataset.key=key; img.src=MASCOT[key]; }
+}
+function renderHome(){
+  const now=new Date();
+  const week=["日","一","二","三","四","五","六"][now.getDay()];
+  document.getElementById("homeDate").textContent =
+    now.getFullYear()+"."+String(now.getMonth()+1).padStart(2,"0")+"."+String(now.getDate()).padStart(2,"0")+" 周"+week;
+  const streak=calcStreak();
+  document.getElementById("streakNum").textContent = streak;
+  const ring=document.getElementById("ringFg");
+  const pct=Math.min(streak/DB.goal,1);
+  ring.style.strokeDasharray=RING_C;
+  ring.style.strokeDashoffset=RING_C*(1-pct);
+  document.getElementById("heroGoal").textContent = "目标 "+DB.goal+" 天 · 已完成 "+Math.round(pct*100)+"%";
+  document.getElementById("homeQuote").textContent = pick(DAILY_QUOTES);
+  const status=document.getElementById("homeStatus");
+  const area=document.getElementById("checkinArea");
+  const rec=DB.records[todayStr()];
+  const latest=latestRecord();
+  const fallen = latest && latest.r==="bad" && !(rec && rec.r==="good");
+  applyMood(!!fallen);
+
+  if(!rec){
+    status.textContent = fallen ? "摔了一跤。今天，重新站起来。" : (streak>0 ? "别让这个数字，在今天归零" : "从今天开始，种下第一天");
+    area.innerHTML = `
+      <div class="btn-row">
+        <button class="btn-hold btn-good" id="btnGood"><span class="txt">守住了</span></button>
+        <button class="btn-hold btn-bad" id="btnBad">
+          <span class="fill"></span>
+          <span class="txt txt-red">我破戒了</span>
+          <span class="txt txt-white" aria-hidden="true">我破戒了</span>
+        </button>
+      </div>
+      <div class="hold-hint">「我破戒了」需长按 1.5 秒确认 · 诚实面对，是第一步</div>`;
+    document.getElementById("btnGood").onclick = ()=>doCheckin("good");
+    bindHold(document.getElementById("btnBad"));
+  }else if(rec.r==="good"){
+    status.textContent = "今日已打卡 · 守住了";
+    area.innerHTML = `<div class="done-mask glass"><div class="ico"><img src="assets/mascot4.png" alt="自信状态的小人"></div><div class="done-text"><div class="big" style="color:var(--green-deep)">今日已守住</div><div>状态在线，继续保持。</div></div></div>`;
+  }else{
+    status.textContent = "今日已打卡 · 破戒";
+    area.innerHTML = `<div class="done-mask glass"><div class="ico bad"><img src="assets/mascot1.png" alt="失落状态的小人"></div><div class="done-text"><div class="big" style="color:var(--red)">今天栽了</div><div>别自责太久，明天重新开始。</div></div></div>`;
+  }
+}
+
+/* 长按2秒确认破戒 */
+function bindHold(btn){
+  let timer=null;
+  const start=e=>{ e.preventDefault(); btn.classList.add("holding"); vibrate(30); primeSfx("bad");
+    timer=setTimeout(()=>{ btn.classList.remove("holding"); doCheckin("bad"); },1500); };
+  const cancel=()=>{ clearTimeout(timer); btn.classList.remove("holding"); };
+  btn.addEventListener("touchstart",start,{passive:false});
+  btn.addEventListener("mousedown",start);
+  ["touchend","touchcancel","mouseup","mouseleave"].forEach(ev=>btn.addEventListener(ev,cancel));
+}
+
+/* ================= 打卡音效 ================= */
+function playSfx(type){
+  if(DB.sound===false) return;
+  const el=document.getElementById(type==="good"?"sfxGood":"sfxBad");
+  if(!el) return;
+  try{
+    el.pause();
+    el.currentTime=0;
+    el.volume=type==="bad" ? 0.5 : 0.85;
+    const p=el.play();
+    if(p && p.catch) p.catch(()=>{});
+  }catch(e){}
+}
+/* 长按开始时借用户手势提前激活音频，避免定时器结束后被移动端拦截 */
+function primeSfx(type){
+  if(DB.sound===false) return;
+  const el=document.getElementById(type==="good"?"sfxGood":"sfxBad");
+  if(!el) return;
+  try{
+    el.muted=true;
+    const p=el.play();
+    if(p && p.then){
+      p.then(()=>{ el.pause(); el.currentTime=0; el.muted=false; }).catch(()=>{ el.muted=false; });
+    }else{ el.muted=false; }
+  }catch(e){ el.muted=false; }
+}
+
+/* ================= 打卡 & 剧场 ================= */
+let pendingRecord=null;
+function doCheckin(type){
+  const t=todayStr();
+  if(DB.records[t]) return;
+  pendingRecord={r:type, trigger:null};
+  if(type==="good"){
+    DB.records[t]=pendingRecord; pendingRecord=null; save();
+    vibrate([20,60,20]);
+    playSfx("good");
+    showTheater("encourage");
+  }else{
+    const lost=calcStreak();
+    pendingRecord.lost=lost;
+    vibrate([80,40,80,40,160]);
+    playSfx("bad");
+    showTheater("shame", lost);
+  }
+}
+
+function showTheater(mode, lostDays){
+  const th=document.getElementById("theater");
+  const seal=document.getElementById("seal");
+  const leaf=document.getElementById("leafRing");
+  const tag=document.getElementById("theaterTag");
+  const main=document.getElementById("theaterMain");
+  const sub=document.getElementById("theaterSub");
+  const stat=document.getElementById("theaterStat");
+  const btn=document.getElementById("theaterBtn");
+  const tp=document.getElementById("triggerPanel");
+  th.className="theater show theater-"+mode;
+  [tag,main,sub,stat,btn,tp,leaf].forEach(el=>{el.classList.remove("theater-anim"); el.style.opacity=0;});
+  seal.classList.remove("stamp"); seal.style.opacity=0;
+  tp.style.display="none"; seal.style.display="none"; leaf.style.display="none";
+
+  let data, btnText;
+  if(mode==="shame"){
+    data=pick(SHAME); btnText="我记住了";
+    tag.textContent="审 判 · 不 容 抵 赖"; tag.style.display="block";
+    seal.style.display="flex";
+    stat.innerHTML = lostDays>0 ? ("连续 "+lostDays+" 天 · <span class='strike'>已清零</span>") : "";
+    th.classList.add("shake");
+    setTimeout(()=>th.classList.remove("shake"),800);
+  }else if(mode==="comfort"){
+    data=pick(COMFORT); btnText="重新开始";
+    tag.style.display="none"; stat.innerHTML="";
+  }else{
+    data=pick(ENCOURAGE); btnText="继续";
+    tag.style.display="none"; leaf.style.display="flex";
+    stat.innerHTML="已连续 "+calcStreak()+" 天 · 距目标还差 "+Math.max(DB.goal-calcStreak(),0)+" 天";
+  }
+  main.innerHTML=formatTheaterText(data.m);
+  sub.innerHTML=formatTheaterText(data.s);
+  btn.textContent=btnText;
+
+  let t=200;
+  if(mode==="shame"){ setTimeout(()=>{seal.classList.add("stamp"); vibrate(60);},t); t+=600; }
+  if(mode==="encourage"){ setTimeout(()=>leaf.classList.add("theater-anim"),t); t+=400; }
+  setTimeout(()=>{tag.classList.add("theater-anim")},t);
+  setTimeout(()=>{main.classList.add("theater-anim")},t+500);
+  setTimeout(()=>{sub.classList.add("theater-anim")},t+1400);
+  setTimeout(()=>{stat.classList.add("theater-anim")},t+2200);
+
+  if(mode==="shame"){
+    tp.style.display="block";
+    const box=document.getElementById("triggerTags");
+    const customBox=document.getElementById("triggerCustom");
+    const customInput=document.getElementById("triggerInput");
+    const customOk=document.getElementById("triggerCustomOk");
+    box.innerHTML="";
+    customBox.classList.remove("show");
+    customInput.value="";
+    TRIGGERS.forEach(tg=>{
+      const b=document.createElement("button");
+      b.textContent=tg;
+      b.onclick=()=>{
+        box.querySelectorAll("button").forEach(x=>x.classList.remove("on"));
+        b.classList.add("on");
+        if(tg==="其他"){
+          customBox.classList.add("show");
+          setTimeout(()=>customInput.focus(),60);
+          if(pendingRecord) pendingRecord.trigger=customInput.value.trim()||"其他";
+        }else{
+          customBox.classList.remove("show");
+          customInput.value="";
+          if(pendingRecord) pendingRecord.trigger=tg;
+        }
+      };
+      box.appendChild(b);
+    });
+    customInput.oninput=()=>{
+      if(pendingRecord) pendingRecord.trigger=customInput.value.trim()||"其他";
+    };
+    customOk.onclick=(e)=>{
+      e.stopPropagation();
+      customInput.blur();
+      if(pendingRecord) pendingRecord.trigger=customInput.value.trim()||"其他";
+    };
+    setTimeout(()=>{tp.classList.add("theater-anim")},t+2800);
+    setTimeout(()=>{btn.classList.add("theater-anim")},t+3300);
+  }else{
+    setTimeout(()=>{btn.classList.add("theater-anim")},t+2600);
+  }
+
+  btn.onclick=()=>{
+    if(mode==="shame" && pendingRecord){
+      DB.records[todayStr()]=pendingRecord;
+      DB.pendingComfort=true;
+      pendingRecord=null;
+      save();
+    }
+    th.classList.remove("show");
+    renderHome();
+  };
+}
+
+/* ================= 记录页 ================= */
+let calCursor=new Date();
+function renderRecords(){
+  const days=Object.values(DB.records);
+  const good=days.filter(r=>r.r==="good").length;
+  const bad=days.filter(r=>r.r==="bad").length;
+  document.getElementById("statGrid").innerHTML=`
+    <div class="stat-card glass"><div class="stat-ico tone-fire"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3c1.4 3-2.2 4.7-2.2 7.4A4.2 4.2 0 0 0 14 14.5c.2-1.4-.4-2.6-1.1-3.5 1.8 1 4.1 3 4.1 5.4a5 5 0 1 1-10 0C7 11.4 11.8 9.8 12 3Z"/></svg></div><div class="num">${calcStreak()}<small>天</small></div><div class="name">当前连续</div></div>
+    <div class="stat-card glass"><div class="stat-ico tone-gold"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M8 4h8v5a4 4 0 0 1-8 0V4Z"/><path d="M8 5H5v2a3 3 0 0 0 3 3M16 5h3v2a3 3 0 0 1-3 3"/><path d="M12 13v3M9.5 20h5M10 16h4l.5 4h-5L10 16Z"/></svg></div><div class="num">${longestStreak()}<small>天</small></div><div class="name">最长连续</div></div>
+    <div class="stat-card glass"><div class="stat-ico tone-green"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 4C11 4 5 8.5 5 14a5 5 0 0 0 5 5c5.5 0 10-6 10-15Z"/><path d="M5 19c3-5 7-8 11-10"/></svg></div><div class="num" style="color:var(--green-deep)">${good}<small>次</small></div><div class="name">守住</div></div>
+    <div class="stat-card glass"><div class="stat-ico tone-red"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 15a4 4 0 1 1 .8-7.9A5.5 5.5 0 0 1 18.5 9 3.5 3.5 0 0 1 18 16H7Z"/><path d="M8 18l-1 2M12 18l-1 2M16 18l-1 2"/></svg></div><div class="num" style="color:var(--red)">${bad}<small>次</small></div><div class="name">破戒</div></div>`;
+  renderCal();
+  const cnt={};
+  days.filter(r=>r.r==="bad"&&r.trigger).forEach(r=>{cnt[r.trigger]=(cnt[r.trigger]||0)+1;});
+  const box=document.getElementById("triggerStat");
+  const triggerCard=document.getElementById("triggerCard");
+  const keys=Object.keys(cnt).sort((a,b)=>cnt[b]-cnt[a]);
+  if(!keys.length){
+    if(triggerCard) triggerCard.style.display="none";
+    box.innerHTML="";
+  }else{
+    if(triggerCard) triggerCard.style.display="";
+    const max=cnt[keys[0]];
+    box.innerHTML=keys.map(k=>`
+      <div class="trigger-row"><span class="t-name" title="${esc(k)}">${esc(k)}</span>
+      <span class="bar"><i style="width:${Math.round(cnt[k]/max*100)}%"></i></span>
+      <span class="cnt">${cnt[k]}次</span></div>`).join("");
+  }
+}
+function renderCal(){
+  const y=calCursor.getFullYear(), m=calCursor.getMonth();
+  document.getElementById("calTitle").textContent=y+"年"+(m+1)+"月";
+  const grid=document.getElementById("calGrid");
+  let html=["日","一","二","三","四","五","六"].map(w=>`<div class="wd">${w}</div>`).join("");
+  const first=new Date(y,m,1).getDay();
+  const total=new Date(y,m+1,0).getDate();
+  const t=todayStr();
+  for(let i=0;i<first;i++) html+=`<div class="cal-cell future"></div>`;
+  for(let d=1;d<=total;d++){
+    const k=y+"-"+String(m+1).padStart(2,"0")+"-"+String(d).padStart(2,"0");
+    const rec=DB.records[k];
+    let cls="cal-cell";
+    if(rec) cls+=rec.r==="good"?" good":" bad";
+    if(k===t) cls+=" today";
+    if(k>t) cls+=" future";
+    html+=`<div class="${cls}">${d}</div>`;
+  }
+  grid.innerHTML=html;
+}
+document.getElementById("calPrev").onclick=()=>{calCursor.setMonth(calCursor.getMonth()-1);renderCal();};
+document.getElementById("calNext").onclick=()=>{calCursor.setMonth(calCursor.getMonth()+1);renderCal();};
+
+/* ================= 我的页 ================= */
+function renderMe(){
+  document.getElementById("meName").textContent=DB.name;
+  document.getElementById("meAvatar").textContent=DB.name[0]||"戒";
+  document.getElementById("nameVal").textContent=DB.name;
+  document.getElementById("goalVal").textContent=DB.goal+" 天";
+  document.getElementById("startVal").textContent=DB.startDate;
+  document.getElementById("soundVal").textContent=DB.sound===false?"已关闭":"已开启";
+  document.getElementById("meSub").textContent="加入于 "+DB.startDate+" · 目标 "+DB.goal+" 天";
+}
+function openSheet(html){ document.getElementById("sheetBody").innerHTML=html; document.getElementById("sheetMask").classList.add("show"); }
+function closeSheet(){ document.getElementById("sheetMask").classList.remove("show"); }
+document.getElementById("sheetMask").addEventListener("click",e=>{ if(e.target.id==="sheetMask") closeSheet(); });
+
+document.getElementById("editName").onclick=()=>{
+  openSheet(`<h3>修改昵称</h3><input id="inpName" maxlength="10" value="${DB.name}">
+    <div class="sheet-btns"><button class="b-cancel" onclick="closeSheet()">取消</button>
+    <button class="b-ok" onclick="DB.name=document.getElementById('inpName').value.trim()||'修行者';save();closeSheet();renderMe();">保存</button></div>`);
+};
+document.getElementById("editGoal").onclick=()=>{
+  openSheet(`<h3>目标天数</h3><input id="inpGoal" type="number" min="7" max="3650" value="${DB.goal}">
+    <div class="sheet-btns"><button class="b-cancel" onclick="closeSheet()">取消</button>
+    <button class="b-ok" onclick="DB.goal=Math.max(7,parseInt(document.getElementById('inpGoal').value)||100);save();closeSheet();renderMe();renderHome();">保存</button></div>`);
+};
+document.getElementById("editStart").onclick=()=>{
+  openSheet(`<h3>起始日期</h3><input id="inpStart" type="date" value="${DB.startDate}">
+    <div class="sheet-btns"><button class="b-cancel" onclick="closeSheet()">取消</button>
+    <button class="b-ok" onclick="DB.startDate=document.getElementById('inpStart').value||DB.startDate;save();closeSheet();renderMe();">保存</button></div>`);
+};
+document.getElementById("toggleSound").onclick=()=>{
+  DB.sound = DB.sound===false;
+  save(); renderMe();
+  if(DB.sound!==false) playSfx("good");
+};
+document.getElementById("resetData").onclick=()=>{
+  openSheet(`<h3 style="color:var(--red)">确认清空全部数据？</h3>
+    <p>所有打卡记录、统计、设置将被永久删除。<br>这一页翻过去，就再也找不回来了。</p>
+    <div class="sheet-btns"><button class="b-cancel" onclick="closeSheet()">再想想</button>
+    <button class="b-danger" onclick="localStorage.removeItem('${KEY}');location.reload();">确认清空</button></div>`);
+};
+
+/* ================= 启动 ================= */
+const mascotImg=document.getElementById("mascotImg");
+mascotImg.addEventListener("click",(e)=>{e.stopPropagation();pokeMascot();});
+document.addEventListener("click",(e)=>{
+  const b=document.getElementById("mascotBubble");
+  if(b && b.classList.contains("show") && !e.target.closest("#mascotBox")) hideMascotBubble();
+});
+/* 滑动页面时也收起气泡，避免悬浮遮挡 */
+function dismissBubbleOnMove(){
+  const b=document.getElementById("mascotBubble");
+  if(b && b.classList.contains("show")) hideMascotBubble();
+}
+document.addEventListener("scroll",dismissBubbleOnMove,true);
+document.addEventListener("touchmove",dismissBubbleOnMove,{passive:true,capture:true});
+document.addEventListener("wheel",dismissBubbleOnMove,{passive:true,capture:true});
+renderHome();
+if(DB.pendingComfort && !DB.records[todayStr()]){
+  DB.pendingComfort=false; save();
+  setTimeout(()=>showTheater("comfort"), 600);
+}
+</script>
+</body>
+</html>

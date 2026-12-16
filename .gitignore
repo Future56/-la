@@ -1,0 +1,23 @@
+# 旧版导出与压缩备份（保留在本地，不纳入版本库）
+src/
+src.zip
+
+# 依赖与构建产物（二期 Capacitor / 云函数工程用）
+node_modules/
+dist/
+build/
+android/.gradle/
+android/app/build/
+ios/App/Pods/
+
+# 环境变量与密钥（严禁提交）
+.env
+.env.*
+*.pem
+*.keystore
+*.jks
+
+# 系统文件
+.DS_Store
+Thumbs.db
+*.log
