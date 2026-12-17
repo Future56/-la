@@ -3,23 +3,25 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>自持 · 产品管理工作台</title>
+<title>熄 QUENCH · 产品管理工作台</title>
 <style>
   :root{
-    --ink:#12261f; --muted:#5f766c; --faint:#93a69d;
-    --bg:#eef5f1; --card:#ffffff; --line:#e0ede6;
-    --emerald:#0e9f6e; --emerald-deep:#0a6b4a; --emerald-soft:#e3f6ed;
+    /* 熄 QUENCH 白昼玻璃：Paper / Cobalt / Butter / Coral / Ink */
+    --ink:#111b34; --muted:#566176; --faint:#959eaf;
+    --bg:#f7f3ea; --card:#fffdf9; --line:#e8e2d6;
+    --emerald:#2f63c6; --emerald-deep:#244f9f; --emerald-soft:#e8eefb;
     --amber:#c9821f; --amber-soft:#fbf0dc;
-    --rose:#b25a48; --rose-soft:#f9ebe6;
-    --blue:#3b7fc4; --blue-soft:#e6f0fa;
-    --radius:16px;
+    --rose:#c43b22; --rose-soft:#fdebe5;
+    --blue:#2f63c6; --blue-soft:#e8eefb;
+    --coral:#ee542f; --cream:#f9e7a2; --night:#17223f;
+    --radius:20px;
   }
   *{box-sizing:border-box;}
   html,body{margin:0;padding:0;}
   body{
     background:
-      radial-gradient(1100px 480px at 10% -8%, #dff3e8 0%, rgba(223,243,232,0) 60%),
-      radial-gradient(900px 400px at 96% 0%, #e6f0fb 0%, rgba(230,240,251,0) 55%),
+      radial-gradient(1100px 480px at 10% -8%, #dbe6fb 0%, rgba(219,230,251,0) 60%),
+      radial-gradient(900px 400px at 96% 0%, #fdf1cf 0%, rgba(253,241,207,0) 56%),
       var(--bg);
     color:var(--ink);
     font-family:"PingFang SC","Noto Sans SC","Microsoft YaHei","Hiragino Sans GB",system-ui,sans-serif;
@@ -33,14 +35,20 @@
   .eyebrow{display:inline-flex;align-items:center;gap:8px;color:var(--emerald-deep);font-weight:600;font-size:13px;letter-spacing:.06em;margin-bottom:6px;}
   .eyebrow i{width:8px;height:8px;border-radius:50%;background:var(--emerald);display:inline-block;}
   h1{margin:0 0 8px;font-size:26px;line-height:1.35;font-weight:700;letter-spacing:-.01em;}
-  .sub{margin:0 0 18px;color:var(--muted);max-width:860px;}
+  .brandbar{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:6px;}
+  .brandbar .brand-ico{width:34px;height:34px;border-radius:9px;box-shadow:0 4px 12px rgba(47,99,198,.22);}
+  .brandbar .eyebrow{margin-bottom:0;}
+  .nav-links{margin-left:auto;display:flex;gap:14px;flex-wrap:wrap;}
+  .nav-links a{font-size:12.5px;font-weight:600;color:var(--emerald-deep);text-decoration:none;border-bottom:1px solid rgba(47,99,198,.28);padding-bottom:1px;}
+  .nav-links a:hover{color:var(--coral);border-bottom-color:rgba(238,84,47,.4);}
+  .sub{margin:0 0 18px;color:var(--muted);max-width:900px;}
 
   /* ===== 总览条 ===== */
   .overview{
     display:grid;grid-template-columns:auto 1fr 1fr;gap:16px;align-items:stretch;
-    background:linear-gradient(135deg,#ffffff 0%, #f5fbf8 100%);
-    border:1px solid #cfe9dc;border-radius:var(--radius);padding:18px 20px;
-    box-shadow:0 8px 26px rgba(15,110,78,.06);margin-bottom:18px;
+    background:linear-gradient(135deg,#fffdf9 0%, #f4f7fe 100%);
+    border:1px solid #d5dff4;border-radius:var(--radius);padding:18px 20px;
+    box-shadow:0 8px 26px rgba(36,79,159,.07);margin-bottom:18px;
   }
   .ring-box{display:flex;align-items:center;gap:14px;}
   .ring{position:relative;width:88px;height:88px;flex:none;}
@@ -50,23 +58,23 @@
   .ring .num small{font-size:10.5px;color:var(--faint);margin-top:2px;}
   .ring-meta .t{font-weight:700;font-size:15px;margin-bottom:4px;}
   .ring-meta .d{font-size:12px;color:var(--muted);line-height:1.55;}
-  .ov-card{border-left:1px solid #d9ece3;padding-left:16px;display:flex;flex-direction:column;gap:4px;justify-content:center;}
+  .ov-card{border-left:1px solid #dfe5f3;padding-left:16px;display:flex;flex-direction:column;gap:4px;justify-content:center;}
   .ov-card .k{font-size:11.5px;color:var(--faint);font-weight:600;letter-spacing:.04em;}
   .ov-card .v{font-size:15px;font-weight:700;}
   .ov-card .v.pill-em{display:inline-flex;align-items:center;gap:6px;color:var(--emerald-deep);}
   .ov-card .v.pill-em i{width:8px;height:8px;background:var(--emerald);border-radius:50%;animation:pulse 2s infinite;}
-  @keyframes pulse{0%{box-shadow:0 0 0 0 rgba(14,159,110,.35);}70%{box-shadow:0 0 0 7px rgba(14,159,110,0);}100%{box-shadow:0 0 0 0 rgba(14,159,110,0);}}
+  @keyframes pulse{0%{box-shadow:0 0 0 0 rgba(47,99,198,.35);}70%{box-shadow:0 0 0 7px rgba(47,99,198,0);}100%{box-shadow:0 0 0 0 rgba(47,99,198,0);}}
   .ov-card .s{font-size:12px;color:var(--muted);}
   .mini-stats{display:flex;gap:8px;flex-wrap:wrap;margin-top:6px;}
-  .ms{font-size:11.5px;font-weight:600;border-radius:999px;padding:2px 9px;background:#eef6f2;color:var(--muted);}
+  .ms{font-size:11.5px;font-weight:600;border-radius:999px;padding:2px 9px;background:#f1eee6;color:var(--muted);}
   .ms b{color:var(--emerald-deep);}
-  .ms.do{background:#e3f6ed;color:var(--emerald-deep);}
+  .ms.do{background:#e8eefb;color:var(--emerald-deep);}
   .ms.ing{background:#fbf0dc;color:#8a5a12;}
 
   /* ===== 标签页 ===== */
   .tabs{
     display:flex;gap:8px;flex-wrap:wrap;position:sticky;top:10px;z-index:20;
-    background:rgba(238,245,241,.86);backdrop-filter:blur(10px);
+    background:rgba(247,243,234,.88);backdrop-filter:blur(10px);
     padding:8px 0 10px;margin-bottom:8px;
   }
   .tab{
@@ -74,15 +82,15 @@
     padding:8px 18px;border-radius:999px;font-size:13.5px;font-weight:600;cursor:pointer;
     transition:all .18s ease;
   }
-  .tab:hover{color:var(--ink);border-color:#c9ded4;}
-  .tab.active{background:var(--emerald);border-color:var(--emerald);color:#fff;box-shadow:0 6px 14px rgba(14,159,110,.25);}
+  .tab:hover{color:var(--ink);border-color:#c9d4ec;}
+  .tab.active{background:var(--emerald);border-color:var(--emerald);color:#fff;box-shadow:0 6px 14px rgba(47,99,198,.25);}
   .view{display:none;}
   .view.active{display:block;animation:fade .22s ease;}
   @keyframes fade{from{opacity:0;transform:translateY(4px);}to{opacity:1;transform:none;}}
 
   .panel{
     background:var(--card);border:1px solid var(--line);border-radius:var(--radius);
-    padding:22px;box-shadow:0 10px 30px rgba(20,60,45,.05);margin-bottom:18px;
+    padding:22px;box-shadow:0 10px 30px rgba(17,27,52,.05);margin-bottom:18px;
   }
   .panel h3{margin:0 0 4px;font-size:17px;}
   .panel .cap{margin:0 0 16px;color:var(--muted);font-size:13px;}
@@ -96,18 +104,18 @@
   .step-num{
     width:38px;height:38px;border-radius:50%;background:#fff;border:2px solid var(--emerald);
     color:var(--emerald-deep);font-weight:800;font-size:15px;display:flex;align-items:center;justify-content:center;
-    flex:none;box-shadow:0 4px 10px rgba(14,159,110,.14);
+    flex:none;box-shadow:0 4px 10px rgba(47,99,198,.14);
   }
-  .step-line{flex:1;width:2px;background:linear-gradient(#bfe4d3,#e6f2ec);margin-top:6px;min-height:20px;border-radius:2px;}
+  .step-line{flex:1;width:2px;background:linear-gradient(#c3d3f0,#edf1fa);margin-top:6px;min-height:20px;border-radius:2px;}
   .step-card{
     border:1px solid var(--line);border-radius:14px;padding:16px 18px;background:#fff;
-    box-shadow:0 4px 16px rgba(20,60,45,.04);
+    box-shadow:0 4px 16px rgba(17,27,52,.04);
   }
   .step-head{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:6px;}
   .step-head h4{margin:0;font-size:16.5px;}
   .step-head .en{font-size:11.5px;color:var(--faint);letter-spacing:.05em;text-transform:uppercase;font-weight:600;}
   .step-head .prog{margin-left:auto;font-size:12px;color:var(--muted);display:flex;align-items:center;gap:8px;}
-  .pbar{width:86px;height:6px;border-radius:99px;background:#eaf2ee;overflow:hidden;}
+  .pbar{width:86px;height:6px;border-radius:99px;background:#e9edf7;overflow:hidden;}
   .pbar i{display:block;height:100%;background:var(--emerald);border-radius:99px;transition:width .3s ease;}
   .step-goal{font-size:13px;color:var(--emerald-deep);font-weight:600;margin-bottom:12px;}
   .step-grid{display:grid;grid-template-columns:1.35fr .65fr;gap:16px;}
@@ -115,7 +123,7 @@
   .out-list{display:grid;grid-template-columns:1fr 1fr;gap:6px 14px;margin:0;padding:0;list-style:none;}
   .out-list li{display:flex;gap:6px;font-size:12.8px;color:var(--ink);line-height:1.55;}
   .out-list li::before{content:"✓";color:var(--emerald);font-weight:700;font-size:11px;margin-top:1px;flex:none;}
-  .exit-box{background:#f4faf7;border:1px dashed #c6e3d6;border-radius:10px;padding:10px 12px;font-size:12.3px;color:var(--emerald-deep);margin-bottom:10px;}
+  .exit-box{background:#f2f6fe;border:1px dashed #c3d3f0;border-radius:10px;padding:10px 12px;font-size:12.3px;color:var(--emerald-deep);margin-bottom:10px;}
   .exit-box b{display:block;font-size:11px;color:var(--faint);letter-spacing:.04em;margin-bottom:3px;font-weight:700;}
   .now-box{font-size:12.3px;color:var(--muted);line-height:1.6;}
   .now-box b{display:block;font-size:11px;color:var(--faint);letter-spacing:.04em;margin-bottom:3px;font-weight:700;}
@@ -126,27 +134,32 @@
     border:1px solid var(--line);background:#fff;color:var(--muted);border-radius:999px;
     padding:5px 12px;font-size:12.3px;font-weight:600;cursor:pointer;transition:all .15s ease;
   }
-  .fchip:hover{border-color:#bfdccf;color:var(--ink);}
-  .fchip.active{background:var(--emerald-soft);border-color:#a9dcc6;color:var(--emerald-deep);}
+  .fchip:hover{border-color:#bfcdea;color:var(--ink);}
+  .fchip.active{background:var(--emerald-soft);border-color:#b3c5ec;color:var(--emerald-deep);}
   .art-list{display:flex;flex-direction:column;gap:8px;}
   .art{
     display:grid;grid-template-columns:26px 1fr auto;gap:11px;align-items:start;
     border:1px solid var(--line);border-radius:12px;padding:11px 13px;background:#fff;
     transition:border-color .15s ease, background .15s ease;
   }
-  .art:hover{border-color:#c9e2d6;}
-  .art.done{background:#f6fbf8;border-color:#d5ebe0;}
+  .art:hover{border-color:#cad6f2;}
+  .art.done{background:#f5f8ff;border-color:#d3ddf4;}
   .ck{
-    width:20px;height:20px;border-radius:6px;border:1.5px solid #c3d8cd;background:#fff;
+    width:20px;height:20px;border-radius:6px;border:1.5px solid #c3cde2;background:#fff;
     cursor:pointer;display:flex;align-items:center;justify-content:center;margin-top:2px;
     padding:0;color:#fff;font-size:12px;font-weight:800;transition:all .15s ease;
   }
   .ck.on{background:var(--emerald);border-color:var(--emerald);}
   .art-t{font-weight:700;font-size:13.5px;display:flex;align-items:center;gap:8px;flex-wrap:wrap;}
-  .art-t .step-tag{font-size:10.5px;font-weight:600;color:var(--faint);background:#f1f6f3;border-radius:5px;padding:0 6px;line-height:18px;}
+  .art-t .step-tag{font-size:10.5px;font-weight:600;color:var(--faint);background:#f1f3f9;border-radius:5px;padding:0 6px;line-height:18px;}
   .art-d{font-size:12.3px;color:var(--muted);line-height:1.55;margin-top:1px;}
+  .art.has-doc{cursor:pointer;}
+  .art.has-doc:hover{border-color:#b3c5ec;background:#f8faff;}
+  .art-link{color:var(--ink);text-decoration:none;border-bottom:1px solid rgba(47,99,198,.35);}
+  .art-link:hover{color:var(--emerald-deep);}
+  .art.has-doc .art-link::after{content:"查看文档 →";margin-left:6px;font-size:12px;font-weight:600;color:var(--emerald-deep);}
   .st{font-size:11px;font-weight:700;border-radius:6px;padding:1px 8px;line-height:19px;white-space:nowrap;height:22px;display:inline-flex;align-items:center;}
-  .st.done{background:#dff3e9;color:#0a6b4a;}
+  .st.done{background:#e6eefc;color:#244f9f;}
   .st.doing{background:#fbf0dc;color:#8a5a12;}
   .st.todo{background:#f1eeea;color:#7a6a5c;}
   .empty{color:var(--faint);font-size:13px;text-align:center;padding:24px 0;}
@@ -155,41 +168,41 @@
   .task-form{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:16px;}
   .task-form input[type=text]{
     flex:1;min-width:200px;border:1px solid var(--line);border-radius:10px;padding:9px 12px;font-size:13px;
-    font-family:inherit;outline:none;background:#fbfdfc;color:var(--ink);
+    font-family:inherit;outline:none;background:#fbfaf5;color:var(--ink);
   }
-  .task-form input[type=text]:focus{border-color:var(--emerald);background:#fff;box-shadow:0 0 0 3px rgba(14,159,110,.1);}
+  .task-form input[type=text]:focus{border-color:var(--emerald);background:#fff;box-shadow:0 0 0 3px rgba(47,99,198,.12);}
   .task-form select{
-    border:1px solid var(--line);border-radius:10px;padding:9px 10px;font-size:13px;background:#fbfdfc;color:var(--ink);font-family:inherit;outline:none;
+    border:1px solid var(--line);border-radius:10px;padding:9px 10px;font-size:13px;background:#fbfaf5;color:var(--ink);font-family:inherit;outline:none;
   }
   .btn{
     border:none;border-radius:10px;padding:9px 16px;font-size:13px;font-weight:700;cursor:pointer;transition:all .15s ease;
   }
-  .btn.primary{background:var(--emerald);color:#fff;box-shadow:0 5px 12px rgba(14,159,110,.25);}
-  .btn.primary:hover{background:#0c8e62;}
+  .btn.primary{background:var(--emerald);color:#fff;box-shadow:0 5px 12px rgba(47,99,198,.25);}
+  .btn.primary:hover{background:#2556b4;}
   .btn.ghost{background:#fff;border:1px solid var(--line);color:var(--muted);}
-  .btn.ghost:hover{color:var(--ink);border-color:#c4dccf;}
+  .btn.ghost:hover{color:var(--ink);border-color:#c4d0ea;}
   .btn.tiny{padding:4px 10px;font-size:11.5px;border-radius:8px;}
   .board{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;align-items:start;}
-  .col{background:#f6faf8;border:1px solid var(--line);border-radius:14px;padding:12px;min-height:160px;}
+  .col{background:#f7f5ef;border:1px solid var(--line);border-radius:14px;padding:12px;min-height:160px;}
   .col-head{display:flex;align-items:center;gap:8px;font-weight:700;font-size:13px;margin-bottom:10px;}
   .col-head .cnt{margin-left:auto;font-size:11.5px;font-weight:700;color:var(--muted);background:#fff;border:1px solid var(--line);border-radius:999px;padding:0 8px;line-height:20px;}
   .col-dot{width:8px;height:8px;border-radius:50%;}
-  .col.todo .col-dot{background:#b9c8c0;}
+  .col.todo .col-dot{background:#c3c8d3;}
   .col.doing .col-dot{background:var(--amber);}
   .col.done .col-dot{background:var(--emerald);}
   .cards{display:flex;flex-direction:column;gap:8px;}
   .tcard{
     background:#fff;border:1px solid var(--line);border-radius:11px;padding:10px 11px;
-    box-shadow:0 2px 8px rgba(20,60,45,.04);display:flex;flex-direction:column;gap:8px;
+    box-shadow:0 2px 8px rgba(17,27,52,.04);display:flex;flex-direction:column;gap:8px;
   }
-  .tcard.done{background:#f2faf5;border-color:#d3e9de;}
+  .tcard.done{background:#f4f7fe;border-color:#d5dff5;}
   .tcard-top{display:flex;align-items:flex-start;gap:7px;}
   .pri{flex:none;font-size:10.5px;font-weight:800;border-radius:5px;padding:1px 6px;line-height:17px;margin-top:2px;}
-  .pri.high{background:#f9e4dd;color:#a1442f;}
+  .pri.high{background:#fde7e0;color:#b03a22;}
   .pri.mid{background:#fbf0dc;color:#8a5a12;}
-  .pri.low{background:#eaf1ee;color:#5f766c;}
+  .pri.low{background:#eef1f8;color:#566176;}
   .tcard-txt{font-size:13px;font-weight:600;line-height:1.5;}
-  .tcard.done .tcard-txt{color:var(--muted);text-decoration:line-through;text-decoration-color:#b8cfc3;}
+  .tcard.done .tcard-txt{color:var(--muted);text-decoration:line-through;text-decoration-color:#aab4c8;}
   .tcard-actions{display:flex;gap:6px;justify-content:flex-end;}
   .col-empty{color:var(--faint);font-size:12px;text-align:center;padding:16px 0;}
 
@@ -199,7 +212,7 @@
     border:1px solid var(--line);border-radius:12px;padding:12px 13px;background:#fffdf7;border-top:3px solid #e8a91c;
     display:flex;flex-direction:column;gap:6px;
   }
-  .gcard.passed{background:#f3faf6;border-top-color:var(--emerald);border-color:#d2eadd;}
+  .gcard.passed{background:#f3f7fe;border-top-color:var(--emerald);border-color:#d3ddf4;}
   .gcard.doing{background:#fffaf0;}
   .gcard-top{display:flex;align-items:center;justify-content:space-between;}
   .gcard-id{font-weight:800;color:#8a6510;font-size:15px;}
@@ -211,17 +224,17 @@
     align-self:flex-start;border:1px solid var(--line);background:#fff;border-radius:8px;
     padding:4px 10px;font-size:11.5px;font-weight:700;cursor:pointer;color:var(--muted);transition:all .15s ease;
   }
-  .gbtn:hover{border-color:#c4dccf;color:var(--ink);}
+  .gbtn:hover{border-color:#c4d0ea;color:var(--ink);}
   .gbtn.s-wait{color:#7a6a5c;}
   .gbtn.s-doing{color:#8a5a12;border-color:#efd3a2;background:#fff8ea;}
-  .gbtn.s-passed{color:#0a6b4a;border-color:#a9dcc6;background:#e3f6ed;}
+  .gbtn.s-passed{color:#244f9f;border-color:#b3c5ec;background:#e8eefb;}
 
   .dec-form{display:flex;gap:8px;margin:4px 0 14px;flex-wrap:wrap;}
   .dec-form input{
     flex:1;min-width:220px;border:1px solid var(--line);border-radius:10px;padding:9px 12px;font-size:13px;
-    font-family:inherit;outline:none;background:#fbfdfc;color:var(--ink);
+    font-family:inherit;outline:none;background:#fbfaf5;color:var(--ink);
   }
-  .dec-form input:focus{border-color:var(--emerald);background:#fff;box-shadow:0 0 0 3px rgba(14,159,110,.1);}
+  .dec-form input:focus{border-color:var(--emerald);background:#fff;box-shadow:0 0 0 3px rgba(47,99,198,.12);}
   .dec-list{display:flex;flex-direction:column;gap:8px;}
   .dec{
     display:grid;grid-template-columns:86px 1fr auto;gap:12px;align-items:start;
@@ -243,14 +256,14 @@
   .link-btn:hover{color:var(--rose);}
   .toast{
     position:fixed;left:50%;bottom:26px;transform:translateX(-50%) translateY(10px);
-    background:#12261f;color:#fff;font-size:12.5px;padding:8px 16px;border-radius:999px;
+    background:#17223f;color:#fff;font-size:12.5px;padding:8px 16px;border-radius:999px;
     opacity:0;pointer-events:none;transition:all .25s ease;z-index:99;
   }
   .toast.show{opacity:.92;transform:translateX(-50%) translateY(0);}
 
   @media (max-width:900px){
     .overview{grid-template-columns:1fr;}
-    .ov-card{border-left:none;border-top:1px solid #d9ece3;padding-left:0;padding-top:12px;}
+    .ov-card{border-left:none;border-top:1px solid #dfe5f3;padding-left:0;padding-top:12px;}
     .step-grid{grid-template-columns:1fr;}
     .out-list{grid-template-columns:1fr;}
     .board{grid-template-columns:1fr;}
@@ -266,9 +279,13 @@
 
   <!-- ===== 头部 ===== -->
   <div>
-    <span class="eyebrow"><i></i>自持 · 产品管理工作台 · PM 练习版</span>
+    <div class="brandbar">
+      <img class="brand-ico" src="../assets/xiquench-icon.png" alt="熄 QUENCH">
+      <span class="eyebrow"><i></i>熄 QUENCH · 产品管理工作台 · PM 练习版</span>
+      <span class="nav-links"><a href="产品路线图.html">阶段门路线图 →</a></span>
+    </div>
     <h1>一边做产品，一边跑完一遍产品经理</h1>
-    <p class="sub">这里把产品研发流程拆成 8 个步骤，每一步该产出什么、做到什么程度算过关，都对应到「自持」当前的真实进度。勾选、拖不动的任务就手动推进——数据保存在本机浏览器，刷新不丢。</p>
+    <p class="sub">这里把产品研发流程拆成 8 个步骤，每一步该产出什么、做到什么程度算过关，都对应到「熄 QUENCH」当前 v4.2 的真实进度。勾选、拖不动的任务就手动推进——数据保存在本机浏览器，刷新不丢。</p>
   </div>
 
   <!-- ===== 总览 ===== -->
@@ -276,8 +293,8 @@
     <div class="ring-box">
       <div class="ring">
         <svg width="88" height="88" viewBox="0 0 88 88">
-          <circle cx="44" cy="44" r="34" fill="none" stroke="#e3f1ea" stroke-width="9"></circle>
-          <circle id="ringFg" cx="44" cy="44" r="34" fill="none" stroke="#0e9f6e" stroke-width="9" stroke-linecap="round" stroke-dasharray="213.6" stroke-dashoffset="213.6"></circle>
+          <circle cx="44" cy="44" r="34" fill="none" stroke="#e5eaf6" stroke-width="9"></circle>
+          <circle id="ringFg" cx="44" cy="44" r="34" fill="none" stroke="#2f63c6" stroke-width="9" stroke-linecap="round" stroke-dasharray="213.6" stroke-dashoffset="213.6"></circle>
         </svg>
         <div class="num"><b id="ringPct">0%</b><small>产物完成度</small></div>
       </div>
@@ -294,11 +311,11 @@
     <div class="ov-card">
       <span class="k">当前阶段</span>
       <span class="v pill-em"><i></i>探索与验证期 · Stage 0</span>
-      <span class="s">目标：验证单人留存，再上社交与 SOS。基础产品 v3.1 已可用。</span>
+      <span class="s">证据仍在 Stage 0：v4.2 已上线云端账号与在线好友（工程提前到 Stage 1），但真实用户证据为 0；先过 G0，再谈社交与 SOS。</span>
     </div>
     <div class="ov-card">
       <span class="k">下一个决策门</span>
-      <span class="v">G0 · 单人验证（第 2 周末）</span>
+      <span class="v">G0 · 单人验证（第 2 周末 · 约 12-31）</span>
       <span class="s">≥ 20 名真实用户，D7 ≥ 25% 或周有效打卡 ≥ 3 天，冲动按钮使用率 ≥ 30%。</span>
     </div>
   </div>
@@ -334,7 +351,7 @@
   <section class="view" id="view-artifacts">
     <div class="panel">
       <h3>产物清单 · 按步骤自查</h3>
-      <p class="cap">勾选 = 这份产物已经可用（不一定完美，但能支撑决策）。进行中 = 已有雏形、还不完整。待补 = 还没开始。每份产物的说明就是它的完成标准。</p>
+      <p class="cap">勾选 = 这份产物已经可用（不一定完美，但能支撑决策）。进行中 = 已有雏形、还不完整。待补 = 还没开始。每份产物的说明就是它的完成标准；有文档的产物，点整行或标题就能打开。</p>
       <div class="filters" id="filters"></div>
       <div class="art-list" id="artList"></div>
     </div>
@@ -377,7 +394,7 @@
   </section>
 
   <footer>
-    <span>自持 · 产品管理工作台 · 数据仅保存在本机浏览器</span>
+    <span>熄 QUENCH · 产品管理工作台 · 数据仅保存在本机浏览器</span>
     <button class="link-btn" id="resetBtn">重置为本页初始状态</button>
   </footer>
 </div>
@@ -388,34 +405,34 @@
 /* =========================================================
    数据定义
    ========================================================= */
-var STORAGE_KEY = 'zichi_pm_workbench_v1';
+var STORAGE_KEY = 'zichi_pm_workbench_v2';
 
 var STEPS = [
   {id:'s1', num:'01', title:'识别机会', en:'Discovery', goal:'判断「值不值得做」',
    question:'谁的什么痛点在什么场景发生？为什么现在有机会？',
    outputs:['用户研究纪要与访谈提纲','用户画像与 JTBD','一句话问题陈述','竞品与替代方案分析','产品定位一页纸','Lean Canvas / 假设清单','伦理与合规红线初判'],
    exit:'能用一句话说清「为谁解决什么问题」，且关键假设可以被验证。',
-   now:'定位雏形已有（评审文档）；画像、竞品分析、假设清单待补。'},
+   now:'定位、画像、假设清单、验证计划目前只有 AI 初稿（在 docs/_drafts_AI初稿/）；等你逐题作答后，再重写成你的版本。'},
   {id:'s2', num:'02', title:'定义范围', en:'Definition', goal:'判断「最小版本做什么」',
    question:'MVP 必须包含哪些能力？哪些明确不做？',
    outputs:['轻量 PRD（问题→方案→流程→边界）','用户故事与验收标准（Given/When/Then）','功能优先级表（MoSCoW / RICE）','不做清单（Out of Scope）','指标框架（北极星 + 关键指标）','埋点与事件清单'],
    exit:'MVP 范围冻结，每个功能都有可检验的验收标准。',
-   now:'二期规划已覆盖账号 / 好友 / SOS；Stage 0 的 PRD、验收标准、指标与埋点待补。'},
+   now:'指标框架与埋点清单只有 AI 初稿；走到第 02 步时由你定北极星与关键指标。Stage 0 的 PRD、验收标准与 MoSCoW 待补。'},
   {id:'s3', num:'03', title:'规划与排期', en:'Planning', goal:'判断「按什么顺序、用什么换什么」',
    question:'先做什么后做什么？卡点与外部依赖在哪？',
    outputs:['阶段门路线图 / 里程碑计划','时间与精力预算（单人兼职现实工时）','风险登记册（概率 / 影响 / 应对）','合规与外部依赖清单（备案、软著、主体）','版本号与发版节奏','决策门 Go / No-Go 标准'],
    exit:'路线图评审通过，外部长周期事项已经启动。',
-   now:'阶段门路线图已完成（14 周 · 4 泳道 · 5 门）；风险登记册、合规清单待建。'},
+   now:'阶段门路线图已完成（14 周 · 4 泳道 · 5 门）；风险登记册、合规与外部依赖清单待建。'},
   {id:'s4', num:'04', title:'设计与原型', en:'Design', goal:'判断「用户能不能顺畅完成」',
    question:'流程顺不顺？信息层级清不清楚？',
    outputs:['用户旅程 / 关键任务流程','信息架构与页面清单','线框图 / 高保真原型','设计规范（色彩、字体、间距、组件）','文案与语气指南（不用 emoji、不羞辱用户）','真机可用性走查记录'],
    exit:'关键任务可用原型走通，UI 走查没有阻断问题。',
-   now:'高保真 H5 v3.1 已可用，多轮真机自检已完成；设计规范与文案语气指南待整理。'},
+   now:'H5 已到 v4.2「熄 QUENCH / 小小熄」，多轮真机自检已完成；白昼玻璃设计规范与文案语气指南待整理。'},
   {id:'s5', num:'05', title:'研发与实施', en:'Build', goal:'判断「能不能稳定做出来」',
    question:'技术方案可靠吗？进度看得见吗？',
    outputs:['技术方案 / 架构图','数据模型与接口文档','迭代任务拆分（Backlog / Sprint）','代码仓库与分支规范','自测报告（功能 / 兼容 / 真机）','变更日志（CHANGELOG / README）'],
    exit:'功能完成、自测通过、代码已归档到仓库。',
-   now:'单文件 H5 + GitHub 大版本同步已建立；云函数接口清单、迭代任务拆分待补。'},
+   now:'v4.1 已上线云端账号（CloudBase 云函数 + HTTP 网关）与在线好友，v4.2 完成品牌视觉；接口文档、Stage 0 任务拆分待补。'},
   {id:'s6', num:'06', title:'测试与验收', en:'Test', goal:'判断「能不能交给真实用户」',
    question:'边界情况、异常路径、合规项都过了吗？',
    outputs:['测试用例与验收清单（UAT）','缺陷清单与修复记录','兼容性 / 性能 / 弱网检查','安全与隐私审查（数据、权限、SDK）','内容审核、举报与危机升级预案','灰度发布与回滚方案'],
@@ -425,43 +442,44 @@ var STEPS = [
    question:'用户在哪拿到？出了问题谁处理？',
    outputs:['发布说明 / Release Notes','商店素材与合规材料包','客服与应急预案（SOS 事件响应）','数据看板 / 周报模板','种子用户反馈表与社群','发布复盘'],
    exit:'用户可获取、数据可观测、异常有兜底。',
-   now:'在线 H5 发布已跑通；商店材料、数据看板、应急预案待补。'},
+   now:'在线 H5 发布已跑通，种子验证计划与周报模板已备；商店材料、应急预案待补。'},
   {id:'s8', num:'08', title:'增长与迭代', en:'Learn', goal:'判断「继续、调整还是停止」',
    question:'数据说明了什么？下一轮优先做什么？',
    outputs:['数据复盘（北极星与留存）','用户访谈汇总与反馈池','优先级重排（下一迭代）','假设验证结论（证实 / 证伪）','决策日志与版本复盘','生命周期阶段评估（是否进入下一阶段）'],
    exit:'下一轮迭代计划获批，或有依据地停止 / 转向。',
-   now:'评审与规划动作已有雏形；数据复盘模板、反馈池、决策日志待建。'}
+   now:'评审、路线图、假设清单与指标框架已就位；首轮验证数据（约 12-31 过门评审）尚未产生。'}
 ];
 
 var ARTIFACTS = [
-  {id:'a1', step:'s1', title:'用户画像与 JTBD', desc:'1 个主要画像 + 1 个反画像，写清「他在什么时刻、想完成什么」。', state:'todo'},
+  {id:'a1', step:'s1', title:'用户画像与 JTBD', desc:'1 个主要画像 + 反画像，写清「他在什么时刻、想完成什么」。（待从你的回答提炼）', state:'todo'},
   {id:'a2', step:'s1', title:'一句话问题陈述', desc:'句式：______ 在 ______ 时，因为 ______ 而无法 ______。', state:'todo'},
-  {id:'a3', step:'s1', title:'竞品与替代方案分析', desc:'列出 3–5 个替代品（含「什么都不做」），说明自持的不同点。', state:'todo'},
+  {id:'a3', step:'s1', title:'竞品与替代方案分析', desc:'列出 3–5 个替代品（含「什么都不做」），说明熄 QUENCH 的不同点。', state:'todo'},
   {id:'a4', step:'s1', title:'Lean Canvas / 假设清单', desc:'把「用户会回来」「用户需要呼救」写成可被证伪的假设。', state:'todo'},
-  {id:'a5', step:'s1', title:'产品定位一页纸', desc:'愿景、目标用户、核心价值、不做什么，一页写完。', state:'doing'},
+  {id:'a5', step:'s1', title:'产品定位一页纸', desc:'给谁、解决什么、核心价值、不做什么，一页写完；等你的回答后再定稿。', state:'doing'},
   {id:'a6', step:'s1', title:'伦理与合规红线初判', desc:'不做羞辱式文案、不做排行榜、SOS 不替代专业救助。', state:'doing'},
+  {id:'a7', step:'s1', title:'种子用户验证计划与访谈提纲', desc:'20–50 人从哪来、两周怎么跑、问什么、记录到哪；等 Step 1 想清楚后再写。', state:'todo'},
 
   {id:'b1', step:'s2', title:'轻量 PRD：Stage 0 功能', desc:'自救 10 分钟、提醒 / 召回、首启引导，每个一页纸。', state:'doing'},
   {id:'b2', step:'s2', title:'用户故事与验收标准', desc:'每个故事配 Given / When / Then 验收条件。', state:'todo'},
   {id:'b3', step:'s2', title:'优先级表（MoSCoW）', desc:'必须有 / 应该有 / 可以有 / 不做，四档清楚。', state:'doing'},
-  {id:'b4', step:'s2', title:'MVP 不做清单', desc:'明确不做广场、群聊、音视频、付费会员。', state:'done'},
-  {id:'b5', step:'s2', title:'指标框架', desc:'北极星 + 次日 / 7 日留存 + 破戒后回访 + 冲动按钮使用率。', state:'todo'},
+  {id:'b4', step:'s2', title:'MVP 不做清单', desc:'明确不做广场、群聊、音视频、排行榜、付费会员。', state:'done'},
+  {id:'b5', step:'s2', title:'指标框架', desc:'北极星 + 次日 / 7 日留存 + 破戒后回访 + 冲动按钮使用率；先由你定「什么算成功」。', state:'todo'},
   {id:'b6', step:'s2', title:'埋点与事件清单', desc:'列出事件名、触发时机、记录字段，先本地计数即可。', state:'todo'},
 
-  {id:'c1', step:'s3', title:'阶段门路线图', desc:'14 周、4 条泳道、5 个 Go / No-Go 决策门。', state:'done'},
+  {id:'c1', step:'s3', title:'阶段门路线图', desc:'14 周、4 条泳道、5 个 Go / No-Go 决策门。', state:'done', doc:'产品路线图.html'},
   {id:'c2', step:'s3', title:'风险登记册', desc:'合规、伦理、冷启动、精力、隐私五条，含应对与复查时间。', state:'todo'},
   {id:'c3', step:'s3', title:'合规与外部依赖清单', desc:'备案、软著、开发者账号、隐私政策，写清启动时间与预计周期。', state:'todo'},
   {id:'c4', step:'s3', title:'时间与精力预算', desc:'每周可投入小时数、Stage 0 的工时上限。', state:'todo'},
-  {id:'c5', step:'s3', title:'版本号与发版节奏', desc:'GitHub 仅大版本或明确要求时同步；在线预览照常发布。', state:'done'},
+  {id:'c5', step:'s3', title:'版本号与发版节奏', desc:'GitHub 仅大版本或明确要求时同步；在线预览照常发布。v4.1 / v4.2 已按此节奏提交。', state:'done'},
 
-  {id:'d1', step:'s4', title:'高保真可运行原型（H5）', desc:'打卡、情绪剧场、统计、账号、好友页、头像设置均可体验。', state:'done'},
-  {id:'d2', step:'s4', title:'设计规范', desc:'翡翠绿主色、白底玻璃拟态、字号层级、间距与圆角规则。', state:'doing'},
+  {id:'d1', step:'s4', title:'高保真可运行原型（H5 v4.2）', desc:'熄 QUENCH / 小小熄：吹灭动效、情绪剧场、统计、云端账号、在线好友、头像设置均可体验。', state:'done'},
+  {id:'d2', step:'s4', title:'设计规范', desc:'白昼玻璃：Paper #fbf9f3 / Cobalt #2f63c6 / Butter #f9e7a2 / Coral #ee542f / Ink #111b34，字号、间距与圆角规则。', state:'doing'},
   {id:'d3', step:'s4', title:'文案与语气指南', desc:'不用系统 emoji、不羞辱用户、破戒后温和召回的原则。', state:'doing'},
   {id:'d4', step:'s4', title:'真机可用性走查记录', desc:'多轮真机截图检查：圆环居中、文案换行、顶部留白等。', state:'done'},
   {id:'d5', step:'s4', title:'用户旅程图', desc:'冲动来袭 → 打卡 → 破戒 → 次日回访 → 呼救的关键触点。', state:'todo'},
 
-  {id:'e1', step:'s5', title:'技术架构与数据模型', desc:'Capacitor + CloudBase；users / checkins / friendships / sos 等表。', state:'done'},
-  {id:'e2', step:'s5', title:'云函数与接口清单', desc:'抢单事务、内容审核、同步合并等接口的输入输出。', state:'todo'},
+  {id:'e1', step:'s5', title:'技术架构与数据模型', desc:'CloudBase 云函数 api + HTTP 网关；users / checkins / friendships / friend_requests / sessions 等集合，v4.1 已上线。', state:'done'},
+  {id:'e2', step:'s5', title:'云函数与接口清单', desc:'auth / checkin.sync / friend.* 已上线（cloudfunctions/api）；SOS 抢单、内容审核接口待补。', state:'doing'},
   {id:'e3', step:'s5', title:'迭代任务拆分（Backlog）', desc:'把 Stage 0 拆成可独立验收的小任务，放入看板。', state:'todo'},
   {id:'e4', step:'s5', title:'自测报告', desc:'每次发布前 Playwright 端到端 + 真机检查，无控制台错误。', state:'done'},
   {id:'e5', step:'s5', title:'变更日志与 README', desc:'版本记录、更新内容、仓库说明保持最新。', state:'done'},
@@ -481,7 +499,7 @@ var ARTIFACTS = [
   {id:'h1', step:'s8', title:'数据复盘模板', desc:'周复盘的固定表格与三个必看问题。', state:'todo'},
   {id:'h2', step:'s8', title:'用户访谈汇总与反馈池', desc:'每条反馈记录来源、场景、原话与处理状态。', state:'todo'},
   {id:'h3', step:'s8', title:'假设验证结论记录', desc:'每条假设写：证实 / 证伪 / 证据是什么。', state:'todo'},
-  {id:'h4', step:'s8', title:'决策日志', desc:'记录关键决策、日期与理由，在本页第 ④ 栏维护。', state:'todo'},
+  {id:'h4', step:'s8', title:'决策日志', desc:'记录关键决策、日期与理由，在本页第 ④ 栏维护。', state:'done'},
   {id:'h5', step:'s8', title:'版本复盘模板', desc:'目标 vs 实际、做对了什么、下次改什么。', state:'todo'}
 ];
 
@@ -494,22 +512,28 @@ var GATES = [
 ];
 
 var SEED_TASKS = [
-  {id:'t1', text:'写 Stage 0 验证计划与访谈提纲（20–50 人）', pri:'high', status:'todo'},
-  {id:'t2', text:'定义指标框架与本地埋点事件', pri:'high', status:'todo'},
-  {id:'t3', text:'列出备案 / 软著 / 开发者账号合规清单', pri:'high', status:'todo'},
-  {id:'t4', text:'压缩产品定位一页纸', pri:'mid', status:'todo'},
-  {id:'t5', text:'开发「紧急自救 10 分钟」流程（倒计时 / 呼吸 / 行动清单）', pri:'high', status:'todo'},
-  {id:'t6', text:'设计首启引导：为什么而来 / 目标天数 / 想守住的那件事', pri:'mid', status:'todo'},
-  {id:'t7', text:'每日提醒与风险时段提醒（22:30 前后）', pri:'mid', status:'todo'},
-  {id:'t8', text:'搭建种子用户招募与反馈渠道', pri:'mid', status:'todo'},
-  {id:'t9', text:'完成产品规划评审与阶段门路线图', pri:'mid', status:'done'},
-  {id:'t10', text:'v3.1：引言整句换行、去顶部提示、头像设置', pri:'mid', status:'done'},
-  {id:'t11', text:'调整 GitHub 同步策略：仅大版本手动推送', pri:'low', status:'done'}
+  {id:'t1', text:'Step 1 回答「为谁、什么时刻、为什么做熄」→ 一起提炼定位与画像', pri:'high', status:'doing'},
+  {id:'t2', text:'招募首批 30–50 名种子用户，至少 20 人完成 14 天', pri:'high', status:'todo'},
+  {id:'t3', text:'给 v4.2 加本地埋点与「导出本地数据」', pri:'high', status:'todo'},
+  {id:'t4', text:'列出备案 / 软著 / 开发者账号合规清单并启动', pri:'high', status:'todo'},
+  {id:'t5', text:'开发「撑不住了」入口与 10 分钟自救流程', pri:'high', status:'todo'},
+  {id:'t6', text:'设计首启引导：为什么而来 / 目标天数 / 想守住的一件事', pri:'mid', status:'todo'},
+  {id:'t7', text:'每日提醒与 22:30 风险时段提醒', pri:'mid', status:'todo'},
+  {id:'t8', text:'破戒后 24h 温和召回 + 延迟安慰再次可见', pri:'mid', status:'todo'},
+  {id:'t9', text:'整理白昼玻璃设计规范与文案语气指南', pri:'mid', status:'todo'},
+  {id:'t10', text:'D14（约 12-31）过门评审：按 G0 三数做 Go / No-Go', pri:'high', status:'todo'},
+  {id:'t11', text:'v4.1：品牌升级熄 QUENCH，云端账号与公网部署上线', pri:'mid', status:'done'},
+  {id:'t12', text:'v4.2：小小熄视觉体系（吹灭动效 / 小人状态 / 图标统一）', pri:'mid', status:'done'},
+  {id:'t13', text:'校准工作台与路线图到 v4.2 品牌与真实进度', pri:'mid', status:'done'},
+  {id:'t14', text:'完成产品规划评审与阶段门路线图', pri:'mid', status:'done'},
+  {id:'t15', text:'调整 GitHub 同步策略：仅大版本或明确要求时推送', pri:'low', status:'done'}
 ];
 
 var SEED_DECISIONS = [
-  {id:'d1', date:'2026-12-16', text:'GitHub 同步改为仅大版本或明确要求时推送，日常小改只保留本地并发布在线预览。'},
-  {id:'d2', date:'2026-12-16', text:'二期采用阶段门路线图：先做单人验证与自救工具，SOS 改为好友优先 + 值班志愿者，不广播全体用户。'}
+  {id:'d1', date:'2026-12-17', text:'品牌统一为「熄 QUENCH」，IP 命名「小小熄」；工作台、路线图与 PM 文档同步切换到白昼玻璃品牌色（Paper / Cobalt / Butter / Coral / Ink）。'},
+  {id:'d2', date:'2026-12-17', text:'阶段判定：云端账号与在线好友已随 v4.1 上线，工程进度提前到 Stage 1；但真实用户证据为 0，阶段仍按 Stage 0 管理，先过 G0 再谈社交与 SOS。'},
+  {id:'d3', date:'2026-12-16', text:'二期采用阶段门路线图：先做单人验证与自救工具，SOS 改为好友优先 + 值班志愿者，不广播全体用户。'},
+  {id:'d4', date:'2026-12-16', text:'GitHub 同步改为仅大版本或明确要求时推送，日常小改只保留本地并发布在线预览。'}
 ];
 
 /* =========================================================
@@ -601,7 +625,7 @@ function renderFlow(){
     html +=       '</ul></div>';
     html +=       '<div class="step-col">';
     html +=         '<div class="exit-box"><b>退出标准</b>' + s.exit + '</div>';
-    html +=         '<div class="now-box"><b>自持当前</b>' + s.now + '</div>';
+    html +=         '<div class="now-box"><b>熄 QUENCH 当前</b>' + s.now + '</div>';
     html +=       '</div>';
     html +=     '</div>';
     html +=   '</div>';
@@ -635,9 +659,9 @@ function renderArtifacts(){
     var checked = !!state.arts[a.id];
     var status = checked ? 'done' : a.state;
     var statusTxt = checked ? '已完成' : (a.state === 'doing' ? '进行中' : '待补');
-    html += '<div class="art' + (checked ? ' done' : '') + '">';
+    html += '<div class="art' + (checked ? ' done' : '') + (a.doc ? ' has-doc' : '') + '"' + (a.doc ? ' data-doc="' + a.doc + '"' : '') + '>';
     html +=   '<button class="ck' + (checked ? ' on' : '') + '" data-art="' + a.id + '" aria-label="标记完成">' + (checked ? '✓' : '') + '</button>';
-    html +=   '<div><div class="art-t"><span>' + a.title + '</span><span class="step-tag">' + step.num + ' ' + step.title + '</span></div>';
+    html +=   '<div><div class="art-t">' + (a.doc ? '<a class="art-link" href="' + a.doc + '" target="_blank" rel="noopener">' + a.title + '</a>' : '<span>' + a.title + '</span>') + '<span class="step-tag">' + step.num + ' ' + step.title + '</span></div>';
     html +=   '<div class="art-d">' + a.desc + '</div></div>';
     html +=   '<span class="st ' + status + '">' + statusTxt + '</span>';
     html += '</div>';
@@ -660,7 +684,7 @@ function renderOverview(){
   fg.setAttribute('stroke-dasharray', C.toFixed(1));
   fg.setAttribute('stroke-dashoffset', (C * (1 - pct / 100)).toFixed(1));
   document.getElementById('ringPct').textContent = pct + '%';
-  document.getElementById('ringDesc').textContent = total + ' 份产物中已可用 ' + done + ' 份；先补齐「方向与验证」和「合规」，再进入开发。';
+  document.getElementById('ringDesc').textContent = 'v4.2 熄 QUENCH：' + total + ' 份产物中已可用 ' + done + ' 份。接下来按 8 步流程走：你出想法和判断，我负责提问与结构化。';
   document.getElementById('stDone').textContent = done;
   document.getElementById('stDoing').textContent = doing;
   document.getElementById('stTodo').textContent = todo;
@@ -799,6 +823,15 @@ function bindEvents(){
     renderFilters();
     renderArtifacts();
     if(state.arts[id]) toast('已标记完成');
+  });
+
+  /* 点击产物卡打开文档（勾选框除外） */
+  document.getElementById('artList').addEventListener('click', function(e){
+    if(e.target.closest('.ck')) return;
+    var row = e.target.closest('.art.has-doc');
+    if(!row) return;
+    var doc = row.getAttribute('data-doc');
+    if(doc) window.open(doc, '_blank');
   });
 
   /* 添加任务 */

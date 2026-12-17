@@ -1,0 +1,2092 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>熄 QUENCH · 破戒理论基础与权威书单</title>
+<style>
+:root{
+  /* 熄 QUENCH 白昼玻璃：Paper / Cobalt / Butter / Coral / Ink */
+  --ink:#111b34; --muted:#566176; --faint:#959eaf;
+  --bg:#f7f3ea; --card:#fffdf9; --line:#e8e2d6; --line-soft:#f0ece2;
+  --brand:#2f63c6; --brand-deep:#244f9f; --brand-soft:#e8eefb; --brand-line:#c9d6f1;
+  --coral:#ee542f; --coral-deep:#b8431f; --coral-soft:#fdebe5;
+  --cream:#f9e7a2; --cream-light:#fff4ce; --night:#17223f;
+  --radius:20px;
+}
+*{box-sizing:border-box;}
+html,body{margin:0;padding:0;}
+body{
+  background:
+    radial-gradient(1100px 480px at 10% -8%, #dbe6fb 0%, rgba(219,230,251,0) 60%),
+    radial-gradient(900px 400px at 96% 0%, #fdf1cf 0%, rgba(253,241,207,0) 56%),
+    var(--bg);
+  color:var(--ink);
+  font-family:"PingFang SC","Noto Sans SC","Microsoft YaHei","Hiragino Sans GB",system-ui,sans-serif;
+  font-size:14.5px; line-height:1.78;
+  padding:26px 18px 64px;
+}
+a{color:var(--brand-deep);text-decoration:none;border-bottom:1px solid rgba(47,99,198,.3);}
+a:hover{color:var(--coral);border-bottom-color:rgba(238,84,47,.4);}
+.wrap{max-width:1020px;margin:0 auto;}
+
+.topbar{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:14px;}
+.topbar .ico{width:34px;height:34px;border-radius:9px;box-shadow:0 4px 12px rgba(47,99,198,.22);}
+.topbar .eyebrow{display:inline-flex;align-items:center;gap:8px;color:var(--brand-deep);font-weight:700;font-size:13px;letter-spacing:.06em;}
+.topbar .eyebrow i{width:8px;height:8px;border-radius:50%;background:var(--brand);display:inline-block;}
+.topbar .links{margin-left:auto;display:flex;gap:14px;flex-wrap:wrap;}
+.topbar .links a{font-size:12.5px;font-weight:600;border-bottom:1px solid rgba(47,99,198,.28);padding-bottom:1px;}
+.docnav{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:18px;}
+.docnav a{font-size:12px;font-weight:600;color:var(--muted);background:rgba(255,253,249,.8);border:1px solid var(--line);border-radius:999px;padding:4px 12px;text-decoration:none;}
+.docnav a:hover{color:var(--brand-deep);border-color:var(--brand-line);}
+.docnav a.cur{background:var(--brand);border-color:var(--brand);color:#fff;}
+
+.doc-hero{padding:4px 2px 6px;margin-bottom:14px;}
+.doc-hero .kicker{font-size:12px;font-weight:700;color:var(--coral-deep);letter-spacing:.1em;margin-bottom:4px;}
+.doc-hero h1{margin:0;font-family:"Noto Serif SC","Songti SC","STSong",serif;font-size:30px;line-height:1.35;font-weight:800;letter-spacing:-.01em;}
+
+.paper{
+  background:var(--card);border:1px solid var(--line);border-radius:var(--radius);
+  padding:28px 34px 34px;box-shadow:0 12px 34px rgba(17,27,52,.06);
+}
+.paper > h1:first-child{display:none;} /* 标题已由 .doc-hero 承担 */
+
+.paper h2{
+  font-family:"Noto Serif SC","Songti SC","STSong",serif;
+  font-size:21px;line-height:1.4;font-weight:800;letter-spacing:-.005em;
+  margin:34px 0 12px;padding-left:13px;border-left:4px solid var(--brand);
+  scroll-margin-top:16px;
+}
+.paper h2:first-of-type{margin-top:6px;}
+.paper h3{font-size:16px;font-weight:700;margin:22px 0 8px;color:var(--ink);}
+.paper h4{font-size:14.5px;font-weight:700;margin:16px 0 6px;}
+.paper p{margin:8px 0;}
+.paper ul,.paper ol{margin:8px 0;padding-left:22px;}
+.paper li{margin:4px 0;}
+.paper li > strong:first-child{color:var(--ink);}
+.paper hr{border:none;border-top:1px dashed var(--line);margin:24px 0;}
+
+.paper blockquote{
+  margin:0 0 16px;padding:14px 18px;background:linear-gradient(135deg,#f4f7fe 0%, #fffaf0 100%);
+  border:1px solid var(--brand-line);border-left:5px solid var(--brand);border-radius:14px;
+  color:var(--muted);font-size:13.6px;line-height:1.8;
+}
+.paper blockquote p{margin:4px 0;}
+.paper blockquote strong{color:var(--brand-deep);}
+
+/* 表格 */
+.tbl-wrap{overflow-x:auto;margin:12px 0 16px;border:1px solid var(--line);border-radius:14px;background:#fff;}
+.paper table{width:100%;border-collapse:separate;border-spacing:0;font-size:12.8px;line-height:1.6;margin:0;}
+.paper th{background:#f4f2eb;color:var(--ink);font-weight:700;text-align:left;padding:9px 11px;border-bottom:1px solid var(--line);white-space:nowrap;}
+.paper td{padding:9px 11px;border-bottom:1px solid var(--line-soft);vertical-align:top;}
+.paper tr:last-child td{border-bottom:none;}
+.paper tbody tr:hover td{background:#fbfaf5;}
+.paper td code,.paper li code,.paper p code{font-size:.92em;}
+
+/* 代码 */
+code{font-family:"JetBrains Mono","SFMono-Regular",Consolas,"Liberation Mono",monospace;background:#f1ede2;color:#3a3550;border-radius:5px;padding:1px 5px;font-size:.9em;word-break:break-word;}
+pre{background:var(--night);color:#e8edf9;border-radius:14px;padding:14px 16px;overflow-x:auto;font-size:12.4px;line-height:1.65;margin:12px 0 16px;box-shadow:inset 0 1px 0 rgba(255,255,255,.08);}
+pre code{background:transparent;color:inherit;padding:0;border-radius:0;font-size:inherit;word-break:normal;}
+
+/* 埋点验收清单 */
+.paper li.todo-item{list-style:none;position:relative;padding-left:22px;}
+.paper li.todo-item::before{content:"";position:absolute;left:0;top:5px;width:13px;height:13px;border-radius:4px;border:1.5px solid #c3cde2;background:#fff;}
+.paper li.todo-item::after{content:"";}
+
+/* TOC */
+.toc{background:#faf8f2;border:1px solid var(--line);border-radius:14px;padding:12px 16px;margin:0 0 8px;font-size:12.8px;}
+.toc .t{font-weight:700;color:var(--faint);font-size:11.5px;letter-spacing:.06em;margin-bottom:4px;}
+.toc ul{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:4px 18px;}
+.toc li{margin:0;}
+.toc a{color:var(--muted);border-bottom:none;font-weight:600;}
+.toc a:hover{color:var(--brand-deep);}
+
+footer{margin-top:22px;display:flex;justify-content:space-between;gap:14px;flex-wrap:wrap;color:var(--faint);font-size:12px;}
+
+@media (max-width:720px){
+  body{padding:16px 10px 44px;}
+  .paper{padding:18px 16px 22px;border-radius:16px;}
+  .doc-hero h1{font-size:24px;}
+  .paper h2{font-size:18px;}
+}
+@media print{
+  body{background:#fff;padding:0;font-size:12px;}
+  .topbar,.docnav,footer,.toc{display:none;}
+  .paper{border:none;box-shadow:none;padding:0;}
+  .tbl-wrap{overflow:visible;}
+  pre{white-space:pre-wrap;}
+}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="topbar">
+    <img class="ico" src="../assets/xiquench-icon.png" alt="熄 QUENCH">
+    <span class="eyebrow"><i></i>熄 QUENCH · 理论底座 v1.0 · Stage 0</span>
+    <span class="links"><a href="产品管理工作台.html">产品管理工作台 →</a><a href="产品路线图.html">产品路线图 →</a></span>
+  </div>
+  <div class="docnav"><a class="cur" href="破戒理论基础与权威书单.html">理论底座 · 破戒理论基础与权威书单</a></div>
+  <div class="doc-hero">
+    <div class="kicker">THEORY BASE · EVIDENCE, BOOKS &amp; SPIRIT · 2026-12-17</div>
+    <h1>熄 QUENCH · 破戒理论基础与权威书单</h1>
+  </div>
+  <div class="paper">
+<div class="toc"><div class="t">本页目录</div><ul><li><a href="#0-14">0. 一页速览：关于「破戒」的 14 条结论</a></li><li><a href="#1">1. 概念与边界：我们在帮谁、不帮谁</a></li><li><a href="#2">2. 机制地图：一次「破戒」到底发生了什么</a></li><li><a href="#3">3. 证据边界：哪些话不能说</a></li><li><a href="#4-46">4. 权威书单：46 本 + 阅读路线图</a></li><li><a href="#5-quench">5. 精神内核：熄 QUENCH 的五条信条</a></li><li><a href="#6">6. 从理论到产品：功能映射、内容选题与研究缺口</a></li><li><a href="#7">7. 参考来源（核心条目）</a></li><li><a href="#8">8. 待核清单与维护说明</a></li></ul></div>
+<blockquote>
+<p><strong>理论底座 v1.0</strong> ｜ 2026-12-17 ｜ 适用版本 v4.2 ｜ Stage 0
+<strong>用途</strong>：为「熄 QUENCH / 小小熄」提供可引用的机制基础、干预依据、权威书单与精神内核，服务当前产品及后续内容、文案、功能设计。
+<strong>边界</strong>：本文件是理论研究与知识库，不构成医学诊断、治疗建议或疗效承诺。涉及持续失控、共病或自伤风险时，引导专业求助（全国心理援助热线 <strong>12356</strong>；紧急情况 <strong>110 / 120</strong>）。
+<strong>研究底稿</strong>：<code>docs/破戒理论研究_底稿/</code>（01 神经生物学与生理机制｜02 心理学与行为科学｜03 社会关系、诊断与争议｜04 精神内核与意义资源）。</p>
+</blockquote>
+<p><strong>怎么用这份文件</strong></p>
+<ul>
+<li><strong>写文案前</strong>：查 §3（不能这么说）与 §5（五条信条与措辞红线）。</li>
+<li><strong>设计功能前</strong>：查 §6（机制 → 功能 → 内容选题的映射）。</li>
+<li><strong>对外沟通 / 评审 / 路演</strong>：只引用 §0 与 §4，并带上证据等级。</li>
+<li><strong>想深读</strong>：按 §4.6 阅读路线图找书；需要核对原文时回到 §7 参考来源与底稿。</li>
+</ul>
+<p><strong>证据分级（全文通用）</strong></p>
+<div class="tbl-wrap"><table>
+<thead>
+<tr>
+<th>标记</th>
+<th>含义</th>
+<th>怎么用</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>[A]</strong> 循证</td>
+<td>系统综述 / meta 分析 / 临床指南 / 官方分类与文件 / 教科书共识</td>
+<td>可作产品原则与对外表述的依据</td>
+</tr>
+<tr>
+<td><strong>[B]</strong> 初步</td>
+<td>机制假说或初步证据：小样本、横断面、动物实验、单一试验</td>
+<td>可作设计假设；表述留余地，不说死</td>
+</tr>
+<tr>
+<td><strong>[C]</strong> 流行</td>
+<td>流行观点、畅销书断言、个人经验、立场性写作</td>
+<td>可用来理解用户语言；不能当事实宣传</td>
+</tr>
+<tr>
+<td><strong>[哲]</strong> 原典</td>
+<td>规范伦理 / 哲学 / 宗教文本的权威原典</td>
+<td>可作价值观与文案资源；不是疗效证据</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>三条读法</strong>：① 相关 ≠ 因果；② 横断面 ≠ 纵向，动物 ≠ 人，自评 ≠ 临床诊断；③ 把「物质成瘾」的结论迁移到色情 / 行为时是<strong>类比</strong>，证据等级要往下降一级。</p>
+<hr />
+<h2 id="0-14">0. 一页速览：关于「破戒」的 14 条结论</h2>
+<ol>
+<li><strong>「色情成瘾 / 性成瘾」不在 DSM-5 / DSM-5-TR 里。</strong>[A] DSM-5 的「物质相关及成瘾障碍」中，唯一的行为成瘾是<strong>赌博障碍</strong>；「网络游戏障碍」只列在 Section III「供进一步研究」；2012 年提议的 hypersexual disorder 未被采纳。对用户说「你这是成瘾症」既不准确，也没有必要。</li>
+<li><strong>ICD-11 里唯一相关的诊断是 6C72 强迫性性行为障碍（CSBD），归在「冲动控制障碍」，不是「成瘾障碍」。</strong>[A] 诊断要求持续至少 <strong>6 个月</strong>的失控性性冲动 / 行为，造成显著痛苦或功能损害，并排除「痛苦完全来自道德判断与否定」。它不是「看色情就是 CSBD」。</li>
+<li><strong>「问题性色情使用（PPU）」是研究概念，不是诊断。</strong>[A] 学术上用它描述「失控感、痛苦、功能受影响」这类维度，不输出诊断标签；研究量表（如 PPCS）只是筛查 / 研究工具，分数不等于确诊。</li>
+<li><strong>「我觉得自己成瘾」会被道德 / 宗教冲突显著放大（moral incongruence）。</strong>[A] 美国全国代表性样本约 <strong>11% 男性、3% 女性</strong>对「我对色情上瘾」至少有些认同（单题自评，不是患病率）；宗教性与道德不协调会显著调节「使用量 → 自评成瘾」的关联。困扰是真的，但不等于失控。</li>
+<li><strong>多巴胺不是「快乐分子」，而是「想要（wanting）」与学习信号。</strong>[A] 中脑边缘系统（VTA → 伏隔核）的时相性多巴胺编码奖赏预测误差；「想要」与「喜欢（liking）」可以分离——<strong>此刻很想，不代表做了会满足</strong>。成瘾的核心是线索把 wanting 敏化，而不是「多巴胺太多把脑子烧了」。</li>
+<li><strong>「色情改变大脑」的人类影像证据很初步。</strong>[B] 线索反应研究每组样本多为 19–28 人、横断面、靠自我报告暴露量，结果彼此不一致（有增强、有减弱）；2026 年一项 CSBD 影像 meta（14 项研究、n=809）发现纹状体—边缘与额顶网络存在聚合性异常，但纳入研究同样样本小、异质性高。<strong>相关 ≠ 因果</strong>；「多巴胺受体被烧坏 / 下调」的直接 PET 证据来自慢性物质成瘾人群，色情使用者身上没有直接测量。</li>
+<li><strong>没有证据表明色情 / 自慰存在类似阿片类的躯体戒断。</strong>[B] 高潮后内源性阿片、催产素释放、催乳素升高是正常生理；「多巴胺崩溃」「化学阉割式戒断」「必须硬扛戒断反应」都不准确。戒断期的烦躁、低落、渴求多为非特异性状态。</li>
+<li><strong>压力、睡眠不足、孤独、无聊、深夜独处是高风险状态。</strong>[A/B] 压力—HPA 轴—CRF / 去甲肾上腺素系统与渴求、复吸相关（物质成瘾证据充分，迁移到色情为 [B]）；睡眠不足会削弱反应抑制、放大高奖赏偏向 [A]。<strong>诱因不是借口，是线索。</strong></li>
+<li><strong>「自控力是有限电池」的自我损耗模型没通过大样本复现。</strong>[A] 23 个实验室、N=2,141 的预注册复现：d=0.04，95% CI [−0.07, 0.15]，包含零。别写「意志力用光了必然破戒」；自控靠<strong>环境设计、线索管理、习惯结构与状态（睡眠 / 情绪 / 压力）</strong>。</li>
+<li><strong>习惯可以被设计，不需要靠临场硬扛。</strong>[A] 习惯在稳定情境中由线索直接触发；习惯自动化中位数约 <strong>66 天</strong>（范围 18–254 天，个体差异极大），漏做一天并未显著阻断进程；<strong>执行意图（if-then）</strong>相对单纯目标意图效用中—大（94 项研究、8000+ 人，<strong>d = 0.65</strong>）。</li>
+<li><strong>决定「一次失手」会不会变成「复发」的，不是那一次，而是事后的反应。</strong>[A]/[B] 一次失手是 lapse，反复失控才是 relapse；把失手归因为「我这个人不行」（整体、不可控）会提高复发风险（禁欲违反效应 AVE）；「反正已经破了，今天就算了」是 what-the-hell 效应；<strong>羞耻</strong>（对人格）驱动隐藏与逃避，<strong>内疚 / 自责</strong>（对行为）驱动修复——<strong>「不羞辱」是循证设计，不是客套</strong>；自我关怀与自我宽恕是中断「羞耻—逃避—再破戒」的直接路径。</li>
+<li><strong>一批流行说法必须降级处理。</strong>[C] 「禁欲 7 天睾酮飙升 145.7%」（原论文 2021 年因重复发表被撤回、未被重复）、「精液保留养身」「自慰伤前列腺 / 盆底」「色情诱导阳痿（PIED）是确诊、戒了就好」「90 天大脑重启」「冷水 / 呼吸能戒断」「男人的 superpowers（自信、专注、魅力全面飙升、女性更易被你吸引）」——证据薄弱、被撤回、未经验证或只是个人经验，<strong>不能写进产品承诺</strong>。</li>
+<li><strong>关系与性健康：小到中等的关联，不是因果判决。</strong>[A]/[B] 色情使用与关系 / 性满意度呈弱到中等负向关联（50 项研究、5 万余人；男性更稳定，内省满意度无关）；与性功能困难多数横断面研究未见强关联；与性暴力态度 / 行为为弱到中等关联、实验不一致、因果未立。</li>
+<li><strong>真正站得住的路径</strong>：目标由<strong>用户自己定</strong>（戒除 / 减少 / 恢复掌控都算合理）[A SDT / MI]；用「识别线索与功能（CBT 功能分析）→ 提前 if-then → 过冲动浪（urge surfing）→ 10 分钟延迟 + 生理调节 → 接住情绪 → 记录复盘 → 身份叙事 → 必要时转介」的组合，而不是恐吓、羞辱或医学承诺。</li>
+</ol>
+<blockquote>
+<p><strong>一句话记住</strong>：这不是一场消灭欲望的战争，而是在冲动和行动之间，<strong>把选择的那几秒还给自己</strong>。</p>
+</blockquote>
+<hr />
+<h2 id="1">1. 概念与边界：我们在帮谁、不帮谁</h2>
+<h3 id="11">1.1 五个词，先分清</h3>
+<div class="tbl-wrap"><table>
+<thead>
+<tr>
+<th>词</th>
+<th>是什么</th>
+<th>不是什么</th>
+<th>对产品的含义</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>普通色情使用 / 自慰</td>
+<td>常见的成人性行为，多数人不构成临床问题</td>
+<td>不是道德污点，不是「病」，不等于失控</td>
+<td>不用病理化、道德化语言；尊重用户的自主目标</td>
+</tr>
+<tr>
+<td>问题性色情使用（Problematic Pornography Use, PPU）</td>
+<td><strong>研究构念</strong>：以失控感、痛苦、功能受影响等维度刻画个体差异</td>
+<td>不是 DSM / ICD 诊断，不是身份标签</td>
+<td>可做「自我观察」工具；不下诊断、不把分数当结论</td>
+</tr>
+<tr>
+<td>强迫性性行为障碍（Compulsive Sexual Behaviour Disorder, CSBD，ICD-11 <strong>6C72</strong>）</td>
+<td>ICD-11 精神障碍；归入<strong>冲动控制障碍</strong>；≥6 个月、失控、显著痛苦 / 功能损害、排除单纯道德冲突</td>
+<td>不是「色情成瘾」，不是「看色情就是 CSBD」</td>
+<td>出现持续失控 / 功能受损 → 建议专业评估，产品不治疗</td>
+</tr>
+<tr>
+<td>「性成瘾（sex addiction）」</td>
+<td>1980 年代以来 Carnes 等推动的临床 / 康复运动模型</td>
+<td>未被 DSM-5 或 ICD-11 采纳为诊断类目</td>
+<td>理解用户语言与社群叙事；产品不沿用「成瘾者」定论</td>
+</tr>
+<tr>
+<td>「破戒」</td>
+<td>自律语境下的一次失手（lapse）</td>
+<td>不等于复发（relapse）；不等于道德失败；不定义人格</td>
+<td>「破戒是数据，不是判决」；允许重新开始</td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="12">1.2 诊断边界一页纸</h3>
+<ul>
+<li><strong>DSM-5 / DSM-5-TR（APA）</strong>：物质相关及成瘾障碍中，<strong>赌博障碍</strong>是唯一的行为成瘾；网络游戏障碍仅在 Section III「供进一步研究」；2012 年提出的 hypersexual disorder 未获纳入。[A]</li>
+<li><strong>ICD-11（WHO，2019 年通过，2022-01-01 生效）</strong>：<strong>6C72 强迫性性行为障碍（CSBD）</strong>，位于「冲动控制障碍」章节，不在「成瘾行为障碍」章节。要点（以 WHO 英文页面为准）：① 持续（<strong>至少 6 个月</strong>）未能控制强烈、反复的性冲动 / 欲望，导致反复性行为；② 行为成为生活中心、反复尝试减少失败、不顾负面后果、从中几乎得不到满足等；③ 造成显著痛苦或重要功能受损；④ 若痛苦完全源于对性冲动 / 行为的道德判断与否定，则排除；亦排除物质或躯体疾病的直接生理效应。[A]</li>
+<li><strong>研究工具</strong>：PPCS（Problematic Pornography Consumption Scale）等量表用于筛查与研究，<strong>不是诊断</strong>。[A]</li>
+<li><strong>对产品的直接含义</strong>：不贴标签、不做诊断；自我观测工具须注明「非医学诊断」；发现功能受损 / 共病 / 强迫模式 / 自伤风险时引导专业求助。[A]</li>
+</ul>
+<h3 id="13">1.3 最容易被忽略的一条：道德冲突会放大「我成瘾了」</h3>
+<ul>
+<li>Grubbs、Kraus &amp; Perry（2019）美国全国代表性样本（N=2,075）：约 <strong>11% 男性、3% 女性</strong>对「我对色情上瘾」至少有些认同——这是单题自报，不是临床患病率。[B]</li>
+<li>同一研究及 Grubbs 等（2020，N=2,519）显示：<strong>道德不协调（moral incongruence）</strong>——即行为与个人道德 / 宗教信念冲突——会显著放大「我成瘾了」的自评；宗教性会调节「使用量 → 自评成瘾」的关联。[A]/[B]</li>
+<li>Bőthe 等（2024，<em>Addiction</em>）跨国调查显示，PPU 的分布随国家、性别、性取向与测量口径而异。[B]</li>
+<li><strong>产品含义</strong>：用户说「我上瘾了」时，痛苦是真的，但来源可能是「价值观 × 行为」的冲突，而不是「失控」。<strong>不把道德焦虑当临床问题，也不替用户判定对错</strong>——把「你为什么想停」交给他自己回答。</li>
+</ul>
+<h3 id="14">1.4 产品边界（红线）</h3>
+<ol>
+<li><strong>不诊断、不贴标签</strong>：不说「你是成瘾患者 / 你属于 PPU / CSBD」；使用「对使用方式感到困扰」「想调整习惯」「想守住今天」。</li>
+<li><strong>不承诺疗效</strong>：不说「治愈」「彻底戒断」「必戒成功」「找回男人味」；不承诺改善性功能、外貌、关系、运势。</li>
+<li><strong>不恐吓、不羞辱、不物化女性、不宗教宣传</strong>：不用「脑损伤、阳痿、早衰、福报、肾精枯竭」式恐吓；不把女性当「奖励」或「检测器」。</li>
+<li><strong>尊重多元目标</strong>：完全戒除、减少频率、控失控、改善亲密关系都是合理方向；不把永久禁欲设为唯一成功标准。</li>
+<li><strong>仅面向 18+</strong>：注册与内容侧落实年龄隔离；遵守《未成年人保护法》网络保护章与《网络安全法》相关规定。[A]</li>
+<li><strong>明确转介</strong>：持续失控且影响工作 / 学习 / 关系 / 财务；显著痛苦或功能损害；共病抑郁、焦虑、强迫、创伤；自伤 / 自杀念头；涉及违法内容（含未成年人相关材料）→ 建议精神科 / 心理科 / 专业咨询；提供 <strong>12356</strong>；危机提示 <strong>110 / 120</strong>。[A]</li>
+</ol>
+<hr />
+<h2 id="2">2. 机制地图：一次「破戒」到底发生了什么</h2>
+<blockquote>
+<p><strong>核心框架：线索 → 渴求 → 行为 → 破戒后解释 → 下一次。</strong> 每个环节都可以被干预，而不是只在「行为」那一刻靠意志力硬扛。</p>
+</blockquote>
+<div class="tbl-wrap"><table>
+<thead>
+<tr>
+<th>环节</th>
+<th>发生了什么（机制）</th>
+<th>证据</th>
+<th>用户看到的表现</th>
+<th>对应干预</th>
+<th>产品落点（现有 / 待做）</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>① 线索</td>
+<td>外部线索（深夜、床、手机、独处、特定 App）与内部状态（压力、孤独、无聊、愤怒、低落）经条件化成为「触发器」</td>
+<td>[A] 线索条件化、习惯情境触发；[B] 迁移到色情</td>
+<td>「一躺下 / 一无聊 / 一刷到，就想」</td>
+<td>减少线索暴露、改变情境、提前 if-then</td>
+<td>诱因记录、22:30 风险时段提醒、环境提示文案</td>
+</tr>
+<tr>
+<td>② 渴求</td>
+<td>中脑边缘多巴胺把线索放大成强烈的「想要（wanting）」；压力—HPA 轴、睡眠不足、前额叶控制下降都在加码</td>
+<td>[A] wanting/liking 分离、睡眠与抑制；[B] 色情特定</td>
+<td>「当时特别想，做完其实没那么满足 / 空虚」</td>
+<td>延迟 10 分钟、冲动冲浪、慢呼吸 / 冷刺激争取缓冲、离开环境、运动</td>
+<td>「撑不住了」入口 + 10 分钟自救（待做）</td>
+</tr>
+<tr>
+<td>③ 行为</td>
+<td>习惯回路（cue → routine → reward）由线索自动触发，不依赖当下目标；情境稳定则自动化</td>
+<td>[A] 习惯科学；66 天中位数；if-then d=0.65</td>
+<td>「回过神来已经打开了」</td>
+<td>替代行为、执行意图、设备 / 空间改造、习惯叠加</td>
+<td>今日提醒；替代行为清单；if-then 预设</td>
+</tr>
+<tr>
+<td>④ 破戒后</td>
+<td>lapse vs relapse；禁欲违反效应（AVE）；what-the-hell；羞耻（对人格）vs 内疚（对行为）；自我关怀</td>
+<td>[A] AVE / 羞耻—内疚；[B] 自我关怀迁移</td>
+<td>「我好废 / 算了今天就彻底放开 / 明天再开始」</td>
+<td>先接情绪、不判人格、把归因落到情境与可改环节、24h 温和召回、防止「全或无」</td>
+<td>情绪剧场、破戒后二次启动延迟安慰、24h 温和召回（待做）</td>
+</tr>
+<tr>
+<td>⑤ 长期</td>
+<td>自我效能（亲历掌控）、身份 / 叙事、意义、关系需要（自主、胜任、归属）</td>
+<td>[A] 自我效能、SDT；[B] 叙事身份；[C] 身份投票（流行化）</td>
+<td>「我是不是能变好」「自信 / 状态」</td>
+<td>记录小胜利、身份叙事、价值澄清、非评判的同伴守望</td>
+<td>连续统计、月历、好友异步守望（隐私最小化）</td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="21-6">2.1 神经生物学：站得住的 6 条 + 身体迷思核查</h3>
+<h4 id="1-a">① 多巴胺 = 想要 + 学习，不是快乐本身 [A]</h4>
+<ul>
+<li>中脑边缘通路：腹侧被盖区（VTA）→ 伏隔核（NAc）→ 前额叶 / 扣带等；黑质 → 背侧纹状体参与习惯化与自动化。时相性多巴胺编码<strong>奖赏预测误差</strong>（好于预期 → 激活；符合 → 不变；差于 → 抑制），它是学习信号，不是「快乐分子」。—— Schultz 1998；Hollerman &amp; Schultz 1998；Robinson &amp; Berridge 1993；Robinson 等 2015。</li>
+<li><strong>wanting（想要 / 诱因显著性）与 liking（喜欢 / 享乐快感）可分离</strong>：成瘾 / 高渴求时，wanting 被线索长期敏化，liking 未必同步增强，甚至钝化（「越想要 ≠ 越享受」）。人类行为成瘾部分为 [B]。</li>
+<li><strong>对产品意味着</strong>：冲动当下可以说——「你现在感到的是很强烈的『想要』，它不等于做了之后会真的满足。先停 10 分钟看看。」（不要贬低感受、不说「欲望是假的」。）</li>
+</ul>
+<h4 id="2-b">② 「色情与脑」：证据到什么程度 [B]</h4>
+<ul>
+<li><strong>线索反应</strong>：Voon 等（2014，<em>PLoS ONE</em>）：19 名 CSB 男性 vs 19 名对照，性线索下 dACC、腹侧纹状体、杏仁核激活更强，主观 wanting 更高（liking 评分不一致）。Gola 等（2017，<em>Neuropsychopharmacology</em>）：28 名寻求治疗的 PPU 男性 vs 24 名对照，对<strong>预测色情图片的线索</strong>（而非图片本身）腹侧纹状体反应更强，并与渴求 / 使用时长相关。</li>
+<li><strong>结构 / 连接</strong>：Kühn &amp; Gallinat（2014，<em>JAMA Psychiatry</em>，n=64 健康男性）：周使用时长越高，右侧尾状核灰质体积越小、左侧壳核在性线索下激活越低、尾状核—左 dlPFC 功能连接越弱。作者本人也谨慎表述为「可分离的相关因素」。</li>
+<li><strong>不一致的结果</strong>：Prause 等（2015，<em>Biological Psychology</em>）：问题使用者对性图片的 EEG 晚正电位（LPP）增幅反而更小——既可解释为钝化，也可解释为习惯化，不能单凭此证实或证伪成瘾模型。</li>
+<li><strong>Meta</strong>：Feng 等（2026，<em>Journal of Behavioral Addictions</em>，14 项研究、n=809）：纹状体—边缘系统与额顶网络存在聚合性异常；但纳入研究仍以小样本、横断面、异质性高为主。</li>
+<li><strong>常见限制</strong>：样本十几到几十人；横断面无法区分「先有脑差异还是先有使用」；暴露量靠自我报告；混杂抑郁、焦虑、孤独、关系状态等；任务线索定义不统一。<strong>相关 ≠ 因果。</strong></li>
+<li><strong>D2 受体</strong>：纹状体 D2 受体可用性降低的 PET 证据来自慢性物质成瘾人群（Volkow 等 2011，<em>PNAS</em>）；<strong>没有</strong>在色情使用者身上直接测量 D2 受体降低的可靠研究。网络流传的「色情把受体烧坏」属于从物质成瘾<strong>类比过来的假说</strong>，按 [B]，不能对用户说成已证实的脑损伤。</li>
+</ul>
+<h4 id="3-b">③ 性行为的神经内分泌：哪些是真的、哪些是简化 [B]</h4>
+<ul>
+<li>高潮伴随<strong>内源性阿片</strong>释放与奖赏网络激活；<strong>催乳素（prolactin）</strong>高潮后明显升高，是性满足 / 不应期的候选负反馈信号之一，但<strong>不是</strong>「戒断激素」，也不是不应期的唯一成因；<strong>催产素</strong>常被称「亲密激素」，人类性行为中的具体作用证据有限；<strong>皮质醇</strong>是正常应激激素，问题在慢性失调而非「坏激素」。</li>
+<li><strong>不准确的说法</strong>：「高潮后催乳素飙升 = 大脑被化学阉割」；「多巴胺崩溃（dopamine crash）」不是被验证的临床综合征；「戒色会出现阿片类戒断反应」没有证据。</li>
+<li><strong>对产品意味着</strong>：不做「戒断反应」恐吓；如提到生理，只讲到「性行为后会有催乳素等一过性变化，属于正常生理」。</li>
+</ul>
+<h4 id="4-a">④ 压力、睡眠与自控；「自我损耗」的教训 [A]</h4>
+<ul>
+<li><strong>压力</strong>：HPA 轴（CRF → ACTH → 皮质醇）与扩展杏仁核 CRF / 去甲肾上腺素系统敏化，是渴求与复吸的核心诱因之一（Sinha 2008；Koob 2006；Koob &amp; Volkow 2016，<em>Lancet Psychiatry</em> 3(8):760–773 的三阶段模型：狂欢 / 陶醉 → 戒断 / 负性情感 → 先占 / 预期）。物质成瘾证据充分 [A]，直接迁移到色情渴求为 [B]。→ 负性情绪是复发率最高的一类高风险情境。</li>
+<li><strong>睡眠</strong>：睡眠不足损害反应抑制、奖赏价值分辨与风险决策，放大冲动与高奖赏偏向（Krause 等 2017，<em>Nature Reviews Neuroscience</em>）[A]。→ 把「睡够」写进自控计划；夜间提醒不只是行为提醒，也是「去睡」的提醒。</li>
+<li><strong>前额叶</strong>：dlPFC 执行控制、vmPFC / OFC 价值与情绪调节、ACC 冲突监控、脑岛内感受 / 渴求——一般认知神经科学 [A]；CSBD 特定证据 [B]。</li>
+<li><strong>自我损耗（ego depletion）复现失败</strong>：Hagger 等（2016）23 个实验室、N=2,141 预注册复现，d=0.04，95% CI [−0.07, 0.15]（含零）[A]。→ <strong>不能用「意志力是有限电池，用完必然破戒」做理论基石</strong>；更稳妥的表述是：自控表现受睡眠、情绪、压力、环境线索与习惯结构影响，可通过环境设计与技能训练改善。</li>
+</ul>
+<h4 id="5">⑤ 即时调节手段：慢呼吸、冷刺激、运动，证据强度分开写</h4>
+<div class="tbl-wrap"><table>
+<thead>
+<tr>
+<th>手段</th>
+<th>证据</th>
+<th>可以怎么说</th>
+<th>不能怎么说</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>慢呼吸（约每分钟 5–6 次 / 0.1 Hz，延长呼气）</td>
+<td>[B] 增强迷走神经张力 / HRV、降低焦虑</td>
+<td>「把生理唤醒降下来，给自己争取几分钟缓冲」</td>
+<td>「呼吸能戒断成瘾」</td>
+</tr>
+<tr>
+<td>冷水洗脸 / 冷刺激</td>
+<td>[B] 潜水样迷走反射、心动过缓（生理反射层面）；针对色情渴求的对照试验未见</td>
+<td>「用冷水让自己清醒一下，离开当前状态」</td>
+<td>「冷水能压住冲动 / 治愈」；心血管病、惊恐史人群需谨慎</td>
+</tr>
+<tr>
+<td>急性运动（快走、拉伸、力量练习）</td>
+<td>[B→A 弱] 物质渴求 meta 提示短期有效（酒精渴求 g≈0.55，6 项研究）；<strong>色情渴求直接证据基本空白</strong></td>
+<td>「短暂活动一下可改善情绪、短期降低渴求感」</td>
+<td>「运动能替代治疗」</td>
+</tr>
+<tr>
+<td>离开当前环境</td>
+<td>[A] 情境改变打断习惯 / 线索暴露</td>
+<td>「先离开这张床 / 这个房间」</td>
+<td>不承诺「换个地方就不想了」</td>
+</tr>
+<tr>
+<td>10 分钟延迟</td>
+<td>[B] 冲动是波浪，会涨会落（urge surfing 思路）</td>
+<td>「先撑过这 10 分钟，再决定」</td>
+<td>「10 分钟后冲动一定消失」</td>
+</tr>
+</tbody>
+</table></div>
+<h4 id="6-90-ac">⑥ 神经可塑性：有，但没有「90 天时间表」 [A]/[C]</h4>
+<ul>
+<li>大脑终生具备经验依赖的可塑性（突触连接、条件反射建立与消退、习惯回路重塑）[A]；减少线索暴露、替代行为、规律作息与反复练习会逐渐削弱旧条件反射、建立新习惯；<strong>速度因人而异</strong>。</li>
+<li>「rewiring（重新接线）」「90 天大脑重启完成」是科普比喻，<strong>没有被验证的固定天数或终点线</strong> [C]。「90 天」来自社群叙事（Wilson 等），不是神经科学结论。偶发反复不代表「回路损坏」。</li>
+</ul>
+<h4 id="_1">身体与性健康流行说法核查（速查）</h4>
+<div class="tbl-wrap"><table>
+<thead>
+<tr>
+<th>流行说法</th>
+<th>证据现状</th>
+<th>结论</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>「禁欲第 7 天睾酮飙升 145.7% / 翻倍」</td>
+<td>来源 Jiang 等（2003，n=28）已于 <strong>2021 年因与先前中文论文大量重复被撤回</strong>，且未被成功重复；Exton 等（2001，n=10）3 周禁欲后基础睾酮仅略有升高、短暂</td>
+<td>[C] 不能引用；禁欲对长期基础睾酮的影响不确定</td>
+</tr>
+<tr>
+<td>「精液保留（semen retention）养精蓄锐 / 排精伤身」</td>
+<td>现代医学没有「精液 = 元气」的证据</td>
+<td>[C] 流行信念，不作健康宣称</td>
+</tr>
+<tr>
+<td>「射精多 → 前列腺癌」或反向「禁欲防癌」</td>
+<td>Leitzmann 等（2004，<em>JAMA</em>，HPFS 前瞻队列 n=29,342）：较高射精频率与较低总 / 器官局限前列腺癌风险<strong>相关</strong>（≥21 次/月 vs 4–7 次/月，终身平均 RR 0.67，95% CI 0.51–0.89），是<strong>观察性关联</strong>，不能推出因果</td>
+<td>[A 观察] 相关 ≠ 因果，不构成保健建议</td>
+</tr>
+<tr>
+<td>「自慰会把盆底肌练松 / 把前列腺搞坏」</td>
+<td>正常自慰不直接损伤；慢性前列腺炎 / 慢性盆腔疼痛综合征（CP/CPPS）是多因素疾病，常见盆底肌<strong>高张</strong>、神经敏化与心理社会因素（AUA 2025 指南）</td>
+<td>[A 指南] 说法不成立</td>
+</tr>
+<tr>
+<td>「色情诱导勃起功能障碍（PIED）是确诊疾病，戒了就能恢复」</td>
+<td>未被 DSM / ICD 承认；Landripet &amp; Štulhofer（2015）多样本横断面几乎未见显著关联；Grubbs &amp; Gola（2019）纵向增长曲线未显示方向性因果；<strong>问题性使用（失控、痛苦）比频率更相关</strong></td>
+<td>[B] 因果未立；持续功能问题建议泌尿外科 / 性医学科评估</td>
+</tr>
+<tr>
+<td>「肾精不足 / 纵欲伤肾」</td>
+<td>传统医学概念，不等同于现代解剖学肾脏、激素或精液损耗模型</td>
+<td>[C] 如提及须标注为传统说法</td>
+</tr>
+<tr>
+<td>「手淫本身有害、折寿、毁身体」</td>
+<td>医学上普通自慰通常无害；临床关注的是失控、痛苦、功能受损与共病</td>
+<td>[A] 不使用恐吓式表述</td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="22-5">2.2 心理学与行为科学：5 条可以直接用的规律</h3>
+<ol>
+<li><strong>习惯由线索直接触发，不依赖当下的目标。</strong> 反复与奖励配对的情境（房间、床、手机、时间、独处状态、情绪、浏览器）会形成条件线索，缺席奖励时也能诱发渴求与冲动；改变稳定情境（作息、空间、设备使用方式）能打断旧回路。—— Wood &amp; Neal 2007；Wood, Tam &amp; Guerrero Witt 2005。[A]（针对 PPU 的环境干预直接证据有限，[B]）</li>
+<li><strong>习惯形成是数周—数月，不是 21 天，也不是一断就全毁。</strong> Lally 等（2010）：到达自动化平台的中位数 <strong>66 天</strong>，范围 18–254 天，个体差异极大（约 96 名参与者，其中 39 人数据足以拟合曲线）；漏掉一次练习未显著影响进程。[A]（样本细节 [B]）</li>
+<li><strong>执行意图（if-then plans）比「我要做到 X」有效得多。</strong> 「如果遇到线索 Y，我就执行行为 X」把决策提前，减少临场挣扎；Gollwitzer &amp; Sheeran（2006）meta：94 项独立研究、8000+ 人，<strong>d = 0.65</strong>。[A]</li>
+<li><strong>复发预防（Relapse Prevention）模型</strong>：高风险情境（high-risk situation）→ 应对反应（coping response）→ 自我效能。有效应对提升「我能做到」的信念，降低复发概率；无效应对 + 积极结果预期 → 初次失手（lapse）→ 禁欲违反效应（AVE）+ 积极预期 → 复发风险上升。<strong>负性情绪</strong>（愤怒、焦虑、抑郁、挫败、无聊、孤独）是复发率最高的一类高风险情境。<strong>lapse ≠ relapse</strong>：决定走向的是事后的解释与应对，不是那一次本身。—— Marlatt &amp; Gordon 1985；Marlatt &amp; Donovan 2005；Witkiewitz &amp; Marlatt 综述。[A]</li>
+<li><strong>破戒后的心理机制（产品「不羞辱」的直接依据）</strong>：
+   - <strong>禁欲违反效应（AVE）</strong>：违反自我规则后产生自责、内疚、羞耻与失控感；含情感成分（羞耻 / 绝望）与认知成分（把失手归因于内部、整体、不可控）。归因成「我这个人就是烂」→ 复发风险更高；归因成「情境 / 特定诱因、可改变、可控」→ 更容易回到正轨。[A]
+   - <strong>what-the-hell 效应（破罐破摔 / 反调节）</strong>：最初见于节食研究——一旦觉得「反正已经越界」，就放弃当天剩余的控制目标；同构于「已经破了，今天剩下的时间就算了」。—— Herman &amp; Polivy 1984。[A]
+   - <strong>羞耻 vs 内疚</strong>：内疚聚焦<strong>具体行为</strong>，倾向补救、修复、共情；羞耻聚焦<strong>整体自我</strong>，倾向隐藏、逃避、反击，与焦虑、抑郁、物质滥用等负性结果相关。—— Tangney &amp; Dearing 2002。[A]/[B]（该区分主要基于 TOSCA 量表相关研究，功能主义学派有批评；不要表述成绝对定律）
+   - <strong>自我关怀（self-compassion）</strong>：自我仁慈 + 共同人性 + 正念；与更低的抑郁、焦虑、压力、羞耻相关，挫折后更能坚持与恢复；自我宽恕在成瘾康复中与较低羞耻、较好恢复相关（证据体量有限）。—— Neff 2003 / 2023；McGaffin 等 2013。[B]（多数为自评 / 横断面）</li>
+</ol>
+<h3 id="23">2.3 干预方法证据一览（写功能前先看这一张）</h3>
+<div class="tbl-wrap"><table>
+<thead>
+<tr>
+<th>方法</th>
+<th>是什么</th>
+<th>对 PPU / CSBD 的直接证据</th>
+<th>更广证据</th>
+<th>产品里可以怎么用</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>CBT</strong></td>
+<td>功能分析（情境—想法—行为—后果）、认知重构、行为技能</td>
+<td>[B] 2025 年 PPU 心理治疗 meta：20 项研究、2,021 人，CBT / ACT 优于对照，但偏倚风险高、随访短、样本偏西方男性</td>
+<td>[A] 焦虑、物质使用等</td>
+<td>诱因记录（触发情境 / 情绪 / 想法 / 后果）、复盘模板、「这次是哪一步可以提前准备」</td>
+</tr>
+<tr>
+<td><strong>ACT</strong></td>
+<td>心理灵活性：接纳、认知解离、接触当下、价值、承诺行动</td>
+<td>[B] 同上；专门针对 PPU 的高质量 RCT 少</td>
+<td>[A/B] 一般精神卫生中等效应、异质性高</td>
+<td>冲动当下的「接纳而不服从」、价值澄清（「你想守住的是什么」）、解离练习（「这只是一个念头」）</td>
+</tr>
+<tr>
+<td><strong>正念 / 冲动冲浪（urge surfing）</strong></td>
+<td>把冲动当会自然涨落的海浪，观察身体感觉与念头，不行动也不压抑</td>
+<td>[B] Bowen &amp; Marlatt 2009（吸烟者 N=123，小型 RCT：冲动强度未见显著差异，但 7 天随访吸烟量更少）；PPU 直接证据有限</td>
+<td>MBRP 在物质成瘾中有试点 / RCT</td>
+<td>10 分钟自救中的觉察引导、倒计时页面文案（「留意它在身体哪儿、什么感觉」）</td>
+</tr>
+<tr>
+<td><strong>复发预防（RP）</strong></td>
+<td>识别高风险情境、准备应对、lapse ≠ relapse、处理 AVE</td>
+<td>[A 框架，迁移 [B]]</td>
+<td>成瘾行为经典</td>
+<td>破戒后 24h 召回、高风险时段 / 情绪预案、断签不灾难化</td>
+</tr>
+<tr>
+<td><strong>动机式访谈（MI）</strong></td>
+<td>合作、共情、唤起「改变谈话」，解决矛盾心态；不说教、不辩论</td>
+<td>[B] 无 PPU 专门试验</td>
+<td>[A] 小到中等效应，领域差异大</td>
+<td>首次引导的问句：「你想改变，最在意的是什么？」「把你的理由写下来」</td>
+</tr>
+<tr>
+<td><strong>自我决定理论（SDT）</strong></td>
+<td>自主、胜任、归属三种基本需要 → 自主动机更稳固</td>
+<td>—</td>
+<td>[A]</td>
+<td>让用户自己选目标（戒除 / 减少 / 控失控）、自己定天数、自己写「想守住的一件事」；不制造羞耻压力</td>
+</tr>
+<tr>
+<td><strong>自我关怀 / 自我宽恕</strong></td>
+<td>自我仁慈、共同人性、正念；对事不对人</td>
+<td>[B] 多为一般人群 / 物质成瘾；PPU 直接证据少</td>
+<td>与更低羞耻、更好恢复相关</td>
+<td>破戒即时反馈、第二次启动延迟安慰、24h 召回的第一句话</td>
+</tr>
+<tr>
+<td><strong>12 步 / 互助</strong></td>
+<td>承认无力、同伴支持、步骤</td>
+<td>[C] 无 PPU 专门对照证据；框架带灵修色彩</td>
+<td>—</td>
+<td>可借「承认硬扛有局限 → 依靠方法与同伴」，<strong>不引入宗教性更高力量，不把用户定性为无力者</strong></td>
+</tr>
+<tr>
+<td><strong>药物（SSRI、naltrexone 等）</strong></td>
+<td>超说明书使用</td>
+<td>[B] 证据弱</td>
+<td>须精神科医生评估</td>
+<td>产品不提及、不推荐；只做转介</td>
+</tr>
+<tr>
+<td><strong>有效成分总结</strong></td>
+<td>自助级「CBT + ACT + RP + 正念 + 动机支持」的通用技术</td>
+<td>[B] 直接证据仍有限</td>
+<td>—</td>
+<td>可以说「借鉴循证取向的通用方法」；<strong>不能说「临床验证的戒色疗法」</strong></td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="24-superpowers">2.4 自信、自尊、人格与「superpowers」：能说什么、不能说什么</h3>
+<ul>
+<li><strong>自尊</strong>：高自尊与好结果的相关强于因果；提升自尊本身未被证明能带来更好的行为结果（Baumeister 等 2003，<em>PSPI</em>）。[A] → 「戒了自尊必然回升」不能承诺；可以做<strong>领域特定的自我效能</strong>（「我在这类情境里能做到」）。</li>
+<li><strong>色情使用与自尊 / 身体意象 / 关系满意度 / 性功能</strong>：多数是横断面自评，效应通常较小；男性中「使用 ↔ 较低性 / 关系满意度」更稳定，女性结果不一致；存在反向因果（不满意 → 转向色情应对）与第三变量。[B]</li>
+<li><strong>人格</strong>：与 PPU 相关的主要是冲动性（r≈.245）、低尽责性（r≈−.149）、神经质（r≈.114）等弱—中等相关（Akbari 等 2024，51 项研究、45,808 人；Benucci 等 2024）。[B] 相关不等于因果，<strong>不能据此给用户贴人格标签</strong>（「冲动的人戒不掉」不成立）。</li>
+<li><strong>情绪与应对</strong>：孤独、无聊、压力、焦虑、抑郁、情绪回避常是触发；PPU 倾向者更少使用认知重评（reappraisal）——问题更可能是<strong>适应性调节策略不足</strong>，而不是「情绪不好」本身。[B]</li>
+<li><strong>NoFap「superpowers」（自信飙升、专注跃升、社交顺畅、异性更易被吸引）</strong>：目前主要来自论坛日记、自评与质性研究（唯一同行评审的质性材料：104 篇男性戒断日记的主题分析，PMC7889567），缺乏前瞻对照实验；无法排除安慰剂、回归均值、同期改变作息 / 运动 / 社交等第三变量与选择偏差；<strong>「女性更能感知戒色者吸引力」未检索到可靠研究</strong>。[C]/[B]</li>
+<li><strong>产品能诚实说的</strong>：「改变过程中有人报告状态变化，也有人感觉平淡；这些是个人体验，不是保证。我们关注你自己的记录。」——把「自信」落在<strong>亲历的掌控经验</strong>（Bandura：最强效能来源）和每天可见的小证据上，而不是承诺「超能力」。</li>
+</ul>
+<hr />
+<h2 id="3">3. 证据边界：哪些话不能说</h2>
+<blockquote>
+<p>这一章是产品的「护栏」。左边一列是用户每天都会在论坛、短视频、戒色社群里看到的说法；右边一列是我们能负责任地说出口的话。</p>
+</blockquote>
+<h3 id="31">3.1 四条争议战线（先知道争议在哪）</h3>
+<div class="tbl-wrap"><table>
+<thead>
+<tr>
+<th>争议</th>
+<th>一方说法</th>
+<th>另一方说法</th>
+<th>现在的证据状态</th>
+<th>产品立场</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>这到底是不是「成瘾」？</td>
+<td>成瘾模型：Carnes、Wilson、部分影像研究；把失控性行为类比物质成瘾</td>
+<td>ICD-11 把 CSBD 归<strong>冲动控制障碍</strong>；DSM 不承认；Ley 等批评「性成瘾」构念；Braun-Harvey 等主张「失控性行为」的性健康取向</td>
+<td>分类学事实明确；机制证据体量远小于物质成瘾，且不一致</td>
+<td>不贴「成瘾」标签，不替学界站队；用「想调整使用方式」的语言</td>
+</tr>
+<tr>
+<td>自评「成瘾」是真失控还是道德冲突？</td>
+<td>临床与社群：很多人确实痛苦、失控</td>
+<td>研究者：moral incongruence 显著放大自评；自评 ≠ 使用量失控</td>
+<td>两者都存在；诊断要求功能损害并排除单纯道德冲突</td>
+<td>痛苦都接住；不把道德焦虑医学化；「你为什么想停」由用户说</td>
+</tr>
+<tr>
+<td>色情对关系、性功能、暴力的影响</td>
+<td>反色情论述：伤害明确、必然毁掉</td>
+<td>批评者：相关弱、因果未立、效应随性别与情境变化</td>
+<td>关系 / 性满意度：弱到中等负向关联（男性更稳定）[A]；性功能困难：多数横断面未见强关联 [B]；性暴力：弱到中等关联、实验不一致 [A/B]</td>
+<td>不做「必然毁掉」的恐吓；说「群体层面的平均关联，不替你下判断」</td>
+</tr>
+<tr>
+<td>「神经科学已证实色情像毒品」</td>
+<td>Your Brain on Porn 等社群文本；部分小样本影像研究</td>
+<td>Steele 等、Prause 等结果不支持经典成瘾预测；影像研究样本小、横断面、结果不一致</td>
+<td>[B]；没有 D2 受体的直接测量；无阿片类躯体戒断</td>
+<td>不引用「脑损伤 / 受体烧坏」式断言；可讲 wanted ≠ liked、线索条件化</td>
+</tr>
+<tr>
+<td>怎么治、谁来治</td>
+<td>12 步、戒色社群、自助</td>
+<td>CBT / ACT、性健康取向治疗、药物</td>
+<td>PPU 心理治疗 meta：CBT / ACT 相对最多，但高偏倚风险、随访短；药物超说明书、证据弱</td>
+<td>借鉴通用技术做自助；不宣称临床疗效；该转介就转介</td>
+</tr>
+<tr>
+<td>色情产业的伦理</td>
+<td>激进女权：客体化、支配、劳工与同意问题（Dworkin、Dines）</td>
+<td>性积极 / 自由派：女性能动性、审查风险（Vance、Rubin、Tarrant）</td>
+<td>两派都是立场性写作 [C]；产业与劳工事实可查（Tarrant [B]）</td>
+<td>不站队、不贬低女性、不把女性当「奖励」；只反对剥削与违法内容</td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="32">3.2 纠偏总表：「不能这么说」→「更准确的说法」</h3>
+<div class="tbl-wrap"><table>
+<thead>
+<tr>
+<th>流行说法（多为 [C]）</th>
+<th>问题在哪</th>
+<th>更准确的说法 / 可以说</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>「看色情 = 色情成瘾 / 你是成瘾患者」</td>
+<td>DSM-5/5-TR 无此诊断；PPU 是研究概念；CSBD 需持续失控 + 功能损害 + 排除道德冲突</td>
+<td>「多数使用不构成临床问题；是否失控、是否带来痛苦、是否影响生活，比次数更值得关注。」[A]</td>
+</tr>
+<tr>
+<td>「色情把多巴胺耗尽 / 受体烧坏，快乐能力永久受损」</td>
+<td>D2 降低的 PET 证据来自慢性物质成瘾人群；色情使用者无直接测量</td>
+<td>「慢性物质使用人群观察到纹状体 D2 受体可用性降低；色情使用者是否有同等变化属类比假说。神经适应可随行为改变调整，不等于永久损伤。」[B]</td>
+</tr>
+<tr>
+<td>「戒色 = 把被烧坏的受体养回来 / 90 天大脑重启」</td>
+<td>可塑性成立，固定时间表不成立；「rewiring」是科普词</td>
+<td>「减少线索暴露、替代行为、规律作息会让旧反射变弱、新习惯变快；速度因人而异，没有 90 天终点线。」[A]/[C]</td>
+</tr>
+<tr>
+<td>「禁欲第 7 天睾酮飙升 145.7%，之后翻倍」</td>
+<td>Jiang 2003 已撤回（2021）、n=28、未被重复</td>
+<td>「目前没有可靠证据表明禁欲会长期提升睾酮或『保住元气』。」[C 纠偏]</td>
+</tr>
+<tr>
+<td>「精液保留能养精蓄锐 / 排精伤身」</td>
+<td>无现代医学证据；前列腺癌关联是观察性</td>
+<td>「现代医学不支持精液保留的保健说法；射精频率与前列腺癌的关联是观察性的，不构成保健建议。」[A 观察]/[C]</td>
+</tr>
+<tr>
+<td>「自慰伤前列腺 / 把盆底肌练松」</td>
+<td>CP/CPPS 多因素，常见盆底高张；正常自慰不直接损伤</td>
+<td>「正常自慰不会直接损伤盆底肌或前列腺；持续不适请就医评估。」[A 指南]</td>
+</tr>
+<tr>
+<td>「色情诱导阳痿（PIED）是确诊疾病，戒了就能恢复」</td>
+<td>未被 DSM/ICD 承认；人群频率与勃起功能关联弱且不一致；纵向无方向性因果</td>
+<td>「PIED 不是正式诊断；问题性使用（失控、痛苦）比频率更相关；持续功能问题请到泌尿外科 / 性医学科评估。」[B]</td>
+</tr>
+<tr>
+<td>「破戒后会有化学阉割式戒断反应，必须硬扛」</td>
+<td>无阿片类躯体戒断证据；「多巴胺崩溃」不是临床综合征</td>
+<td>「烦躁、低落、渴求多为非特异性状态，可通过睡眠、运动、呼吸、环境调整与应对技能缓解。」[B]</td>
+</tr>
+<tr>
+<td>「自控力是有限电池，耗光就必然破戒」</td>
+<td>自我损耗多实验室复现 d=0.04（CI 含零）</td>
+<td>「临场自控不可靠；更有效的是提前布置环境、管理线索、准备替代行为。」[A]</td>
+</tr>
+<tr>
+<td>「冷水 / 憋气 / 深呼吸能压制成瘾、戒断色情」</td>
+<td>仅自主神经层面的生理反射证据；针对色情渴求无直接试验</td>
+<td>「慢呼吸与冷水帮助降低唤醒、争取缓冲时间，不能替代长期行为改变。」[B]/[C]</td>
+</tr>
+<tr>
+<td>「21 天养成习惯 / 断签一天就前功尽弃」</td>
+<td>实测中位数 66 天（18–254 天）；漏做一次未显著阻断进程</td>
+<td>「习惯往往以数周—数月渐进形成，个体差异很大；偶尔漏做不会显著阻断。」[A]/[B]</td>
+</tr>
+<tr>
+<td>「骂醒自己、羞辱自己才有改变动力」「破戒一次 = 彻底失败」</td>
+<td>羞耻驱动隐藏与逃避；lapse ≠ relapse</td>
+<td>「对具体行为的内疚与反思驱动修复；对整个人格的羞耻驱动逃避。单次失手不等于复发，事后怎么应对才决定走向。」[A]/[B]</td>
+</tr>
+<tr>
+<td>「戒断 90 天会有 superpowers：自信、专注、魅力全面提升」「戒色后女性更易被你吸引」</td>
+<td>仅社区自述 / 自评 / 质性研究；无对照实验；「女性吸引力」无可靠研究</td>
+<td>「部分用户主观报告状态改善；这是个人体验，不是保证。我们关注你自己的记录。」[B]/[C]</td>
+</tr>
+<tr>
+<td>「戒断后自尊 / 自信必然回升」「冲动 / 神经质人格的人戒不掉」</td>
+<td>自尊因果弱；人格相关 r≈.1–.25 且非因果</td>
+<td>「自尊与结果的因果方向未定；人格倾向是弱相关，可被情境与技能调节。」[A]/[B]</td>
+</tr>
+<tr>
+<td>「看色情必然导致性暴力 / 毁掉婚姻」</td>
+<td>弱到中等关联；实验不一致；因果未立</td>
+<td>「群体层面存在弱到中等关联；不替你下因果判断。违法性接触是独立的法律与临床问题。」[A]/[B]</td>
+</tr>
+<tr>
+<td>「道德上反对自己看 = 已经成瘾」</td>
+<td>moral incongruence 放大自评；价值观冲突 ≠ 失控</td>
+<td>「价值观与行为的冲突会放大痛苦与『成瘾感』，但不等于失控或功能损害。」[A]</td>
+</tr>
+<tr>
+<td>「所有男性都必须永久禁欲才算成功」「目标只能是彻底戒除」</td>
+<td>目标因人而异；SDT / MI 支持自主目标</td>
+<td>「完全停止、减少频率、恢复掌控、改善亲密关系都可以是目标；由你自己定。」[A]</td>
+</tr>
+<tr>
+<td>「我们的方案是临床验证的戒色疗法」「量表高分 = 确诊」</td>
+<td>PPU 直接证据有限；量表是筛查工具</td>
+<td>「产品借鉴 CBT / ACT / 复发预防 / 正念等通用技术，是自助辅助，不替代治疗；自评不是诊断。」[B]</td>
+</tr>
+<tr>
+<td>「肾精不足、纵欲伤肾」</td>
+<td>传统医学概念，不是现代生理学</td>
+<td>「如提及，标注为传统说法，不与现代医学证据并列。」[C]</td>
+</tr>
+<tr>
+<td>「我们反复做的事造就我们——亚里士多德原话」「在刺激与反应之间有一个空间——Frankl」「阿德勒说你的不幸都是你自己选的」</td>
+<td>均为误引 / 极端化误读（详见 §5.4）</td>
+<td>引原典的正确出处，或写明「现代通行表达」；不把误引当权威背书。[哲]</td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="33">3.3 三个高频问答</h3>
+<p><strong>Q1：那色情到底有没有害？</strong>
+A：分层看。① <strong>问题性使用</strong>（失控、痛苦、功能损害）与心理困扰的关联是真实的 [B]；② 与关系 / 性满意度的负向关联是弱到中等的群体平均，男性更稳定 [A]；③ 与性功能困难、性暴力的<strong>因果</strong>主张证据不足 [B]；④ 很多人的痛苦来自<strong>道德不一致</strong> [A]。所以产品不替用户判定「有害 / 无害」——支持他自己定的目标，只描述机制与他自己记录到的变化。</p>
+<p><strong>Q2：戒了真的会变自信吗？</strong>
+A：没有对照证据能保证 [B]/[C]。可能的路径是：亲历的掌控经验 → 领域特定的自我效能（Bandura）[A]；作息、运动、社交同时变好 → 状态改善（第三变量）；社群反馈 → 身份认同。产品可以说「有人报告」，不能说「90 天必现超能力」。</p>
+<p><strong>Q3：我们是不是在「治疗成瘾」？</strong>
+A：不是。我们做的是<strong>自律自助工具 + 同伴守望</strong>：自我观察、冲动应对、复盘、身份叙事。不诊断、不治疗、不承诺。遇到持续失控、功能受损、共病或自伤风险，明确转介（12356 / 110 / 120 / 精神科或心理科）。</p>
+<hr />
+<h2 id="4-46">4. 权威书单：46 本 + 阅读路线图</h2>
+<blockquote>
+<p><strong>怎么读</strong>：★★★★★ 产品团队核心必读｜★★★★ 优先读｜★★★ 参考｜★★ 批判阅读或背景｜★ 仅作史料 / 个人叙事。
+每本都标注了「证据 / 性质与局限」：<strong>畅销书、立场性写作、哲学原典一律不是实证证据</strong>；引用书中具体数字或强结论前，回到原始论文核对。
+中译信息核实截至 2026-12；标注「待核」的版本请引用前复核。未见官方中译的书写明「未见官方中译」。</p>
+</blockquote>
+<h3 id="41-7">4.1 神经生物与身体（7 本）</h3>
+<div class="tbl-wrap"><table>
+<thead>
+<tr>
+<th>书名（原版 / 中译）</th>
+<th>作者 · 年份</th>
+<th>核心观点</th>
+<th>证据 / 性质与局限</th>
+<th>解决什么问题</th>
+<th>优先级</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><em>Dopamine Nation: Finding Balance in the Age of Indulgence</em> / 《成瘾：在放纵中寻找平衡》（赵倩译，新星出版社 2023；港台《多巴胺国度》）</td>
+<td>Anna Lembke，2021</td>
+<td>快乐—痛苦天平；现代「过量快感」如何带来代偿性痛苦；节制与平衡的临床路径</td>
+<td>斯坦福成瘾医学临床教授的科普；个案与机制类比为主，书中「各奖赏物多巴胺百分比」是简化示意，不可当定量事实</td>
+<td>理解「为什么停不下来」；平衡与节制</td>
+<td>★★★★</td>
+</tr>
+<tr>
+<td><em>The Compass of Pleasure</em> / 繁中《愉悅的祕密》（時報 2011；未见简体）</td>
+<td>David J. Linden，2011</td>
+<td>快感回路的共性：食物、性、运动、赌博等如何共用同一套脑系统</td>
+<td>约翰霍普金斯神经科学家科普；章节证据强度不均</td>
+<td>快感与成瘾的神经科学背景</td>
+<td>★★★</td>
+</tr>
+<tr>
+<td><em>The Molecule of More</em> / 《贪婪的多巴胺》（中信 2021）</td>
+<td>Daniel Z. Lieberman &amp; Michael E. Long，2018</td>
+<td>多巴胺驱动预期、追求与想象；「拥有」与「渴望」不同</td>
+<td>精神科医生科普；把复杂递质统一到多巴胺，存在过度简化</td>
+<td>向用户解释「为什么期待比得到更抓人」</td>
+<td>★★★</td>
+</tr>
+<tr>
+<td><em>The Brain That Changes Itself</em> / 《重塑大脑，重塑人生》（洪兰译，机械工业 2015）</td>
+<td>Norman Doidge，2007</td>
+<td>神经可塑性：经验依赖地改变结构与功能</td>
+<td>经典可塑性科普；个案有选择性，部分早期解释后被修正；不等于「任何改变都容易」</td>
+<td>「习惯可以改变、回路可以重练」的希望框架（不给时间表）</td>
+<td>★★★</td>
+</tr>
+<tr>
+<td><em>Why We Sleep</em> / 《我们为什么要睡觉？》（田盈春译，北京联合·后浪 2021）</td>
+<td>Matthew Walker，2017</td>
+<td>睡眠对记忆、情绪、奖赏调节、免疫与代谢的关键作用</td>
+<td>出版后受学界批评：部分因果表述超出证据；只取「睡眠重要」的稳健共识</td>
+<td>支撑「睡眠是自控地基」的功能与内容</td>
+<td>★★★</td>
+</tr>
+<tr>
+<td><em>Neurobiology of Addiction</em> / 未见官方中译</td>
+<td>George F. Koob &amp; Michel Le Moal，2006</td>
+<td>成瘾的神经适应框架：奖赏系统下调、脑应激系统亢进、反奖赏与负性情感阶段</td>
+<td>成瘾神经生物学权威专著；以物质成瘾为主要证据，行为成瘾外推需谨慎</td>
+<td>团队核查「渴求—压力—控制受损」类文案的权威底本</td>
+<td>★★★★</td>
+</tr>
+<tr>
+<td><em>Principles of Neural Science</em>, 6th ed. / 第 6 版中译情况待核</td>
+<td>Eric R. Kandel 等，2021</td>
+<td>奖赏、动机、学习记忆、前额叶控制与成瘾的教科书级综合</td>
+<td>标准教科书；更新滞后于最新研究</td>
+<td>术语与解剖名称的校对基准（VTA、NAc、dlPFC、ACC、脑岛）</td>
+<td>★★</td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="42-13">4.2 心理学与行为改变（13 本）</h3>
+<div class="tbl-wrap"><table>
+<thead>
+<tr>
+<th>书名（原版 / 中译）</th>
+<th>作者 · 年份</th>
+<th>核心观点</th>
+<th>证据 / 性质与局限</th>
+<th>解决什么问题</th>
+<th>优先级</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><em>Relapse Prevention: Maintenance Strategies in the Treatment of Addictive Behaviors</em>, 2nd ed. / 未见官方中译</td>
+<td>G. A. Marlatt &amp; D. M. Donovan (Eds.)，2005</td>
+<td>高风险情境—应对反应—自我效能—AVE 的复发预防模型；lapse ≠ relapse</td>
+<td>成瘾行为领域经典临床手册；证据多来自物质成瘾，迁移到 PPU 属类比</td>
+<td>破戒后召回、高风险情境预案、复发心理机制</td>
+<td>★★★★★</td>
+</tr>
+<tr>
+<td><em>Self-Compassion: The Proven Power of Being Kind to Yourself</em> / 《自我关怀的力量》（中信 2017，待核）</td>
+<td>Kristin Neff，2011</td>
+<td>自我仁慈、共同人性、正念三成分；受挫后自我关怀促进恢复与坚持</td>
+<td>有量表与实证研究；但相当部分为自评 / 横断面，实验证据在积累</td>
+<td>破戒后情绪接住、反自我攻击文案</td>
+<td>★★★★★</td>
+</tr>
+<tr>
+<td><em>The Happiness Trap</em> / 《幸福的陷阱》（邓竹箐、祝卓宏译，机械工业 2018）</td>
+<td>Russ Harris，2007</td>
+<td>ACT 自助版：接纳情绪、认知解离、按价值行动，而非与感受缠斗</td>
+<td>ACT 一般人群证据为小—中效应、异质性高；自助书稀释临床边界</td>
+<td>冲动当下的接纳技术、价值梳理</td>
+<td>★★★★</td>
+</tr>
+<tr>
+<td><em>Acceptance and Commitment Therapy: The Process and Practice of Mindful Change</em>, 2nd ed. / 未见官方中译</td>
+<td>S. C. Hayes, K. D. Strosahl &amp; K. G. Wilson，1999 / 2012</td>
+<td>心理灵活性六过程：接纳、解离、接触当下、自我背景、价值、承诺行动</td>
+<td>ACT 教科书；焦虑 / 抑郁 / 成瘾 RCT 较多，PPU 直接证据有限</td>
+<td>产品内 ACT 取向练习的理论骨架</td>
+<td>★★★★</td>
+</tr>
+<tr>
+<td><em>Motivational Interviewing: Helping People Change</em>, 3rd ed. / 未见官方中译</td>
+<td>W. R. Miller &amp; S. Rollnick，2012</td>
+<td>合作—共情—唤起—自主；解决矛盾心态，引出改变谈话</td>
+<td>元分析小—中等效应，领域差异大；依赖施术者训练</td>
+<td>入门动机引导；避免说教式文案</td>
+<td>★★★★</td>
+</tr>
+<tr>
+<td><em>The Craving Mind</em> / 《欲望的博弈：如何用正念摆脱上瘾》（闾佳译，机械工业 2019）</td>
+<td>Judson Brewer，2017</td>
+<td>渴求的习惯回路；以好奇观察身体感觉与念头来「解绑」渴求</td>
+<td>作者有正念与神经影像背景，但面向大众，个案与类比多于受控证据</td>
+<td>冲动冲浪、好奇觉察的科普化解释</td>
+<td>★★★★</td>
+</tr>
+<tr>
+<td><em>Atomic Habits</em> / 《掌控习惯》（北京联合 2019）</td>
+<td>James Clear，2018</td>
+<td>习惯四定律；环境设计；身份导向习惯（行动是给想成为的人投票）</td>
+<td>畅销书整合既有研究，部分表述被简化；身份导向部分是流行化转述 [C]</td>
+<td>打卡机制、环境设计、习惯叠加</td>
+<td>★★★★</td>
+</tr>
+<tr>
+<td><em>Shame and Guilt</em> / 未见官方中译</td>
+<td>June P. Tangney &amp; Ronda L. Dearing，2002</td>
+<td>羞耻（整体自我，逃避 / 反击）vs 内疚（具体行为，修复 / 共情）</td>
+<td>主流综述；结论多基于 TOSCA 相关研究，存在功能主义学派批评</td>
+<td>「对事不对人」的文案边界</td>
+<td>★★★★</td>
+</tr>
+<tr>
+<td><em>The Power of Habit</em> / 《习惯的力量》（中信）</td>
+<td>Charles Duhigg，2012</td>
+<td>习惯回路（暗示—惯常行为—奖赏）的大众案例版</td>
+<td>商业记者科普；机制表述简化；学术引用应回到 Wood &amp; Neal、Lally</td>
+<td>习惯回路的大众理解入口</td>
+<td>★★★</td>
+</tr>
+<tr>
+<td><em>In the Realm of Hungry Ghosts</em> / 《空洞的心：成瘾的真相与疗愈》（机械工业 2023）</td>
+<td>Gabor Maté，2008</td>
+<td>创伤、环境与成瘾的人文视角；同情取向</td>
+<td>临床叙事与社会视角为主，科学主张偏假说；非 PPU 专著</td>
+<td>理解脆弱人群与同情取向，避免道德化</td>
+<td>★★★</td>
+</tr>
+<tr>
+<td><em>The Willpower Instinct</em> / 《自控力》（文化发展出版社 2012）</td>
+<td>Kelly McGonigal，2011</td>
+<td>自控心理学教学：目标、诱惑、自我监控</td>
+<td>成书于损耗模型争议之前，部分「损耗」叙述已受重复检验挑战</td>
+<td>理解自控常见误区</td>
+<td>★★★</td>
+</tr>
+<tr>
+<td><em>Unwinding Anxiety</em> / 繁中《松綁你的焦慮習慣》（時報 2022）；简中《给焦虑松绑》（机械工业 2025，待核）</td>
+<td>Judson Brewer，2021</td>
+<td>焦虑也是习惯回路；觉察与好奇瓦解担忧循环</td>
+<td>面向焦虑的自助；RCT 部分支持，迁移到渴求为类比</td>
+<td>焦虑 / 反复思虑场景的练习参考</td>
+<td>★★★</td>
+</tr>
+<tr>
+<td><em>Willpower: Rediscovering the Greatest Human Strength</em> / 《意志力》（中信 2017）</td>
+<td>Roy F. Baumeister &amp; John Tierney，2011</td>
+<td>意志力资源模型、自我调节策略</td>
+<td><strong>资源 / 损耗模型的核心实验在 2016 多实验室复现中未获支持</strong>；引用必须注明争议</td>
+<td>了解历史框架与争议来源，<strong>不作产品科学依据</strong></td>
+<td>★★</td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="43-14">4.3 色情 / 性困扰 / 诊断与争议（14 本）</h3>
+<div class="tbl-wrap"><table>
+<thead>
+<tr>
+<th>书名（原版 / 中译）</th>
+<th>作者 · 年份</th>
+<th>核心观点</th>
+<th>证据 / 性质与局限</th>
+<th>解决什么问题</th>
+<th>优先级</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><em>Treating Out of Control Sexual Behavior: Rethinking Sex Addiction</em> / 未见官方中译</td>
+<td>Ellen M. Braun-Harvey &amp; Michael Vigorito，2015</td>
+<td>性健康取向临床框架：评估自控、功能、亲密与价值观；不预设成瘾、不一律禁欲</td>
+<td>专业临床专著 [A-]；疗效证据以案例与有限研究为主</td>
+<td>「自助边界 + 转介」设计的主要临床参照</td>
+<td>★★★★★</td>
+</tr>
+<tr>
+<td><em>Compulsive Sexual Behavior Disorder: Understanding, Assessment, and Treatment</em> / 未见官方中译</td>
+<td>Richard Balon &amp; Peer Briken (Eds.)，APA Publishing，2021</td>
+<td>对齐 ICD-11 CSBD 的评估与治疗手册：临床画像、共病、量表、干预与争议</td>
+<td>学术手册，证据分级清楚；CSBD 分类本身仍有争议</td>
+<td>诊断边界与转介部分最稳的英文参考</td>
+<td>★★★★★</td>
+</tr>
+<tr>
+<td><em>The Myth of Sex Addiction</em> / 未见官方中译</td>
+<td>David J. Ley，2012</td>
+<td>系统拆解「性成瘾」构念：高性欲、道德冲突、关系问题、精神病理常被混同为成瘾</td>
+<td>临床心理学立场鲜明但论证有据 [B/A-]</td>
+<td>「不贴成瘾标签」原则的重要理论参照</td>
+<td>★★★★</td>
+</tr>
+<tr>
+<td><em>The Pornography Industry: What Everyone Needs to Know</em> / 未见官方中译</td>
+<td>Shira Tarrant，2016</td>
+<td>色情产业的中性通识：经济、劳工、技术、法律、性别政治与受众</td>
+<td>学术通识写作，立场相对平衡 [B/A-]</td>
+<td>产业与伦理背景；区别于纯批判或纯辩护</td>
+<td>★★★★</td>
+</tr>
+<tr>
+<td><em>Fundamentals of Human Sexuality</em> / 《性学观止》（插图第 6 版，科学技术文献 2019）</td>
+<td>H. Katchadourian</td>
+<td>中性、全面的人类性学教材：生物、心理、文化、法律与关系</td>
+<td>长期使用的大学性学教材 [A-]</td>
+<td>性健康基础与去羞耻化表述的底本</td>
+<td>★★★★★</td>
+</tr>
+<tr>
+<td><em>The Porn Trap</em> / 未见官方中译</td>
+<td>Wendy Maltz &amp; Larry Maltz，2008</td>
+<td>面向使用者与伴侣的自助 / 治疗指南：困扰识别、关系影响、恢复步骤</td>
+<td>治疗师经验取向自助 [B/C]；研究证据不是主体</td>
+<td>了解受困扰者常见议题与自助结构</td>
+<td>★★★</td>
+</tr>
+<tr>
+<td><em>Out of the Shadows: Understanding Sexual Addiction</em> / 未见官方中译</td>
+<td>Patrick Carnes，1983（3rd ed. 2001）</td>
+<td>「性成瘾」阶段模型与康复路径；影响整个康复话语</td>
+<td>[C/A-] 「性成瘾」构念受 Ley 等批评，未被 DSM-5 采纳</td>
+<td>理解用户可能带入的成瘾叙事；<strong>与 Ley、Braun-Harvey 并读</strong></td>
+<td>★★★</td>
+</tr>
+<tr>
+<td><em>In the Shadows of the Net</em> / 未见官方中译</td>
+<td>Carnes, Delmonico &amp; Griffin，2001</td>
+<td>在线性行为（网络色情等）的强迫模式与干预路径</td>
+<td>成瘾模型框架；临床经验性内容，现代循证支持有限</td>
+<td>网络性困扰的历史临床路径参考</td>
+<td>★★★</td>
+</tr>
+<tr>
+<td><em>Your Brain on Porn</em> / 未见官方中译</td>
+<td>Gary Wilson，2014 / 2017</td>
+<td>把物质成瘾框架类比到互联网色情：线索敏化、习惯化、「重启 / rewiring」</td>
+<td><strong>非同行评议</strong>；强结论（脑损伤、PIED、固定恢复周期）与主流证据不符；作者 2021 年去世</td>
+<td>读懂 NoFap 社群话语的来源；<strong>必须带着批判读</strong></td>
+<td>★★</td>
+</tr>
+<tr>
+<td><em>Wack: Addicted to Internet Porn</em> / 未见官方中译</td>
+<td>Noah Church，2014（自出版）</td>
+<td>个人戒除网络色情的亲历叙事</td>
+<td>[C] 个人经验，无对照样本</td>
+<td>一线使用者视角的共情材料；不可引用其健康宣称</td>
+<td>★</td>
+</tr>
+<tr>
+<td><em>Pornland: How Porn Has Hijacked Our Sexuality</em> / 未见官方中译</td>
+<td>Gail Dines，2010</td>
+<td>激进女权批判：主流色情脚本客体化女性、影响男性性脚本</td>
+<td>[C] 立场性批判；部分经验主张依赖个案与文化观察</td>
+<td>呈现反色情女权路线的核心论证</td>
+<td>★★★</td>
+</tr>
+<tr>
+<td><em>The Porn Myth</em> / 未见官方中译</td>
+<td>Matt Fradd，2017</td>
+<td>天主教保守派立场：论证色情对个人、关系与社会的破坏</td>
+<td>[C] 立场性写作，所引「神经成瘾」证据经选择性使用</td>
+<td>了解宗教 / 保守派禁欲话语；<strong>不可照搬</strong></td>
+<td>★★</td>
+</tr>
+<tr>
+<td><em>Man Disconnected</em> / 《雄性衰落》（徐卓译，北京联合 2016）</td>
+<td>Philip Zimbardo &amp; Nikita D. Coulombe，2015</td>
+<td>把男性学业、社交、注意力与亲密关系困境与游戏、色情等科技使用联系起来</td>
+<td>[B/C] 公共知识分子写作，宏观观察多于受控证据；因果主张争议大</td>
+<td>理解「男性危机」公共讨论；引用须注明争议</td>
+<td>★★</td>
+</tr>
+<tr>
+<td><em>Pornography: Men Possessing Women</em> / 未见官方中译</td>
+<td>Andrea Dworkin，1981</td>
+<td>把色情视为男性至上意识形态与支配制度的经典文本</td>
+<td>[C] 理论与修辞性写作，非实证研究</td>
+<td>理解激进女权反色情理论源流（思想史）</td>
+<td>★★</td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="44-12">4.4 精神内核与意义（12 本）</h3>
+<div class="tbl-wrap"><table>
+<thead>
+<tr>
+<th>书名（原版 / 中译）</th>
+<th>作者 · 年代</th>
+<th>核心观点</th>
+<th>证据 / 性质与局限</th>
+<th>解决什么问题</th>
+<th>优先级</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><em>Enchiridion / Handbook</em>（《手册》，收入《爱比克泰德论说集》，商务印书馆）</td>
+<td>Epictetus，约 2 世纪初（弟子 Arrian 辑录）</td>
+<td>控制二分法；prohairesis（选择的能力）是人之根本</td>
+<td>[哲] 斯多葛原典；译文与鸡汤版常有出入</td>
+<td>冲动当下的「停一下、分清归属」框架</td>
+<td>★★★★</td>
+</tr>
+<tr>
+<td><em>Nicomachean Ethics</em> / 《尼各马可伦理学》（廖申白译注，商务印书馆）</td>
+<td>Aristotle，公元前 4 世纪</td>
+<td>德性 = hexis（习惯化品质）；德性在反复行动中养成；akrasia（不能自持）的两类分析</td>
+<td>[哲] 规范伦理学，非行为改变实证</td>
+<td>长期品质养成视角；把「失控」从人格耻辱改写成可分析状态</td>
+<td>★★★★</td>
+</tr>
+<tr>
+<td><em>Meditations</em> / 《沉思录》（何怀宏译本流传较广，版本待核）</td>
+<td>Marcus Aurelius，约 170–180 CE</td>
+<td>自我省察；用理性校准欲望与激情；记住当下应如何行事</td>
+<td>[哲] 斯多葛原典；原书无体系，网络金句多有加工</td>
+<td>自省语气、平静面对挫折的精神底色</td>
+<td>★★★</td>
+</tr>
+<tr>
+<td><em>Man's Search for Meaning</em> / 《活出生命的意义》（吕娜译，华夏出版社）</td>
+<td>Viktor E. Frankl，德文 1946 / 英文 1959</td>
+<td>意义的意志；意义的三条道路（创造 / 做事、爱 / 相遇、苦难中选择态度）</td>
+<td>[哲/B] 意义疗法；个人见证非普适疗效证据；「刺激—反应之间的空间」<strong>不是</strong>本书原文</td>
+<td>把自律挂靠到长期意义，而非单纯克制</td>
+<td>★★★★</td>
+</tr>
+<tr>
+<td>《被讨厌的勇气》（<em>嫌われる勇気</em>，渠海霞译，机械工业 2015）</td>
+<td>岸见一郎、古贺史健，日文 2013</td>
+<td>目的论；课题分离；共同体感觉；不被他人评价绑架</td>
+<td>[C] 阿德勒思想的通俗对话体转述；学术还原有争议</td>
+<td>降低社交羞耻；把注意力收回自己课题</td>
+<td>★★★</td>
+</tr>
+<tr>
+<td>《论语》（杨伯峻《论语译注》，中华书局）</td>
+<td>孔子弟子及再传弟子，战国初成书</td>
+<td>「吾日三省吾身」的日省传统；忠信与修身</td>
+<td>[哲] 儒家原典；语境为伦理与为政，不能直接套用现代自律</td>
+<td>每日反观的文化习惯资源；克制引用</td>
+<td>★★</td>
+</tr>
+<tr>
+<td>《传习录》</td>
+<td>王阳明，上卷 1518 刊刻</td>
+<td>知行合一；「知而不行，只是未知」</td>
+<td>[哲] 心学原典；明代语境，不作现代心理学结论</td>
+<td>「道理都懂却做不到」的古典表达</td>
+<td>★★</td>
+</tr>
+<tr>
+<td>《道德经》（陈鼓应《老子今注今译》，商务印书馆）</td>
+<td>先秦，旧题老子</td>
+<td>见素抱朴，少私寡欲；知足知止；不逐过度之欲</td>
+<td>[哲] 道家原典；不可读成禁欲苦行；版本有差异</td>
+<td>「知止」的长期价值观参照</td>
+<td>★★</td>
+</tr>
+<tr>
+<td><em>The Road Less Traveled</em> / 《少有人走的路》</td>
+<td>M. Scott Peck，1978</td>
+<td>人生艰难；自律四原则：延迟满足、承担责任、忠于事实、保持平衡</td>
+<td>[C] 通俗心理 + 神学色彩；只取自律与延迟满足一层</td>
+<td>延迟满足、直面问题的成长叙事</td>
+<td>★★</td>
+</tr>
+<tr>
+<td><em>The Will to Change: Men, Masculinity, and Love</em> / 未见简体中译</td>
+<td>bell hooks，2004</td>
+<td>父权气质如何切断男性的情绪与爱的能力；重新连接情感是成长</td>
+<td>[B/C] 文化批评，非量化研究</td>
+<td>理解男性用户「压抑情绪、硬扛」的文化背景</td>
+<td>★★</td>
+</tr>
+<tr>
+<td><em>Of Boys and Men</em> / 未见简体中译</td>
+<td>Richard V. Reeves，2022</td>
+<td>男孩 / 男性的结构性困境；方案应与性别平等兼容</td>
+<td>[B] 政策与社会数据分析；部分政策主张有争议</td>
+<td>避免把男性困境个人化或对立化</td>
+<td>★★</td>
+</tr>
+<tr>
+<td><em>Iron John: A Book About Men</em> / 未见简体中译</td>
+<td>Robert Bly，1990</td>
+<td>神话诗学视角的男性成长</td>
+<td>[C] 争议强（本质化、怀旧、偏白人中产）；<strong>仅作历史背景</strong></td>
+<td>了解男性运动源流，不进入产品主张</td>
+<td>★</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>书单之外的一句提醒</strong>：市面上大量「戒色必读书」是社群自印、课程讲义或拼贴文章，缺少作者、出版方与可核证据，不作为权威来源；把本表的「原典 / 同行评议 / 临床手册」与「社群文本」分开，是团队最基本的阅读纪律。</p>
+<h3 id="45-top-10">4.5 必读 Top 10（时间有限就先读这些）</h3>
+<ol>
+<li><strong>本文件 §0–§3</strong>（先把证据边界装进脑子）</li>
+<li><strong>Dopamine Nation</strong>（Lembke）——理解「过量快感—代偿性痛苦」与临床节制思路</li>
+<li><strong>The Craving Mind</strong>（Brewer）——理解渴求回路与「好奇观察」的冲动冲浪</li>
+<li><strong>Self-Compassion</strong>（Neff）——破戒后「先接住情绪」的机制</li>
+<li><strong>Shame and Guilt</strong>（Tangney &amp; Dearing）——「对事不对人」的边界</li>
+<li><strong>Relapse Prevention</strong>（Marlatt &amp; Donovan，选读高风险情境与 AVE 章节）——lapse ≠ relapse</li>
+<li><strong>Atomic Habits</strong>（Clear）——环境设计、if-then、身份投票（注意其流行化性质）</li>
+<li><strong>The Happiness Trap</strong>（Russ Harris）——ACT 的通俗操作版</li>
+<li><strong>The Myth of Sex Addiction</strong>（Ley）+ <strong>Treating Out of Control Sexual Behavior</strong>（Braun-Harvey &amp; Vigorito）——不贴标签、性健康取向</li>
+<li><strong>《手册》Epictetus + 《沉思录》</strong>——精神内核的语言与语气</li>
+</ol>
+<h3 id="46">4.6 阅读路线图（按角色）</h3>
+<div class="tbl-wrap"><table>
+<thead>
+<tr>
+<th>角色 / 场景</th>
+<th>先读（1–3 天）</th>
+<th>再读（1–2 周）</th>
+<th>选读（长期）</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>创始人 / 定调</strong></td>
+<td>本文件 §0–§5；《手册》；《沉思录》</td>
+<td>Frankl《活出生命的意义》；Nicomachean Ethics 选读（I.1–II.6、VII.1–10）；《传习录》选读</td>
+<td>hooks、Reeves；《论语》《道德经》选读</td>
+</tr>
+<tr>
+<td><strong>产品 / 功能设计</strong></td>
+<td>本文件 §2、§6；The Craving Mind；Atomic Habits</td>
+<td>Relapse Prevention（高风险情境 / AVE）；The Happiness Trap；Motivational Interviewing；Self-Compassion</td>
+<td>ACT 教材；Unwinding Anxiety；The Willpower Instinct（对照争议）</td>
+</tr>
+<tr>
+<td><strong>内容 / 文案</strong></td>
+<td>本文件 §3、§5；Self-Compassion；Shame and Guilt</td>
+<td>Dopamine Nation；The Craving Mind；《被讨厌的勇气》；《性学观止》（性健康基础章节）</td>
+<td>The Porn Trap；Dopamine Nation 案例；《少有人走的路》</td>
+</tr>
+<tr>
+<td><strong>医学 / 边界 / 转介</strong></td>
+<td>本文件 §1、§3；ICD-11 CSBD 条目；The Myth of Sex Addiction</td>
+<td>CSBD（APA 2021）；Treating Out of Control Sexual Behavior；PPU 治疗 meta</td>
+<td>Neurobiology of Addiction；Kandel 选章；Pornography Industry（伦理）</td>
+</tr>
+<tr>
+<td><strong>外部沟通 / 媒体</strong></td>
+<td>本文件 §0、§3.2、§4.1</td>
+<td>Dopamine Nation；Your Brain on Porn（<strong>只为理解社群语言，批判读</strong>）</td>
+<td>The Pornography Industry；Of Boys and Men</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>按主题的读法</strong></p>
+<ul>
+<li><strong>想搞清「到底会不会伤身」</strong>：§2.1 → Landripet &amp; Štulhofer 2015 → Grubbs &amp; Gola 2019 → Leitzmann 2004 → AUA 2025 指南。</li>
+<li><strong>想搞清「为什么我明知不好还是做」</strong>：Dopamine Nation → The Craving Mind → Atomic Habits → 《传习录》「知行合一」。</li>
+<li><strong>想搞清「破戒后怎么办」</strong>：§2.2 第 4–5 条 → Self-Compassion → Shame and Guilt → Relapse Prevention → 《活出生命的意义》。</li>
+<li><strong>想搞清「戒了会不会变好」</strong>：§2.4 → Baumeister 2003 → NoFap 质性研究（PMC7889567）→ Bandura 自我效能。</li>
+</ul>
+<h3 id="47">4.7 批判阅读清单与「不作依据」清单</h3>
+<p><strong>带着批判读（书有价值，但结论不能直接搬）</strong></p>
+<div class="tbl-wrap"><table>
+<thead>
+<tr>
+<th>书</th>
+<th>要警惕什么</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><em>Your Brain on Porn</em></td>
+<td>非同行评议；「脑损伤 / 固定恢复周期 / PIED」强结论缺乏证据；用来理解用户语言，不用来写科学结论</td>
+</tr>
+<tr>
+<td><em>Out of the Shadows</em> / <em>In the Shadows of the Net</em></td>
+<td>「性成瘾」模型未被 DSM-5 / ICD-11 采纳；与 Ley、Braun-Harvey 并读</td>
+</tr>
+<tr>
+<td><em>Pornland</em> / <em>Pornography: Men Possessing Women</em> / <em>The Porn Myth</em></td>
+<td>立场性写作，[C]；不可当实证结论，也不可把其道德 / 宗教审判语气带入产品</td>
+</tr>
+<tr>
+<td><em>Why We Sleep</em></td>
+<td>睡眠重要 [A]，但书中部分因果表述被学界批评；只取稳健结论</td>
+</tr>
+<tr>
+<td><em>Willpower</em> / <em>The Willpower Instinct</em></td>
+<td>损耗模型已被大样本复现挑战；只作争议史阅读</td>
+</tr>
+<tr>
+<td><em>The Power of Habit</em> / <em>Atomic Habits</em></td>
+<td>畅销书综合，机制简化；引用数字回到原始研究（Wood &amp; Neal、Lally、Gollwitzer &amp; Sheeran）</td>
+</tr>
+<tr>
+<td><em>《被讨厌的勇气》</em> / <em>Iron John</em> / <em>《雄性衰落》</em></td>
+<td>二手转述 / 争议立场；不能当心理学定论，更不能变成责怪用户或性别对立的文案</td>
+</tr>
+<tr>
+<td><em>Dopamine Nation</em></td>
+<td>临床个案与简化类比；不引用其中动物奖赏物「多巴胺百分比」数字</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>不作依据</strong>：戒色吧 / 论坛水帖、短视频科普、「能量 / 频率 / 磁场」类说法、课程讲义、无作者与出版信息的「内部资料」、任何承诺「7 天 / 30 天 / 90 天彻底改变」的内容。</p>
+<hr />
+<h2 id="5-quench">5. 精神内核：熄 QUENCH 的五条信条</h2>
+<blockquote>
+<p>如果用户只记住一句话，我们希望是：<strong>「欲望是路过，不是命令；破戒是数据，不是判决。」</strong>
+这五条不是营销口号，而是从可核原典与证据中提炼、同时约束产品、文案与团队行为的「宪法」。当功能、文案、运营的判断互相冲突时，以这五条为准。</p>
+</blockquote>
+<h3 id="51">5.1 五条信条总览</h3>
+<div class="tbl-wrap"><table>
+<thead>
+<tr>
+<th>#</th>
+<th>信条</th>
+<th>一句话</th>
+<th>主要出处</th>
+<th>一句话禁忌</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>01</td>
+<td><strong>欲望是路过，不是命令</strong></td>
+<td>念头会自己来，要不要跟着走是你能选的</td>
+<td>Epictetus《手册》第 1 章；SN 36.6 第二箭喻；taṇhā 渴爱</td>
+<td>不说「有欲望就是堕落」</td>
+</tr>
+<tr>
+<td>02</td>
+<td><strong>破戒是数据，不是判决</strong></td>
+<td>一次失手是一条可复盘的记录，不判定你这个人</td>
+<td>Tangney 羞耻 / 内疚；Neff 自我关怀；Aristotle akrasia；McAdams 叙事身份</td>
+<td>不说「废物 / 失败者 / 没救」</td>
+</tr>
+<tr>
+<td>03</td>
+<td><strong>你在选择成为谁，而不是在失去什么</strong></td>
+<td>自律不是剥夺，是给想成为的人投票</td>
+<td>Clear 身份投票（[C] 流行化）；Aristotle hexis；Frankl 意义的意志</td>
+<td>不说「戒了才配做人」</td>
+</tr>
+<tr>
+<td>04</td>
+<td><strong>先接住情绪，再谈自律</strong></td>
+<td>情绪没被看见之前，硬撑通常撑不住</td>
+<td>Neff 自我关怀；第二箭喻；hooks 对男性情绪隔离的批评（背景）</td>
+<td>不说「男人别矫情」</td>
+</tr>
+<tr>
+<td>05</td>
+<td><strong>只看今天，回到下一个清醒的念头</strong></td>
+<td>不被昨天拖住，也不把希望押给明天</td>
+<td>斯多葛的当下修养；fresh start effect；Peck；AA 第一步（去掉灵修框架）</td>
+<td>不说「今天全完了 / 等下周一开始」</td>
+</tr>
+</tbody>
+</table></div>
+<hr />
+<h3 id="52">5.2 支柱一：欲望是路过，不是命令</h3>
+<ul>
+<li><strong>主张</strong>：念头与欲望会自己冒出来，这不归你全权控制；要不要跟着它走，才是你能决定的部分。</li>
+<li><strong>出处</strong>：Epictetus《手册》第 1 章把「判断、冲动、欲望、厌恶」列入「在我们之内（eph' hêmin）」，把身体、财产、名誉列入「不在我们之内」；《论说集》1.22.10 提出 <em>prohairesis</em>（选择的能力）。〔哲〕 南传《相应部》36.6《箭经》（Sallatha Sutta）的「第二箭」喻：第一箭是感受之苦，第二箭是对它追加的抗拒、悲叹与自责。十二缘起中的「爱（taṇhā，渴爱）」支描述「受 → 爱」的追逐链条。〔哲〕 注意：这是原典的哲学 / 心理读法，不做宗教宣传。</li>
+<li><strong>适用场景</strong>：冲动弹窗、诱因记录、深夜独处 / 无聊等高发场景。</li>
+<li><strong>不可说成</strong>：「有欲望就是犯罪 / 堕落」「你必须彻底灭掉念头」；不承诺「以后再也不会想」。</li>
+</ul>
+<div class="tbl-wrap"><table>
+<thead>
+<tr>
+<th>场景</th>
+<th>文案示例</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>冲动当下</td>
+<td>「这个念头路过而已，不必马上开门。先停十口气，再决定要不要理它。」</td>
+</tr>
+<tr>
+<td>破戒后</td>
+<td>「欲望来过，这很正常；刚才那一步是跟着它走了，下一次我们练习在中间多停一会儿。」</td>
+</tr>
+<tr>
+<td>日常</td>
+<td>「你练的不是消灭想法，是想法起来时，还认得自己是谁。」</td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="53">5.3 支柱二：破戒是数据，不是判决</h3>
+<ul>
+<li><strong>主张</strong>：这一次没守住，是一条可以复盘的行为记录；它不判定你这个人不行。</li>
+<li><strong>出处</strong>：Tangney 的羞耻 / 内疚区分（内部归因、整体自我 → 羞耻 → 逃避；具体行为 → 内疚 → 修复）[B]；Neff 自我关怀三成分（自我仁慈、共同人性、正念）[B]；Aristotle《尼各马可伦理学》VII.1–10 对 <em>akrasia</em>（不能自持）的分析——它是可分析的状态，不是人格定性〔哲〕；McAdams 叙事身份：挫折是一个章节，不是结局 [B]。</li>
+<li><strong>适用场景</strong>：破戒即时反馈、二次启动延迟安慰、历史复盘页、24h 温和召回。</li>
+<li><strong>不可说成</strong>：「你就是个失败者 / 废物 / 没救了」；不要求用户公开忏悔；不用连续天数羞辱中断者。</li>
+</ul>
+<div class="tbl-wrap"><table>
+<thead>
+<tr>
+<th>场景</th>
+<th>文案示例</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>冲动当下</td>
+<td>「现在看的是怎么稳住这一次，不是给自己下结论。」</td>
+</tr>
+<tr>
+<td>破戒后</td>
+<td>「记下刚才发生了什么就好：哪一刻、什么情绪、什么场景。这是一条线索，不是一张判决书。」</td>
+</tr>
+<tr>
+<td>日常</td>
+<td>「连续天数会断，你这个人不会因为断一次就被改写。」</td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="54">5.4 支柱三：你在选择成为谁，而不是在失去什么</h3>
+<ul>
+<li><strong>主张</strong>：自律不是一味剥夺自己，而是在一次次小选择里，投票给你想过的那种生活、想成为的那种人。</li>
+<li><strong>出处</strong>：James Clear 的「身份导向习惯」——「每一次行动都是一票，投给你想成为的那种人」（流行化转述，[C]，但与叙事身份研究相容）；Aristotle 的 <em>hexis</em>（品质 / 习惯化的倾向，NE II.5, 1105b25–6）——德性在反复行动中养成〔哲〕；Frankl 的「意义的意志」——把行为挂靠到长期意义〔哲 / B〕。</li>
+<li><strong>适用场景</strong>：长期目标设置、连续打卡里程碑、成长档案、首次引导里的「想守住的一件事」。</li>
+<li><strong>不可说成</strong>：「戒掉这些你才配做个人」；不把身份建立在否定女性、否定欲望之上；不承诺身份一次成型。</li>
+</ul>
+<div class="tbl-wrap"><table>
+<thead>
+<tr>
+<th>场景</th>
+<th>文案示例</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>冲动当下</td>
+<td>「这一步选下去，是在靠近你想成为的人，还是在远离他？」</td>
+</tr>
+<tr>
+<td>破戒后</td>
+<td>「刚才那票投反了，不影响你继续选；多数票是一天天攒出来的。」</td>
+</tr>
+<tr>
+<td>日常</td>
+<td>「守住今天，是给你想要的生活留一个位置，不是把自己关起来。」</td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="55">5.5 支柱四：先接住情绪，再谈自律</h3>
+<ul>
+<li><strong>主张</strong>：情绪没被看见之前，硬撑通常撑不住；先承认难受、孤单、无聊或低落，再决定怎么做。</li>
+<li><strong>出处</strong>：Neff 自我关怀（自我仁慈 + 共同人性 + 正念）[B]；第二箭喻——第一箭是「没守住」这件事，第二箭是「我真没用 / 彻底完了」的自我攻击〔哲〕；hooks 对父权气质隔离男性情绪的批评（仅作背景认知）[B/C]；PPU 研究显示负性情绪与孤独是很重要的触发与维持因素 [B]。</li>
+<li><strong>适用场景</strong>：情绪剧场、诱因选择（压力大 / 情绪低落 / 无聊）之后、破戒后安慰、24h 召回。</li>
+<li><strong>不可说成</strong>：「男人就该扛住，别矫情」；不用自我关怀替行为找借口；不做心理治疗承诺。</li>
+</ul>
+<div class="tbl-wrap"><table>
+<thead>
+<tr>
+<th>场景</th>
+<th>文案示例</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>冲动当下</td>
+<td>「先别急着骂自己：现在心里是什么？孤单、累，还是没事干？」</td>
+</tr>
+<tr>
+<td>破戒后</td>
+<td>「先歇一下，像对待一个搞砸了事的朋友那样对待自己；复盘等情绪落下来再说。」</td>
+</tr>
+<tr>
+<td>日常</td>
+<td>「愿意承认自己不舒服，本身就是稳住的一部分。」</td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="56">5.6 支柱五：只看今天，回到下一个清醒的念头</h3>
+<ul>
+<li><strong>主张</strong>：不被过去的失败拖住，也不把希望押给「明天的自己」；能把握的是这一天、下一个选择。</li>
+<li><strong>出处</strong>：斯多葛的当下修养（《沉思录》）〔哲〕；<strong>fresh start effect</strong>——时间地标（周一、月初、生日）后「启动目标行为」的动机上升（Dai, Milkman &amp; Riis 2014）[B]——但只提升启动，不保证坚持更久；同时要防<strong>道德许可</strong>（「连续很久了，偶尔一次没关系」；Monin &amp; Miller 2001 的类比）[B]；Peck《少有人走的路》的延迟满足（通俗层）[C]；AA 第一步「承认硬撑有局限」的可用部分（去掉灵修与「无力者」定性）[C/B]。</li>
+<li><strong>适用场景</strong>：连续中断后、「等下周一开始」的拖延时刻、每日打卡闭环、破戒后 24h 召回。</li>
+<li><strong>不可说成</strong>：「破了戒今天就全完了，今晚随便」；不鼓励把启动无限推迟到下个月 / 明年；不做「坚持多少天必成功」的保证。</li>
+</ul>
+<div class="tbl-wrap"><table>
+<thead>
+<tr>
+<th>场景</th>
+<th>文案示例</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>冲动当下</td>
+<td>「不用想一整年，只想接下来这十分钟怎么过。」</td>
+</tr>
+<tr>
+<td>破戒后</td>
+<td>「不用等到下个周一；下一个清醒的念头，就可以重新开始。」</td>
+</tr>
+<tr>
+<td>日常</td>
+<td>「今天守住今天这一段，就够了。」</td>
+</tr>
+</tbody>
+</table></div>
+<hr />
+<h3 id="57">5.7 从信条到语气：措辞红线与可复用句式</h3>
+<p><strong>六条语气原则</strong></p>
+<ol>
+<li><strong>说「这件事」，不说「你这个人」</strong>：指行为、指情境、指下一步；不做整体自我归因。</li>
+<li><strong>说「这一次」，不说「你总是」</strong>：「这次没守住」而不是「你永远都这样」。</li>
+<li><strong>第二人称、短句、具体</strong>：像深夜坐到身边的朋友，不像站在讲台上的老师。</li>
+<li><strong>给选择，不给命令</strong>：「你可以……」「要不要……？」比「你必须……」「你应该……」更像陪伴。</li>
+<li><strong>不喊口号、不煽情、不爹味</strong>：不用感叹号堆情绪，不用「醒醒吧」「别再当废物」。</li>
+<li><strong>不制造恐惧，也不制造对立</strong>：不靠「再这样你就完了」驱动，不靠「别人都在看你」驱动。</li>
+</ol>
+<p><strong>可复用句式（示例）</strong></p>
+<div class="tbl-wrap"><table>
+<thead>
+<tr>
+<th>句式</th>
+<th>示例</th>
+<th>适合场景</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>「先……，再……」</td>
+<td>「先接住这一阵难受，再决定下一步。」</td>
+<td>破戒后、冲动当下</td>
+</tr>
+<tr>
+<td>「不用……，只要……」</td>
+<td>「不用想一整年，只要想接下来这十分钟。」</td>
+<td>冲动当下、长期目标焦虑</td>
+</tr>
+<tr>
+<td>「不是……，是……」</td>
+<td>「这是一条线索，不是一张判决书。」</td>
+<td>破戒后复盘</td>
+</tr>
+<tr>
+<td>「……会断，……不会……」</td>
+<td>「天数会断，你已经练出来的东西不会。」</td>
+<td>连续中断</td>
+</tr>
+<tr>
+<td>「……是你要的，不是欠谁的」</td>
+<td>「守住今天，是给想要的生活留个位置。」</td>
+<td>日常、里程碑</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>禁词 / 慎用词表</strong></p>
+<div class="tbl-wrap"><table>
+<thead>
+<tr>
+<th>类型</th>
+<th>词</th>
+<th>说明</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>禁用（羞辱 / 恐吓）</strong></td>
+<td>失败者、废物、堕落、龌龊、肮脏、没救、可耻、罪恶、惩罚、报应、福报、肾亏、精竭、脑损伤、阳痿、早衰</td>
+<td>触发羞耻与逃避；多数还违背证据</td>
+</tr>
+<tr>
+<td><strong>禁用（承诺 / 夸张）</strong></td>
+<td>必戒成功、彻底治愈、根治、100% 有效、90 天重启、脱胎换骨、超能力、找回男人味、逆袭、转运</td>
+<td>医学与伦理红线；无证据</td>
+</tr>
+<tr>
+<td><strong>慎用（标签化）</strong></td>
+<td>成瘾、成瘾者、戒断、复吸、患者、病人</td>
+<td>用户自称时先接住，但产品不自称、不贴标签；用「想调整使用方式」「这次没守住」「又来了」</td>
+</tr>
+<tr>
+<td><strong>慎用（道德 / 战争隐喻）</strong></td>
+<td>战胜、打败、净化、重生、罪、堕落、救赎</td>
+<td>偶尔可用，但容易把「一次失手」变成人格审判；优先用「回来」「守住」「练习」</td>
+</tr>
+<tr>
+<td><strong>慎用（说教 / 爹味）</strong></td>
+<td>你应该、你必须、都是为你好、醒醒吧、真正的男人</td>
+<td>触发逆反，削弱自主动机</td>
+</tr>
+<tr>
+<td><strong>慎用（性别对立 / 物化）</strong></td>
+<td>「不戒就没人爱你」「女人看不起你」「为了她戒」</td>
+<td>不把女性当奖励或裁判，不制造焦虑</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>八类场景速查</strong></p>
+<div class="tbl-wrap"><table>
+<thead>
+<tr>
+<th>场景</th>
+<th>目标</th>
+<th>推荐</th>
+<th>禁用</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>冲动当下</td>
+<td>降唤醒、争取 10 分钟、给具体动作</td>
+<td>「先停 10 分钟」「离开这张床」「把手机放远一点」</td>
+<td>「忍住！不准想！」「再刷你就完了」</td>
+</tr>
+<tr>
+<td>破戒即时</td>
+<td>接住情绪、去羞耻、不追问细节</td>
+<td>「先别急着骂自己」「我在」「先歇一下」</td>
+<td>「你又失败了」「太让人失望了」</td>
+</tr>
+<tr>
+<td>破戒后 24h</td>
+<td>归因到情境、重新开始、防 what-the-hell</td>
+<td>「哪一刻、什么情绪、什么场景」「今天还没结束」</td>
+<td>「反正都破了，随你吧」</td>
+</tr>
+<tr>
+<td>连续中断</td>
+<td>去灾难化、回到今天</td>
+<td>「天数归零，经验没归零」「下一个清醒的念头就可以重来」</td>
+<td>「前功尽弃」「清零」</td>
+</tr>
+<tr>
+<td>每日打卡</td>
+<td>记录线索与情绪、积累小胜利</td>
+<td>「今天触发你的是什么？」「这一小步算数」</td>
+<td>「又没打卡，你就是不够自律」</td>
+</tr>
+<tr>
+<td>首次引导</td>
+<td>唤起自己的理由、自主定目标</td>
+<td>「你想改变，最在意的是什么？」「目标由你自己定」</td>
+<td>「所有男人都该永久禁欲」</td>
+</tr>
+<tr>
+<td>知识科普</td>
+<td>严谨、克制、标注证据</td>
+<td>「研究提示……」「目前证据有限……」</td>
+<td>「科学家已经证实」「绝对有效」</td>
+</tr>
+<tr>
+<td>转介</td>
+<td>清楚、不吓人、给号码</td>
+<td>「如果持续失控、影响到生活，可以试试 12356」</td>
+<td>「你病了，不吃药不行」</td>
+</tr>
+</tbody>
+</table></div>
+<hr />
+<h3 id="58">5.8 常被误引的「名言」：别拿假引文当精神内核</h3>
+<div class="tbl-wrap"><table>
+<thead>
+<tr>
+<th>流传说法</th>
+<th>事实</th>
+<th>我们怎么说</th>
+<th>风险</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>「我们反复做的事造就我们；卓越不是一种行为，而是一种习惯。」（署名亚里士多德）</td>
+<td><strong>不是亚里士多德原话</strong>。出自 Will Durant《哲学的故事》（1926）对《尼各马可伦理学》第二卷「德性出于习惯」的转述</td>
+<td>「亚里士多德认为，德性是在反复行动中养成的品质。」</td>
+<td>高：误归古人</td>
+</tr>
+<tr>
+<td>「在刺激与反应之间有一个空间，那个空间里是我们选择回应的自由。」（署名 Frankl）</td>
+<td><strong>不见于 Frankl 著作</strong>。由 Stephen Covey 推广；上游候选为 Rollo May 1963 年的文章；Frankl 研究所否认归属（Quote Investigator 考证）</td>
+<td>「停顿与选择的空间，是现代心理学与斯多葛式修养的通行表达。」</td>
+<td>高：误归名人</td>
+</tr>
+<tr>
+<td>「你不能改变发生的事，但可以改变面对它的态度。」（署名 Epictetus 与 Frankl）</td>
+<td>后世混合提炼；两人的著作均无此精确措辞</td>
+<td>分别引用：Epictetus 论可控 / 不可控；Frankl 论处境中选择态度的自由</td>
+<td>中</td>
+</tr>
+<tr>
+<td>「斯多葛 = 压抑情绪、无欲无求」</td>
+<td>误读。《手册》第 1 章把冲动、欲望、反感列入「在我们之内」；斯多葛处理的是对「印象」的判断与运用</td>
+<td>「看清冲动，不被它直接带走」，不是「做到无欲无求」</td>
+<td>中</td>
+</tr>
+<tr>
+<td>「阿德勒说：你的不幸都是你自己选择的。」</td>
+<td>通俗目的论的极端化误读；不等于否定处境、创伤与结构因素</td>
+<td>「看看当下这个状态在帮你达成什么目的」——保留同情与处境</td>
+<td>高：易滑向责怪用户</td>
+</tr>
+<tr>
+<td>「戒色要靠无欲 / 断欲，欲望上来就是堕落」</td>
+<td>无原典支撑；与《老子》「知止」、第二箭喻、自我关怀方向均不符</td>
+<td>欲望升起本身不是过错；产品关注的是回应方式与后续行为</td>
+<td>高：羞辱 / 恐吓</td>
+</tr>
+<tr>
+<td>「月初 / 周一重新开始，成功率更高」</td>
+<td>fresh start effect 只证明时间地标后<strong>启动动机</strong>上升，未显示坚持成功率更高</td>
+<td>「新起点容易让人愿意开始」——不承诺长期效果</td>
+<td>中</td>
+</tr>
+<tr>
+<td>「连续打卡很久了，偶尔一次没关系，可以奖励自己一下」</td>
+<td>道德许可 / 道德凭证现象：先前的好行为可能给后续越界「发通行证」</td>
+<td>「打卡记录是观察自己的证据，不是可兑换的赦免额度。」</td>
+<td>中</td>
+</tr>
+</tbody>
+</table></div>
+<hr />
+<h3 id="59">5.9 「熄」的意象：为什么是吹灭火焰（设计解读，非硬结论）</h3>
+<ul>
+<li><strong>火苗 = 冲动 / 欲望，不是人格，也不是敌人</strong>：它会起、会晃、会灭。「熄」不是杀死自己的一部分，而是让火过去 / 把火收回该在的地方。吹灭是一次<strong>仪式性的结束</strong>，不是自我惩罚。用户不是「被熄灭的人」，而是那个「看着火、决定要不要吹灭的人」。</li>
+<li><strong>小小熄四状态（疲惫 / 平常 / 高能 / 失落）</strong>：情绪先被看见。状态不等于天数，不按状态排名，不把「失落」当成「破戒的预兆」。</li>
+<li><strong>「我破戒了」长按 1.5 秒</strong>：增加一点摩擦，避免误触与冲动记录；更重要的解读是——<strong>破戒的入口不隐藏、不惩罚、不红色警报</strong>，它和「守住了」同等可见。</li>
+<li><strong>「守住了」的反馈</strong>：克制、具体，不用「王者归来 / 重获新生」式过度拔高（那会抬高下一次破戒的落差）；「今天这一段，你守住了」就够了。</li>
+<li><strong>好友只看到「今天状态不好」</strong>：把「破戒」翻译成「状态不好」不是隐瞒，而是<strong>去羞耻的命名</strong>——它保留了被看见，去掉了人格审判。</li>
+</ul>
+<blockquote>
+<p>以上是设计解读与建议，用于统一内部语言；是否采用、如何落到具体界面，由产品与用户研究验证决定。</p>
+</blockquote>
+<hr />
+<h2 id="6">6. 从理论到产品：功能映射、内容选题与研究缺口</h2>
+<h3 id="61">6.1 功能 → 机制 → 依据 → 文案要点 → 护栏</h3>
+<div class="tbl-wrap"><table>
+<thead>
+<tr>
+<th>现有 / 待做功能</th>
+<th>针对的机制（§2）</th>
+<th>主要依据</th>
+<th>文案 / 交互要点</th>
+<th>护栏（不要做）</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>「守住了 / 我破戒了」二选一打卡</td>
+<td>自我监控；身份投票；情绪接住</td>
+<td>Gross 情绪调节；Clear（[C]）；Neff [B]</td>
+<td>两个按钮同样中性、同样可见；「今天」而不是「你这一生」</td>
+<td>破戒按钮不做红色警报、不弹「你失败了」</td>
+</tr>
+<tr>
+<td>吹灭火焰动效 / 小小熄状态</td>
+<td>仪式化结束；情绪外化</td>
+<td>设计假设 [C]</td>
+<td>「把火收回来」；状态只是状态</td>
+<td>不把「火灭」读成「你完了」</td>
+</tr>
+<tr>
+<td>破戒即时反馈（情绪剧场）</td>
+<td>AVE 情感成分；羞耻 → 逃避</td>
+<td>Tangney；Neff；§2.2-5</td>
+<td>「先别急着骂自己」「我在」</td>
+<td>如产品内仍叫「即时审判」，建议对外改称「即时反馈」——「审判」会激活羞耻</td>
+</tr>
+<tr>
+<td>第二次启动的延迟安慰</td>
+<td>lapse ≠ relapse；自我关怀</td>
+<td>Marlatt；Neff</td>
+<td>「你回来了，这就够了」</td>
+<td>不追问细节、不要求解释</td>
+</tr>
+<tr>
+<td>破戒后 24h 温和召回（待做）</td>
+<td>AVE + 自我关怀 + fresh start；防 what-the-hell</td>
+<td>§2.2 第 4–5 条；Dai 2014</td>
+<td>「昨天没守住，今天还在」「下一个清醒的念头就可以重来」</td>
+<td>不发「你已经失败」式 push；可关闭；24h 回访率 &lt; 20% 按 H10 立即复盘文案</td>
+</tr>
+<tr>
+<td>连续天数 / 最长连续 / 月历</td>
+<td>自我监控 + 自我效能（小胜利）</td>
+<td>Bandura；self-monitoring</td>
+<td>多轴呈现：最长连续、守住次数、月历；中断说「今天重新计数」</td>
+<td>不做「清零式羞辱」；不把连续天数当唯一成功标准（防 what-the-hell）</td>
+</tr>
+<tr>
+<td>诱因分析（深夜独处 / 压力大 / 无聊 / 刷到刺激内容 / 情绪低落 / 其他）</td>
+<td>CBT 功能分析；高风险情境识别</td>
+<td>Marlatt；Wood &amp; Neal；Gross</td>
+<td>「记下来，就是在攒你自己的风险地图」</td>
+<td>不做「你就是这样的人」的人格归因；「其他」不存自由文本</td>
+</tr>
+<tr>
+<td>「撑不住了」+ 10 分钟自救（待做）</td>
+<td>延迟 + 过冲动浪 + 生理调节 + 环境 + 运动 + 求助 + 记一笔</td>
+<td>见下方分步表</td>
+<td>「先撑过这 10 分钟，不是要你从此不想」</td>
+<td>不写「立刻消除冲动」；不承诺疗效；心血管 / 惊恐史用户提示谨慎</td>
+</tr>
+<tr>
+<td>每日提醒 + 22:30 风险时段提醒（待做）</td>
+<td>睡眠 [A] + 时间线索 + if-then [A]</td>
+<td>Krause 2017；Gollwitzer &amp; Sheeran；Wood &amp; Neal</td>
+<td>「快到高危时段了，提前把手机放远一点，或者早点睡」</td>
+<td>不做恐吓型 push（「再刷你就完了」）</td>
+</tr>
+<tr>
+<td>首次启动引导（为什么来 / 目标天数 / 想守住的一件事）</td>
+<td>SDT 自主 + MI 唤起 + 意义</td>
+<td>Ryan &amp; Deci；Miller &amp; Rollnick；Frankl</td>
+<td>「你想改变，最在意的是什么？」目标由用户自己定（戒除 / 减少 / 控失控）</td>
+<td>不预设「永久禁欲」；不制造「为了别人」的压力</td>
+</tr>
+<tr>
+<td>记录页洞察（最危险时段 / 诱因）</td>
+<td>功能分析 + 模式识别</td>
+<td>§2.2；§2.3 CBT</td>
+<td>「你的高危时段是 23:00–01:00；要不要给这个时段设个 if-then？」</td>
+<td>不下人格结论、不做诊断</td>
+</tr>
+<tr>
+<td>本地埋点 / 导出 / 清空</td>
+<td>自我监控；评估；隐私</td>
+<td>§6.3 假设验证</td>
+<td>只存事件名、时间、枚举、整数</td>
+<td>不存自由文本、密码、好友码、头像</td>
+</tr>
+<tr>
+<td>好友异步守望（6 位好友码、状态卡、隐私开关）</td>
+<td>SDT 关系需要；去羞耻的命名</td>
+<td>Ryan &amp; Deci；§5.9</td>
+<td>只显示「今天已守住 / 今天状态不好 / 今天还没打卡」</td>
+<td>不做排行榜、不展示次数 / 诱因、不做公开广场、可移除可关闭</td>
+</tr>
+<tr>
+<td><strong>明确不做</strong></td>
+<td>—</td>
+<td>—</td>
+<td>排行榜；惩罚 / 羞辱式提醒；公开广场；诊断式量表结论；「破戒清零」文案；恐惧型 push；「超能力」承诺</td>
+<td>—</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>「10 分钟自救」分步证据表（做 Stage 0 方案时直接用）</strong></p>
+<div class="tbl-wrap"><table>
+<thead>
+<tr>
+<th>步骤</th>
+<th>作用</th>
+<th>证据等级</th>
+<th>文案边界</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>倒计时 10 分钟 / 延迟决定</td>
+<td>给冲动一个自然回落的窗口</td>
+<td>[B] 冲浪模型；色情渴求直接试验缺</td>
+<td>「先撑过这 10 分钟」，不说「10 分钟后一定不想」</td>
+</tr>
+<tr>
+<td>慢呼吸（4-7-8 或约每分钟 5–6 次的延长呼气）</td>
+<td>降唤醒、增强迷走 / HRV</td>
+<td>[B] 人体生理研究；性唤起直接证据缺</td>
+<td>「帮身体先慢下来」，不写「压制欲望」</td>
+</tr>
+<tr>
+<td>离开当前环境（换房间 / 出门 / 把手机放远）</td>
+<td>切断线索、改变情境</td>
+<td>[A] 习惯情境 / 线索条件化</td>
+<td>「先离开这张床 / 这个房间」</td>
+</tr>
+<tr>
+<td>冷水洗脸 / 冷敷</td>
+<td>潜水样迷走反射</td>
+<td>[B] 生理反射；渴求直接试验缺</td>
+<td>「让自己清醒一下」；心肺问题、惊恐史提示谨慎</td>
+</tr>
+<tr>
+<td>20 个俯卧撑 / 快走 / 拉伸</td>
+<td>短期改善情绪、降低渴求</td>
+<td>[B→A 弱] 物质渴求 meta（g≈0.55）；色情渴求空白</td>
+<td>「活动一下，把注意力从念头挪到身体」</td>
+</tr>
+<tr>
+<td>预设求助（发给好友 / 拨打 12356）</td>
+<td>社会连接；危机资源</td>
+<td>[B] 社会支持；[A] 官方热线</td>
+<td>「不用解释，发一句『我有点撑不住』就好」</td>
+</tr>
+<tr>
+<td>记一笔冲动事件（时间 / 强度 / 情境）</td>
+<td>自我监控、模式识别</td>
+<td>[A] self-monitoring</td>
+<td>「记下来，不是记过」</td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="62">6.2 十二个可以直接做内容 / 文案的选题</h3>
+<div class="tbl-wrap"><table>
+<thead>
+<tr>
+<th>#</th>
+<th>选题（钩子）</th>
+<th>核心证据</th>
+<th>不要说什么</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td>为什么「当时特别想，做完又觉得空」？</td>
+<td>wanting vs liking；预测误差 [A]</td>
+<td>不说「多巴胺让你上瘾」「 受体烧坏」</td>
+</tr>
+<tr>
+<td>2</td>
+<td>冲动像海浪：撑过 10 分钟，会发生什么？</td>
+<td>urge surfing；Bowen &amp; Marlatt 2009 [B]</td>
+<td>不说「10 分钟后一定不想了」</td>
+</tr>
+<tr>
+<td>3</td>
+<td>为什么深夜更容易没守住？</td>
+<td>睡眠剥夺 [A]；线索 + 习惯情境 [A]；HPA / 负性情绪 [A/B]</td>
+<td>不说「深夜是魔鬼时间，你一定会破」</td>
+</tr>
+<tr>
+<td>4</td>
+<td>压力大时，为什么特别想刷？</td>
+<td>压力—HPA—渴求（物质 [A] / 迁移 [B]）</td>
+<td>不说「你就是压力大才破戒」（责怪）</td>
+</tr>
+<tr>
+<td>5</td>
+<td>破戒后骂自己，为什么更容易再来一次？</td>
+<td>AVE、羞耻 vs 内疚、what-the-hell [A]</td>
+<td>不说「骂醒自己才有用」</td>
+</tr>
+<tr>
+<td>6</td>
+<td>「反正今天已经破了」是怎么发生的？</td>
+<td>what-the-hell；道德许可 [A]/[B]</td>
+<td>不说「你自制力差」</td>
+</tr>
+<tr>
+<td>7</td>
+<td>21 天、66 天：习惯到底多久养成？</td>
+<td>Lally 2010：中位数 66 天、18–254 天 [A]</td>
+<td>不说「坚持 66 天一定成功」</td>
+</tr>
+<tr>
+<td>8</td>
+<td>「意志力电池」是个伪命题</td>
+<td>Hagger 2016：23 实验室、d=0.04 [A]</td>
+<td>不说「意志力用完就必然破戒」</td>
+</tr>
+<tr>
+<td>9</td>
+<td>那个「禁欲 7 天睾酮翻倍」的梗，后来怎样了？</td>
+<td>Jiang 2003 已撤回、未重复 [C]</td>
+<td>不嘲讽信过的用户</td>
+</tr>
+<tr>
+<td>10</td>
+<td>「90 天重启」存在吗？</td>
+<td>可塑性 [A]；固定时间表 [C]</td>
+<td>不说「90 天必重生」</td>
+</tr>
+<tr>
+<td>11</td>
+<td>「色情成瘾」是病吗？</td>
+<td>DSM-5-TR / ICD-11 6C72 / moral incongruence [A]</td>
+<td>不贴标签、不诊断、不把道德痛苦医学化</td>
+</tr>
+<tr>
+<td>12</td>
+<td>自信不是「戒」出来的，是一小步一小步赢回来的</td>
+<td>Bandura 自我效能（亲历掌控）[A]；NoFap 证据状态 [C]/[B]</td>
+<td>不说「戒了就有超能力」</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>内容生产的三个固定动作</strong>：① 每个科普选题在标题下标注证据等级；② 引用研究时带年份与「相关 ≠ 因果」；③ 结尾永远给一个可执行的小动作（而不是一句口号）。</p>
+<h3 id="63">6.3 与现有验证假设的对应（理论 → 待验证）</h3>
+<ul>
+<li><strong>H4：10 分钟自救会被真实使用，并缓解当下冲动</strong>——理论支持「延迟 + 环境 + 生理调节 + 应对技能 + 求助」的多成分组合，但<strong>针对性证据等级为 [B]</strong>（通用机制 [A] → 色情渴求的直接试验少）。是否被用、是否缓解，必须由 E2 的按钮使用率、完成率、主观缓解与 G0 门槛验证；若按钮使用率 &lt; 30% 或完成率 &lt; 50%，按证伪规则复盘入口、文案与流程长度。</li>
+<li><strong>H10：克制的破戒呈现与温和召回不会加重羞耻或导致流失</strong>——理论上 AVE、羞耻—逃避循环、自我关怀均预测「不羞辱 → 少回避、更易回来」[A]/[B]，但这是从一般人群 / 物质成瘾的迁移，<strong>仍需验证</strong>；观察 24h 回访率（≥40% 支持，&lt;20% 视为把人推走、立即复盘文案）与访谈中「是否被羞辱」的原话。</li>
+<li><strong>不要用理论替代验证</strong>：以上均为「有理由的期待」，不是已证实的结论。本文件不新增假设、不改动现有假设编号。</li>
+</ul>
+<h3 id="64">6.4 研究缺口（我们不知道的，别装知道）</h3>
+<ol>
+<li><strong>色情渴求的即时调节</strong>：慢呼吸、冷刺激、运动对性唤起 / 渴求的直接对照试验几乎空白。</li>
+<li><strong>PPU 的正念 / ACT 大样本 RCT</strong>：现有证据多为物质成瘾、吸烟或一般焦虑人群的迁移。</li>
+<li><strong>中国 18+ 男性、中文语境</strong>的 PPU 流行率、求助路径与「戒色社群」影响的量化研究少（Zou 等 2022、周浪 2020 属探索性）。</li>
+<li><strong>「不羞辱」文案的因果效应</strong>：理论上强，但需要产品内 A/B 或 E2 验证。</li>
+<li><strong>好友异步守望（隐私最小化）</strong>对自我效能 / 复发的影响无直接证据（类比社会支持 [B]）。</li>
+<li><strong>长期随访</strong>：现有 PPU 心理治疗试验随访普遍短（≤6 个月）、样本偏西方男性。</li>
+</ol>
+<hr />
+<h2 id="7">7. 参考来源（核心条目）</h2>
+<blockquote>
+<p>所有链接均来自研究底稿的联网检索（2026-12-17）。需要完整清单（含书籍书目链接、政策文件）见 <code>docs/破戒理论研究_底稿/</code> 各底稿的第 7 节。引用具体数字前请回原文核对。</p>
+</blockquote>
+<p><strong>诊断、分类与测量</strong></p>
+<ol>
+<li>WHO, ICD-11 · 6C72 Compulsive Sexual Behaviour Disorder（Impulse Control Disorders）: https://icd.who.int/browse11/l-m/en#/http://id.who.int/icd/entity/1630268048</li>
+<li>American Psychiatric Association, <em>Internet Gaming</em>（DSM-5 / DSM-5-TR 说明：gambling disorder 是唯一行为成瘾；IGD 列 Section III）: https://www.psychiatry.org/patients-families/Internet-gaming</li>
+<li><em>Behavioral Addictions as Mental Disorders: To Be or Not To Be?</em>（PMC5992581）: https://pmc.ncbi.nlm.nih.gov/articles/PMC5992581/</li>
+<li>Grubbs, Kraus &amp; Perry（2019）全国代表性样本自报色情成瘾（<em>J Behav Addict</em> 8(1):88–93）: https://scholarworks.bgsu.edu/psych_pub/53/</li>
+<li>Grubbs 等（2020）道德不协调与自报 PPU: https://journals.sagepub.com/doi/abs/10.1177/2167702620922966</li>
+<li>Bőthe 等（2018）PPCS 量表（<em>J Sex Res</em> 55(3):395–406）: https://doi.org/10.1080/00224499.2017.1291798</li>
+<li>Bőthe 等（2024）跨国 PPU 调查（<em>Addiction</em> 119(5):928–950）: https://doi.org/10.1111/add.16431</li>
+</ol>
+<p><strong>关系、性功能、暴力与治疗</strong></p>
+<ol start="8">
+<li>Wright, Tokunaga, Kraus &amp; Klann（2017）色情使用与满意度 meta（<em>Human Communication Research</em> 43(3):315–343）: https://doi.org/10.1111/hcre.12108</li>
+<li>Wright, Tokunaga &amp; Kraus（2016）色情使用与性侵犯行为 meta（<em>Journal of Communication</em> 66:183–205）: https://doi.org/10.1111/jcom.12201</li>
+<li>Landripet &amp; Štulhofer（2015）色情使用与年轻男性性困难（<em>J Sex Med</em> 12:1136–1139）: https://doi.org/10.1111/jsm.12853</li>
+<li>Grubbs &amp; Gola（2019）色情使用与勃起功能：横断面与潜在增长曲线（<em>J Sex Med</em> 16(1):111–125）: https://doi.org/10.1016/j.jsxm.2018.11.004</li>
+<li>Mestre-Bach, Villena-Moya &amp; Chiclana-Actis（2024）色情使用与暴力：59 项研究系统综述: https://journals.sagepub.com/doi/abs/10.1177/15248380231173619</li>
+<li>PPU 心理治疗综合 meta（2025，20 项研究、2,021 人，<em>J Behav Addict</em> 14(2)）: https://www.akjournals.com/view/journals/2006/14/2/article-p630.xml</li>
+<li>CSBD 评估与治疗综述（<em>Frontiers in Psychiatry</em> 2025）: https://www.frontiersin.org/journals/psychiatry/articles/10.3389/fpsyt.2025.1621136/pdf</li>
+<li>性医学视角 CSBD 综述（PMC11214846）: https://pmc.ncbi.nlm.nih.gov/articles/PMC11214846/</li>
+<li>国家卫健委「12356」全国统一心理援助热线通知（国卫医政函〔2024〕259 号）: https://www.nhc.gov.cn/yzygj/c100068/202412/49a1a65386cd4be582d4702fd0926ee8.shtml</li>
+</ol>
+<p><strong>神经科学与生理</strong></p>
+<ol start="17">
+<li>Kühn &amp; Gallinat（2014）色情消费的脑结构与功能连接（<em>JAMA Psychiatry</em> 71(7):827–834）: https://jamanetwork.com/journals/jamapsychiatry/fullarticle/1874574</li>
+<li>Voon 等（2014）强迫性性行为者的性线索反应（<em>PLoS ONE</em> 9(7):e102419）: http://srodev.sussex.ac.uk/id/eprint/49626/1/journal.pone.0102419.pdf</li>
+<li>Gola 等（2017）寻求治疗的 PPU 男性 fMRI（<em>Neuropsychopharmacology</em> 42:2021–2031）: https://www.nature.com/articles/npp201778</li>
+<li>Prause 等（2015）性图片的晚正电位调制（<em>Biological Psychology</em> 109:192–199）: https://doi.org/10.1016/j.biopsycho.2015.06.005</li>
+<li>Feng 等（2026）CSBD 神经影像 meta（<em>J Behav Addict</em> 15(2):567–581）: https://www.akjournals.com/view/journals/2006/15/2/article-p567.xml</li>
+<li>Robinson &amp; Berridge（1993）诱因敏化理论: https://deepblue.lib.umich.edu/bitstream/handle/2027.42/30601/0000238.pdf?isAllowed=y&amp;sequence=1</li>
+<li>Robinson 等（2015）wanting 与 liking 在成瘾中的角色: https://robinsonlab.research.wesleyan.edu/files/2014/01/Robinson-2015-Curr-Top-Behav-Neurosci.pdf</li>
+<li>Schultz（1998）多巴胺神经元的预测奖赏信号: https://journals.physiology.org/doi/abs/10.1152/jn.1998.80.1.1</li>
+<li>Hollerman &amp; Schultz（1998）奖赏时间预测误差: https://www.nature.com/articles/nn0898_304</li>
+<li>Volkow 等（2011）成瘾：超越多巴胺奖赏回路（<em>PNAS</em>）: https://www.pnas.org/content/pnas/108/37/15037.full.pdf</li>
+<li>Sinha（2008）慢性压力、药物使用与成瘾易感性: https://pmc.ncbi.nlm.nih.gov/articles/PMC2732004/pdf/nihms-123829.pdf</li>
+<li>Krause 等（2017）睡眠剥夺的大脑（<em>Nat Rev Neurosci</em>）: https://pmc.ncbi.nlm.nih.gov/articles/PMC6143346/pdf/nihms982415.pdf</li>
+<li>Hagger 等（2016）自我损耗多实验室预注册复现（<em>Perspect Psychol Sci</em>）: https://journals.sagepub.com/doi/10.1177/1745691616652873</li>
+<li>Leitzmann 等（2004）射精频率与前列腺癌风险（<em>JAMA</em> 291(13):1579–1586）: https://jamanetwork.com/journals/jama/fullarticle/198487</li>
+<li>Jiang 等（2003，<strong>2021 撤回</strong>）撤回说明: https://doi.org/10.1631/jzus.2003.r236</li>
+<li>Exton 等（2001）3 周禁欲后的内分泌反应（n=10）: https://doi.org/10.1007/s003450100222</li>
+<li>AUA（2025）男性慢性盆腔疼痛指南: https://www.auanet.org/documents/Guidelines/PDF/2025%20Guidelines/CPP%20Unabridged%20041025.pdf</li>
+<li>急性运动与酒精渴求 meta（2026，<em>Eur J Sport Sci</em>）: https://onlinelibrary.wiley.com/doi/10.1002/ejsc.70258</li>
+</ol>
+<p><strong>心理学与行为科学</strong></p>
+<ol start="35">
+<li>Wood &amp; Neal（2007）习惯与目标界面（<em>Psychol Rev</em> 114(4):843–863）: https://pubmed.ncbi.nlm.nih.gov/17907866/</li>
+<li>Lally 等（2010）习惯形成（<em>EJSP</em> 40(6):998–1009）: https://core.ac.uk/download/pdf/70653523.pdf</li>
+<li>Gollwitzer &amp; Sheeran（2006）执行意图 meta（d=0.65）: https://nyuscholars.nyu.edu/en/publications/implementation-intentions-and-goal-achievement-a-meta-analysis-of</li>
+<li>Witkiewitz &amp; Marlatt 复发预防模型综述（PMC6760427）: https://pmc.ncbi.nlm.nih.gov/articles/PMC6760427/</li>
+<li>Neff（2023）自我关怀：理论、方法、研究与干预（<em>Annu Rev Psychol</em>）: https://self-compassion.org/wp-content/uploads/2023/01/Neff-2023.pdf</li>
+<li>Bowen &amp; Marlatt（2009）Surfing the urge（<em>Psychol Addict Behav</em> 23(4):666–671）: https://pubmed.ncbi.nlm.nih.gov/20025372/</li>
+<li>Ryan &amp; Deci（2000）自我决定理论（<em>Am Psychol</em> 55(1):68–78）: https://selfdeterminationtheory.org/SDT/documents/2000_RyanDeci_SDT.pdf</li>
+<li>Baumeister 等（2003）高自尊是否带来更好的结果（<em>PSPI</em> 4(1):1–44）: https://journals.sagepub.com/doi/10.1111/1529-1006.01431</li>
+<li>Watts, Duncan &amp; Quan（2018）重访棉花糖实验（<em>Psychol Sci</em> 29(7)）: https://journals.sagepub.com/doi/10.1177/0956797618761661</li>
+<li>Akbari 等（2024）人格、依恋与色情 meta（51 研究、45,808 人）: https://journals.sagepub.com/doi/abs/10.1177/00936502241287834</li>
+<li>色情「重启」戒断日记的质性分析（104 篇，PMC7889567）: https://pmc.ncbi.nlm.nih.gov/articles/PMC7889567/</li>
+</ol>
+<p><strong>精神内核、人文与政策</strong></p>
+<ol start="46">
+<li>Internet Encyclopedia of Philosophy, “Epictetus”: https://iep.utm.edu/epictetu/</li>
+<li>Stanford Encyclopedia of Philosophy, “Aristotle’s Ethics”: https://plato.stanford.edu/entries/aristotle-ethics/</li>
+<li>SuttaCentral, SN 36.6 Sallatha Sutta（第二箭喻）: https://suttacentral.net/sn36.6/pli/sc</li>
+<li>Viktor Frankl Institute Vienna, Standard Publication List: https://www.viktorfrankl.org/standard_publist.html</li>
+<li>Quote Investigator, “Between Stimulus and Response”（归属考证）: https://quoteinvestigator.com/2018/02/18/response/</li>
+<li>Dai, Milkman &amp; Riis（2014）Fresh Start Effect（<em>Management Science</em> 60(10):2563–2582）: https://faculty.wharton.upenn.edu/wp-content/uploads/2014/06/Dai_Fresh_Start_2014_Mgmt_Sci.pdf</li>
+<li>Monin &amp; Miller（2001）Moral credentials（<em>JPSP</em> 81(1):33–43）: https://core.ac.uk/download/192005111.pdf</li>
+<li>识典古籍《传习录》上卷·徐爱录: https://www.shidianguji.com/ens/book/SBCK266/chapter/1j7409ldt8y7t_9</li>
+<li>曾国藩《课程十二条》（唐浩明点评，新湖南）: https://m.voc.com.cn/xhn/news/201511/14522378.html</li>
+<li>《道德经》王弼本全文（十堰市图书馆）: http://www.sylib.org.cn/zxzx/zxgg_29431/202507/P020250702615441331597.pdf</li>
+<li>Frontiers in Psychology, 羞耻 / 内疚区分与研究批评: https://www.frontiersin.org/journals/psychology/articles/10.3389/fpsyg.2014.00814/full</li>
+<li>McAdams, “The role of narrative in personality psychology today”: https://www.sesp.northwestern.edu/docs/publications/1049432884490a09930cdc3.pdf</li>
+<li>Zou, Zhang &amp; He（2022）中国「戒色（Jiese）」自助论坛访谈研究（<em>Arch Sex Behav</em>）: https://doi.org/10.1007/s10508-022-02456-8</li>
+<li>《中华人民共和国未成年人保护法》（2020 修订，第五章网络保护）: http://www.npc.gov.cn/npc/c30834/202010/82a8f1b84350432cac03b1e382ee1744.shtml</li>
+<li>UNESCO 等（2018）《国际性教育技术指导纲要》（修订版）中文版: https://china.unfpa.org/zh-Hans/publications/itgse2018</li>
+</ol>
+<hr />
+<h2 id="8">8. 待核清单与维护说明</h2>
+<h3 id="81">8.1 待核 / 不确定（引用前请复核）</h3>
+<ol>
+<li><strong>ICD-11 6C72 逐字原文与排除条款措辞</strong>：WHO 浏览器为 JS 渲染，底稿按公开综述归纳；对外正式引用前请人工打开 WHO 页面核对英文原描述。诊断时长已按公开资料校准为 <strong>≥6 个月</strong>（底稿 01/03 曾写 ≥12 个月，以本条为准）。</li>
+<li><strong>Reed 等（2022）<em>World Psychiatry</em> 的 ICD-11 分类说明</strong>：卷期 / 页码 / DOI 未核实。</li>
+<li><strong>部分中译版本信息</strong>：《自我关怀的力量》（中信 2017）、《给焦虑松绑》（机械工业 2025）、《沉思录》何怀宏译本出版社 / 年份、《尼各马可伦理学》廖申白译本初版年等——引用前复核。</li>
+<li><strong>Landripet &amp; Štulhofer 2015</strong>：底稿 03 已核为 <em>J Sex Med</em> 12:1136–1139（DOI 10.1111/jsm.12853）；底稿 01 标注卷期待核——以 03 为准，仍建议回原文复核。</li>
+<li><strong>PPU 心理治疗 meta（2025）完整题录</strong>：按期刊页面为 <em>J Behav Addict</em> 14(2)；底稿 02 的题录待核。</li>
+<li><strong>周浪（2020）《青年研究》卷期页码</strong>：仅 AMiner 存档可溯。</li>
+<li><strong>英国《Online Safety Act 2023》年龄验证落地状态</strong>：仅记录立法事实。</li>
+<li><strong>Prause &amp; Binnie 等「成瘾标签污名 / 医源性影响」研究</strong>：完整题录与结论细节待核（C8 只按方向性判断写入）。</li>
+<li><strong>ACT 一般精神卫生 meta 题录</strong>、<strong>Brewer RAIN 标准步骤命名</strong>：待核。</li>
+<li><strong>部分英文书的官方中译</strong>：以「未见官方中译」表述，不排除港台版或新译本；以国家版本图书馆 / 在版书目为准。</li>
+<li><strong>「女性更能感知戒色者吸引力」</strong>：未检索到可靠研究，维持「无证据」。</li>
+<li><strong>2026 年后的新研究</strong>：CSBD 影像纵向研究、射精频率—前列腺癌后续队列、PPU 数字干预 RCT——定稿前如需引用最新数据，请再检索一次。</li>
+</ol>
+<h3 id="82">8.2 维护规则</h3>
+<ul>
+<li><strong>证据分级不许降格</strong>：新增的引用必须有作者、年份、可点开的来源链接，并写进 <code>破戒理论研究_底稿/</code> 对应文件；没有核实的内容写「待核」，<strong>绝不编造文献、DOI 或引文</strong>。</li>
+<li><strong>书籍引用三件套</strong>：作者、原版年份、中译情况；畅销书与立场性写作不得当实证证据。</li>
+<li><strong>不因流量改红线</strong>：恐吓、羞辱、医学承诺、性别对立不在「可测试文案」范围内；可测试的是措辞温度、行动建议的具体程度、召回时机。</li>
+<li><strong>更新节奏</strong>：随大版本或每 6 个月至少复核一次「待核清单」与 §3.2；有新指南 / 大样本 meta 时更新 §0 与 §2。</li>
+<li><strong>配套文件</strong>：<code>docs/破戒理论研究_底稿/01_神经生物学与生理机制.md</code>、<code>02_心理学与行为科学.md</code>、<code>03_社会关系_诊断与争议.md</code>、<code>04_精神内核与意义资源.md</code>（研究底稿，供审计与追源，不直接对外）。</li>
+</ul>
+<hr />
+<p><em>版本：v1.0 ｜ 2026-12-17 ｜ 熄 QUENCH 理论底座 ｜ 理论研究，不构成医疗建议。</em></p>
+  </div>
+  <footer>
+    <span>熄 QUENCH · 理论底座 v1.0 · 破戒理论基础与权威书单</span>
+    <span>2026-12-17 · 保存在本地 docs/ · 理论研究，不构成医疗建议</span>
+  </footer>
+</div>
+</body>
+</html>

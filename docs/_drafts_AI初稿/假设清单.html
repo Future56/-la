@@ -1,0 +1,470 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>熄 QUENCH · Lean Canvas 与假设清单（Stage 0 验证包）</title>
+<style>
+:root{
+  /* 熄 QUENCH 白昼玻璃：Paper / Cobalt / Butter / Coral / Ink */
+  --ink:#111b34; --muted:#566176; --faint:#959eaf;
+  --bg:#f7f3ea; --card:#fffdf9; --line:#e8e2d6; --line-soft:#f0ece2;
+  --brand:#2f63c6; --brand-deep:#244f9f; --brand-soft:#e8eefb; --brand-line:#c9d6f1;
+  --coral:#ee542f; --coral-deep:#b8431f; --coral-soft:#fdebe5;
+  --cream:#f9e7a2; --cream-light:#fff4ce; --night:#17223f;
+  --radius:20px;
+}
+*{box-sizing:border-box;}
+html,body{margin:0;padding:0;}
+body{
+  background:
+    radial-gradient(1100px 480px at 10% -8%, #dbe6fb 0%, rgba(219,230,251,0) 60%),
+    radial-gradient(900px 400px at 96% 0%, #fdf1cf 0%, rgba(253,241,207,0) 56%),
+    var(--bg);
+  color:var(--ink);
+  font-family:"PingFang SC","Noto Sans SC","Microsoft YaHei","Hiragino Sans GB",system-ui,sans-serif;
+  font-size:14.5px; line-height:1.78;
+  padding:26px 18px 64px;
+}
+a{color:var(--brand-deep);text-decoration:none;border-bottom:1px solid rgba(47,99,198,.3);}
+a:hover{color:var(--coral);border-bottom-color:rgba(238,84,47,.4);}
+.wrap{max-width:1020px;margin:0 auto;}
+
+.topbar{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:14px;}
+.topbar .ico{width:34px;height:34px;border-radius:9px;box-shadow:0 4px 12px rgba(47,99,198,.22);}
+.topbar .eyebrow{display:inline-flex;align-items:center;gap:8px;color:var(--brand-deep);font-weight:700;font-size:13px;letter-spacing:.06em;}
+.topbar .eyebrow i{width:8px;height:8px;border-radius:50%;background:var(--brand);display:inline-block;}
+.topbar .links{margin-left:auto;display:flex;gap:14px;flex-wrap:wrap;}
+.topbar .links a{font-size:12.5px;font-weight:600;border-bottom:1px solid rgba(47,99,198,.28);padding-bottom:1px;}
+.docnav{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:18px;}
+.docnav a{font-size:12px;font-weight:600;color:var(--muted);background:rgba(255,253,249,.8);border:1px solid var(--line);border-radius:999px;padding:4px 12px;text-decoration:none;}
+.docnav a:hover{color:var(--brand-deep);border-color:var(--brand-line);}
+.docnav a.cur{background:var(--brand);border-color:var(--brand);color:#fff;}
+
+.doc-hero{padding:4px 2px 6px;margin-bottom:14px;}
+.doc-hero .kicker{font-size:12px;font-weight:700;color:var(--coral-deep);letter-spacing:.1em;margin-bottom:4px;}
+.doc-hero h1{margin:0;font-family:"Noto Serif SC","Songti SC","STSong",serif;font-size:30px;line-height:1.35;font-weight:800;letter-spacing:-.01em;}
+
+.paper{
+  background:var(--card);border:1px solid var(--line);border-radius:var(--radius);
+  padding:28px 34px 34px;box-shadow:0 12px 34px rgba(17,27,52,.06);
+}
+.paper > h1:first-child{display:none;} /* 标题已由 .doc-hero 承担 */
+
+.paper h2{
+  font-family:"Noto Serif SC","Songti SC","STSong",serif;
+  font-size:21px;line-height:1.4;font-weight:800;letter-spacing:-.005em;
+  margin:34px 0 12px;padding-left:13px;border-left:4px solid var(--brand);
+  scroll-margin-top:16px;
+}
+.paper h2:first-of-type{margin-top:6px;}
+.paper h3{font-size:16px;font-weight:700;margin:22px 0 8px;color:var(--ink);}
+.paper h4{font-size:14.5px;font-weight:700;margin:16px 0 6px;}
+.paper p{margin:8px 0;}
+.paper ul,.paper ol{margin:8px 0;padding-left:22px;}
+.paper li{margin:4px 0;}
+.paper li > strong:first-child{color:var(--ink);}
+.paper hr{border:none;border-top:1px dashed var(--line);margin:24px 0;}
+
+.paper blockquote{
+  margin:0 0 16px;padding:14px 18px;background:linear-gradient(135deg,#f4f7fe 0%, #fffaf0 100%);
+  border:1px solid var(--brand-line);border-left:5px solid var(--brand);border-radius:14px;
+  color:var(--muted);font-size:13.6px;line-height:1.8;
+}
+.paper blockquote p{margin:4px 0;}
+.paper blockquote strong{color:var(--brand-deep);}
+
+/* 表格 */
+.tbl-wrap{overflow-x:auto;margin:12px 0 16px;border:1px solid var(--line);border-radius:14px;background:#fff;}
+.paper table{width:100%;border-collapse:separate;border-spacing:0;font-size:12.8px;line-height:1.6;margin:0;}
+.paper th{background:#f4f2eb;color:var(--ink);font-weight:700;text-align:left;padding:9px 11px;border-bottom:1px solid var(--line);white-space:nowrap;}
+.paper td{padding:9px 11px;border-bottom:1px solid var(--line-soft);vertical-align:top;}
+.paper tr:last-child td{border-bottom:none;}
+.paper tbody tr:hover td{background:#fbfaf5;}
+.paper td code,.paper li code,.paper p code{font-size:.92em;}
+
+/* 代码 */
+code{font-family:"JetBrains Mono","SFMono-Regular",Consolas,"Liberation Mono",monospace;background:#f1ede2;color:#3a3550;border-radius:5px;padding:1px 5px;font-size:.9em;word-break:break-word;}
+pre{background:var(--night);color:#e8edf9;border-radius:14px;padding:14px 16px;overflow-x:auto;font-size:12.4px;line-height:1.65;margin:12px 0 16px;box-shadow:inset 0 1px 0 rgba(255,255,255,.08);}
+pre code{background:transparent;color:inherit;padding:0;border-radius:0;font-size:inherit;word-break:normal;}
+
+/* 埋点验收清单 */
+.paper li.todo-item{list-style:none;position:relative;padding-left:22px;}
+.paper li.todo-item::before{content:"";position:absolute;left:0;top:5px;width:13px;height:13px;border-radius:4px;border:1.5px solid #c3cde2;background:#fff;}
+.paper li.todo-item::after{content:"";}
+
+/* TOC */
+.toc{background:#faf8f2;border:1px solid var(--line);border-radius:14px;padding:12px 16px;margin:0 0 8px;font-size:12.8px;}
+.toc .t{font-weight:700;color:var(--faint);font-size:11.5px;letter-spacing:.06em;margin-bottom:4px;}
+.toc ul{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:4px 18px;}
+.toc li{margin:0;}
+.toc a{color:var(--muted);border-bottom:none;font-weight:600;}
+.toc a:hover{color:var(--brand-deep);}
+
+footer{margin-top:22px;display:flex;justify-content:space-between;gap:14px;flex-wrap:wrap;color:var(--faint);font-size:12px;}
+
+@media (max-width:720px){
+  body{padding:16px 10px 44px;}
+  .paper{padding:18px 16px 22px;border-radius:16px;}
+  .doc-hero h1{font-size:24px;}
+  .paper h2{font-size:18px;}
+}
+@media print{
+  body{background:#fff;padding:0;font-size:12px;}
+  .topbar,.docnav,footer,.toc{display:none;}
+  .paper{border:none;box-shadow:none;padding:0;}
+  .tbl-wrap{overflow:visible;}
+  pre{white-space:pre-wrap;}
+}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="topbar">
+    <img class="ico" src="../assets/xiquench-icon.png" alt="熄 QUENCH">
+    <span class="eyebrow"><i></i>熄 QUENCH · Stage 0 验证包 · 03/05</span>
+    <span class="links"><a href="产品管理工作台.html">产品管理工作台 →</a><a href="产品路线图.html">产品路线图 →</a></span>
+  </div>
+  <div class="docnav"><a href="产品定位一页纸.html">01 定位一页纸</a><a href="用户画像与JTBD.html">02 用户画像与 JTBD</a><a class="cur" href="假设清单.html">03 假设清单</a><a href="验证计划与访谈提纲.html">04 验证计划与访谈提纲</a><a href="指标框架与埋点清单.html">05 指标框架与埋点清单</a></div>
+  <div class="doc-hero">
+    <div class="kicker">STAGE 0 · EXPLORATION &amp; VALIDATION · 2026-12-17</div>
+    <h1>熄 QUENCH · Lean Canvas 与假设清单（Stage 0 验证包）</h1>
+  </div>
+  <div class="paper">
+    <div class="toc"><div class="t">本页目录</div><div class="toc">
+<ul>
+<li><a href="#lean-canvas">一、Lean Canvas 九宫格</a></li>
+<li><a href="#h1h10">二、假设清单总表（H1–H10）</a></li>
+<li><a href="#_1">三、实验编号定义</a></li>
+<li><a href="#3">四、最危险的 3 个假设</a></li>
+<li><a href="#_2">五、决策规则</a></li>
+<li><a href="#_3">六、假设验证状态看板（两周后填写）</a></li>
+<li><a href="#_4">使用方式与下一步</a></li>
+</ul>
+</div>
+</div>
+    <blockquote>
+<p>一句话结论：两周内最该先验证的是「目标男性在冲动来袭的 10 分钟内是否真的需要一个立刻能做的出口」（H1），并同步盯住「撑不住了」自救流程是否被真实使用（H4）与破戒呈现是否加重羞耻（H10）。
+日期：2026-12-17　阶段：Stage 0 探索验证期　用途：作为 G0 阶段门评审的假设与证据对照表；所有结论以本地埋点事件与访谈原话为准，不把功能完成度当作用户证据。</p>
+</blockquote>
+<h2 id="lean-canvas">一、Lean Canvas 九宫格</h2>
+<div class="tbl-wrap"><table>
+<thead>
+<tr>
+<th>格位</th>
+<th>内容</th>
+<th>依据标注</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>问题 Problem</td>
+<td>18 岁以上男性在深夜独处、冲动来袭的 10 分钟内强烈需要「立刻能做点什么」；处于「冲动—破戒—羞耻—再下决心」循环；现有替代方案（硬扛、备忘录计数器、论坛）没接住他；对「被看见」极度敏感。</td>
+<td>假设（H1 待 E1 验证；当前真实用户证据为 0）</td>
+</tr>
+<tr>
+<td>客户细分 Customer Segments</td>
+<td>主画像：18 岁以上男性，近 30 天至少有 1 次「想戒但没守住」经历，愿意连续 14 天使用并接受结项访谈，能接受本地数据导出（匿名）。反画像：想要公开监督/硬核惩罚式戒断的人；想找社区、内容或社交的人；需要专业治疗的重度成瘾或共病者。</td>
+<td>假设（筛选条件待 E1 确认）</td>
+</tr>
+<tr>
+<td>独特价值主张 UVP</td>
+<td>「先接住情绪，再陪你守住」的自律打卡 App；不羞辱、隐私默认最小化；破戒对好友只显示「今天状态不好」，不展示次数、诱因、原因。</td>
+<td>品牌定位口径为已知事实；价值是否被用户感知为假设（H2 待 E2/E5 验证）</td>
+</tr>
+<tr>
+<td>解决方案 Solution</td>
+<td>已上线：首页「守住了」/「我破戒了（长按 1.5 秒）」二选一打卡、吹灭火焰动效、情绪剧场、小小熄四态反馈；记录页连续天数、最长连续、守住/破戒次数、月历、诱因分析；云端账号与好友状态卡、隐私字段服务端过滤。待做：「撑不住了」10 分钟自救流程、每日与 22:30 前后风险时段提醒、首启引导、破戒后 24h 温和召回、记录页洞察、本地埋点导出。</td>
+<td>已上线部分为已知事实；待做功能的有效性为假设（H3/H4/H5/H6 待验证）</td>
+</tr>
+<tr>
+<td>渠道 Channels</td>
+<td>熟人私聊；垂直社群（自律/健身/考研/戒色互助群，先征得群规允许）；线上招募贴。不做付费投放。</td>
+<td>招募口径为已知事实；各渠道转化率与质量为假设</td>
+</tr>
+<tr>
+<td>收入结构 Revenue Streams</td>
+<td>Stage 0 不验证付费；现阶段明确不做付费会员。长期可能方向仅作备注：基础功能免费、后续增值功能订阅或一次性买断；Stage 0 不投入任何付费意愿验证。</td>
+<td>不适用（Stage 0）；「现阶段不做付费会员」为已知事实</td>
+</tr>
+<tr>
+<td>成本结构 Cost Structure</td>
+<td>单人兼职 + AI 辅助的时间投入；云资源（腾讯云 CloudBase 云函数 <code>api</code> + HTTP 网关）；合规费用（备案、软著、开发者账号、隐私政策，第 1 周并行启动）。具体金额 Stage 0 不单独核算。</td>
+<td>已部署资源与节奏为已知事实；财务金额为不适用</td>
+</tr>
+<tr>
+<td>关键指标 Key Metrics</td>
+<td>北极星：周人均有效守住天数 ≥ 3.0 天/周（G0）。驱动指标：D1 回访 ≥ 40%（参考线）、D7 留存 ≥ 25%、周有效打卡 ≥ 3 天的用户占比 ≥ 50%、冲动按钮使用率 ≥ 30%、自救完成率 ≥ 50%、首启引导完成率 ≥ 70%。护栏：破戒后 24h 回访率 ≥ 40%（警戒 &lt; 20%）、7 日沉默率、隐私/举报类负反馈 = 0。不看虚荣指标：注册总数、累计打卡次数、使用总时长、排行榜名次。</td>
+<td>指标口径为已知事实；是否达标为假设（待 E2 验证）</td>
+</tr>
+<tr>
+<td>门槛优势 Unfair Advantage</td>
+<td>对羞耻感与隐私最小化的克制设计；异步守望而非公开社区；产品内不用系统 emoji，文案短句、具体、第二人称、不爹味；明确边界——SOS 是同伴陪伴，不替代专业心理或医疗救助（心理援助热线 12356，紧急情况 110/120）。</td>
+<td>伦理与设计原则为已知事实；该差异能否成为用户选择理由为假设（待 E1/E5）</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="h1h10">二、假设清单总表（H1–H10）</h2>
+<p>风险等级：高＝直接决定 G0 过门或产品伦理成立；中＝影响留存与功能取舍；低＝影响扩散不影响核心验证。当前证据全部为「无」：真实用户证据仍为 0。</p>
+<div class="tbl-wrap"><table>
+<thead>
+<tr>
+<th>编号</th>
+<th>类型</th>
+<th>假设陈述</th>
+<th>风险等级</th>
+<th>当前证据</th>
+<th>验证方式</th>
+<th>成功线</th>
+<th>证伪线</th>
+<th>负责阶段</th>
+<th>当前状态</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>H1</td>
+<td>问题</td>
+<td>目标男性在冲动来袭的 10 分钟内强烈需要「立刻能做点什么」，现有替代方案没接住他</td>
+<td>高</td>
+<td>无</td>
+<td>E1（基线访谈、招募筛选）</td>
+<td>≥ 60% 能讲出最近一次具体冲动场景，≥ 50% 能说出一种替代方案为何失败；≥ 50% 愿意试用</td>
+<td>能讲出场景者 &lt; 60%，或说清替代方案失败者 &lt; 50%，或愿意试用者 &lt; 50%</td>
+<td>Stage 0</td>
+<td>未验证</td>
+</tr>
+<tr>
+<td>H2</td>
+<td>价值/留存</td>
+<td>吹灭火焰 + 小小熄 + 情绪剧场的即时反馈能让守住和破戒都被接住，提升次日回来</td>
+<td>高</td>
+<td>无</td>
+<td>E2（<code>app_open</code>/<code>checkin_good</code>/<code>checkin_bad</code> 埋点）、E5</td>
+<td>D1 回访 ≥ 40%（参考线）；≥ 50% 访谈中主动回忆一个反馈细节</td>
+<td>D1 回访 &lt; 40% 且能回忆细节者 &lt; 50%</td>
+<td>Stage 0</td>
+<td>未验证</td>
+</tr>
+<tr>
+<td>H3</td>
+<td>价值</td>
+<td>连续天数、月历、诱因分析帮用户看见模式并减少复发</td>
+<td>中</td>
+<td>无</td>
+<td>E2（<code>insight_view</code>）、E5</td>
+<td>使用记录页者 7 日内有效守住天数不低于不使用者；≥ 50% 受访者说出自己的 1 个高危时段或诱因</td>
+<td>使用者有效守住天数低于不使用者，或能说出模式者 &lt; 50%</td>
+<td>Stage 0</td>
+<td>未验证</td>
+</tr>
+<tr>
+<td>H4</td>
+<td>功能需求</td>
+<td>「撑不住了」10 分钟自救会被真实使用，并能缓解当下冲动</td>
+<td>高</td>
+<td>无</td>
+<td>E2（<code>urge_button_tap</code>/<code>urge_flow_step</code>/<code>urge_flow_complete</code>/<code>urge_flow_abandon</code>）</td>
+<td>冲动按钮使用率 ≥ 30%（G0）；自救完成率 ≥ 50%；主观缓解（缓和很多/缓和一些）≥ 60%</td>
+<td>按钮使用率 &lt; 30%，或完成率 &lt; 50%，或主观缓解 &lt; 60%</td>
+<td>Stage 0</td>
+<td>未验证</td>
+</tr>
+<tr>
+<td>H5</td>
+<td>渠道/召回</td>
+<td>每日/22:30 风险时段提醒 + 破戒后 24h 温和召回能提升回访与守住</td>
+<td>中</td>
+<td>无</td>
+<td>E4（提醒开启自然分组对比）、E2（<code>reminder_set</code>/<code>reminder_fire</code>/<code>reminder_open</code>/<code>comeback_shown</code>/<code>comeback_open</code>）</td>
+<td>开启提醒者 D7 留存比未开启者高 ≥ 10pp；破戒后 24h 回访率 ≥ 40%</td>
+<td>留存差距 &lt; 10pp 或反向，或 24h 回访率 &lt; 40%</td>
+<td>Stage 0</td>
+<td>未验证</td>
+</tr>
+<tr>
+<td>H6</td>
+<td>激活</td>
+<td>完成首启引导（为什么而来、目标天数、想守住的一件事）的用户留存更高</td>
+<td>中</td>
+<td>无</td>
+<td>E4（引导完成自然分组对比）、E2（<code>onboarding_start</code>/<code>onboarding_complete</code>）</td>
+<td>引导完成率 ≥ 70%；完成者 D7 比未完成者高 ≥ 10pp</td>
+<td>完成率 &lt; 70%，或留存差距 &lt; 10pp</td>
+<td>Stage 0</td>
+<td>未验证</td>
+</tr>
+<tr>
+<td>H7</td>
+<td>关系</td>
+<td>用户愿意拉 1 位信任的人「看着你」（异步守望），而不愿公开</td>
+<td>中</td>
+<td>无</td>
+<td>E1/E5（访谈）、E2（<code>friend_invite_shared</code>）；绑定率留待 G1</td>
+<td>≥ 30% 受访者提到有 1 个可拉的人；内测邀请/绑定 ≥ 30% 活跃用户（G1 门槛）</td>
+<td>提到可拉者 &lt; 30%；Stage 1 绑定率未达 30%</td>
+<td>Stage 0 意向 → Stage 1 验证</td>
+<td>未验证</td>
+</tr>
+<tr>
+<td>H8</td>
+<td>呼救</td>
+<td>真实冲动时用户愿意发出呼救，好友/值班支援者能在 60 秒内接起</td>
+<td>中</td>
+<td>无</td>
+<td>E2（<code>urge_button_tap</code> 时段分布，22:00–02:00 占比）；G3 线上数据复核</td>
+<td>Stage 0 观察到按击率与晚间时段聚集；G3 接起率 ≥ 70%、中位响应 ≤ 30 秒</td>
+<td>Stage 0 冲动按击无晚间聚集；G3 接起率 &lt; 70% 或中位响应 &gt; 30 秒</td>
+<td>Stage 0 先行指标 → Stage 2/3 验证</td>
+<td>未验证</td>
+</tr>
+<tr>
+<td>H9</td>
+<td>增长</td>
+<td>种子用户愿意把产品推荐给同样困扰的朋友</td>
+<td>低</td>
+<td>无</td>
+<td>E5（结项访谈）、E2（<code>friend_invite_shared</code>）</td>
+<td>结项访谈 ≥ 20% 主动询问「怎么分享」；邀请分享事件可观测</td>
+<td>主动询问者 &lt; 20% 且无分享事件</td>
+<td>Stage 0</td>
+<td>未验证</td>
+</tr>
+<tr>
+<td>H10</td>
+<td>伦理（证伪即停）</td>
+<td>克制的破戒呈现与温和召回不会加重羞耻或导致流失</td>
+<td>高</td>
+<td>无</td>
+<td>E2（24h 回访率）、E5（访谈原话）</td>
+<td>破戒后 24h 回访率 ≥ 40%；访谈中无人表示被文案羞辱</td>
+<td>24h 回访率 &lt; 20%（视为把人推走，立即复盘文案）；出现被羞辱、被评判的反馈</td>
+<td>Stage 0</td>
+<td>未验证</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="_1">三、实验编号定义</h2>
+<ul>
+<li><strong>E1 基线访谈</strong>：D0 首次打开后进行 20–30 分钟基线访谈，合格样本 n ≥ 20，核对冲动场景、替代方案失败原因与试用意愿。</li>
+<li><strong>E2 两周真实使用观察 + 本地埋点</strong>：D0–D14 只做轻提醒不打扰，<code>localStorage</code> key <code>zichi_events_v1</code> 记录事件名、时间、枚举值与整数，结项时导出 JSON/CSV；D7 轻回访 3 个问题、5 分钟。</li>
+<li><strong>E3 5 秒首屏测试 + 关键任务走查</strong>：5 秒内判断首屏能否说明用途；走查守住、破戒、记录、好友四条关键任务路径。</li>
+<li><strong>E4 首启引导与提醒的自然分组对比</strong>：按是否完成引导、是否开启提醒做自然分组对比，非随机对照，只作相关性，不作因果结论。</li>
+<li><strong>E5 结项访谈</strong>：D14 进行 30 分钟结项访谈，n ≥ 20，收集反馈细节回忆、高危时段/诱因、分享意愿与羞耻感原话。</li>
+</ul>
+<h2 id="3">四、最危险的 3 个假设</h2>
+<ol>
+<li><strong>H1（问题是否真实存在）</strong>——风险最高。如果访谈中讲不出具体冲动场景、说不出现有方案为何失败，整个产品就失去服务对象，后续打卡、自救、提醒都失去意义。若 2 周内被证伪：停止扩大招募，回到访谈原话定位真实痛点；重做价值主张与首屏，用 E3 复测后再决定是否继续；不进入 Stage 1。</li>
+<li><strong>H4（自救流程是否被真实使用）</strong>——G0 门槛之一，也是「熄 QUENCH」区别于普通计数器的核心功能。若被证伪：先把「撑不住了」入口前置到首页、缩短自救步骤；替换行动清单（呼吸、离开环境、冷水洗脸、俯卧撑等）并复核主观缓解评分；两周内仍不达标，则不上 SOS，留在单人体验打磨。</li>
+<li><strong>H10（伦理红线）</strong>——一旦破戒呈现加重羞耻或把人推走，伤害的是用户且产品定位不可接受。若被证伪：立即下线对应文案与召回卡，逐条审查审判式表达；把 24h 回访率 &lt; 20% 作为紧急信号，暂停破戒反馈相关功能，文案复盘通过后再上线。</li>
+</ol>
+<h2 id="_2">五、决策规则</h2>
+<p><strong>G0 过门（约 12-31 前后评审）</strong>：≥ 20 名真实用户；D7 留存 ≥ 25%，或周有效打卡 ≥ 3 天的用户占比 ≥ 50%（两条满足其一）；冲动按钮使用率 ≥ 30%。过门后进入 Stage 1，推进云同步稳定性验证与好友/搭子绑定。</p>
+<p><strong>G0 不过门</strong>：留在 Stage 0，继续打磨单人体验与自救流程，不上社交、不上 SOS；不因为「功能已做出来」补过门。</p>
+<p><strong>未验证也不阻塞 G0 的假设</strong>：H7（关系，Stage 0 只采集拉人意向，绑定率留到 G1 验证）、H8（呼救，Stage 0 只看按击率与晚间时段分布，接起率留到 Stage 2/3）、H9（增长推荐，影响扩散，不影响单人核心价值验证）。H3 的洞察深度在 Stage 0 可先作弱证据采信，不阻塞过门，但需记入待复核清单。</p>
+<p><strong>必须证伪即停</strong>：H10。24h 回访率 &lt; 20% 或出现羞辱性反馈，立即复盘文案并下线相关表达，不带着伦理风险进入下一阶段。H1 若被证伪，则问题不成立，不进入 Stage 1，回到需求重定位。</p>
+<h2 id="_3">六、假设验证状态看板（两周后填写）</h2>
+<div class="tbl-wrap"><table>
+<thead>
+<tr>
+<th>编号</th>
+<th>假设简述</th>
+<th>当前状态</th>
+<th>结论（证实/证伪/待定）</th>
+<th>关键证据（事件数/比例/访谈原话）</th>
+<th>复核日期</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>H1</td>
+<td>冲动 10 分钟内需要即时出口</td>
+<td>未验证</td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td>H2</td>
+<td>即时反馈提升次日回来</td>
+<td>未验证</td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td>H3</td>
+<td>记录与诱因分析帮助看见模式</td>
+<td>未验证</td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td>H4</td>
+<td>自救流程被使用并缓解冲动</td>
+<td>未验证</td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td>H5</td>
+<td>提醒与 24h 召回提升回访</td>
+<td>未验证</td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td>H6</td>
+<td>首启引导完成者留存更高</td>
+<td>未验证</td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td>H7</td>
+<td>愿意拉信任的人异步守望</td>
+<td>未验证</td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td>H8</td>
+<td>愿意呼救且支援者能快速接起</td>
+<td>未验证</td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td>H9</td>
+<td>愿意推荐给同样困扰的朋友</td>
+<td>未验证</td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td>H10</td>
+<td>克制呈现不加重羞耻（证伪即停）</td>
+<td>未验证</td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="_4">使用方式与下一步</h2>
+<p>本文件随 E1–E5 推进持续更新：每条假设在 E2 埋点导出或 E5 访谈完成后，回填看板中的结论与证据；G0 评审时以此表对照过门条件。下一步动作：D0 完成首批基线访谈（E1），同步准备本地埋点导出与首屏走查（E3）。</p>
+  </div>
+  <footer>
+    <span>熄 QUENCH · Stage 0 验证包 · 假设清单 · v4.2 基线</span>
+    <span>2026-12-17 · 仅保存在本地 docs/</span>
+  </footer>
+</div>
+</body>
+</html>

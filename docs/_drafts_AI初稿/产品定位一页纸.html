@@ -1,0 +1,276 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>熄 QUENCH · 定位一页纸</title>
+<style>
+:root{
+  /* 熄 QUENCH 白昼玻璃：Paper / Cobalt / Butter / Coral / Ink */
+  --ink:#111b34; --muted:#566176; --faint:#959eaf;
+  --bg:#f7f3ea; --card:#fffdf9; --line:#e8e2d6; --line-soft:#f0ece2;
+  --brand:#2f63c6; --brand-deep:#244f9f; --brand-soft:#e8eefb; --brand-line:#c9d6f1;
+  --coral:#ee542f; --coral-deep:#b8431f; --coral-soft:#fdebe5;
+  --cream:#f9e7a2; --cream-light:#fff4ce; --night:#17223f;
+  --radius:20px;
+}
+*{box-sizing:border-box;}
+html,body{margin:0;padding:0;}
+body{
+  background:
+    radial-gradient(1100px 480px at 10% -8%, #dbe6fb 0%, rgba(219,230,251,0) 60%),
+    radial-gradient(900px 400px at 96% 0%, #fdf1cf 0%, rgba(253,241,207,0) 56%),
+    var(--bg);
+  color:var(--ink);
+  font-family:"PingFang SC","Noto Sans SC","Microsoft YaHei","Hiragino Sans GB",system-ui,sans-serif;
+  font-size:14.5px; line-height:1.78;
+  padding:26px 18px 64px;
+}
+a{color:var(--brand-deep);text-decoration:none;border-bottom:1px solid rgba(47,99,198,.3);}
+a:hover{color:var(--coral);border-bottom-color:rgba(238,84,47,.4);}
+.wrap{max-width:1020px;margin:0 auto;}
+
+.topbar{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:14px;}
+.topbar .ico{width:34px;height:34px;border-radius:9px;box-shadow:0 4px 12px rgba(47,99,198,.22);}
+.topbar .eyebrow{display:inline-flex;align-items:center;gap:8px;color:var(--brand-deep);font-weight:700;font-size:13px;letter-spacing:.06em;}
+.topbar .eyebrow i{width:8px;height:8px;border-radius:50%;background:var(--brand);display:inline-block;}
+.topbar .links{margin-left:auto;display:flex;gap:14px;flex-wrap:wrap;}
+.topbar .links a{font-size:12.5px;font-weight:600;border-bottom:1px solid rgba(47,99,198,.28);padding-bottom:1px;}
+.docnav{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:18px;}
+.docnav a{font-size:12px;font-weight:600;color:var(--muted);background:rgba(255,253,249,.8);border:1px solid var(--line);border-radius:999px;padding:4px 12px;text-decoration:none;}
+.docnav a:hover{color:var(--brand-deep);border-color:var(--brand-line);}
+.docnav a.cur{background:var(--brand);border-color:var(--brand);color:#fff;}
+
+.doc-hero{padding:4px 2px 6px;margin-bottom:14px;}
+.doc-hero .kicker{font-size:12px;font-weight:700;color:var(--coral-deep);letter-spacing:.1em;margin-bottom:4px;}
+.doc-hero h1{margin:0;font-family:"Noto Serif SC","Songti SC","STSong",serif;font-size:30px;line-height:1.35;font-weight:800;letter-spacing:-.01em;}
+
+.paper{
+  background:var(--card);border:1px solid var(--line);border-radius:var(--radius);
+  padding:28px 34px 34px;box-shadow:0 12px 34px rgba(17,27,52,.06);
+}
+.paper > h1:first-child{display:none;} /* 标题已由 .doc-hero 承担 */
+
+.paper h2{
+  font-family:"Noto Serif SC","Songti SC","STSong",serif;
+  font-size:21px;line-height:1.4;font-weight:800;letter-spacing:-.005em;
+  margin:34px 0 12px;padding-left:13px;border-left:4px solid var(--brand);
+  scroll-margin-top:16px;
+}
+.paper h2:first-of-type{margin-top:6px;}
+.paper h3{font-size:16px;font-weight:700;margin:22px 0 8px;color:var(--ink);}
+.paper h4{font-size:14.5px;font-weight:700;margin:16px 0 6px;}
+.paper p{margin:8px 0;}
+.paper ul,.paper ol{margin:8px 0;padding-left:22px;}
+.paper li{margin:4px 0;}
+.paper li > strong:first-child{color:var(--ink);}
+.paper hr{border:none;border-top:1px dashed var(--line);margin:24px 0;}
+
+.paper blockquote{
+  margin:0 0 16px;padding:14px 18px;background:linear-gradient(135deg,#f4f7fe 0%, #fffaf0 100%);
+  border:1px solid var(--brand-line);border-left:5px solid var(--brand);border-radius:14px;
+  color:var(--muted);font-size:13.6px;line-height:1.8;
+}
+.paper blockquote p{margin:4px 0;}
+.paper blockquote strong{color:var(--brand-deep);}
+
+/* 表格 */
+.tbl-wrap{overflow-x:auto;margin:12px 0 16px;border:1px solid var(--line);border-radius:14px;background:#fff;}
+.paper table{width:100%;border-collapse:separate;border-spacing:0;font-size:12.8px;line-height:1.6;margin:0;}
+.paper th{background:#f4f2eb;color:var(--ink);font-weight:700;text-align:left;padding:9px 11px;border-bottom:1px solid var(--line);white-space:nowrap;}
+.paper td{padding:9px 11px;border-bottom:1px solid var(--line-soft);vertical-align:top;}
+.paper tr:last-child td{border-bottom:none;}
+.paper tbody tr:hover td{background:#fbfaf5;}
+.paper td code,.paper li code,.paper p code{font-size:.92em;}
+
+/* 代码 */
+code{font-family:"JetBrains Mono","SFMono-Regular",Consolas,"Liberation Mono",monospace;background:#f1ede2;color:#3a3550;border-radius:5px;padding:1px 5px;font-size:.9em;word-break:break-word;}
+pre{background:var(--night);color:#e8edf9;border-radius:14px;padding:14px 16px;overflow-x:auto;font-size:12.4px;line-height:1.65;margin:12px 0 16px;box-shadow:inset 0 1px 0 rgba(255,255,255,.08);}
+pre code{background:transparent;color:inherit;padding:0;border-radius:0;font-size:inherit;word-break:normal;}
+
+/* 埋点验收清单 */
+.paper li.todo-item{list-style:none;position:relative;padding-left:22px;}
+.paper li.todo-item::before{content:"";position:absolute;left:0;top:5px;width:13px;height:13px;border-radius:4px;border:1.5px solid #c3cde2;background:#fff;}
+.paper li.todo-item::after{content:"";}
+
+/* TOC */
+.toc{background:#faf8f2;border:1px solid var(--line);border-radius:14px;padding:12px 16px;margin:0 0 8px;font-size:12.8px;}
+.toc .t{font-weight:700;color:var(--faint);font-size:11.5px;letter-spacing:.06em;margin-bottom:4px;}
+.toc ul{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:4px 18px;}
+.toc li{margin:0;}
+.toc a{color:var(--muted);border-bottom:none;font-weight:600;}
+.toc a:hover{color:var(--brand-deep);}
+
+footer{margin-top:22px;display:flex;justify-content:space-between;gap:14px;flex-wrap:wrap;color:var(--faint);font-size:12px;}
+
+@media (max-width:720px){
+  body{padding:16px 10px 44px;}
+  .paper{padding:18px 16px 22px;border-radius:16px;}
+  .doc-hero h1{font-size:24px;}
+  .paper h2{font-size:18px;}
+}
+@media print{
+  body{background:#fff;padding:0;font-size:12px;}
+  .topbar,.docnav,footer,.toc{display:none;}
+  .paper{border:none;box-shadow:none;padding:0;}
+  .tbl-wrap{overflow:visible;}
+  pre{white-space:pre-wrap;}
+}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="topbar">
+    <img class="ico" src="../assets/xiquench-icon.png" alt="熄 QUENCH">
+    <span class="eyebrow"><i></i>熄 QUENCH · Stage 0 验证包 · 01/05</span>
+    <span class="links"><a href="产品管理工作台.html">产品管理工作台 →</a><a href="产品路线图.html">产品路线图 →</a></span>
+  </div>
+  <div class="docnav"><a class="cur" href="产品定位一页纸.html">01 定位一页纸</a><a href="用户画像与JTBD.html">02 用户画像与 JTBD</a><a href="假设清单.html">03 假设清单</a><a href="验证计划与访谈提纲.html">04 验证计划与访谈提纲</a><a href="指标框架与埋点清单.html">05 指标框架与埋点清单</a></div>
+  <div class="doc-hero">
+    <div class="kicker">STAGE 0 · EXPLORATION &amp; VALIDATION · 2026-12-17</div>
+    <h1>熄 QUENCH · 定位一页纸</h1>
+  </div>
+  <div class="paper">
+    <div class="toc"><div class="t">本页目录</div><div class="toc">
+<ul>
+<li><a href="#_1">定位陈述</a></li>
+<li><a href="#_2">目标用户一眼画像</a></li>
+<li><a href="#3">核心价值主张（3 条）</a></li>
+<li><a href="#_3">替代方案与不同点</a></li>
+<li><a href="#out-of-scope">不做什么（Out of Scope）</a></li>
+<li><a href="#_4">伦理与边界</a></li>
+<li><a href="#_5">当前进度与成功标准</a></li>
+<li><a href="#_6">本文件怎么用</a></li>
+</ul>
+</div>
+</div>
+    <ul>
+<li><strong>一句话结论</strong>：熄 QUENCH 面向想戒掉色情 / 过度自慰、又被羞耻感困住的 18 岁以上男性，是一款「先接住情绪，再陪你守住」的自律打卡 App；Stage 0 尚无真实用户证据，本页用于统一对内定位与对外口径。</li>
+<li><strong>用途</strong>：Stage 0 招募、访谈与评审的首屏依据；<strong>日期</strong>：2026-12-17；<strong>适用阶段</strong>：Stage 0；<strong>当前版本</strong>：v4.2。</li>
+<li><strong>口径说明</strong>：「事实」= v4.1 / v4.2 已上线；「待做」= Stage 0 未交付；「推断」= 团队判断，待 G0 验证。</li>
+</ul>
+<h2 id="_1">定位陈述</h2>
+<p><strong>For</strong> 想戒掉色情 / 过度自慰、处在「冲动—破戒—羞耻—再下决心」循环里、不愿让熟人知道且对「被看见」极度敏感的 18 岁以上男性，<strong>熄 QUENCH is a</strong> 一款「先接住情绪，再陪你守住」的自律打卡 App，<strong>that</strong> 用克制的即时反馈、10 分钟自救流程和隐私最小化的异步守望，帮他守住天数、看清自己的高危时段与诱因。<strong>Unlike</strong> 硬扛、备忘录计数器、通用打卡工具、论坛互助群或专业咨询，<strong>it</strong> 不评判、不公开、不替代专业救助，只做同伴式陪伴与引导求助。</p>
+<p><strong>问题陈述</strong>：想戒但反复没守住的男性，在深夜独处、冲动来袭时，因为手边没有一个克制、可立刻执行且不评判自己的支持，而无法撑过最危险的 10 分钟，并从羞耻循环里重新出发。</p>
+<h2 id="_2">目标用户一眼画像</h2>
+<ul>
+<li><strong>主要画像（假设口径，待 E1 验证）</strong>：18 岁以上男性；深夜独处时冲动来袭；处在「冲动—破戒—羞耻—再下决心」的循环里；不愿让熟人知道，对「被看见」极度敏感。</li>
+<li><strong>反画像（产品边界，不服务）</strong>：想要公开监督或硬核惩罚式戒断的人；想找社区、内容或社交的人；需要专业治疗的重度成瘾或共病者——这三类本产品不服务。</li>
+</ul>
+<h2 id="3">核心价值主张（3 条）</h2>
+<div class="tbl-wrap"><table>
+<thead>
+<tr>
+<th>价值主张</th>
+<th>对应已有功能（事实）</th>
+<th>还缺什么（Stage 0 待做）</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1. 情绪被接住：守住和破戒都不被羞辱，先处理情绪再谈自律</td>
+<td>首页「守住了」/「我破戒了（长按 1.5 秒）」二选一打卡；吹灭火焰动效；情绪剧场（守住鼓励、破戒反馈、第二次启动的延迟安慰）；小小熄四状态（疲惫 / 平常 / 高能 / 失落）</td>
+<td>破戒后 24h 温和召回，让延迟安慰能被再次看到</td>
+</tr>
+<tr>
+<td>2. 冲动当下有可照做的动作，并能看清自己的模式</td>
+<td>记录页：连续天数、最长连续、守住 / 破戒次数、月历、破戒诱因分析（深夜独处 / 压力大 / 无聊 / 刷到刺激内容 / 情绪低落 / 其他）</td>
+<td>「撑不住了」入口 + 10 分钟紧急自救流程（倒计时、4-7-8 呼吸、离开环境 / 冷水洗脸 / 20 个俯卧撑、预设求助），本地记一笔冲动事件；记录页洞察：最危险时段 / 诱因</td>
+</tr>
+<tr>
+<td>3. 信任的人异步守望：隐私最小化，不公开、不排名</td>
+<td>6 位好友码；申请 / 同意 / 忽略；好友状态卡（今日已守住 / 今天状态不好 / 今日还没打卡 + 连续天数 + 小人状态）；移除好友；隐私开关（今日状态 / 连续天数是否可见）；破戒对好友只显示「今天状态不好」</td>
+<td>Stage 0 先跑通单人体验与自救；社交 / SOS 按 G1、G2、G3 节奏再上线，本阶段不扩关系链</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="_3">替代方案与不同点</h2>
+<div class="tbl-wrap"><table>
+<thead>
+<tr>
+<th>替代品</th>
+<th>用户现在怎么做</th>
+<th>哪里没接住</th>
+<th>熄 QUENCH 的不同</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>什么都不做 / 硬扛</td>
+<td>靠意志力憋过去，刷手机分散注意，扛不住就破戒</td>
+<td>冲动 10 分钟内没有可执行动作，事后只剩羞耻，无法回看</td>
+<td>提供 10 分钟自救流程（倒计时、呼吸、行动清单、预设求助），并把冲动记成一笔可回看的本地事件</td>
+</tr>
+<tr>
+<td>备忘录或计数器</td>
+<td>手机备忘录写连续天数，或下一个天数计数器自己数</td>
+<td>只记数字、不承接情绪；破戒后没有召回，容易删掉记录弃用</td>
+<td>打卡即触发情绪剧场与小小熄反馈；记录页给连续天数 / 月历 / 诱因分析；破戒后 24h 温和召回（待做）</td>
+</tr>
+<tr>
+<td>通用习惯打卡 App</td>
+<td>用一般习惯工具列任务，靠 streak 驱动</td>
+<td>面向通用习惯，不懂本场景的羞耻与深夜高危时段；破戒即清零式打击</td>
+<td>场景化诱因枚举、深夜风险时段提醒（待做）；破戒文案克制，不羞辱、不清零式打击</td>
+</tr>
+<tr>
+<td>戒色论坛 / 互助群</td>
+<td>发帖打卡、看他人经验、群里互相监督</td>
+<td>公开身份与内容有风险；部分氛围说教、对立，隐私敏感者不敢开口</td>
+<td>不做公开广场、群聊、排行榜；好友异步守望，状态只到「今天状态不好」；隐私字段服务端过滤</td>
+</tr>
+<tr>
+<td>专业心理咨询 / 医疗</td>
+<td>重度困扰时找咨询师或精神科就诊</td>
+<td>门槛高、周期长，深夜冲动当下赶不上</td>
+<td>产品只做陪伴与引导求助，不替代专业治疗；需要专业帮助时引导至心理援助热线 12356，紧急情况 110 / 120</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="out-of-scope">不做什么（Out of Scope）</h2>
+<ul>
+<li>不做公开广场 / 社区动态、群聊、语音视频。</li>
+<li>不做排行榜 / 公开对比。</li>
+<li>现阶段不做付费会员。</li>
+<li>不做好友间自由聊天（自由对话只存在于 SOS 临时会话）。</li>
+<li>不做惩罚 / 羞辱式提醒。</li>
+<li>不面向未成年人营销。</li>
+<li>不替代专业心理或医疗诊断与治疗。</li>
+</ul>
+<h2 id="_4">伦理与边界</h2>
+<ul>
+<li><strong>不羞辱</strong>：破戒对好友只显示「今天状态不好」，不展示次数、诱因、原因；不做排行榜；产品内不用系统 emoji。</li>
+<li><strong>隐私最小化</strong>：数据默认只在本机；只存事件名、时间、枚举值、整数；绝不存诱因「其他」的原文、密码、头像、好友码、昵称等自由文本；设置页提供导出本地数据与清空本地数据。</li>
+<li><strong>不替代专业救助</strong>：SOS 是同伴陪伴，不替代专业心理或医疗；心理援助热线 <strong>12356</strong>，紧急情况 <strong>110 / 120</strong>；呼救记录 7 天自动清理。</li>
+<li><strong>文案克制</strong>：短句、具体、第二人称；不爹味、不夸张承诺（不说「必戒成功」）；不用「失败 / 堕落 / 废物」等词，用「今天栽了，明天重新开始」。</li>
+</ul>
+<h2 id="_5">当前进度与成功标准</h2>
+<ul>
+<li><strong>v4.2 已有什么（事实）</strong>：小小熄品牌视觉体系——吹灭动效、小人状态、记录 / 我的图标统一；v4.1 已交付云端账号与公网部署、checkins 云同步与合并、好友邀请 / 申请 / 同意 / 移除 / 状态卡及隐私字段服务端过滤、清空数据修复。工程已提前交付 Stage 1 一部分，但真实用户证据仍为 0，阶段仍按 Stage 0 管理。</li>
+<li><strong>Stage 0 还缺什么</strong>：
+  1. 「撑不住了」入口 + 10 分钟紧急自救流程（含本地记一笔冲动事件）；
+  2. 每日提醒 + 22:30 前后风险时段提醒；
+  3. 首次启动引导：为什么而来、目标天数、想守住的一件事；
+  4. 破戒后 24h 温和召回；
+  5. 记录页洞察：我最危险的时段 / 诱因；
+  6. 本地埋点计数与导出。</li>
+<li><strong>G0 三个门槛数字</strong>（约 2026-12-31 前后过门评审）：
+  1. ≥ 20 名真实用户；
+  2. D7 留存 ≥ 25%，或周有效打卡 ≥ 3 天（达到该水平的用户占比 ≥ 50%）——两条满足其一；
+  3. 冲动按钮使用率 ≥ 30%。</li>
+<li><strong>最大风险（推断）</strong>：一是没有真实用户证据，现有定位与功能均未被验证；二是护栏假设 H10——破戒后的温和呈现与召回若把人推走（24h 回访率 &lt; 20%），需立即复盘文案；三是 10 分钟自救流程可能没人用（H4）。G0 未过则留在 Stage 0 继续打磨单人体验与自救，不上社交 / SOS。</li>
+</ul>
+<h2 id="_6">本文件怎么用</h2>
+<ul>
+<li><strong>放文档首屏</strong>：作为 Stage 0 验证包的定位入口，任何新加入的协作者先读本页，再看画像、流程与指标。</li>
+<li><strong>招募时对外口径</strong>：只讲「想戒但反复没守住、又不想被熟人知道」的人群、不评判的陪伴与隐私最小化；不承诺「必戒成功」，不收集敏感内容。</li>
+<li><strong>评审开场 60 秒</strong>：按「为谁、解决什么、为何不同、不做什么」复述本页结论，再进入 G0 门槛与风险讨论。</li>
+</ul>
+  </div>
+  <footer>
+    <span>熄 QUENCH · Stage 0 验证包 · 定位一页纸 · v4.2 基线</span>
+    <span>2026-12-17 · 仅保存在本地 docs/</span>
+  </footer>
+</div>
+</body>
+</html>

@@ -1,0 +1,101 @@
+#!/usr/bin/env bash
+set -euo pipefail
+
+ROOT="$(cd "$(dirname "$0")/.." && pwd)"
+ANDROID_DIR="$ROOT/android"
+TOOLS="${ANDROID_TOOLS:-/home/user/android-tools}"
+JAVA_HOME="$TOOLS/jdk17"
+SDK="$TOOLS/android-sdk"
+BT="$SDK/build-tools/34.0.0"
+AJ="$SDK/platforms/android-34/android.jar"
+export JAVA_HOME
+export PATH="$JAVA_HOME/bin:$PATH"
+
+VERSION_CODE="$(grep -oE 'VERSION_CODE[[:space:]]*=[[:space:]]*[0-9]+' "$ANDROID_DIR/java/com/zichi/quench/MainActivity.java" | grep -oE '[0-9]+$')"
+VERSION_NAME="$(grep -oE 'VERSION_NAME[[:space:]]*=[[:space:]]*"[^"]+"' "$ANDROID_DIR/java/com/zichi/quench/MainActivity.java" | head -1 | sed -E 's/.*"([^"]+)"/\1/')"
+echo "Building 熄 QUENCH Android v$VERSION_NAME ($VERSION_CODE)"
+
+# 1) 同步网页资源到 APK assets
+WWW="$ANDROID_DIR/assets/www"
+rm -rf "$WWW"
+mkdir -p "$WWW/assets"
+cp "$ROOT/index.html" "$WWW/index.html"
+for f in fallen-avatar-v7.png mascot1.png mascot2.png mascot3.png mascot4.png sfx-good-nature.wav sfx-bad-loud.wav sfx-blow.wav xiquench-icon.png; do
+  cp "$ROOT/assets/$f" "$WWW/assets/$f"
+done
+
+# 2) 编译资源
+DIST="$ANDROID_DIR/build"
+rm -rf "$DIST"
+mkdir -p "$DIST/classes" "$DIST/dex"
+"$BT/aapt2" compile --dir "$ANDROID_DIR/res" -o "$DIST/res.zip"
+"$BT/aapt2" link \
+  -o "$DIST/base.apk" \
+  -I "$AJ" \
+  --manifest "$ANDROID_DIR/AndroidManifest.xml" \
+  -A "$ANDROID_DIR/assets" \
+  --min-sdk-version 24 \
+  --target-sdk-version 34 \
+  --version-code "$VERSION_CODE" \
+  --version-name "$VERSION_NAME" \
+  --auto-add-overlay \
+  "$DIST/res.zip"
+
+# 3) 编译 Java 并转 dex
+find "$ANDROID_DIR/java" -name '*.java' > "$DIST/sources.txt"
+javac -encoding UTF-8 --release 11 -classpath "$AJ" -d "$DIST/classes" @"$DIST/sources.txt"
+find "$DIST/classes" -name '*.class' > "$DIST/classes.txt"
+"$BT/d8" --lib "$AJ" --min-api 24 --output "$DIST/dex" @"$DIST/classes.txt"
+(cd "$DIST/dex" && zip -q -j "$DIST/base.apk" classes.dex)
+
+# 4) 对齐与签名
+"$BT/zipalign" -f 4 "$DIST/base.apk" "$DIST/aligned.apk"
+KS_PROPS="$ANDROID_DIR/keystore/keystore.properties"
+STORE_FILE="$(grep '^storeFile=' "$KS_PROPS" | cut -d= -f2-)"
+STORE_PASS="$(grep '^storePassword=' "$KS_PROPS" | cut -d= -f2-)"
+KEY_ALIAS="$(grep '^keyAlias=' "$KS_PROPS" | cut -d= -f2-)"
+KEY_PASS="$(grep '^keyPassword=' "$KS_PROPS" | cut -d= -f2-)"
+if [ "${STORE_FILE#/}" = "$STORE_FILE" ]; then STORE_FILE="$ANDROID_DIR/$STORE_FILE"; fi
+OUT_DIR="$ROOT/releases/android"
+mkdir -p "$OUT_DIR"
+APK_NAME="熄QUENCH-v$VERSION_NAME.apk"
+OUT_APK="$OUT_DIR/$APK_NAME"
+"$BT/apksigner" sign \
+  --ks "$STORE_FILE" \
+  --ks-key-alias "$KEY_ALIAS" \
+  --ks-pass "pass:$STORE_PASS" \
+  --key-pass "pass:$KEY_PASS" \
+  --out "$OUT_APK" \
+  "$DIST/aligned.apk"
+"$BT/apksigner" verify --verbose --print-certs "$OUT_APK" | head -12
+
+# 5) 更新清单与热部署产物
+HOST="https://zichi-d6g4hl1uo44213fbe-1325799323.tcloudbaseapp.com"
+mkdir -p "$ROOT/dist/downloads"
+cp "$OUT_APK" "$ROOT/dist/downloads/quench-v$VERSION_NAME.apk"
+NOTES="${RELEASE_NOTES:-修复全面屏显示：内容铺满状态栏、导航栏与刘海区域，底部手势条与顶部状态栏不再出现独立色块。}"
+python3 - "$ROOT/dist/app-update.json" "$VERSION_CODE" "$VERSION_NAME" "$HOST" "$NOTES" <<'PY'
+import json,sys
+out,code,name,host,notes=sys.argv[1],int(sys.argv[2]),sys.argv[3],sys.argv[4],sys.argv[5]
+data={
+  "versionCode": code,
+  "versionName": name,
+  "apkUrl": f"{host}/downloads/quench-v{name}.apk",
+  "notes": notes,
+  "force": False
+}
+open(out,"w",encoding="utf-8").write(json.dumps(data,ensure_ascii=False,indent=2)+"\n")
+print("update manifest written", out)
+PY
+python3 - "$ROOT/dist/version.json" "$VERSION_CODE" "$VERSION_NAME" "$NOTES" <<'PYVER'
+import json,sys
+out,code,name,notes=sys.argv[1],int(sys.argv[2]),sys.argv[3],sys.argv[4]
+data={
+  "versionCode": code,
+  "versionName": name,
+  "notes": notes
+}
+open(out,"w",encoding="utf-8").write(json.dumps(data,ensure_ascii=False,indent=2)+"\n")
+print("web version manifest written", out)
+PYVER
+ls -lh "$OUT_APK" "$ROOT/dist/app-update.json" "$ROOT/dist/version.json"

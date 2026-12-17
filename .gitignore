@@ -26,3 +26,6 @@ cloudbaserc.json
 
 # 本地部署产物
 releases/
+# 安卓签名与生成资源（严禁提交）
+android/keystore/
+android/assets/www/

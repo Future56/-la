@@ -44,6 +44,7 @@ const SCHEMA_SQL = [
     invite_code TEXT NOT NULL UNIQUE,
     show_status BOOLEAN NOT NULL DEFAULT TRUE,
     show_streak BOOLEAN NOT NULL DEFAULT TRUE,
+    show_history BOOLEAN NOT NULL DEFAULT TRUE,
     allow_add BOOLEAN NOT NULL DEFAULT TRUE,
     on_call BOOLEAN NOT NULL DEFAULT FALSE,
     streak INTEGER NOT NULL DEFAULT 0,
@@ -81,11 +82,22 @@ const SCHEMA_SQL = [
     created_at BIGINT NOT NULL,
     PRIMARY KEY (uid, friend_uid)
   )`,
+  `CREATE TABLE IF NOT EXISTS friend_cheers (
+    id TEXT PRIMARY KEY,
+    from_uid TEXT NOT NULL,
+    to_uid TEXT NOT NULL,
+    message TEXT NOT NULL,
+    created_at BIGINT NOT NULL,
+    read_at BIGINT
+  )`,
+  `ALTER TABLE users ADD COLUMN IF NOT EXISTS show_history BOOLEAN NOT NULL DEFAULT TRUE`,
   `CREATE INDEX IF NOT EXISTS idx_users_invite ON users(invite_code)`,
   `CREATE INDEX IF NOT EXISTS idx_sessions_uid ON sessions(uid)`,
   `CREATE INDEX IF NOT EXISTS idx_fr_to ON friend_requests(to_uid, status)`,
   `CREATE INDEX IF NOT EXISTS idx_fr_from ON friend_requests(from_uid, status)`,
-  `CREATE INDEX IF NOT EXISTS idx_checkins_uid ON checkins(uid)`
+  `CREATE INDEX IF NOT EXISTS idx_checkins_uid ON checkins(uid)`,
+  `CREATE INDEX IF NOT EXISTS idx_cheers_to ON friend_cheers(to_uid, read_at)`,
+  `CREATE INDEX IF NOT EXISTS idx_cheers_pair ON friend_cheers(from_uid, to_uid, created_at)`
 ];
 
 /* ---------------- 基础工具 ---------------- */
@@ -127,7 +139,7 @@ function rowToUser(row) {
     nickname: row.nickname,
     avatar: row.avatar || null,
     inviteCode: row.invite_code,
-    privacy: { showStatus: row.show_status !== false, showStreak: row.show_streak !== false },
+    privacy: { showStatus: row.show_status !== false, showStreak: row.show_streak !== false, showHistory: row.show_history !== false },
     allowAdd: row.allow_add !== false,
     streak: row.streak || 0,
     lastCheckinDate: row.last_checkin_date || '',
@@ -146,7 +158,7 @@ function publicProfile(u) {
     nickname: u.nickname || u.username,
     avatar: u.avatar || null,
     inviteCode: u.inviteCode,
-    privacy: { showStatus: u.privacy.showStatus !== false, showStreak: u.privacy.showStreak !== false },
+    privacy: { showStatus: u.privacy.showStatus !== false, showStreak: u.privacy.showStreak !== false, showHistory: u.privacy.showHistory !== false },
     streak: u.streak || 0,
     createdAt: u.createdAt || 0
   };
@@ -340,6 +352,7 @@ async function handleUserUpdate(u, p) {
   if (patch.privacy && typeof patch.privacy === 'object') {
     add('show_status', patch.privacy.showStatus !== false);
     add('show_streak', patch.privacy.showStreak !== false);
+    add('show_history', patch.privacy.showHistory !== false);
   }
   add('last_seen_at', now());
   if (sets.length <= 1) return fail('EMPTY', '没有可更新的内容');
@@ -414,9 +427,21 @@ async function handleCheckinClear(u) {
 }
 
 /* ---------------- 好友 ---------------- */
-function buildFriendCard(fu, ck) {
+function recentDates(n) {
+  const out = [];
+  const dt = new Date(todayCN() + 'T00:00:00Z');
+  for (let i = n - 1; i >= 0; i--) {
+    const d = new Date(dt.getTime());
+    d.setUTCDate(d.getUTCDate() - i);
+    out.push(d.toISOString().slice(0, 10));
+  }
+  return out;
+}
+
+function buildFriendCard(fu, ck, dayMap, weekDates, cheeredToday) {
   const showStatus = fu.privacy.showStatus !== false;
   const showStreak = fu.privacy.showStreak !== false;
+  const showHistory = fu.privacy.showHistory !== false;
   const streak = fu.streak || 0;
   const rec = ck && (ck.r === 'good' || ck.r === 'bad') ? ck : null;
   let tone = 'neutral', text = '今日还没打卡', mascot = 'normal';
@@ -435,6 +460,16 @@ function buildFriendCard(fu, ck) {
   if (showStreak && showStatus) line = '已连续 ' + streak + ' 天 · ' + text;
   else if (showStreak) line = '已连续 ' + streak + ' 天';
 
+  let history = null;
+  if (showHistory) {
+    const today = todayCN();
+    history = weekDates.map(function (d) {
+      if (d === today && !showStatus) return { date: d, r: null, hidden: true };
+      const r = dayMap && dayMap[d];
+      return { date: d, r: (r === 'good' || r === 'bad') ? r : null };
+    });
+  }
+
   return {
     uid: fu.uid,
     name: fu.nickname || fu.username,
@@ -442,7 +477,10 @@ function buildFriendCard(fu, ck) {
     tone: tone,
     text: line,
     mascot: mascot,
-    streak: showStreak ? streak : null
+    streak: showStreak ? streak : null,
+    history: history,
+    showHistory: showHistory,
+    cheeredToday: Number(cheeredToday) || 0
   };
 }
 
@@ -453,13 +491,26 @@ async function handleFriendList(u) {
   );
   const friendRows = fr.rows.map(rowToUser);
   const fids = friendRows.map(function (x) { return x.uid; });
-  const ckMap = {};
+  const weekDates = recentDates(7);
+  const startDate = weekDates[0], today = weekDates[weekDates.length - 1];
+  const ckMap = {}, dayMaps = {}, cheerMap = {};
   if (fids.length) {
     const ph = fids.map(function (_, i) { return '$' + (i + 1); }).join(',');
-    const cr = await q('SELECT uid, date, r FROM checkins WHERE uid IN (' + ph + ') AND date = $' + (fids.length + 1), fids.concat([todayCN()]));
-    cr.rows.forEach(function (c) { ckMap[c.uid] = c; });
+    const cr = await q('SELECT uid, date, r FROM checkins WHERE uid IN (' + ph + ') AND date >= $' + (fids.length + 1) + ' AND date <= $' + (fids.length + 2), fids.concat([startDate, today]));
+    cr.rows.forEach(function (c) {
+      if (c.r !== 'good' && c.r !== 'bad') return;
+      if (!dayMaps[c.uid]) dayMaps[c.uid] = {};
+      dayMaps[c.uid][c.date] = c.r;
+      if (c.date === today) ckMap[c.uid] = c;
+    });
+    const cheerStart = Date.parse(today + 'T00:00:00+08:00');
+    const chest = await q(
+      'SELECT to_uid, COUNT(*) AS c FROM friend_cheers WHERE from_uid = $1 AND created_at >= $2 GROUP BY to_uid',
+      [u.uid, cheerStart]
+    );
+    chest.rows.forEach(function (r) { cheerMap[r.to_uid] = Number(r.c) || 0; });
   }
-  const friends = friendRows.map(function (fu) { return buildFriendCard(fu, ckMap[fu.uid]); });
+  const friends = friendRows.map(function (fu) { return buildFriendCard(fu, ckMap[fu.uid], dayMaps[fu.uid], weekDates, cheerMap[fu.uid]); });
 
   const inRes = await q(
     `SELECT r.id, r.from_uid, r.created_at, u.nickname, u.username, u.invite_code, u.avatar
@@ -551,6 +602,109 @@ async function handleFriendRemove(u, p) {
   return ok({});
 }
 
+/* ---------------- 好友鼓励与消息 ---------------- */
+const CHEER_LIMIT = 2;
+
+async function handleFriendCheer(u, p) {
+  const friendUid = String(p.friendUid || '');
+  if (!friendUid) return fail('INVALID', '缺少好友标识');
+  if (friendUid === u.uid) return fail('INVALID', '不能给自己打气');
+  const fr = await q(
+    'SELECT u.* FROM friendships f JOIN users u ON u.uid = f.friend_uid WHERE f.uid = $1 AND f.friend_uid = $2',
+    [u.uid, friendUid]
+  );
+  if (!fr.rows.length) return fail('NOT_FRIEND', '对方已不在你的好友列表中');
+  const fu = rowToUser(fr.rows[0]);
+  const today = todayCN();
+  const cheerStart = Date.parse(today + 'T00:00:00+08:00');
+  const cntRes = await q(
+    'SELECT COUNT(*) AS c FROM friend_cheers WHERE from_uid = $1 AND to_uid = $2 AND created_at >= $3',
+    [u.uid, friendUid, cheerStart]
+  );
+  const count = Number((cntRes.rows[0] && cntRes.rows[0].c) || 0);
+  if (count >= CHEER_LIMIT) return fail('CHEER_LIMIT', '今天已经给他打过气了，明天再来');
+
+  let message = '给你打个气，继续守住';
+  if (fu.privacy.showStatus !== false) {
+    const cr = await q('SELECT r FROM checkins WHERE uid = $1 AND date = $2', [friendUid, today]);
+    const rec = cr.rows[0];
+    if (rec && rec.r === 'good') message = '稳稳的，继续保持';
+    else if (rec && rec.r === 'bad') message = '别自责，明天重新开始';
+    else message = '今天还等你';
+  }
+
+  const id = 'cheer_' + now().toString(36) + '_' + randHex(4);
+  const t = now();
+  await q(
+    'INSERT INTO friend_cheers (id, from_uid, to_uid, message, created_at, read_at) VALUES ($1,$2,$3,$4,$5,NULL)',
+    [id, u.uid, friendUid, message, t]
+  );
+  return ok({ cheer: { id: id, fromUid: u.uid, toUid: friendUid, message: message, createdAt: t }, cheerLimit: CHEER_LIMIT, cheeredToday: count + 1 });
+}
+
+async function handleFriendNotifications(u) {
+  const inRes = await q(
+    `SELECT r.id, r.from_uid, r.created_at, u.nickname, u.username, u.invite_code, u.avatar
+     FROM friend_requests r JOIN users u ON u.uid = r.from_uid
+     WHERE r.to_uid = $1 AND r.status = 'pending' ORDER BY r.created_at DESC LIMIT 30`,
+    [u.uid]
+  );
+  const requests = inRes.rows.map(function (r) {
+    return {
+      id: r.id,
+      type: 'request',
+      fromUid: r.from_uid,
+      name: r.nickname || r.username,
+      inviteCode: r.invite_code,
+      avatar: r.avatar || null,
+      createdAt: Number(r.created_at) || 0,
+      unread: true
+    };
+  });
+
+  const unreadRes = await q(
+    `SELECT COUNT(*) AS c FROM friend_cheers c
+     WHERE c.to_uid = $1 AND c.read_at IS NULL
+       AND EXISTS (SELECT 1 FROM friendships f WHERE f.uid = c.to_uid AND f.friend_uid = c.from_uid)`,
+    [u.uid]
+  );
+  const unreadCheers = Number((unreadRes.rows[0] && unreadRes.rows[0].c) || 0);
+
+  const cheerRes = await q(
+    `SELECT c.id, c.from_uid, c.message, c.created_at, c.read_at, u.nickname, u.username, u.avatar
+     FROM friend_cheers c JOIN users u ON u.uid = c.from_uid
+     WHERE c.to_uid = $1
+       AND EXISTS (SELECT 1 FROM friendships f WHERE f.uid = c.to_uid AND f.friend_uid = c.from_uid)
+     ORDER BY c.created_at DESC LIMIT 30`,
+    [u.uid]
+  );
+  const cheers = cheerRes.rows.map(function (c) {
+    return {
+      id: c.id,
+      type: 'cheer',
+      fromUid: c.from_uid,
+      name: c.nickname || c.username,
+      avatar: c.avatar || null,
+      message: c.message,
+      createdAt: Number(c.created_at) || 0,
+      unread: c.read_at === null || c.read_at === undefined
+    };
+  });
+
+  const items = requests.concat(cheers).sort(function (a, b) { return b.createdAt - a.createdAt; }).slice(0, 40);
+  return ok({
+    unread: requests.length + unreadCheers,
+    pendingRequests: requests.length,
+    unreadCheers: unreadCheers,
+    items: items
+  });
+}
+
+async function handleFriendMarkRead(u) {
+  await q('UPDATE friend_cheers SET read_at = $1 WHERE to_uid = $2 AND read_at IS NULL', [now(), u.uid]);
+  return ok({});
+}
+
 /* ---------------- 路由 ---------------- */
 async function dispatch(body) {
   const action = String(body.action || '');
@@ -562,7 +716,7 @@ async function dispatch(body) {
   if (action === 'auth.logout') return handleLogout(body);
 
   const PROTECTED = ['auth.me', 'user.update', 'checkin.sync', 'checkin.clear', 'friend.list', 'friend.send',
-    'friend.accept', 'friend.reject', 'friend.remove'];
+    'friend.accept', 'friend.reject', 'friend.remove', 'friend.cheer', 'friend.notifications', 'friend.markRead'];
   if (PROTECTED.indexOf(action) < 0) return fail('UNKNOWN_ACTION', '未知操作');
 
   const u = await authUser(token);
@@ -577,6 +731,9 @@ async function dispatch(body) {
   if (action === 'friend.accept') return handleFriendRespond(u, body, true);
   if (action === 'friend.reject') return handleFriendRespond(u, body, false);
   if (action === 'friend.remove') return handleFriendRemove(u, body);
+  if (action === 'friend.cheer') return handleFriendCheer(u, body);
+  if (action === 'friend.notifications') return handleFriendNotifications(u);
+  if (action === 'friend.markRead') return handleFriendMarkRead(u);
   return fail('UNKNOWN_ACTION', '未知操作');
 }
 

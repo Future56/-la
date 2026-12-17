@@ -1,0 +1,688 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>05 指标框架与本地埋点清单 · 熄 QUENCH Stage 0 验证包</title>
+<style>
+:root{
+  /* 熄 QUENCH 白昼玻璃：Paper / Cobalt / Butter / Coral / Ink */
+  --ink:#111b34; --muted:#566176; --faint:#959eaf;
+  --bg:#f7f3ea; --card:#fffdf9; --line:#e8e2d6; --line-soft:#f0ece2;
+  --brand:#2f63c6; --brand-deep:#244f9f; --brand-soft:#e8eefb; --brand-line:#c9d6f1;
+  --coral:#ee542f; --coral-deep:#b8431f; --coral-soft:#fdebe5;
+  --cream:#f9e7a2; --cream-light:#fff4ce; --night:#17223f;
+  --radius:20px;
+}
+*{box-sizing:border-box;}
+html,body{margin:0;padding:0;}
+body{
+  background:
+    radial-gradient(1100px 480px at 10% -8%, #dbe6fb 0%, rgba(219,230,251,0) 60%),
+    radial-gradient(900px 400px at 96% 0%, #fdf1cf 0%, rgba(253,241,207,0) 56%),
+    var(--bg);
+  color:var(--ink);
+  font-family:"PingFang SC","Noto Sans SC","Microsoft YaHei","Hiragino Sans GB",system-ui,sans-serif;
+  font-size:14.5px; line-height:1.78;
+  padding:26px 18px 64px;
+}
+a{color:var(--brand-deep);text-decoration:none;border-bottom:1px solid rgba(47,99,198,.3);}
+a:hover{color:var(--coral);border-bottom-color:rgba(238,84,47,.4);}
+.wrap{max-width:1020px;margin:0 auto;}
+
+.topbar{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:14px;}
+.topbar .ico{width:34px;height:34px;border-radius:9px;box-shadow:0 4px 12px rgba(47,99,198,.22);}
+.topbar .eyebrow{display:inline-flex;align-items:center;gap:8px;color:var(--brand-deep);font-weight:700;font-size:13px;letter-spacing:.06em;}
+.topbar .eyebrow i{width:8px;height:8px;border-radius:50%;background:var(--brand);display:inline-block;}
+.topbar .links{margin-left:auto;display:flex;gap:14px;flex-wrap:wrap;}
+.topbar .links a{font-size:12.5px;font-weight:600;border-bottom:1px solid rgba(47,99,198,.28);padding-bottom:1px;}
+.docnav{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:18px;}
+.docnav a{font-size:12px;font-weight:600;color:var(--muted);background:rgba(255,253,249,.8);border:1px solid var(--line);border-radius:999px;padding:4px 12px;text-decoration:none;}
+.docnav a:hover{color:var(--brand-deep);border-color:var(--brand-line);}
+.docnav a.cur{background:var(--brand);border-color:var(--brand);color:#fff;}
+
+.doc-hero{padding:4px 2px 6px;margin-bottom:14px;}
+.doc-hero .kicker{font-size:12px;font-weight:700;color:var(--coral-deep);letter-spacing:.1em;margin-bottom:4px;}
+.doc-hero h1{margin:0;font-family:"Noto Serif SC","Songti SC","STSong",serif;font-size:30px;line-height:1.35;font-weight:800;letter-spacing:-.01em;}
+
+.paper{
+  background:var(--card);border:1px solid var(--line);border-radius:var(--radius);
+  padding:28px 34px 34px;box-shadow:0 12px 34px rgba(17,27,52,.06);
+}
+.paper > h1:first-child{display:none;} /* 标题已由 .doc-hero 承担 */
+
+.paper h2{
+  font-family:"Noto Serif SC","Songti SC","STSong",serif;
+  font-size:21px;line-height:1.4;font-weight:800;letter-spacing:-.005em;
+  margin:34px 0 12px;padding-left:13px;border-left:4px solid var(--brand);
+  scroll-margin-top:16px;
+}
+.paper h2:first-of-type{margin-top:6px;}
+.paper h3{font-size:16px;font-weight:700;margin:22px 0 8px;color:var(--ink);}
+.paper h4{font-size:14.5px;font-weight:700;margin:16px 0 6px;}
+.paper p{margin:8px 0;}
+.paper ul,.paper ol{margin:8px 0;padding-left:22px;}
+.paper li{margin:4px 0;}
+.paper li > strong:first-child{color:var(--ink);}
+.paper hr{border:none;border-top:1px dashed var(--line);margin:24px 0;}
+
+.paper blockquote{
+  margin:0 0 16px;padding:14px 18px;background:linear-gradient(135deg,#f4f7fe 0%, #fffaf0 100%);
+  border:1px solid var(--brand-line);border-left:5px solid var(--brand);border-radius:14px;
+  color:var(--muted);font-size:13.6px;line-height:1.8;
+}
+.paper blockquote p{margin:4px 0;}
+.paper blockquote strong{color:var(--brand-deep);}
+
+/* 表格 */
+.tbl-wrap{overflow-x:auto;margin:12px 0 16px;border:1px solid var(--line);border-radius:14px;background:#fff;}
+.paper table{width:100%;border-collapse:separate;border-spacing:0;font-size:12.8px;line-height:1.6;margin:0;}
+.paper th{background:#f4f2eb;color:var(--ink);font-weight:700;text-align:left;padding:9px 11px;border-bottom:1px solid var(--line);white-space:nowrap;}
+.paper td{padding:9px 11px;border-bottom:1px solid var(--line-soft);vertical-align:top;}
+.paper tr:last-child td{border-bottom:none;}
+.paper tbody tr:hover td{background:#fbfaf5;}
+.paper td code,.paper li code,.paper p code{font-size:.92em;}
+
+/* 代码 */
+code{font-family:"JetBrains Mono","SFMono-Regular",Consolas,"Liberation Mono",monospace;background:#f1ede2;color:#3a3550;border-radius:5px;padding:1px 5px;font-size:.9em;word-break:break-word;}
+pre{background:var(--night);color:#e8edf9;border-radius:14px;padding:14px 16px;overflow-x:auto;font-size:12.4px;line-height:1.65;margin:12px 0 16px;box-shadow:inset 0 1px 0 rgba(255,255,255,.08);}
+pre code{background:transparent;color:inherit;padding:0;border-radius:0;font-size:inherit;word-break:normal;}
+
+/* 埋点验收清单 */
+.paper li.todo-item{list-style:none;position:relative;padding-left:22px;}
+.paper li.todo-item::before{content:"";position:absolute;left:0;top:5px;width:13px;height:13px;border-radius:4px;border:1.5px solid #c3cde2;background:#fff;}
+.paper li.todo-item::after{content:"";}
+
+/* TOC */
+.toc{background:#faf8f2;border:1px solid var(--line);border-radius:14px;padding:12px 16px;margin:0 0 8px;font-size:12.8px;}
+.toc .t{font-weight:700;color:var(--faint);font-size:11.5px;letter-spacing:.06em;margin-bottom:4px;}
+.toc ul{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:4px 18px;}
+.toc li{margin:0;}
+.toc a{color:var(--muted);border-bottom:none;font-weight:600;}
+.toc a:hover{color:var(--brand-deep);}
+
+footer{margin-top:22px;display:flex;justify-content:space-between;gap:14px;flex-wrap:wrap;color:var(--faint);font-size:12px;}
+
+@media (max-width:720px){
+  body{padding:16px 10px 44px;}
+  .paper{padding:18px 16px 22px;border-radius:16px;}
+  .doc-hero h1{font-size:24px;}
+  .paper h2{font-size:18px;}
+}
+@media print{
+  body{background:#fff;padding:0;font-size:12px;}
+  .topbar,.docnav,footer,.toc{display:none;}
+  .paper{border:none;box-shadow:none;padding:0;}
+  .tbl-wrap{overflow:visible;}
+  pre{white-space:pre-wrap;}
+}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="topbar">
+    <img class="ico" src="../assets/xiquench-icon.png" alt="熄 QUENCH">
+    <span class="eyebrow"><i></i>熄 QUENCH · Stage 0 验证包 · 05/05</span>
+    <span class="links"><a href="产品管理工作台.html">产品管理工作台 →</a><a href="产品路线图.html">产品路线图 →</a></span>
+  </div>
+  <div class="docnav"><a href="产品定位一页纸.html">01 定位一页纸</a><a href="用户画像与JTBD.html">02 用户画像与 JTBD</a><a href="假设清单.html">03 假设清单</a><a href="验证计划与访谈提纲.html">04 验证计划与访谈提纲</a><a class="cur" href="指标框架与埋点清单.html">05 指标框架与埋点清单</a></div>
+  <div class="doc-hero">
+    <div class="kicker">STAGE 0 · EXPLORATION &amp; VALIDATION · 2026-12-17</div>
+    <h1>05 指标框架与本地埋点清单 · 熄 QUENCH Stage 0 验证包</h1>
+  </div>
+  <div class="paper">
+    <div class="toc"><div class="t">本页目录</div><div class="toc">
+<ul>
+<li><a href="#1">1. 指标体系</a></li>
+<li><a href="#2">2. 指标树</a></li>
+<li><a href="#3-g0">3. G0 过门判定规则</a></li>
+<li><a href="#4">4. 本地埋点设计</a></li>
+<li><a href="#5">5. 复盘节奏与周报模板</a></li>
+<li><a href="#6">6. 小样本解读边界</a></li>
+<li><a href="#7">7. 使用方式与下一步</a></li>
+</ul>
+</div>
+</div>
+    <blockquote>
+<p>一句话结论：Stage 0 只看「北极星周人均有效守住天数 + G0 三条门槛（样本量、D7 留存或周打卡强度、冲动按钮使用率）」，其余为诊断性驱动指标与护栏，不考核虚荣指标。
+日期：2026-12-17　版本：v4.2　用途：定义 Stage 0 全部指标口径、G0 过门判定规则、22 个本地事件的埋点设计与验收标准，供前端实现导出与复盘复算使用。
+口径唯一来源：<code>brief.md</code> 第 6、7 节；事件名与指标名逐字沿用，未改名、未增删事件。</p>
+</blockquote>
+<h2 id="1">1. 指标体系</h2>
+<p>统计周期：Stage 0 约 2026-12-17 至 2026-12-31，按本地时区自然周、自然日计。活跃用户定义沿用 brief：统计周期内至少 1 次 <code>app_open</code> 的注册 / 试用用户（首启即生成匿名 uid）。</p>
+<h3 id="11">1.1 北极星</h3>
+<div class="tbl-wrap"><table>
+<thead>
+<tr>
+<th>指标</th>
+<th>定义与计算式（分子 ÷ 分母）</th>
+<th>来源事件</th>
+<th>Stage 0 目标或参考线</th>
+<th>警戒线</th>
+<th>复盘频率</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>周人均有效守住天数（北极星）</td>
+<td>当周所有活跃用户的有效守住日之和 ÷ 当周活跃用户数；有效守住日 = 当日 <code>checkin_good</code>（result=good），同一天只计 1 次</td>
+<td><code>app_open</code>、<code>checkin_good</code></td>
+<td>≥ 3.0 天 / 周（G0）</td>
+<td>低于 2.0 天且连续两周，回查单人体验</td>
+<td>周</td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="12">1.2 驱动指标</h3>
+<div class="tbl-wrap"><table>
+<thead>
+<tr>
+<th>指标</th>
+<th>定义与计算式（分子 ÷ 分母）</th>
+<th>来源事件</th>
+<th>Stage 0 目标或参考线</th>
+<th>警戒线</th>
+<th>复盘频率</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>首启引导完成率</td>
+<td><code>onboarding_complete</code> 去重用户 ÷ <code>onboarding_start</code> 去重用户</td>
+<td><code>onboarding_start</code>、<code>onboarding_complete</code></td>
+<td>≥ 70%</td>
+<td>&lt; 50% 视为引导流程有断点</td>
+<td>周</td>
+</tr>
+<tr>
+<td>提醒开启率</td>
+<td><code>reminder_set(enabled=true)</code> 去重用户 ÷ 活跃用户</td>
+<td><code>reminder_set</code>、<code>app_open</code></td>
+<td>观察指标，目标 ≥ 50%</td>
+<td>—</td>
+<td>周</td>
+</tr>
+<tr>
+<td>冲动按钮使用率</td>
+<td>周期内触发过 <code>urge_button_tap</code> 的去重用户 ÷ 活跃用户</td>
+<td><code>urge_button_tap</code>、<code>app_open</code></td>
+<td>G0 门槛 ≥ 30%</td>
+<td>&lt; 15% 说明入口未被看见或需求不存在</td>
+<td>周</td>
+</tr>
+<tr>
+<td>自救完成率</td>
+<td><code>urge_flow_complete</code> 次数 ÷ <code>urge_button_tap</code> 次数</td>
+<td><code>urge_button_tap</code>、<code>urge_flow_complete</code>、<code>urge_flow_abandon</code></td>
+<td>≥ 50%</td>
+<td>&lt; 30% 回查流程步骤与时长</td>
+<td>周</td>
+</tr>
+<tr>
+<td>破戒后 24h 回访率</td>
+<td>发生 <code>checkin_bad</code> 的用户中，24 小时内再次 <code>app_open</code> 的比例</td>
+<td><code>checkin_bad</code>、<code>app_open</code></td>
+<td>≥ 40%</td>
+<td>&lt; 20% 视为把人推走，立即复盘文案</td>
+<td>周</td>
+</tr>
+<tr>
+<td>D1 留存</td>
+<td>D0 首启用户在 D0+1 自然日（本地时区）内有过 <code>app_open</code> 的比例</td>
+<td><code>app_open</code></td>
+<td>参考线 ≥ 40%</td>
+<td>&lt; 25%</td>
+<td>周</td>
+</tr>
+<tr>
+<td>D7 留存</td>
+<td>D0 首启用户在 D0+7 自然日（本地时区）内有过 <code>app_open</code> 的比例</td>
+<td><code>app_open</code></td>
+<td>G0 门槛 ≥ 25%</td>
+<td>&lt; 15%</td>
+<td>周</td>
+</tr>
+<tr>
+<td>使用记录页比例</td>
+<td>周期内触发过 <code>insight_view</code> 的去重用户 ÷ 活跃用户；另按是否使用分组对比 7 日内有效守住天数</td>
+<td><code>insight_view</code>、<code>checkin_good</code>、<code>app_open</code></td>
+<td>使用者 7 日内有效守住天数不低于不使用者（H3）</td>
+<td>—</td>
+<td>周</td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="13">1.3 护栏指标</h3>
+<div class="tbl-wrap"><table>
+<thead>
+<tr>
+<th>指标</th>
+<th>定义与计算式（分子 ÷ 分母）</th>
+<th>来源事件</th>
+<th>Stage 0 目标或参考线</th>
+<th>警戒线</th>
+<th>复盘频率</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>破戒后 24h 回访率不恶化</td>
+<td>口径同 1.2「破戒后 24h 回访率」，不低于 40%</td>
+<td><code>checkin_bad</code>、<code>app_open</code></td>
+<td>≥ 40%</td>
+<td>&lt; 20% 立即停推召回文案并复盘</td>
+<td>周</td>
+</tr>
+<tr>
+<td>7 日沉默率</td>
+<td>1 − D7 留存，即 D7 未回访的 D0 用户占比</td>
+<td><code>app_open</code></td>
+<td>≤ 75%（对应 D7 留存 ≥ 25%）</td>
+<td>沉默率 &gt; 85%</td>
+<td>周</td>
+</tr>
+<tr>
+<td>隐私 / 举报类负反馈</td>
+<td>负反馈计数（访谈、反馈渠道记录；产品内无对应埋点）</td>
+<td>访谈与反馈记录</td>
+<td>= 0</td>
+<td>出现 1 例即排查隐私与文案</td>
+<td>日</td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="14">1.4 不看的虚荣指标</h3>
+<p>注册总数、累计打卡次数、使用总时长、排行榜名次。Stage 0 不把这四项写入周报结论，也不用它们判断过门。好友绑定率属 G1 门槛（≥ 30%），Stage 0 只采集 <code>friend_invite_shared</code> 作意向观察，不考核。</p>
+<h2 id="2">2. 指标树</h2>
+<p>北极星由「有效守住日频次」驱动，频次再由五个环节的行为转化支撑；上层指标不达标时，沿下层指标定位断点。</p>
+<pre><code>周人均有效守住天数（北极星）
+└── 有效守住日频次（每人每周有效守住日数）
+    ├── 首启激活          ← onboarding_start / onboarding_complete
+    ├── 提醒触达          ← reminder_set / reminder_fire / reminder_open
+    ├── 自救拦截          ← urge_button_tap / urge_flow_step / urge_flow_complete
+    ├── 召回回流          ← comeback_shown / comeback_open / checkin_bad 后 24h app_open
+    └── 觉察复盘          ← insight_view（看到模式，反哺下一周守住）
+</code></pre>
+<p>护栏横切全链路：破戒后 24h 回访率不恶化、7 日沉默率、负反馈 = 0，任何一条越线即暂停放量，先修体验。</p>
+<h2 id="3-g0">3. G0 过门判定规则</h2>
+<p>G0 三条门槛（口径来自 brief 第 2、6 节）：</p>
+<ol>
+<li><strong>样本量</strong>：≥ 20 名真实用户。分母为首启生成匿名 uid 并在周期内出现过 <code>app_open</code> 的去重用户；云端注册未打开应用不计入。</li>
+<li><strong>回访或打卡强度（内部两条满足其一）</strong>：
+   - D7 留存 ≥ 25%：分母为 D0 首启用户，分子为第 7 个本地自然日有 <code>app_open</code> 者；
+   - 或周有效打卡 ≥ 3 天：单个活跃用户统计自然周内有效守住日 ≥ 3 天，达到这一水平的用户占当周活跃用户比例 ≥ 50%。</li>
+<li><strong>冲动按钮使用率</strong>：≥ 30%。分母为当周活跃用户，分子为触发过 <code>urge_button_tap</code> 的去重用户。</li>
+</ol>
+<p>判定顺序：门槛①是前提，样本不足 20 时<strong>不计算</strong>②③的达标结论，记「证据不足，留在 Stage 0」；样本达标后，门槛②内部两条任一满足即可，门槛③单独达标。未过门 → 留在 Stage 0 继续打磨单人体验与自救，不上社交 / SOS。</p>
+<p>伪代码（Python 风格，事件数组为单条 <code>{e, t, sid, d}</code>）：</p>
+<pre><code class="language-python">from datetime import date, timedelta
+
+def g0(uid_to_events, d0_to_first_open, week_start):
+    active = {u for u, evs in uid_to_events.items()
+              if any(e[&quot;e&quot;] == &quot;app_open&quot; for e in evs)}
+
+    # 门槛①：样本前提
+    if len(active) &lt; 20:
+        return {&quot;verdict&quot;: &quot;证据不足，留在 Stage 0&quot;,
+                &quot;reason&quot;: f&quot;活跃用户 {len(active)} &lt; 20&quot;}
+
+    # 门槛②-a：D7 留存（本地时区自然日）
+    d7_users = 0
+    for u, d0 in d0_to_first_open.items():
+        d7 = d0 + timedelta(days=7)
+        if any(e[&quot;e&quot;] == &quot;app_open&quot;
+               and date.fromtimestamp(e[&quot;t&quot;] / 1000) == d7
+               for e in uid_to_events.get(u, [])):
+            d7_users += 1
+    d7_retention = d7_users / len(d0_to_first_open)
+
+    # 门槛②-b：周内有效守住日 &gt;= 3 天的用户占比
+    good_days = {u: {date.fromtimestamp(e[&quot;t&quot;] / 1000)
+                     for e in evs if e[&quot;e&quot;] == &quot;checkin_good&quot;}
+                 for u, evs in uid_to_events.items()}
+    strong = sum(1 for u in active if len(good_days[u]) &gt;= 3)
+    strong_share = strong / len(active)
+
+    gate2 = d7_retention &gt;= 0.25 or strong_share &gt;= 0.50
+
+    # 门槛③：冲动按钮使用率
+    urge_users = {u for u, evs in uid_to_events.items()
+                  if any(e[&quot;e&quot;] == &quot;urge_button_tap&quot; for e in evs)}
+    urge_rate = len(urge_users) / len(active)
+    gate3 = urge_rate &gt;= 0.30
+
+    return {&quot;pass&quot;: gate2 and gate3,
+            &quot;d7_retention&quot;: d7_retention,
+            &quot;strong_share&quot;: strong_share,
+            &quot;urge_rate&quot;: urge_rate}
+</code></pre>
+<h2 id="4">4. 本地埋点设计</h2>
+<h3 id="41-schema">4.1 存储 schema</h3>
+<ul>
+<li>容器：<code>localStorage['zichi_events_v1']</code>，结构 <code>{v:1, uid:"anon_xxx", events:[{e, t, sid, d}]}</code>。</li>
+<li>单条事件：<code>e</code> 事件名（snake_case），<code>t</code> 毫秒时间戳，<code>sid</code> 会话随机 8 位串，<code>d</code> 白名单字段对象。</li>
+<li><code>uid</code>：首启匿名生成，不关联手机号、用户名、头像或任何可识别信息；不跨设备回传。</li>
+<li><code>sid</code>：每次冷启动生成内存态 8 位随机串，同一会话事件共用。</li>
+<li>容量：<code>events</code> 数组最多 2000 条，超出丢弃最旧一条，不阻塞写入。</li>
+<li>版本号：<code>v</code> 固定为 1；后续 schema 变更递增版本并做旧数据兼容读取。</li>
+</ul>
+<h3 id="42">4.2 隐私红线</h3>
+<p>不采集、不存储以下内容：诱因「其他」的原文、任何自由文本输入、头像图片、昵称、好友码、密码；不接入第三方分析 SDK；数据只在本机，不上传服务端，不写入云同步表。<code>checkin_bad</code> 的 <code>trigger=other</code> 只记枚举值 <code>other</code>，原文不落库。设置页提供「导出本地数据」「清空本地数据」。</p>
+<h3 id="43">4.3 导出格式</h3>
+<p>JSON 样例（2–3 条事件）：</p>
+<pre><code class="language-json">{
+  &quot;v&quot;: 1,
+  &quot;uid&quot;: &quot;anon_7f3k2p9x&quot;,
+  &quot;events&quot;: [
+    {&quot;e&quot;: &quot;app_open&quot;, &quot;t&quot;: 1734393600000, &quot;sid&quot;: &quot;a1b2c3d4&quot;, &quot;d&quot;: {&quot;src&quot;: &quot;launch&quot;, &quot;first_open&quot;: true}},
+    {&quot;e&quot;: &quot;onboarding_complete&quot;, &quot;t&quot;: 1734393612000, &quot;sid&quot;: &quot;a1b2c3d4&quot;, &quot;d&quot;: {&quot;goal_days&quot;: 7, &quot;has_reason&quot;: true}},
+    {&quot;e&quot;: &quot;checkin_good&quot;, &quot;t&quot;: 1734397200000, &quot;sid&quot;: &quot;a1b2c3d4&quot;, &quot;d&quot;: {&quot;streak&quot;: 1, &quot;day_index&quot;: 0}}
+  ]
+}
+</code></pre>
+<p>CSV 表头（保留 d 原列或展平二选一，全表统一一种）：<code>e,t,sid,uid,d</code>；展平列为 <code>e,t,sid,uid,src,first_open,goal_days,has_reason,streak,day_index,...</code>，空值留空。导出文件命名 <code>zichi_events_U0x_YYYYMMDD.json</code>，示例 <code>zichi_events_U07_20261217.json</code>；CSV 同主干换扩展名。</p>
+<h3 id="44">4.4 清空</h3>
+<p>设置页「清空本地数据」同时清空 <code>zichi_events_v1</code> 与本地账号缓存；弹确认弹窗说明「事件记录也会一并删除，删除后不可恢复」，确认后写入一条 <code>data_clear</code>（清空动作本身在清空前落库）。</p>
+<h3 id="45-22">4.5 事件表（22 个）</h3>
+<div class="tbl-wrap"><table>
+<thead>
+<tr>
+<th>事件名</th>
+<th>触发时机</th>
+<th>字段（d 的 key、类型、枚举）</th>
+<th>关联指标</th>
+<th>对应假设</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>app_open</code></td>
+<td>每次打开应用（含从后台恢复后的首次可见）</td>
+<td><code>src</code>: enum launch / shortcut / share / reminder / return_prompt；<code>first_open</code>: bool</td>
+<td>活跃用户、D1/D7 留存、24h 回访率</td>
+<td>H2、H5</td>
+</tr>
+<tr>
+<td><code>onboarding_start</code></td>
+<td>首启引导开始</td>
+<td>无</td>
+<td>首启引导完成率（分母）</td>
+<td>H6</td>
+</tr>
+<tr>
+<td><code>onboarding_complete</code></td>
+<td>写完三步引导并提交</td>
+<td><code>goal_days</code>: int；<code>has_reason</code>: bool</td>
+<td>首启引导完成率（分子）</td>
+<td>H6</td>
+</tr>
+<tr>
+<td><code>checkin_good</code></td>
+<td>点「守住了」并完成</td>
+<td><code>streak</code>: int；<code>day_index</code>: int</td>
+<td>有效守住日、北极星、周打卡强度</td>
+<td>H2</td>
+</tr>
+<tr>
+<td><code>checkin_bad</code></td>
+<td>长按完成「我破戒了」</td>
+<td><code>trigger</code>: enum night_alone / stress / boredom / arousing_content / low_mood / other / none；<code>was_long_press</code>: true</td>
+<td>破戒后 24h 回访率（分母）</td>
+<td>H10</td>
+</tr>
+<tr>
+<td><code>urge_button_tap</code></td>
+<td>点「撑不住了」</td>
+<td><code>entry</code>: enum home / record / return_prompt</td>
+<td>冲动按钮使用率、自救完成率（分母）</td>
+<td>H4、H8</td>
+</tr>
+<tr>
+<td><code>urge_flow_step</code></td>
+<td>完成自救流程中的一步</td>
+<td><code>step</code>: int(1–5)；<code>action</code>: enum breathe / cold / leave / move / call</td>
+<td>自救过程诊断</td>
+<td>H4</td>
+</tr>
+<tr>
+<td><code>urge_flow_complete</code></td>
+<td>走到自救流程结束页并选择状态</td>
+<td><code>dur_s</code>: int；<code>relief</code>: enum much / some / none</td>
+<td>自救完成率（分子）、主观缓解分布</td>
+<td>H4</td>
+</tr>
+<tr>
+<td><code>urge_flow_abandon</code></td>
+<td>中途退出自救流程</td>
+<td><code>step</code>: int；<code>dur_s</code>: int</td>
+<td>自救完成率（流失补充）</td>
+<td>H4</td>
+</tr>
+<tr>
+<td><code>reminder_set</code></td>
+<td>用户开启 / 关闭 / 修改提醒</td>
+<td><code>enabled</code>: bool；<code>time</code>: int(分钟, 0–1439)；<code>slot</code>: enum morning / night</td>
+<td>提醒开启率</td>
+<td>H5</td>
+</tr>
+<tr>
+<td><code>reminder_fire</code></td>
+<td>本地提醒到点触发</td>
+<td><code>slot</code>: enum morning / night</td>
+<td>提醒触达观察</td>
+<td>H5</td>
+</tr>
+<tr>
+<td><code>reminder_open</code></td>
+<td>用户通过提醒进入应用</td>
+<td><code>slot</code>: enum morning / night</td>
+<td>提醒召回效果</td>
+<td>H5</td>
+</tr>
+<tr>
+<td><code>comeback_shown</code></td>
+<td>破戒后 24h 召回卡 / 延迟安慰再次曝光</td>
+<td><code>type</code>: enum post_relapse_24h / streak_risk</td>
+<td>召回曝光、护栏观察</td>
+<td>H5、H10</td>
+</tr>
+<tr>
+<td><code>comeback_open</code></td>
+<td>用户点击召回内容</td>
+<td><code>type</code>: enum post_relapse_24h / streak_risk</td>
+<td>召回点击、护栏观察</td>
+<td>H5、H10</td>
+</tr>
+<tr>
+<td><code>insight_view</code></td>
+<td>进入记录页任一洞察模块</td>
+<td><code>tab</code>: enum record / trigger / calendar</td>
+<td>使用记录页比例</td>
+<td>H3</td>
+</tr>
+<tr>
+<td><code>friend_invite_shared</code></td>
+<td>点分享好友码 / 邀请链接</td>
+<td><code>channel</code>: enum copy / system_share / qr</td>
+<td>分享意向（G1 前置观察）</td>
+<td>H7、H9</td>
+</tr>
+<tr>
+<td><code>account_register</code></td>
+<td>云端注册成功</td>
+<td>无</td>
+<td>云账号观察，不计入 Stage 0 核心指标</td>
+<td>—</td>
+</tr>
+<tr>
+<td><code>account_login</code></td>
+<td>云端登录成功</td>
+<td><code>method</code>: enum password</td>
+<td>云账号观察</td>
+<td>—</td>
+</tr>
+<tr>
+<td><code>sync_result</code></td>
+<td>一次云同步结束</td>
+<td><code>ok</code>: bool；<code>reason</code>: enum "" / network / conflict / auth</td>
+<td>G1 云同步前置观察</td>
+<td>—</td>
+</tr>
+<tr>
+<td><code>settings_change</code></td>
+<td>修改设置</td>
+<td><code>key</code>: enum goal_days / sound / privacy / avatar</td>
+<td>设置行为诊断</td>
+<td>—</td>
+</tr>
+<tr>
+<td><code>data_export</code></td>
+<td>导出本地数据</td>
+<td><code>format</code>: enum json / csv</td>
+<td>导出动作审计</td>
+<td>—</td>
+</tr>
+<tr>
+<td><code>data_clear</code></td>
+<td>清空本地数据</td>
+<td>无</td>
+<td>清空动作审计</td>
+<td>—</td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="46">4.6 事件 → 指标映射与去重规则</h3>
+<div class="tbl-wrap"><table>
+<thead>
+<tr>
+<th>指标</th>
+<th>使用事件</th>
+<th>过滤与去重</th>
+<th>窗口定义</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>活跃用户</td>
+<td><code>app_open</code></td>
+<td>按 uid 去重，周期内 ≥ 1 次即计入</td>
+<td>统计自然周 / 自然日</td>
+</tr>
+<tr>
+<td>有效守住日</td>
+<td><code>checkin_good</code></td>
+<td>同 uid 同自然日只计 1 次，按本地时区</td>
+<td>自然日</td>
+</tr>
+<tr>
+<td>周人均有效守住天数</td>
+<td><code>app_open</code>、<code>checkin_good</code></td>
+<td>分子按 uid+自然日去重求和；分母为当周活跃 uid</td>
+<td>统计自然周</td>
+</tr>
+<tr>
+<td>D1 / D7 留存</td>
+<td><code>app_open</code></td>
+<td>分母为 D0 首启 uid；Dn 判断当日（本地时区自然日）有无 <code>app_open</code>，不按 24 小时滚动窗口</td>
+<td>D0+n 自然日</td>
+</tr>
+<tr>
+<td>破戒后 24h 回访率</td>
+<td><code>checkin_bad</code>、<code>app_open</code></td>
+<td>分母为发生过 <code>checkin_bad</code> 的 uid；分子为破戒时刻起 24h 内再次 <code>app_open</code> 的 uid，同一用户多次破戒按首次破戒计</td>
+<td>破戒后 24h 滚动</td>
+</tr>
+<tr>
+<td>冲动按钮使用率</td>
+<td><code>urge_button_tap</code>、<code>app_open</code></td>
+<td>按 uid 去重，触发过 1 次即计入分子</td>
+<td>统计周期</td>
+</tr>
+<tr>
+<td>自救完成率</td>
+<td><code>urge_button_tap</code>、<code>urge_flow_complete</code>、<code>urge_flow_abandon</code></td>
+<td>分子分母按事件次数计；<code>urge_flow_complete</code> 与同流程 <code>urge_button_tap</code> 配对，跨会话不混配</td>
+<td>单次自救流程</td>
+</tr>
+<tr>
+<td>首启引导完成率</td>
+<td><code>onboarding_start</code>、<code>onboarding_complete</code></td>
+<td>按 uid 去重；未开始不算分母</td>
+<td>首启会话</td>
+</tr>
+<tr>
+<td>提醒开启率</td>
+<td><code>reminder_set</code>、<code>app_open</code></td>
+<td>分子为有过 <code>enabled=true</code> 记录的 uid；若先开后关，取周期内最后状态</td>
+<td>统计周期</td>
+</tr>
+<tr>
+<td>使用记录页比例</td>
+<td><code>insight_view</code>、<code>app_open</code></td>
+<td>按 uid 去重；分组对比时按周期内是否触发过 <code>insight_view</code> 分两组</td>
+<td>统计周期</td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="47">4.7 埋点验收清单</h3>
+<ul>
+<li class="todo-item">22 个事件名与 brief 第 7 节逐字一致，无新增、无改名、无拼写变体。</li>
+<li class="todo-item">每个交互点事件只触发 1 次，重复进入页面不重复计数（页面曝光类除外，按表内时机触发）。</li>
+<li class="todo-item">所有 <code>d</code> 字段取值落在给定枚举内，整数字段无字符串混入。</li>
+<li class="todo-item">离线状态下事件仍写入本机 <code>events</code> 数组，联网后不产生重复上报（Stage 0 本就不上传）。</li>
+<li class="todo-item">「清空本地数据」确认后同步清除 <code>zichi_events_v1</code>，<code>data_clear</code> 先落库再清空。</li>
+<li class="todo-item">导出的 JSON / CSV 可直接复算 G0 三条门槛与 1.2 全部驱动指标。</li>
+<li class="todo-item">载荷中不含自由文本、诱因「其他」原文、头像、昵称、好友码、密码；检索 <code>events</code> 无长字符串字段。</li>
+<li class="todo-item">schema 顶层含 <code>v:1</code>，旧版本本地数据可被读取且不报错。</li>
+<li class="todo-item"><code>uid</code> 为匿名串，无手机号 / 用户名映射；<code>sid</code> 每次冷启动重新生成。</li>
+<li class="todo-item">数组超过 2000 条时丢弃最旧，最新事件不丢失。</li>
+</ul>
+<h2 id="5">5. 复盘节奏与周报模板</h2>
+<p><strong>每日 5 分钟</strong>：看当日活跃 uid 数、<code>app_open</code> 与 <code>checkin_good</code> 条数、有无 <code>urge_flow_abandon</code> 堆积、负反馈是否为 0；异常只记录，不当天改设计。</p>
+<p><strong>周五四问</strong>：① 本周北极星与各驱动指标相对参考线的位置；② 哪个假设出现了支持或反证；③ 哪条护栏越线；④ 下周只改哪一件事。</p>
+<p><strong>周报表格</strong>：</p>
+<div class="tbl-wrap"><table>
+<thead>
+<tr>
+<th>周次</th>
+<th>活跃</th>
+<th>新增</th>
+<th>D1</th>
+<th>D7</th>
+<th>周人均有效守住天数</th>
+<th>冲动按钮使用率</th>
+<th>自救完成率</th>
+<th>破戒 24h 回访率</th>
+<th>提醒开启率</th>
+<th>本周结论</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>三个必答问题</strong>：本周哪个假设被证实、哪个被证伪（附对应事件数据与访谈原话）；下周只改哪一件事（一个改动，不并列）；护栏三项是否全部安全，若越线先修什么。</p>
+<h2 id="6">6. 小样本解读边界</h2>
+<p>Stage 0 样本为 n≈20 的自选种子用户，无随机对照、无对照组分流。所有比例只作方向性判断：不宣称统计显著，不把周内波动解读为趋势；结论不对外引用为「研究结论」，只用于内部决定是否进入 Stage 1。样本不足 20 时，G0 结论记「证据不足，留在 Stage 0」，不以个别好数字补门槛。</p>
+<h2 id="7">7. 使用方式与下一步</h2>
+<p>前端按 4.5 事件表实现本地写入与导出，复盘人按第 3 节伪代码复算 G0；下周评审前补齐周报表格各行数据，并在周五四问中给出假设证实 / 证伪结论。</p>
+  </div>
+  <footer>
+    <span>熄 QUENCH · Stage 0 验证包 · 指标框架与埋点清单 · v4.2 基线</span>
+    <span>2026-12-17 · 仅保存在本地 docs/</span>
+  </footer>
+</div>
+</body>
+</html>

@@ -3,24 +3,26 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>自持 · 产品路线图（阶段门版）</title>
+<title>熄 QUENCH · 产品路线图（阶段门版）</title>
 <style>
   :root{
-    --ink:#12261f; --muted:#5f766c; --faint:#93a69d;
-    --bg:#eef5f1; --card:#ffffff; --line:#e0ede6;
-    --emerald:#0e9f6e; --emerald-deep:#0a6b4a; --emerald-soft:#e3f6ed;
+    /* 熄 QUENCH 白昼玻璃：Paper / Cobalt / Butter / Coral / Ink */
+    --ink:#111b34; --muted:#566176; --faint:#959eaf;
+    --bg:#f7f3ea; --card:#fffdf9; --line:#e8e2d6;
+    --emerald:#2f63c6; --emerald-deep:#244f9f; --emerald-soft:#e8eefb;
+    --product:#e05a34; --product-deep:#b8431f; --product-soft:#fdebe5;
     --tech:#3b7fc4; --tech-soft:#e6f0fa;
     --comp:#c9821f; --comp-soft:#fbf0dc;
     --ops:#7f63b8; --ops-soft:#f0ebfa;
-    --gate:#e8a91c;
-    --radius:16px;
+    --gate:#e8a91c; --coral:#ee542f; --cream:#f9e7a2;
+    --radius:20px;
   }
   *{box-sizing:border-box;}
   html,body{margin:0;padding:0;}
   body{
     background:
-      radial-gradient(1200px 500px at 12% -10%, #dff3e8 0%, rgba(223,243,232,0) 60%),
-      radial-gradient(900px 420px at 95% 0%, #e6f0fb 0%, rgba(230,240,251,0) 55%),
+      radial-gradient(1200px 500px at 12% -10%, #dbe6fb 0%, rgba(219,230,251,0) 60%),
+      radial-gradient(900px 420px at 95% 0%, #fdf1cf 0%, rgba(253,241,207,0) 56%),
       var(--bg);
     color:var(--ink);
     font-family:"PingFang SC","Noto Sans SC","Microsoft YaHei","Hiragino Sans GB",system-ui,sans-serif;
@@ -38,16 +40,16 @@
 
   /* 结论条 */
   .verdict{
-    background:linear-gradient(135deg,#ffffff 0%, #f4fbf7 100%);
-    border:1px solid #cfe9dc; border-radius:var(--radius);
+    background:linear-gradient(135deg,#fffdf9 0%, #f4f7fe 100%);
+    border:1px solid #d5dff4; border-radius:var(--radius);
     padding:18px 20px; margin-bottom:18px;
     display:grid;grid-template-columns:auto 1fr;gap:14px;align-items:start;
-    box-shadow:0 8px 26px rgba(15,110,78,.06);
+    box-shadow:0 8px 26px rgba(36,79,159,.07);
   }
   .verdict .stamp{
     width:44px;height:44px;border-radius:12px;background:var(--emerald);
     display:flex;align-items:center;justify-content:center;color:#fff;font-weight:700;font-size:19px;
-    box-shadow:0 6px 14px rgba(14,159,110,.3);flex:none;
+    box-shadow:0 6px 14px rgba(47,99,198,.3);flex:none;
   }
   .verdict h2{margin:0 0 4px;font-size:17px;}
   .verdict p{margin:0;color:var(--muted);}
@@ -60,15 +62,15 @@
     padding:9px 18px;border-radius:999px;font-size:14px;font-weight:600;cursor:pointer;
     transition:all .18s ease;font-family:inherit;
   }
-  .tab:hover{color:var(--ink);border-color:#c9ded4;}
-  .tab.active{background:var(--emerald);border-color:var(--emerald);color:#fff;box-shadow:0 6px 14px rgba(14,159,110,.25);}
+  .tab:hover{color:var(--ink);border-color:#c9d4ec;}
+  .tab.active{background:var(--emerald);border-color:var(--emerald);color:#fff;box-shadow:0 6px 14px rgba(47,99,198,.25);}
   .view{display:none;}
   .view.active{display:block;animation:fade .22s ease;}
   @keyframes fade{from{opacity:0;transform:translateY(4px);}to{opacity:1;transform:none;}}
 
   .panel{
     background:var(--card);border:1px solid var(--line);border-radius:var(--radius);
-    padding:22px;box-shadow:0 10px 30px rgba(20,60,45,.05);
+    padding:22px;box-shadow:0 10px 30px rgba(17,27,52,.05);
     margin-bottom:18px;
   }
   .panel h3{margin:0 0 4px;font-size:17px;}
@@ -78,7 +80,7 @@
   .legend{display:flex;flex-wrap:wrap;gap:14px 20px;align-items:center;margin-bottom:14px;font-size:12.5px;color:var(--muted);}
   .legend span{display:inline-flex;align-items:center;gap:6px;}
   .sw{width:14px;height:10px;border-radius:3px;display:inline-block;}
-  .sw.product{background:#bfe7d6;border-left:3px solid var(--emerald);}
+  .sw.product{background:#f9d3c6;border-left:3px solid var(--product);}
   .sw.tech{background:#c9def4;border-left:3px solid var(--tech);}
   .sw.comp{background:#f6dfb6;border-left:3px solid var(--comp);}
   .sw.ops{background:#ddd1f2;border-left:3px solid var(--ops);}
@@ -118,8 +120,8 @@
     padding:0 9px;font-size:12px;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;
     margin:6px 3px;z-index:1;cursor:default;transition:transform .15s ease, box-shadow .15s ease;
   }
-  .bar:hover{transform:translateY(-1px);box-shadow:0 4px 10px rgba(18,38,31,.12);}
-  .bar.product{background:var(--emerald-soft);color:var(--emerald-deep);border:1px solid #b9e4d1;border-left:4px solid var(--emerald);}
+  .bar:hover{transform:translateY(-1px);box-shadow:0 4px 10px rgba(17,27,52,.12);}
+  .bar.product{background:var(--product-soft);color:var(--product-deep);border:1px solid #f3c4b5;border-left:4px solid var(--product);}
   .bar.tech{background:var(--tech-soft);color:#22588f;border:1px solid #bcd5ef;border-left:4px solid var(--tech);}
   .bar.comp{background:var(--comp-soft);color:#8a5a12;border:1px solid #efd3a2;border-left:4px solid var(--comp);}
   .bar.ops{background:var(--ops-soft);color:#553c8e;border:1px solid #d6c8ef;border-left:4px solid var(--ops);}
@@ -153,7 +155,7 @@
   .gate-card .g-fail{font-size:12px;color:#a1502e;background:#fdf0e8;border-radius:8px;padding:5px 8px;margin-top:auto;}
 
   .note{
-    display:flex;gap:9px;align-items:flex-start;background:#f6faf8;border:1px dashed #c9ddd3;
+    display:flex;gap:9px;align-items:flex-start;background:#f7f5ef;border:1px dashed #dfe5f3;
     border-radius:12px;padding:11px 14px;color:var(--muted);font-size:12.5px;margin-top:14px;
   }
   .note b{color:var(--ink);}
@@ -161,18 +163,18 @@
 
   /* 生命周期地图 */
   table{width:100%;border-collapse:separate;border-spacing:0;font-size:13px;}
-  th{text-align:left;font-size:12px;color:var(--muted);font-weight:700;padding:10px 12px;border-bottom:1px solid var(--line);background:#f8fbf9;}
+  th{text-align:left;font-size:12px;color:var(--muted);font-weight:700;padding:10px 12px;border-bottom:1px solid var(--line);background:#faf8f3;}
   th:first-child{border-top-left-radius:10px;}
   th:last-child{border-top-right-radius:10px;}
   td{padding:12px;border-bottom:1px solid var(--line);vertical-align:top;}
   tr:last-child td{border-bottom:none;}
-  tr.current td{background:#f1faf5;}
+  tr.current td{background:#f3f7fe;}
   .stage-name{font-weight:700;white-space:nowrap;}
   .stage-name small{display:block;font-weight:400;color:var(--faint);font-size:11.5px;}
   .pill{display:inline-block;padding:2px 9px;border-radius:999px;font-size:11.5px;font-weight:700;white-space:nowrap;}
   .pill.now{background:var(--emerald);color:#fff;}
-  .pill.next{background:#eef3f0;color:var(--muted);}
-  .pill.later{background:#f5f6f5;color:var(--faint);}
+  .pill.next{background:#eef1f8;color:var(--muted);}
+  .pill.later{background:#f1eee6;color:var(--faint);}
 
   /* 清单 */
   .check-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:14px;}
@@ -182,7 +184,7 @@
   .check-box ul{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:7px;}
   .check-box li{display:flex;align-items:flex-start;gap:8px;font-size:12.8px;}
   .st{flex:none;font-size:11px;font-weight:700;border-radius:6px;padding:1px 6px;margin-top:1px;line-height:17px;white-space:nowrap;}
-  .st.have{background:#dff3e9;color:#0a6b4a;}
+  .st.have{background:#e6eefc;color:#244f9f;}
   .st.part{background:#fbf0dc;color:#8a5a12;}
   .st.todo{background:#f1eeea;color:#7a6a5c;}
   .check-box li span:last-child{color:var(--ink);}
@@ -212,16 +214,16 @@
 
   <!-- ===== 头部 ===== -->
   <div class="hero">
-    <span class="eyebrow"><i></i>「自持」· 产品路线图 · 阶段门版本</span>
+    <span class="eyebrow"><i></i>「熄 QUENCH」· 产品路线图 · 阶段门版本 · v4.2</span>
     <h1>现在画的不是甘特图，是「阶段门路线图」</h1>
-    <p class="sub">精确到周的甘特图适合需求确定、人力确定的项目；自持目前是单人兼职 + 需求待验证 + 合规外部周期不确定，所以用粗粒度泳道 + 五个决策门来管节奏：<b>不过门，不进入下一阶段</b>。</p>
+    <p class="sub">精确到周的甘特图适合需求确定、人力确定的项目；熄 QUENCH 目前是单人兼职 + 需求待验证 + 合规外部周期不确定，所以用粗粒度泳道 + 五个决策门来管节奏：<b>不过门，不进入下一阶段</b>。</p>
   </div>
 
   <div class="verdict">
     <div class="stamp">答</div>
     <div>
       <h2>现在不该做「精确甘特图」，但可以做这张粗粒度路线图</h2>
-      <p>三个原因：① Stage 0 还没开始，留存和呼救需求都是假设，现在排到周会变成“为了赶表而跳门”；② 单人 + AI 的进度波动大，精确排期一周后就会失真；③ App 备案、软著、商店审核的周期不由你决定。<b>当前阶段真正该做的是把假设、指标、实验和过门标准写清楚</b>，日期只给区间。</p>
+      <p>三个原因：① Stage 0 的真实留存和呼救需求仍是假设——v4.1 / v4.2 已提前上线云端账号与在线好友，但用户证据为 0，现在排到周会变成“为了赶表而跳门”；② 单人 + AI 的进度波动大，精确排期一周后就会失真；③ App 备案、软著、商店审核的周期不由你决定。<b>当前阶段真正该做的是把假设、指标、实验和过门标准写清楚</b>，日期只给区间。</p>
     </div>
   </div>
 
@@ -255,7 +257,7 @@
 
       <div class="note">
         <span class="dot"></span>
-        <div><b>读法：</b>同一列是同一周。合规泳道从第 1 周就启动，是整条路线里最长的外部依赖；技术泳道的 CloudBase 数据模型在第 2 周就提前设计，避免 Stage 1 返工。橙色菱形是决策门，没过门就留在当前阶段继续打磨。</div>
+        <div><b>读法：</b>同一列是同一周。合规泳道从第 1 周就启动，是整条路线里最长的外部依赖；技术泳道的 CloudBase 数据模型在第 2 周就提前设计，避免 Stage 1 返工。橙色菱形是决策门，没过门就留在当前阶段继续打磨。<br><b>进度校准（2026-12-17）：</b>v4.1 已交付云端账号与公网部署，v4.2 完成「熄 QUENCH / 小小熄」品牌视觉——原 Stage 1 的一部分已提前完成，但 G0 仍按真实用户数据判定，功能交付不等于过门。</div>
       </div>
     </div>
 
@@ -314,7 +316,7 @@
             <li><b>外部依赖不可控：</b>备案、软著、商店审核只能给区间，给不了确定日期。</li>
           </ul>
         </div>
-        <div class="note" style="margin-top:0;background:#f2fbf6;border-style:solid;border-color:#cde8db;">
+        <div class="note" style="margin-top:0;background:#f2f6fe;border-style:solid;border-color:#c3d3f0;">
           <span class="dot"></span>
           <div><b>正确的用法：</b>把这张图当作“泳道 + 决策门”的沟通工具。只有在 G1 通过、云端账号和后端确定之后，才值得把 Stage 3 拆成周级任务表（那时是执行计划，不是产品规划）。<br><br><b>iOS：</b>不排进这 14 周，等 Android 稳定后启动，同一 Capacitor 工程转 Xcode。</div>
         </div>
@@ -326,24 +328,24 @@
   <section class="view" id="view-lifecycle">
     <div class="panel">
       <h3>产品生命周期 · 各阶段该有什么产物</h3>
-      <p class="cap">自持目前处在「探索验证期（0→1）」尾声：已经有一个可运行的高保真 H5，但还没有真实用户数据和留存验证。</p>
+      <p class="cap">熄 QUENCH 目前处在「探索验证期（0→1）」：已有一个可运行的高保真 H5（v4.2，含云端账号与在线好友），但还没有真实用户数据和留存验证——功能提前到了 Stage 1，证据仍停在 Stage 0；方向与验证文档需要我们一步一步来写。</p>
       <datalist id="none"></datalist>
       <table>
         <thead>
-          <tr><th style="width:17%">生命周期阶段</th><th style="width:18%">这个阶段要回答的问题</th><th style="width:43%">核心产物</th><th style="width:22%">自持当前状态</th></tr>
+          <tr><th style="width:17%">生命周期阶段</th><th style="width:18%">这个阶段要回答的问题</th><th style="width:43%">核心产物</th><th style="width:22%">熄 QUENCH 当前状态</th></tr>
         </thead>
         <tbody>
           <tr class="current">
             <td class="stage-name">探索与验证期<small>0→1 · 当前</small></td>
             <td>问题真不真？有人愿意用、会回来吗？</td>
             <td>产品定位一页纸、假设清单 / Lean Canvas、用户画像与 JTBD、验证计划与访谈提纲、指标框架、核心流程原型（可用产品）、轻量 PRD、路线图（本图）、合规启动清单、风险登记册</td>
-            <td><span class="pill now">在这里</span><br><span style="font-size:12px;color:var(--muted)">产品原型已有；验证与指标文档待补</span></td>
+            <td><span class="pill now">在这里</span><br><span style="font-size:12px;color:var(--muted)">原型已有；定位 / 画像 / 假设 / 验证计划 / 指标与埋点待与你逐步补齐；真实用户数据待 12-31 过门</span></td>
           </tr>
           <tr>
             <td class="stage-name">MVP 与内测期<small>Stage 1–3</small></td>
             <td>核心闭环能不能稳定跑通？留存是否成立？</td>
             <td>完整 PRD（账号 / 好友 / SOS 状态机）、数据模型与接口文档、埋点方案、测试清单、内容审核与举报机制、危机升级预案、隐私政策 / 用户协议、种子用户反馈表、迭代日志</td>
-            <td><span class="pill next">下一阶段</span><br><span style="font-size:12px;color:var(--muted)">规划文档已有，PRD 与合规文本待补</span></td>
+            <td><span class="pill next">下一阶段</span><br><span style="font-size:12px;color:var(--muted)">云端账号与在线好友已提前上线；完整 PRD 与合规文本待补</span></td>
           </tr>
           <tr>
             <td class="stage-name">发布与增长期<small>Stage 4+</small></td>
@@ -385,33 +387,33 @@
       <div class="check-grid">
 
         <div class="check-box">
-          <h4>① 方向与验证 <em>最重要 · 本周补</em></h4>
+          <h4>① 方向与验证 <em>最重要 · 边聊边补</em></h4>
           <ul>
-            <li><span class="st part">部分</span><span>产品定位一页纸<small>给谁、解决什么、不做什么；已有评审文档，可压缩成一页。</small></span></li>
+            <li><span class="st part">部分</span><span>产品定位一页纸<small>给谁、解决什么、不做什么；只有 AI 初稿，等你回答后重写。</small></span></li>
             <li><span class="st todo">待补</span><span>假设清单 / Lean Canvas<small>把“用户会回来”“会需要呼救”写成可验证的假设。</small></span></li>
             <li><span class="st todo">待补</span><span>核心用户画像与 JTBD<small>1 个主要画像 + 1 个反画像（不服务谁）。</small></span></li>
             <li><span class="st todo">待补</span><span>种子用户验证计划 + 访谈提纲<small>20–50 人从哪来、问什么、记录到哪。</small></span></li>
-            <li><span class="st todo">待补</span><span>指标框架与埋点清单<small>北极星 + 4 个关键指标 + 本地事件名。</small></span></li>
+            <li><span class="st todo">待补</span><span>指标框架与埋点清单<small>北极星 + 关键指标 + 本地事件名。</small></span></li>
           </ul>
         </div>
 
         <div class="check-box">
           <h4>② 产品与设计 <em>已有可用原型</em></h4>
           <ul>
-            <li><span class="st have">已有</span><span>高保真可运行产品（H5 v3.1）<small>打卡、情绪剧场、统计、账号、好友页、头像设置均已验证。</small></span></li>
-            <li><span class="st have">已有</span><span>阶段门路线图（本页）<small>替代精确甘特图使用。</small></span></li>
+            <li><span class="st have">已有</span><span>高保真可运行产品（H5 v4.2 · 熄 QUENCH）<small>吹灭动效、情绪剧场、统计、云端账号、在线好友、头像设置均可体验。</small></span></li>
+            <li><span class="st have">已有</span><span>阶段门路线图（本页）<small>替代精确甘特图使用；已校准到 v4.2 品牌与进度。</small></span></li>
             <li><span class="st part">部分</span><span>轻量 PRD：自救 10 分钟 / 提醒 / 首启引导<small>二期规划覆盖了账号、好友、SOS；Stage 0 的新功能还需一页纸说明。</small></span></li>
-            <li><span class="st part">部分</span><span>设计规范与文案语气<small>已有视觉体系；可补一份“不用 emoji、不羞辱用户”的文案原则。</small></span></li>
+            <li><span class="st part">部分</span><span>设计规范与文案语气<small>已有白昼玻璃视觉体系（Paper / Cobalt / Butter / Coral / Ink）与品牌板；可补文案原则成文。</small></span></li>
           </ul>
         </div>
 
         <div class="check-box">
-          <h4>③ 技术与数据 <em>架构已有雏形</em></h4>
+          <h4>③ 技术与数据 <em>云端账号已上线</em></h4>
           <ul>
-            <li><span class="st have">已有</span><span>技术架构与数据模型<small>Capacitor + CloudBase + 数据表最小集，见二期规划。</small></span></li>
-            <li><span class="st part">部分</span><span>账号与数据迁移方案<small>本地多账号已验证；云合并与冲突规则待细化。</small></span></li>
+            <li><span class="st have">已有</span><span>技术架构与数据模型<small>CloudBase 云函数 api + HTTP 网关；users / checkins / friendships 等集合已上线（v4.1）。</small></span></li>
+            <li><span class="st part">部分</span><span>账号与数据迁移方案<small>云端账号、checkin.sync 与好友关系已上线；断网 / 换设备 / 冲突合并验证待补。</small></span></li>
             <li><span class="st have">已有</span><span>版本管理节奏<small>GitHub 仅大版本 / 明确要求时同步；README 记录版本。</small></span></li>
-            <li><span class="st todo">待补</span><span>接口与云函数清单<small>Stage 1 开工前产出即可，现在不用写。</small></span></li>
+            <li><span class="st part">部分</span><span>接口与云函数清单<small>auth / checkin.sync / friend.* 已上线（cloudfunctions/api）；SOS 抢单与内容审核接口待补。</small></span></li>
           </ul>
         </div>
 
@@ -441,12 +443,12 @@
 
       <div class="note">
         <span class="dot"></span>
-        <div><b>如果只做三件事：</b>本周把 ① 里的验证计划、访谈提纲、指标框架写出来；同时启动合规清单；然后开始 Stage 0 的自救工具开发。这三件做到了，比任何一张精确甘特图都更能推动项目。</div>
+        <div><b>接下来怎么走：</b>先不急着做新功能——从第 01 步开始，把「为谁做、解决什么、不做什么」聊清楚，写成一页纸；再一起定假说、指标与验证计划；然后再动「撑不住了」自救与首启引导。每一步的结论都必须来自你的判断，文档只是把你的想法结构化。</div>
       </div>
     </div>
   </section>
 
-  <footer>自持 · 产品路线图（阶段门版） · 2026-12-16 · 周次为相对估算，仅保存在本地</footer>
+  <footer>熄 QUENCH · 产品路线图（阶段门版） · 2026-12-17 · 周次为相对估算，仅保存在本地</footer>
 </div>
 
 <script>
@@ -470,7 +472,7 @@
   var WEEKS = 14;
   var lanes = [
     {
-      name:'产品与验证', color:'var(--emerald)', key:'product', note:'每个阶段只打一个目标',
+      name:'产品与验证', color:'var(--product)', key:'product', note:'每个阶段只打一个目标',
       rows:[
         {label:'Stage 0 单人验证', start:1, end:2, cls:'product', tip:'紧急自救10分钟、提醒/召回、首启引导、种子用户访谈'},
         {label:'Stage 1 云账号 + 异步好友', start:3, end:5, cls:'product', tip:'云端同步、好友状态卡、搭子邀请、加油轻互动'},
@@ -530,8 +532,8 @@
       html += '<div class="track">';
       /* 14 个背景格 */
       for(var i=1;i<=WEEKS;i++){
-        var bg = (i%2===0) ? '#f7faf8' : 'transparent';
-        html += '<span style="position:absolute;left:' + ((i-1)/WEEKS*100) + '%;width:' + (100/WEEKS) + '%;top:0;bottom:0;background:' + bg + ';border-left:1px solid #f0f5f2;"></span>';
+        var bg = (i%2===0) ? '#faf8f2' : 'transparent';
+        html += '<span style="position:absolute;left:' + ((i-1)/WEEKS*100) + '%;width:' + (100/WEEKS) + '%;top:0;bottom:0;background:' + bg + ';border-left:1px solid #f1ede2;"></span>';
       }
       var left = (r.start-1)/WEEKS*100;
       var width = (r.end-r.start+1)/WEEKS*100;

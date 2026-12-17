@@ -1,0 +1,785 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>熄 QUENCH · Stage 0 种子用户验证计划与访谈提纲</title>
+<style>
+:root{
+  /* 熄 QUENCH 白昼玻璃：Paper / Cobalt / Butter / Coral / Ink */
+  --ink:#111b34; --muted:#566176; --faint:#959eaf;
+  --bg:#f7f3ea; --card:#fffdf9; --line:#e8e2d6; --line-soft:#f0ece2;
+  --brand:#2f63c6; --brand-deep:#244f9f; --brand-soft:#e8eefb; --brand-line:#c9d6f1;
+  --coral:#ee542f; --coral-deep:#b8431f; --coral-soft:#fdebe5;
+  --cream:#f9e7a2; --cream-light:#fff4ce; --night:#17223f;
+  --radius:20px;
+}
+*{box-sizing:border-box;}
+html,body{margin:0;padding:0;}
+body{
+  background:
+    radial-gradient(1100px 480px at 10% -8%, #dbe6fb 0%, rgba(219,230,251,0) 60%),
+    radial-gradient(900px 400px at 96% 0%, #fdf1cf 0%, rgba(253,241,207,0) 56%),
+    var(--bg);
+  color:var(--ink);
+  font-family:"PingFang SC","Noto Sans SC","Microsoft YaHei","Hiragino Sans GB",system-ui,sans-serif;
+  font-size:14.5px; line-height:1.78;
+  padding:26px 18px 64px;
+}
+a{color:var(--brand-deep);text-decoration:none;border-bottom:1px solid rgba(47,99,198,.3);}
+a:hover{color:var(--coral);border-bottom-color:rgba(238,84,47,.4);}
+.wrap{max-width:1020px;margin:0 auto;}
+
+.topbar{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:14px;}
+.topbar .ico{width:34px;height:34px;border-radius:9px;box-shadow:0 4px 12px rgba(47,99,198,.22);}
+.topbar .eyebrow{display:inline-flex;align-items:center;gap:8px;color:var(--brand-deep);font-weight:700;font-size:13px;letter-spacing:.06em;}
+.topbar .eyebrow i{width:8px;height:8px;border-radius:50%;background:var(--brand);display:inline-block;}
+.topbar .links{margin-left:auto;display:flex;gap:14px;flex-wrap:wrap;}
+.topbar .links a{font-size:12.5px;font-weight:600;border-bottom:1px solid rgba(47,99,198,.28);padding-bottom:1px;}
+.docnav{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:18px;}
+.docnav a{font-size:12px;font-weight:600;color:var(--muted);background:rgba(255,253,249,.8);border:1px solid var(--line);border-radius:999px;padding:4px 12px;text-decoration:none;}
+.docnav a:hover{color:var(--brand-deep);border-color:var(--brand-line);}
+.docnav a.cur{background:var(--brand);border-color:var(--brand);color:#fff;}
+
+.doc-hero{padding:4px 2px 6px;margin-bottom:14px;}
+.doc-hero .kicker{font-size:12px;font-weight:700;color:var(--coral-deep);letter-spacing:.1em;margin-bottom:4px;}
+.doc-hero h1{margin:0;font-family:"Noto Serif SC","Songti SC","STSong",serif;font-size:30px;line-height:1.35;font-weight:800;letter-spacing:-.01em;}
+
+.paper{
+  background:var(--card);border:1px solid var(--line);border-radius:var(--radius);
+  padding:28px 34px 34px;box-shadow:0 12px 34px rgba(17,27,52,.06);
+}
+.paper > h1:first-child{display:none;} /* 标题已由 .doc-hero 承担 */
+
+.paper h2{
+  font-family:"Noto Serif SC","Songti SC","STSong",serif;
+  font-size:21px;line-height:1.4;font-weight:800;letter-spacing:-.005em;
+  margin:34px 0 12px;padding-left:13px;border-left:4px solid var(--brand);
+  scroll-margin-top:16px;
+}
+.paper h2:first-of-type{margin-top:6px;}
+.paper h3{font-size:16px;font-weight:700;margin:22px 0 8px;color:var(--ink);}
+.paper h4{font-size:14.5px;font-weight:700;margin:16px 0 6px;}
+.paper p{margin:8px 0;}
+.paper ul,.paper ol{margin:8px 0;padding-left:22px;}
+.paper li{margin:4px 0;}
+.paper li > strong:first-child{color:var(--ink);}
+.paper hr{border:none;border-top:1px dashed var(--line);margin:24px 0;}
+
+.paper blockquote{
+  margin:0 0 16px;padding:14px 18px;background:linear-gradient(135deg,#f4f7fe 0%, #fffaf0 100%);
+  border:1px solid var(--brand-line);border-left:5px solid var(--brand);border-radius:14px;
+  color:var(--muted);font-size:13.6px;line-height:1.8;
+}
+.paper blockquote p{margin:4px 0;}
+.paper blockquote strong{color:var(--brand-deep);}
+
+/* 表格 */
+.tbl-wrap{overflow-x:auto;margin:12px 0 16px;border:1px solid var(--line);border-radius:14px;background:#fff;}
+.paper table{width:100%;border-collapse:separate;border-spacing:0;font-size:12.8px;line-height:1.6;margin:0;}
+.paper th{background:#f4f2eb;color:var(--ink);font-weight:700;text-align:left;padding:9px 11px;border-bottom:1px solid var(--line);white-space:nowrap;}
+.paper td{padding:9px 11px;border-bottom:1px solid var(--line-soft);vertical-align:top;}
+.paper tr:last-child td{border-bottom:none;}
+.paper tbody tr:hover td{background:#fbfaf5;}
+.paper td code,.paper li code,.paper p code{font-size:.92em;}
+
+/* 代码 */
+code{font-family:"JetBrains Mono","SFMono-Regular",Consolas,"Liberation Mono",monospace;background:#f1ede2;color:#3a3550;border-radius:5px;padding:1px 5px;font-size:.9em;word-break:break-word;}
+pre{background:var(--night);color:#e8edf9;border-radius:14px;padding:14px 16px;overflow-x:auto;font-size:12.4px;line-height:1.65;margin:12px 0 16px;box-shadow:inset 0 1px 0 rgba(255,255,255,.08);}
+pre code{background:transparent;color:inherit;padding:0;border-radius:0;font-size:inherit;word-break:normal;}
+
+/* 埋点验收清单 */
+.paper li.todo-item{list-style:none;position:relative;padding-left:22px;}
+.paper li.todo-item::before{content:"";position:absolute;left:0;top:5px;width:13px;height:13px;border-radius:4px;border:1.5px solid #c3cde2;background:#fff;}
+.paper li.todo-item::after{content:"";}
+
+/* TOC */
+.toc{background:#faf8f2;border:1px solid var(--line);border-radius:14px;padding:12px 16px;margin:0 0 8px;font-size:12.8px;}
+.toc .t{font-weight:700;color:var(--faint);font-size:11.5px;letter-spacing:.06em;margin-bottom:4px;}
+.toc ul{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:4px 18px;}
+.toc li{margin:0;}
+.toc a{color:var(--muted);border-bottom:none;font-weight:600;}
+.toc a:hover{color:var(--brand-deep);}
+
+footer{margin-top:22px;display:flex;justify-content:space-between;gap:14px;flex-wrap:wrap;color:var(--faint);font-size:12px;}
+
+@media (max-width:720px){
+  body{padding:16px 10px 44px;}
+  .paper{padding:18px 16px 22px;border-radius:16px;}
+  .doc-hero h1{font-size:24px;}
+  .paper h2{font-size:18px;}
+}
+@media print{
+  body{background:#fff;padding:0;font-size:12px;}
+  .topbar,.docnav,footer,.toc{display:none;}
+  .paper{border:none;box-shadow:none;padding:0;}
+  .tbl-wrap{overflow:visible;}
+  pre{white-space:pre-wrap;}
+}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="topbar">
+    <img class="ico" src="../assets/xiquench-icon.png" alt="熄 QUENCH">
+    <span class="eyebrow"><i></i>熄 QUENCH · Stage 0 验证包 · 04/05</span>
+    <span class="links"><a href="产品管理工作台.html">产品管理工作台 →</a><a href="产品路线图.html">产品路线图 →</a></span>
+  </div>
+  <div class="docnav"><a href="产品定位一页纸.html">01 定位一页纸</a><a href="用户画像与JTBD.html">02 用户画像与 JTBD</a><a href="假设清单.html">03 假设清单</a><a class="cur" href="验证计划与访谈提纲.html">04 验证计划与访谈提纲</a><a href="指标框架与埋点清单.html">05 指标框架与埋点清单</a></div>
+  <div class="doc-hero">
+    <div class="kicker">STAGE 0 · EXPLORATION &amp; VALIDATION · 2026-12-17</div>
+    <h1>熄 QUENCH · Stage 0 种子用户验证计划与访谈提纲</h1>
+  </div>
+  <div class="paper">
+    <div class="toc"><div class="t">本页目录</div><div class="toc">
+<ul>
+<li><a href="#_1">一句话结论与用途</a></li>
+<li><a href="#5-h1h10">要回答的 5 个核心问题（对应 H1–H10）</a></li>
+<li><a href="#_2">实验总览表</a></li>
+<li><a href="#14-d0d14">14 天日程表（D0–D14）</a></li>
+<li><a href="#_3">招募方案</a></li>
+<li><a href="#_6">访谈提纲全集</a></li>
+<li><a href="#_7">观察与记录模板</a></li>
+<li><a href="#_11">数据回收与隐私操作</a></li>
+<li><a href="#d14-60">D14 过门评审议程（60 分钟）</a></li>
+<li><a href="#_13">风险与应对表</a></li>
+<li><a href="#_14">使用方式与下一步</a></li>
+</ul>
+</div>
+</div>
+    <blockquote>
+<p>日期：2026-12-17　版本：Stage 0 验证包 v1　事实来源：brief.md（数字、G0 门槛、H1–H10、事件名一律以底稿为准）</p>
+</blockquote>
+<h2 id="_1">一句话结论与用途</h2>
+<p><strong>结论：</strong> 用 14 天（2026-12-17 至 2026-12-31）招募 30–50 人、取得 ≥20 名合格样本，通过基线访谈、真实使用观察、5 秒首屏测试、自然分组对比与结项访谈，逐条判定 H1–H10，并在 D14 过门评审按 G0 三门做 Go / No-Go 决策。</p>
+<p><strong>用途：</strong> 本文件是招募、访谈、埋点回收、记录模板与 D14 评审的执行手册；所有话术可直接照读，所有表格可直接复制填写。</p>
+<p><strong>G0 三个门槛（与 brief 第 2 节一致）：</strong>
+1. G0-① 真实用户 ≥ 20 名（完成 14 天使用并接受结项访谈）；
+2. G0-② D7 留存 ≥ 25%，或周有效打卡 ≥ 3 天（两条满足其一）；
+3. G0-③ 冲动按钮使用率（<code>urge_button_tap</code> 触发用户 ÷ 活跃用户）≥ 30%。</p>
+<p>未过 → 留在 Stage 0 继续打磨单人体验与自救，不上社交 / SOS。</p>
+<h2 id="5-h1h10">要回答的 5 个核心问题（对应 H1–H10）</h2>
+<div class="tbl-wrap"><table>
+<thead>
+<tr>
+<th>核心问题</th>
+<th>对应假设</th>
+<th>判定要点</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Q1 问题是否真实、紧迫，现有替代方案为什么接不住他</td>
+<td>H1</td>
+<td>≥60% 能讲出最近一次具体冲动场景；≥50% 能说清一种替代方案为何失败；≥50% 愿意试用</td>
+</tr>
+<tr>
+<td>Q2 即时反馈（吹灭火焰、小小熄、情绪剧场）与记录洞察能不能让人回来、看见模式</td>
+<td>H2、H3</td>
+<td>D1 回访参考线 ≥40%；≥50% 主动回忆一个反馈细节；≥50% 能说出自己 1 个高危时段或诱因</td>
+</tr>
+<tr>
+<td>Q3 「撑不住了」自救、每日 / 风险时段提醒、破戒后 24h 召回是否被真实使用，是否缓解当下冲动</td>
+<td>H4、H5、H8 先行指标</td>
+<td>冲动按钮使用率 ≥30%；自救完成率 ≥50%；主观缓解 ≥60%；提醒开启者 D7 留存比未开启者高 ≥10pp；破戒后 24h 回访率 ≥40%；观察 22:00–02:00 按击占比</td>
+</tr>
+<tr>
+<td>Q4 用户是否愿意拉 1 位信任的人异步守望、是否愿意把产品推荐给同样困扰的朋友</td>
+<td>H7、H9</td>
+<td>≥30% 提到有 1 个可拉的人；结项访谈 ≥20% 主动询问怎么分享；观测 <code>friend_invite_shared</code></td>
+</tr>
+<tr>
+<td>Q5 克制的破戒呈现与温和召回会不会加重羞耻、把人推走</td>
+<td>H10（证伪即停）</td>
+<td>破戒后 24h 回访率 ≥40%（&lt;20% 立即复盘文案）；访谈中无人表示被文案羞辱；隐私 / 举报类负反馈 = 0</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="_2">实验总览表</h2>
+<div class="tbl-wrap"><table>
+<thead>
+<tr>
+<th>编号</th>
+<th>时间</th>
+<th>样本</th>
+<th>做法</th>
+<th>回答哪些假设</th>
+<th>产出物</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>E1 基线访谈</td>
+<td>D0，20–30 分钟</td>
+<td>n ≥ 20</td>
+<td>关键事件法回溯最近一次冲动；5 秒首屏测试；关键任务走查只观察不引导</td>
+<td>H1、H2、H3、H7、H10</td>
+<td>基线访谈记录表、5 秒测试记录表、首屏与走查观察笔记</td>
+</tr>
+<tr>
+<td>E2 两周真实使用观察 + 本地埋点</td>
+<td>D0–D14</td>
+<td>全部合格样本</td>
+<td>日常只轻提醒不打扰；数据存本机 <code>zichi_events_v1</code>，D14 匿名导出；D7 轻回访</td>
+<td>H2、H3、H4、H5、H8、H10</td>
+<td>每日跟踪表、本地事件 JSON、反馈池</td>
+</tr>
+<tr>
+<td>E3 5 秒首屏测试 + 关键任务走查</td>
+<td>D0 访谈内</td>
+<td>n ≥ 20</td>
+<td>首屏展示 5 秒后收起，让用户复述第一眼记住的内容；走查「守住 / 破戒 / 记录 / 好友」四个任务</td>
+<td>H2、H3、H6</td>
+<td>5 秒测试记录表、走查观察记录</td>
+</tr>
+<tr>
+<td>E4 首启引导与提醒的自然分组对比</td>
+<td>D0–D14</td>
+<td>全部合格样本</td>
+<td>非随机、仅看相关性：按是否完成 <code>onboarding_complete</code>、是否 <code>reminder_set(enabled=true)</code> 分组对比 D7 留存；不下因果结论</td>
+<td>H5、H6</td>
+<td>分组对比小结（标注相关性）</td>
+</tr>
+<tr>
+<td>E5 结项访谈</td>
+<td>D14，30 分钟</td>
+<td>n ≥ 20</td>
+<td>结合本地导出回放两周轨迹；追问真实场景与原话；不引导评价功能</td>
+<td>H2、H3、H4、H5、H7、H9、H10</td>
+<td>结项访谈记录、决策素材</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="14-d0d14">14 天日程表（D0–D14）</h2>
+<ul>
+<li><strong>D0（12-17）首启与基线访谈：</strong> 发放试用版与编号；完成知情同意；E1 基线访谈（20–30 分钟）；E3 首屏测试与任务走查；记录首启事件（<code>app_open</code>、<code>onboarding_start</code>、<code>onboarding_complete</code>）。</li>
+<li><strong>D1–D6 日常使用与轻回访：</strong> 不主动打扰；用户遇问题可反馈进反馈池；产品负责人只在用户首次打卡后发一条确认消息。</li>
+<li><strong>D7（12-24）轻回访：</strong> 5 分钟、3 个问题（见访谈提纲）；核对埋点是否正常；提醒沉默用户一次。</li>
+<li><strong>D8–D13 日常使用：</strong> 继续观察；记录冲动事件与诱因枚举；不追问内容细节。</li>
+<li><strong>D14（12-31）结项与导出：</strong> E5 结项访谈（30 分钟）；从本机导出 <code>zichi_events_v1</code>（命名见数据回收节）；核对每日跟踪表与反馈池。</li>
+<li><strong>D14 过门评审：</strong> 60 分钟评审会（议程见后）；形成 Go / No-Go 决策与决策日志。</li>
+<li><strong>每周五 30 分钟复盘：</strong> 12-18、12-25 各一次，固定 30 分钟：看新增合格样本、活跃与沉默名单、反馈池待处理项、风险变化；不做大版本承诺。</li>
+</ul>
+<h2 id="_3">招募方案</h2>
+<h3 id="_4">渠道配比（不做付费投放）</h3>
+<div class="tbl-wrap"><table>
+<thead>
+<tr>
+<th>渠道</th>
+<th>占比目标</th>
+<th>做法与约束</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>熟人私聊</td>
+<td>约 40%</td>
+<td>一对一说明目的与隐私；不诱导、不施压；对方拒绝即止</td>
+</tr>
+<tr>
+<td>垂直社群</td>
+<td>约 40%</td>
+<td>自律 / 健身 / 考研 / 戒色互助群；先读群规、征得群主或管理员允许再发；遵守群内发言格式</td>
+</tr>
+<tr>
+<td>线上招募贴</td>
+<td>约 20%</td>
+<td>个人主页 / 公开招募帖；措辞克制，不承诺效果，不写敏感露骨词</td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="150">招募文案（可直接复制，每段 ≤150 字）</h3>
+<p><strong>熟人私聊版：</strong></p>
+<blockquote>
+<p>你好，我在做一款叫「熄 QUENCH」的小工具，帮想调整冲动习惯的男生先接住情绪、再陪你守住。现在找 14 天试用的人，数据只存在你自己手机上、匿名导出，随时可以退出。两周后聊 30 分钟。如果你最近有过想戒但没守住的经历，愿意试试，回我一句就行；不方便也完全没关系。</p>
+</blockquote>
+<p><strong>社群群规友好版：</strong></p>
+<blockquote>
+<p>各位好，我是「熄 QUENCH」的产品负责人，正在做 Stage 0 小范围验证。这是一款给想调整自身习惯的男生的自律打卡工具，数据本地存储、匿名处理，可随时退出。现招募 18 岁以上、愿意连续使用 14 天并接受一次访谈的朋友。若群规允许，我把筛选问卷发在楼下；打扰大家，不合适请忽略。</p>
+</blockquote>
+<p><strong>朋友圈 / 招募贴版：</strong></p>
+<blockquote>
+<p>招募：18 岁以上、近期有过想戒但没守住经历的男生，参与一款自律打卡工具「熄 QUENCH」的 14 天试用。本地匿名存储，不收集真实姓名，可随时退出；两周后一次 30 分钟访谈。不需要你分享细节，只记录冲动发生的时段与诱因类型。有意私信，注明「试用」即可。</p>
+</blockquote>
+<h3 id="68">筛选问卷（6–8 题）</h3>
+<ol>
+<li>你的年龄是否满 18 周岁？（是 / 否；否即排除）</li>
+<li>你的性别？（男 / 女 / 其他；仅男性进入下一步）</li>
+<li>近 30 天内，你是否至少有过 1 次「想戒但没守住」的经历？（是 / 否；否即排除）</li>
+<li>你是否愿意连续使用这款工具 14 天，并在两周后接受一次约 30 分钟的访谈？（愿意 / 不愿意）</li>
+<li>你是否接受本机数据在 D14 以匿名编号导出，仅用于本次验证分析？（接受 / 不接受）</li>
+<li>你目前是否在接受专业心理或医疗治疗？（是 / 否；若是，转为告知其应优先遵医嘱，本次工具仅作陪伴参考，不替代治疗）</li>
+<li>你更倾向哪种参与方式：文字回访 / 语音访谈？（语音 / 文字 / 都可以）</li>
+<li>（开放选填）你目前最想改善的一个场景是什么？（只选填时段或情绪类型，不要求描述具体行为）</li>
+</ol>
+<p><strong>排除项：</strong> 未满 18 周岁；女性；近 30 天无相关经历；不愿 14 天参与或不接受访谈；要求公开监督、惩罚式戒断或找社区内容的人（反画像，礼貌说明不匹配）。</p>
+<h3 id="_5">知情同意与隐私说明要点</h3>
+<ul>
+<li>数据只存在本人设备本地（<code>localStorage</code> <code>zichi_events_v1</code>），D14 匿名导出；导出件用编号 U01、U02… 对应，不写真实姓名、不写联系方式。</li>
+<li>访谈录音需单独口头征得同意；不同意则只做文字记录。</li>
+<li>用户可随时退出，无需说明理由；退出后其本地数据可自行清空（<code>data_clear</code>），已导出件按编号删除可识别关联。</li>
+<li>产品内不记录诱因「其他」的原文、密码、头像、好友码、昵称或任何自由文本；不收集通讯录。</li>
+<li>工具只做陪伴与引导求助，不替代专业心理或医疗救助；需要时可拨打心理援助热线 12356，紧急情况联系 110 / 120。</li>
+</ul>
+<h2 id="_6">访谈提纲全集</h2>
+<blockquote>
+<p>通用规则：以「最近一次真实行为」为主线；先听事实再听感受；不诱导、不评价、不替用户总结。禁止问法见每段末条。全程第二人称，短句，不说教。</p>
+</blockquote>
+<h3 id="d0-2030">D0 基线访谈（20–30 分钟）</h3>
+<p><strong>0. 暖场与知情同意复核（约 3 分钟）</strong></p>
+<ul>
+<li>主问题：我们今天聊 20 到 30 分钟，主要想听你平时的真实情况；聊到的内容只用做产品改进，用编号记录，不写名字。现在可以开始吗？录音是否可以？</li>
+<li>追问：有没有哪类话题你不想聊？我们跳过。</li>
+<li>禁止问法：不要说「你应该会愿意吧」；不要先承诺试用效果。</li>
+</ul>
+<p><strong>1. 现状与最近一次冲动时间线（约 8 分钟，关键事件法）</strong></p>
+<ul>
+<li>主问题：能不能回忆最近一次冲动来袭的情况——当时你在哪、几点、在做什么？</li>
+<li>追问：身体上有什么感觉？脑子里冒出的第一个念头是什么？你当时做了什么动作？最后结果怎么样？之后呢？</li>
+<li>追问：那次之前，你已经忍了多久？是什么把你从那个状态里拉出来（如果有）？</li>
+<li>禁止问法：不要问「你会不会觉得这样很不好」「你是不是怪自己没忍住」；不要追问露骨细节内容。</li>
+</ul>
+<p><strong>2. 尝试过的方法与为什么没坚持（约 5 分钟）</strong></p>
+<ul>
+<li>主问题：之前你试过哪些办法让自己守住？比如硬扛、记数、看帖子、找人提醒。</li>
+<li>追问：哪一次起过作用？哪一次没撑住？那个办法当时卡在哪一步？</li>
+<li>禁止问法：不要问「你觉得这个方法好不好」；不要贬低用户用过的任何办法。</li>
+</ul>
+<p><strong>3. 对「被看见」与隐私的态度（约 4 分钟）</strong></p>
+<ul>
+<li>主问题：如果有一个工具记录你的状态，你希望谁能看到、谁不能看到？</li>
+<li>追问：有没有一个你信任的人，愿意让他知道你在试着守住？是哪种关系？你介意他看到什么、不介意什么？</li>
+<li>禁止问法：不要说「大家都愿意拉朋友一起」；不要替用户判断隐私尺度。</li>
+</ul>
+<p><strong>4. 5 秒首屏测试（约 3 分钟，E3）</strong></p>
+<ul>
+<li>主问题：（展示首屏 5 秒后收起）第一眼你看到了什么？现在还记得哪些元素？</li>
+<li>追问：哪个部分让你停下来？哪个部分没看懂？你第一眼以为这个工具是做什么的？</li>
+<li>禁止问法：不要问「这个首页设计好不好看」；不要在收起前解释功能。</li>
+</ul>
+<p><strong>5. 关键任务走查观察点（约 5 分钟，只观察不引导）</strong></p>
+<ul>
+<li>观察任务：找到「守住了」并打卡；找到「我破戒了」入口；进到记录页；查看好友状态卡。</li>
+<li>观察点：点击位置、犹豫时长、是否误触、是否长按完成破戒打卡；卡住时的表情与自语。</li>
+<li>主问题（走查后）：刚才这几步，哪一步你停下来了？你当时以为点下去会发生什么？</li>
+<li>禁止问法：不要提示「那个按钮在下面」；不要问「你以后会不会常用」。</li>
+</ul>
+<h3 id="d7-5-3">D7 轻回访（5 分钟，3 个问题）</h3>
+<ol>
+<li>这一周你打开过几次这个工具？大概在什么时段？</li>
+<li>这周最难受的一次是什么时候？你是怎么过去的？（只问时段与应对动作，不追问细节）</li>
+<li>这周你用过「记录」页，或者看过好友状态吗？分别做了什么？</li>
+</ol>
+<h3 id="d14-30">D14 结项访谈（30 分钟）</h3>
+<p><strong>1. 两周真实使用轨迹回放（约 6 分钟，结合本地导出）</strong></p>
+<ul>
+<li>主问题：我们一起看一下这 14 天你本机的记录（编号 U0x），哪几天打开过、哪天打了守住、哪天打了破戒。对照这个，你印象深的是哪几天？</li>
+<li>追问：那天发生了什么，你还记得当时的状态吗？</li>
+<li>禁止问法：不要根据打卡结果评价用户；不要问「你是不是最近没认真用」。</li>
+</ul>
+<p><strong>2. 反馈与角色记忆（约 5 分钟）</strong></p>
+<ul>
+<li>主问题：这两周里，有没有哪个画面或反馈你现在还想得起来？比如吹灭火焰、小小熄的样子、破戒后再打开时看到的内容。</li>
+<li>追问：当时它让你感觉怎样？哪一次你希望它说点什么、或者别说话？</li>
+<li>禁止问法：不要问「你喜不喜欢这个动画」；不要替用户说出期待的反馈词。</li>
+</ul>
+<p><strong>3. 「撑不住了」自救的接受度与触发场景（约 6 分钟）</strong></p>
+<ul>
+<li>说明：这里用一张原型概念卡描述流程——延迟决策倒计时、4-7-8 呼吸、离开环境 / 冷水洗脸 / 20 个俯卧撑、给现实朋友发预设求助，走完在本地记一笔冲动事件。</li>
+<li>主问题：上一次你觉得快扛不住的时候，是什么场景、什么时段？那个当下你身边有什么、缺什么？</li>
+<li>追问：清单里哪一类动作你当时真做得出来？哪一类不可能？什么情况下你会想按这个入口？什么情况下你不想被它打断？</li>
+<li>禁止问法：不要问「你会不会喜欢这个自救功能」「你觉得它好不好用」；以真实需求和可执行动作为准。</li>
+</ul>
+<p><strong>4. 提醒的时段与接受度（约 4 分钟）</strong></p>
+<ul>
+<li>主问题：这两周如果有提醒，你希望它在什么时间来找你？什么时段你会觉得被打扰？</li>
+<li>追问：破戒之后第二天，你希望再收到一次温和的提示吗？希望它说什么、不说什么？</li>
+<li>禁止问法：不要默认「提醒越多越好」。</li>
+</ul>
+<p><strong>5. 首启引导（约 3 分钟）</strong></p>
+<ul>
+<li>主问题：第一次打开时，那几步（为什么而来、目标天数、想守住的一件事）你记得多少？哪一步顺、哪一步想跳过？</li>
+<li>禁止问法：不要问「引导流程是不是很清晰」。</li>
+</ul>
+<p><strong>6. 好友与推荐意愿（H7 / H9，约 3 分钟）</strong></p>
+<ul>
+<li>主问题：如果只允许拉一位你信任的人异步守望，你能想到谁？是什么关系？你愿意把这个工具推荐给同样在困扰的朋友吗？会用什么方式说？</li>
+<li>追问：什么情况下你不会拉他？</li>
+<li>禁止问法：不要问「你是不是觉得好友功能很有用」。</li>
+</ul>
+<p><strong>7. 破戒相关文案是否让人不舒服（H10，约 2 分钟）</strong></p>
+<ul>
+<li>主问题：这两周里，有没有哪句提示或反馈让你觉得被指责、被羞辱，或者不想再打开？原话是什么？</li>
+<li>禁止问法：不要提前说「我们文案已经很温和了」；不纠正用户的感受。</li>
+</ul>
+<p><strong>8. 继续使用与适用人群（约 1 分钟）</strong></p>
+<ul>
+<li>主问题：结束这次试用后，你还会继续打开吗？如果会，是为了什么？你觉得什么样的人适合用、什么样的人不适合？</li>
+</ul>
+<h2 id="_7">观察与记录模板</h2>
+<h3 id="_8">基线访谈记录表</h3>
+<div class="tbl-wrap"><table>
+<thead>
+<tr>
+<th>字段</th>
+<th>填写说明</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>编号</td>
+<td>U01…，不记姓名</td>
+</tr>
+<tr>
+<td>日期 / 渠道</td>
+<td>D0 日期；熟人私聊 / 社群 / 招募贴</td>
+</tr>
+<tr>
+<td>年龄 / 性别</td>
+<td>仅记录是否满 18、男</td>
+</tr>
+<tr>
+<td>最近一次冲动场景</td>
+<td>时段、地点、正在做什么、身体感受、念头、动作、结果</td>
+</tr>
+<tr>
+<td>用过的方法</td>
+<td>逐项列，及失败原因</td>
+</tr>
+<tr>
+<td>隐私与守望态度</td>
+<td>可看见范围；可拉的人类型</td>
+</tr>
+<tr>
+<td>首屏回忆</td>
+<td>5 秒后记住的元素</td>
+</tr>
+<tr>
+<td>走查卡点</td>
+<td>四个任务各自卡点与犹豫</td>
+</tr>
+<tr>
+<td>原话摘录</td>
+<td>逐字记录，不改写</td>
+</tr>
+<tr>
+<td>访谈人</td>
+<td>记录者编号</td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="_9">每日跟踪表</h3>
+<div class="tbl-wrap"><table>
+<thead>
+<tr>
+<th>字段</th>
+<th>取值口径</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>编号</td>
+<td>U01…</td>
+</tr>
+<tr>
+<td>日期</td>
+<td>自然日，本地时区</td>
+</tr>
+<tr>
+<td>app_open</td>
+<td>当日是否有 <code>app_open</code> 及次数</td>
+</tr>
+<tr>
+<td>是否守住</td>
+<td>当日是否有 <code>checkin_good</code></td>
+</tr>
+<tr>
+<td>是否破戒</td>
+<td>当日是否有 <code>checkin_bad</code></td>
+</tr>
+<tr>
+<td>诱因</td>
+<td>night_alone / stress / boredom / arousing_content / low_mood / other / none</td>
+</tr>
+<tr>
+<td>是否触发冲动事件</td>
+<td>是否有 <code>urge_button_tap</code>；流程步骤 / 完成 / 放弃</td>
+</tr>
+<tr>
+<td>提醒开启</td>
+<td>是否 <code>reminder_set(enabled=true)</code>；当日 <code>reminder_fire</code> / <code>reminder_open</code></td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="_10">反馈池</h3>
+<div class="tbl-wrap"><table>
+<thead>
+<tr>
+<th>字段</th>
+<th>填写说明</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>编号</td>
+<td>记录条目号</td>
+</tr>
+<tr>
+<td>来源 U0x</td>
+<td>样本编号</td>
+</tr>
+<tr>
+<td>场景</td>
+<td>发生时段 / 页面 / 任务</td>
+</tr>
+<tr>
+<td>原话</td>
+<td>用户逐字表述</td>
+</tr>
+<tr>
+<td>模块</td>
+<td>首页 / 记录 / 我的 / 好友 / 自救 / 提醒 / 文案</td>
+</tr>
+<tr>
+<td>处理状态</td>
+<td>待处理 / 已归类 / 已验证 / 已搁置</td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="5">5 秒测试记录表</h3>
+<div class="tbl-wrap"><table>
+<thead>
+<tr>
+<th>字段</th>
+<th>填写说明</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>编号</td>
+<td>U01…</td>
+</tr>
+<tr>
+<td>展示元素</td>
+<td>首屏版本</td>
+</tr>
+<tr>
+<td>复述内容</td>
+<td>用户说出的元素，按顺序</td>
+</tr>
+<tr>
+<td>误解</td>
+<td>以为工具是做什么的</td>
+</tr>
+<tr>
+<td>停留与回看位置</td>
+<td>眼动 / 手指指向</td>
+</tr>
+<tr>
+<td>原话</td>
+<td>逐字</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="_11">数据回收与隐私操作</h2>
+<ol>
+<li><strong>导出步骤：</strong> D14 访谈结束后，在试用版「设置 → 导出本地数据」选择 JSON；读取本机 <code>localStorage</code> 中 <code>zichi_events_v1</code> 数组，核对事件字段与第 7 节事件表一致。</li>
+<li><strong>命名规则：</strong> 文件按编号命名 <code>U01_20261231.json</code>、<code>U02_20261231.json</code>；日期为导出日（20261231）；文件名不含姓名、联系方式。</li>
+<li><strong>映射表：</strong> 编号与真人的对应关系只保存在产品负责人本地一份映射表，不进共享目录、不随导出件分发；分析全程只使用 U0x 编号。</li>
+<li><strong>可识别信息处置：</strong> 结项评审完成后，删除映射表中与真人的对应；用户选择退出或要求删除时，删除其导出件并指导其在本机执行 <code>data_clear</code>；导出件中如混入自由文本，删除该条。</li>
+<li><strong>核对清单：</strong> 导出前确认不含密码、头像、好友码、昵称、诱因「其他」原文；<code>data_export</code> 事件如实记录。</li>
+</ol>
+<h2 id="d14-60">D14 过门评审议程（60 分钟）</h2>
+<div class="tbl-wrap"><table>
+<thead>
+<tr>
+<th>时间</th>
+<th>环节</th>
+<th>内容</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>0–10 分钟</td>
+<td>数据看板</td>
+<td>活跃数、D1 / D7 留存、周有效守住天数、打卡分布、冲动按钮按击与时段分布、提醒开启与召回回访</td>
+</tr>
+<tr>
+<td>10–25 分钟</td>
+<td>H1–H10 逐条结论</td>
+<td>每条给：证实 / 证伪 / 证据不足；支撑事件名与原话；样本量</td>
+</tr>
+<tr>
+<td>25–35 分钟</td>
+<td>G0 三门计算</td>
+<td>G0-① 合格样本数；G0-② D7 留存率或周有效打卡 ≥3 天占比；G0-③ 冲动按钮使用率</td>
+</tr>
+<tr>
+<td>35–45 分钟</td>
+<td>Go / No-Go 决策</td>
+<td>过门条件逐条比对；护栏指标（破戒后 24h 回访率、7 日沉默率、隐私负反馈）是否触警</td>
+</tr>
+<tr>
+<td>45–52 分钟</td>
+<td>写决策日志</td>
+<td>结论、依据、未决项、责任人、下一迭代 Top 3</td>
+</tr>
+<tr>
+<td>52–60 分钟</td>
+<td>下一迭代 Top 3</td>
+<td>只列证据指向最明确的三项；标注哪些留到 Stage 1</td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="_12">结论登记表模板</h3>
+<div class="tbl-wrap"><table>
+<thead>
+<tr>
+<th>假设</th>
+<th>结论（证实 / 证伪 / 证据不足）</th>
+<th>支撑事件 / 数据</th>
+<th>样本量</th>
+<th>用户原话摘录</th>
+<th>下一步动作</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>H1</td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td>H2</td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td>H3</td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td>H4</td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td>H5</td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td>H6</td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td>H7</td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td>H8</td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td>H9</td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td>H10</td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="_13">风险与应对表</h2>
+<div class="tbl-wrap"><table>
+<thead>
+<tr>
+<th>风险</th>
+<th>表现</th>
+<th>应对</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>招募不足</td>
+<td>12-19 前合格样本低于 10 人</td>
+<td>加发垂直社群渠道；放宽回访形式（文字优先）；仍不足则如实记为证据不足，不降低合格标准凑数</td>
+</tr>
+<tr>
+<td>样本偏熟人（讨好偏差）</td>
+<td>访谈只说好话</td>
+<td>访谈强调「找问题比夸我们重要」；引用 E2 行为埋点而非主观评价判断；熟人样本单独标注分组</td>
+</tr>
+<tr>
+<td>用户不活跃</td>
+<td>D7 前沉默</td>
+<td>D7 轻回访一次；提醒沉默用户一次；不催打卡；沉默原因记入反馈池</td>
+</tr>
+<tr>
+<td>破戒不肯如实记录</td>
+<td><code>checkin_bad</code> 偏少</td>
+<td>访谈中不评价破戒；说明破戒只记枚举诱因、不记内容；记录页文案保持「今天栽了，明天重新开始」口径</td>
+</tr>
+<tr>
+<td>访谈中用户因羞耻退出</td>
+<td>临场停顿、要求结束</td>
+<td>立即停止追问，告知可退出、数据可删；不勉强补问；该样本标记为中途退出</td>
+</tr>
+<tr>
+<td>数据仅本地易丢失</td>
+<td>换设备 / 清缓存导致事件丢失</td>
+<td>D0 告知用户勿清缓存；D7 核对埋点；D14 当场导出；云端账号仅作同步参考，本地事件以导出件为准</td>
+</tr>
+<tr>
+<td>合规与内容措辞风险</td>
+<td>文案被指羞辱、露骨或面向未成年人</td>
+<td>全程不出现敏感露骨词；筛选卡 18 岁以上；H10 触警（破戒后 24h 回访率 &lt;20%）立即停用并复盘相关文案；隐私政策与备案第 1 周并行推进</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="_14">使用方式与下一步</h2>
+<p>本文件在 D0 前完成招募问卷与三份文案定稿；D0 起按日程表执行，所有记录入对应模板；D14 导出数据并召开过门评审，结论回填登记表，决策写入决策日志。下一步：与埋点口径文档（事件表）核对导出字段，确认 <code>zichi_events_v1</code> 可正常导出 JSON。</p>
+  </div>
+  <footer>
+    <span>熄 QUENCH · Stage 0 验证包 · 验证计划与访谈提纲 · v4.2 基线</span>
+    <span>2026-12-17 · 仅保存在本地 docs/</span>
+  </footer>
+</div>
+</body>
+</html>

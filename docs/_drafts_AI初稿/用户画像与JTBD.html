@@ -1,0 +1,409 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>熄 QUENCH · 用户画像与 JTBD</title>
+<style>
+:root{
+  /* 熄 QUENCH 白昼玻璃：Paper / Cobalt / Butter / Coral / Ink */
+  --ink:#111b34; --muted:#566176; --faint:#959eaf;
+  --bg:#f7f3ea; --card:#fffdf9; --line:#e8e2d6; --line-soft:#f0ece2;
+  --brand:#2f63c6; --brand-deep:#244f9f; --brand-soft:#e8eefb; --brand-line:#c9d6f1;
+  --coral:#ee542f; --coral-deep:#b8431f; --coral-soft:#fdebe5;
+  --cream:#f9e7a2; --cream-light:#fff4ce; --night:#17223f;
+  --radius:20px;
+}
+*{box-sizing:border-box;}
+html,body{margin:0;padding:0;}
+body{
+  background:
+    radial-gradient(1100px 480px at 10% -8%, #dbe6fb 0%, rgba(219,230,251,0) 60%),
+    radial-gradient(900px 400px at 96% 0%, #fdf1cf 0%, rgba(253,241,207,0) 56%),
+    var(--bg);
+  color:var(--ink);
+  font-family:"PingFang SC","Noto Sans SC","Microsoft YaHei","Hiragino Sans GB",system-ui,sans-serif;
+  font-size:14.5px; line-height:1.78;
+  padding:26px 18px 64px;
+}
+a{color:var(--brand-deep);text-decoration:none;border-bottom:1px solid rgba(47,99,198,.3);}
+a:hover{color:var(--coral);border-bottom-color:rgba(238,84,47,.4);}
+.wrap{max-width:1020px;margin:0 auto;}
+
+.topbar{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:14px;}
+.topbar .ico{width:34px;height:34px;border-radius:9px;box-shadow:0 4px 12px rgba(47,99,198,.22);}
+.topbar .eyebrow{display:inline-flex;align-items:center;gap:8px;color:var(--brand-deep);font-weight:700;font-size:13px;letter-spacing:.06em;}
+.topbar .eyebrow i{width:8px;height:8px;border-radius:50%;background:var(--brand);display:inline-block;}
+.topbar .links{margin-left:auto;display:flex;gap:14px;flex-wrap:wrap;}
+.topbar .links a{font-size:12.5px;font-weight:600;border-bottom:1px solid rgba(47,99,198,.28);padding-bottom:1px;}
+.docnav{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:18px;}
+.docnav a{font-size:12px;font-weight:600;color:var(--muted);background:rgba(255,253,249,.8);border:1px solid var(--line);border-radius:999px;padding:4px 12px;text-decoration:none;}
+.docnav a:hover{color:var(--brand-deep);border-color:var(--brand-line);}
+.docnav a.cur{background:var(--brand);border-color:var(--brand);color:#fff;}
+
+.doc-hero{padding:4px 2px 6px;margin-bottom:14px;}
+.doc-hero .kicker{font-size:12px;font-weight:700;color:var(--coral-deep);letter-spacing:.1em;margin-bottom:4px;}
+.doc-hero h1{margin:0;font-family:"Noto Serif SC","Songti SC","STSong",serif;font-size:30px;line-height:1.35;font-weight:800;letter-spacing:-.01em;}
+
+.paper{
+  background:var(--card);border:1px solid var(--line);border-radius:var(--radius);
+  padding:28px 34px 34px;box-shadow:0 12px 34px rgba(17,27,52,.06);
+}
+.paper > h1:first-child{display:none;} /* 标题已由 .doc-hero 承担 */
+
+.paper h2{
+  font-family:"Noto Serif SC","Songti SC","STSong",serif;
+  font-size:21px;line-height:1.4;font-weight:800;letter-spacing:-.005em;
+  margin:34px 0 12px;padding-left:13px;border-left:4px solid var(--brand);
+  scroll-margin-top:16px;
+}
+.paper h2:first-of-type{margin-top:6px;}
+.paper h3{font-size:16px;font-weight:700;margin:22px 0 8px;color:var(--ink);}
+.paper h4{font-size:14.5px;font-weight:700;margin:16px 0 6px;}
+.paper p{margin:8px 0;}
+.paper ul,.paper ol{margin:8px 0;padding-left:22px;}
+.paper li{margin:4px 0;}
+.paper li > strong:first-child{color:var(--ink);}
+.paper hr{border:none;border-top:1px dashed var(--line);margin:24px 0;}
+
+.paper blockquote{
+  margin:0 0 16px;padding:14px 18px;background:linear-gradient(135deg,#f4f7fe 0%, #fffaf0 100%);
+  border:1px solid var(--brand-line);border-left:5px solid var(--brand);border-radius:14px;
+  color:var(--muted);font-size:13.6px;line-height:1.8;
+}
+.paper blockquote p{margin:4px 0;}
+.paper blockquote strong{color:var(--brand-deep);}
+
+/* 表格 */
+.tbl-wrap{overflow-x:auto;margin:12px 0 16px;border:1px solid var(--line);border-radius:14px;background:#fff;}
+.paper table{width:100%;border-collapse:separate;border-spacing:0;font-size:12.8px;line-height:1.6;margin:0;}
+.paper th{background:#f4f2eb;color:var(--ink);font-weight:700;text-align:left;padding:9px 11px;border-bottom:1px solid var(--line);white-space:nowrap;}
+.paper td{padding:9px 11px;border-bottom:1px solid var(--line-soft);vertical-align:top;}
+.paper tr:last-child td{border-bottom:none;}
+.paper tbody tr:hover td{background:#fbfaf5;}
+.paper td code,.paper li code,.paper p code{font-size:.92em;}
+
+/* 代码 */
+code{font-family:"JetBrains Mono","SFMono-Regular",Consolas,"Liberation Mono",monospace;background:#f1ede2;color:#3a3550;border-radius:5px;padding:1px 5px;font-size:.9em;word-break:break-word;}
+pre{background:var(--night);color:#e8edf9;border-radius:14px;padding:14px 16px;overflow-x:auto;font-size:12.4px;line-height:1.65;margin:12px 0 16px;box-shadow:inset 0 1px 0 rgba(255,255,255,.08);}
+pre code{background:transparent;color:inherit;padding:0;border-radius:0;font-size:inherit;word-break:normal;}
+
+/* 埋点验收清单 */
+.paper li.todo-item{list-style:none;position:relative;padding-left:22px;}
+.paper li.todo-item::before{content:"";position:absolute;left:0;top:5px;width:13px;height:13px;border-radius:4px;border:1.5px solid #c3cde2;background:#fff;}
+.paper li.todo-item::after{content:"";}
+
+/* TOC */
+.toc{background:#faf8f2;border:1px solid var(--line);border-radius:14px;padding:12px 16px;margin:0 0 8px;font-size:12.8px;}
+.toc .t{font-weight:700;color:var(--faint);font-size:11.5px;letter-spacing:.06em;margin-bottom:4px;}
+.toc ul{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:4px 18px;}
+.toc li{margin:0;}
+.toc a{color:var(--muted);border-bottom:none;font-weight:600;}
+.toc a:hover{color:var(--brand-deep);}
+
+footer{margin-top:22px;display:flex;justify-content:space-between;gap:14px;flex-wrap:wrap;color:var(--faint);font-size:12px;}
+
+@media (max-width:720px){
+  body{padding:16px 10px 44px;}
+  .paper{padding:18px 16px 22px;border-radius:16px;}
+  .doc-hero h1{font-size:24px;}
+  .paper h2{font-size:18px;}
+}
+@media print{
+  body{background:#fff;padding:0;font-size:12px;}
+  .topbar,.docnav,footer,.toc{display:none;}
+  .paper{border:none;box-shadow:none;padding:0;}
+  .tbl-wrap{overflow:visible;}
+  pre{white-space:pre-wrap;}
+}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="topbar">
+    <img class="ico" src="../assets/xiquench-icon.png" alt="熄 QUENCH">
+    <span class="eyebrow"><i></i>熄 QUENCH · Stage 0 验证包 · 02/05</span>
+    <span class="links"><a href="产品管理工作台.html">产品管理工作台 →</a><a href="产品路线图.html">产品路线图 →</a></span>
+  </div>
+  <div class="docnav"><a href="产品定位一页纸.html">01 定位一页纸</a><a class="cur" href="用户画像与JTBD.html">02 用户画像与 JTBD</a><a href="假设清单.html">03 假设清单</a><a href="验证计划与访谈提纲.html">04 验证计划与访谈提纲</a><a href="指标框架与埋点清单.html">05 指标框架与埋点清单</a></div>
+  <div class="doc-hero">
+    <div class="kicker">STAGE 0 · EXPLORATION &amp; VALIDATION · 2026-12-17</div>
+    <h1>熄 QUENCH · 用户画像与 JTBD</h1>
+  </div>
+  <div class="paper">
+    <div class="toc"><div class="t">本页目录</div><div class="toc">
+<ul>
+<li><a href="#_1">一、主画像</a></li>
+<li><a href="#_2">二、次要画像（轻量自律型）</a></li>
+<li><a href="#_3">三、反画像（本产品不服务）</a></li>
+<li><a href="#jtbd">四、JTBD 表</a></li>
+<li><a href="#_7">五、关键场景时间线</a></li>
+<li><a href="#_8">六、画像假设与待验证点</a></li>
+</ul>
+</div>
+</div>
+    <ul>
+<li><strong>一句话结论</strong>：主画像为深夜独处、在「冲动—破戒—羞耻—再下决心」循环里反复没守住的 18 岁以上男性；他最需要的是冲动 10 分钟内可照做的动作、不被审判的情绪承接，以及一个可信任的人异步守望。</li>
+<li><strong>口径说明</strong>：以下画像细节为<strong>推断</strong>（用于招募与访谈设计），人群定义、筛选条件、假设编号与事件名来自 brief 底稿的<strong>事实</strong>；所有画像假设均待 Stage 0 访谈与本地数据验证，不写成既定事实。</li>
+<li><strong>日期</strong>：2026-12-17；<strong>适用阶段</strong>：Stage 0 探索验证期。</li>
+</ul>
+<h2 id="_1">一、主画像</h2>
+<p><strong>林哲（化名），25 岁，新一线城市，互联网公司开发岗，与他人合租一间卧室</strong></p>
+<div class="tbl-wrap"><table>
+<thead>
+<tr>
+<th>维度</th>
+<th>设定（推断，待验证）</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>年龄 / 城市 / 学业职业</td>
+<td>25 岁；杭州；工作一年左右的开发岗</td>
+</tr>
+<tr>
+<td>居住状态</td>
+<td>合租，个人卧室是唯一独处空间</td>
+</tr>
+<tr>
+<td>作息与手机使用</td>
+<td>工作日通常 23:30 后躺床刷手机，手机带在枕边；周末熬夜更晚；情绪差的晚上刷得更久</td>
+</tr>
+<tr>
+<td>触发场景</td>
+<td>深夜独处、工作压力大、周末无聊、刷到刺激内容、情绪低落（对应诱因枚举：night_alone / stress / boredom / arousing_content / low_mood / other）</td>
+</tr>
+<tr>
+<td>当前行为与失败经历</td>
+<td>每破戒一次就下决心重来，用备忘录记连续天数；通常撑不过三五天；一次破戒后把记录删掉，回避再打开；近 30 天至少有 1 次「想戒但没守住」（符合招募筛选条件）</td>
+</tr>
+<tr>
+<td>信息渠道</td>
+<td>熟人私聊；自律 / 健身 / 考研 / 戒色互助群（先征得群规允许）；线上招募贴；不看付费投放</td>
+</tr>
+<tr>
+<td>隐私态度</td>
+<td>不愿让室友、同事、家人知道；可接受本地匿名数据导出；最多只愿意让一个信任的兄弟知情</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>内心独白式原话（访谈中需验证是否近似）</strong></p>
+<ol>
+<li>"我也不是想这样，就是躺到床上脑子一空，手就自己点开了。"</li>
+<li>"连续记了六天，一次破戒就全清零，我干脆把备忘录删了，不想再看见那个数。"</li>
+<li>"这事绝对不能让我身边人知道，说出口就像我是什么人。"</li>
+</ol>
+<p><strong>他一天 / 一周里最危险的时刻</strong>：工作日 23:30 到次日 1:00，躺床独处、手机在手；周日晚到周一凌晨压力叠加时风险更高。对应底稿关注的晚间高峰 22:00–02:00 时段。此时他最容易硬扛到失控，也最容易在事后羞耻中关闭一切记录。</p>
+<h2 id="_2">二、次要画像（轻量自律型）</h2>
+<p><strong>周然，21 岁，大三学生，宿舍同住</strong>。目标是降低频率而非彻底戒除，把打卡当成自我管理的一部分；愿意试每日提醒和连续天数，冲动强度弱、羞耻感轻；对社交功能兴趣一般，主要看重记录与提醒。Stage 0 可纳入样本，但不作为核心决策依据；若其行为与主画像差异明显，需在分析中分开看。</p>
+<h2 id="_3">三、反画像（本产品不服务）</h2>
+<div class="tbl-wrap"><table>
+<thead>
+<tr>
+<th>反画像</th>
+<th>特征</th>
+<th>为什么不服务（事实口径）</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>想要公开监督 / 硬核惩罚式戒断的人</td>
+<td>追求公开立誓、羞辱式打卡、惩罚机制、排名对比</td>
+<td>产品伦理红线为不羞辱、不做排行榜、隐私默认最小化；惩罚式提醒不在范围内</td>
+</tr>
+<tr>
+<td>想找社区、内容或社交的人</td>
+<td>来找同好聊天、看经验帖、交友或获取内容</td>
+<td>产品不做公开广场 / 社区动态、群聊、语音视频；好友间不设自由聊天（自由对话只存在于 SOS 临时会话）</td>
+</tr>
+<tr>
+<td>需要专业治疗的重度成瘾或共病者</td>
+<td>已明显影响工作生活，或伴随抑郁、焦虑等共病</td>
+<td>工具只能做陪伴与引导求助，不替代专业心理或医疗；这类用户应转介至专业渠道（12356 / 110 / 120）</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="jtbd">四、JTBD 表</h2>
+<p>句式：「当…时，我想要…，这样我就能…」。能力标注：<strong>已有</strong> = v4.1 / v4.2 已上线；<strong>待做</strong> = Stage 0 待交付。</p>
+<h3 id="_4">功能类</h3>
+<div class="tbl-wrap"><table>
+<thead>
+<tr>
+<th>JTBD</th>
+<th>现在的替代做法</th>
+<th>为什么不够</th>
+<th>熄 QUENCH 对应能力</th>
+<th>成功信号（事件 / 访谈）</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>当深夜独处、冲动来袭的 10 分钟内，我想要立刻有一套可照着做的动作把注意力从冲动上移开，这样我就能撑过这一波而不是硬扛到破戒</td>
+<td>硬扛、刷手机、自己起身洗脸</td>
+<td>没人带着做，动作随机；事后无法回看发生过什么</td>
+<td><strong>待做</strong>：「撑不住了」入口 + 10 分钟自救流程（延迟决策倒计时、4-7-8 呼吸、离开环境 / 冷水洗脸 / 20 个俯卧撑、给现实朋友发预设求助），本地记一笔冲动事件</td>
+<td><code>urge_button_tap</code>、<code>urge_flow_step</code>、<code>urge_flow_complete</code>、<code>urge_flow_abandon</code>；自救完成率 ≥ 50%；主观缓解 ≥ 60%；访谈中能讲出一次照着做的经历（H4）</td>
+</tr>
+<tr>
+<td>当我想看清自己为什么又没守住时，我想要把每次守住 / 破戒和诱因记下来并看到规律，这样我就能提前避开最危险的时段和场景</td>
+<td>备忘录手写天数</td>
+<td>没有诱因分类，看不出模式，破戒后就删掉</td>
+<td><strong>已有</strong>：连续天数、最长连续、守住 / 破戒次数、月历、诱因枚举；<strong>待做</strong>：记录页洞察（最危险时段 / 诱因）</td>
+<td><code>insight_view</code>；≥ 50% 受访者说出自己的 1 个高危时段或诱因（H3）</td>
+</tr>
+<tr>
+<td>当我容易忘记打卡、或被深夜风险时段拉走时，我想要轻量的每日与风险时段提醒，这样我就能坚持记录而不是靠记忆</td>
+<td>自己定闹钟</td>
+<td>闹钟不结合场景；破戒后没有任何召回</td>
+<td><strong>待做</strong>：每日提醒 + 22:30 前后风险时段提醒；破戒后 24h 温和召回</td>
+<td><code>reminder_set</code>、<code>reminder_fire</code>、<code>reminder_open</code>、<code>comeback_shown</code>、<code>comeback_open</code>；开启提醒者 D7 留存比未开启者高 ≥ 10pp（H5）</td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="_5">情感类</h3>
+<div class="tbl-wrap"><table>
+<thead>
+<tr>
+<th>JTBD</th>
+<th>现在的替代做法</th>
+<th>为什么不够</th>
+<th>熄 QUENCH 对应能力</th>
+<th>成功信号（事件 / 访谈）</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>当我又一次没守住时，我想要被平静地接住而不是被审判，这样我就不会因为羞耻删掉记录、彻底放弃</td>
+<td>论坛发帖，或自我责备后回避</td>
+<td>外部氛围容易说教、评判；自责后没有缓冲</td>
+<td><strong>已有</strong>：长按 1.5 秒完成破戒打卡、破戒情绪剧场、延迟安慰、小小熄失落态；<strong>待做</strong>：24h 温和召回</td>
+<td><code>checkin_bad</code>；破戒后 24h 回访率 ≥ 40%（&lt; 20% 视为把人推走，立即复盘文案）；访谈中无人表示被文案羞辱（H10）</td>
+</tr>
+<tr>
+<td>当我守住一天时，我想要看到自己的努力被看见和肯定，这样我就有动力第二天继续</td>
+<td>计数器自己看 streak</td>
+<td>破戒即清零，缺少正反馈，动力中断</td>
+<td><strong>已有</strong>：吹灭火焰动效、小小熄四状态、守住鼓励</td>
+<td><code>checkin_good</code>、<code>app_open</code>；D1 回访 ≥ 40%（参考线）；≥ 50% 受访者能主动回忆一个反馈细节（H2）</td>
+</tr>
+<tr>
+<td>当我下决心开始改变时，我想要把「为什么而来、想守住的一件事」记下来，这样情绪低落时还能想起自己要什么</td>
+<td>写在日记或便签里</td>
+<td>不会在首启或低落时回到眼前</td>
+<td><strong>待做</strong>：首启引导（为什么而来、目标天数、想守住的一件事）</td>
+<td><code>onboarding_start</code>、<code>onboarding_complete</code>；引导完成率 ≥ 70%；完成者 D7 比未完成者高 ≥ 10pp（H6）</td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="_6">社会类</h3>
+<div class="tbl-wrap"><table>
+<thead>
+<tr>
+<th>JTBD</th>
+<th>现在的替代做法</th>
+<th>为什么不够</th>
+<th>熄 QUENCH 对应能力</th>
+<th>成功信号（事件 / 访谈）</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>当我想让一个信任的人知道我在努力、但又不想公开身份时，我想要异步地让对方看到我的状态，这样我就有外部约束而不必暴露细节</td>
+<td>跟朋友口头约定</td>
+<td>容易忘记；对方看不出近况，也不知道什么时候该问</td>
+<td><strong>已有</strong>：6 位好友码、申请 / 同意 / 忽略、状态卡（今日已守住 / 今天状态不好 / 今日还没打卡 + 连续天数 + 小人状态）、隐私开关；<strong>待做</strong>：Stage 0 先验证拉人意向，关系链按 G1 节奏再扩</td>
+<td><code>friend_invite_shared</code>；≥ 30% 受访者提到有 1 个可拉的人；G1 好友绑定率 ≥ 30%（H7）</td>
+</tr>
+<tr>
+<td>当我实在撑不住、又不想在群里暴露时，我想要能向信任的人发出一次有限的求助，这样我就不用一个人扛到崩溃</td>
+<td>深夜打给现实朋友</td>
+<td>未必联系得上；不好意思开口，也说不清自己要什么</td>
+<td><strong>待做</strong>：Stage 0 先看「撑不住了」按击率与 22:00–02:00 时段分布；SOS 层次（好友优先 → 自愿支援者 → 值班志愿者）在后续阶段按 G2、G3 上线</td>
+<td><code>urge_button_tap</code> 时段分布（H8 先行指标）；G3 接起率 ≥ 70%、中位响应 ≤ 30 秒</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="_7">五、关键场景时间线</h2>
+<div class="tbl-wrap"><table>
+<thead>
+<tr>
+<th>阶段</th>
+<th>情绪</th>
+<th>用户行为</th>
+<th>产品触点（已有 / 待做）</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>冲动来袭前</td>
+<td>平静，隐约不安</td>
+<td>躺床刷手机；独处；可能回想前几天的记录</td>
+<td><strong>已有</strong>：记录页历史连续天数、月历与诱因可回看；<strong>待做</strong>：每日 / 22:30 风险时段提醒；首启引导中设定的目标天数与想守住的一件事</td>
+</tr>
+<tr>
+<td>来袭的 10 分钟</td>
+<td>紧张、烦躁、脑子发热</td>
+<td>想刷刺激内容；想硬扛；可能开始在房间里坐不住</td>
+<td><strong>待做</strong>：「撑不住了」入口；延迟决策倒计时；4-7-8 呼吸；离开环境 / 冷水洗脸 / 20 个俯卧撑；给现实朋友发预设求助；本地记一笔冲动事件</td>
+</tr>
+<tr>
+<td>破戒当下</td>
+<td>羞耻、自责、想删掉一切</td>
+<td>长按 1.5 秒记录「我破戒了」；选择诱因；想回避打开应用</td>
+<td><strong>已有</strong>：长按打卡与诱因枚举；破戒情绪剧场；延迟安慰；小小熄失落态；好友侧只显示「今天状态不好」，不展示次数与诱因</td>
+</tr>
+<tr>
+<td>破戒后 24h</td>
+<td>回避、不敢打开</td>
+<td>不点开应用；想把记录删掉；可能再次下决心</td>
+<td><strong>待做</strong>：24h 温和召回卡（<code>comeback_shown</code> / <code>comeback_open</code>）；<strong>已有</strong>：云端同步保留记录，不清零、不羞辱</td>
+</tr>
+<tr>
+<td>次日 / 第 7 天</td>
+<td>想重新开始，动力不稳</td>
+<td>回来打卡；看连续天数与月历；D7 被轻回访</td>
+<td><strong>已有</strong>：守住打卡、连续天数 / 最长连续 / 月历；<strong>待做</strong>：记录页洞察（最危险时段 / 诱因）；D7 轻回访（3 个问题，5 分钟）</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="_8">六、画像假设与待验证点</h2>
+<div class="tbl-wrap"><table>
+<thead>
+<tr>
+<th>假设</th>
+<th>陈述（来自假设底稿）</th>
+<th>访谈 / 数据怎么验证</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>H1（问题）</td>
+<td>目标男性在冲动来袭的 10 分钟内强烈需要「立刻能做点什么」，现有替代方案（硬扛 / 备忘录计数器 / 论坛）没接住他</td>
+<td>基线访谈与招募筛选：要求近 30 天至少 1 次「想戒但没守住」；访谈中 ≥ 60% 能讲出最近一次具体冲动场景，≥ 50% 能说出一种替代方案为何失败，≥ 50% 愿意试用</td>
+</tr>
+<tr>
+<td>H2（价值 / 留存）</td>
+<td>吹灭火焰 + 小小熄 + 情绪剧场的即时反馈能让守住和破戒都被接住，提升次日回来</td>
+<td>本地埋点 <code>app_open</code> / <code>checkin_good</code> / <code>checkin_bad</code>；D1 回访 ≥ 40%（参考线）；结项访谈 ≥ 50% 能主动回忆一个反馈细节</td>
+</tr>
+<tr>
+<td>H7（关系）</td>
+<td>用户愿意拉 1 位信任的人「看着你」（异步守望），而不愿公开</td>
+<td>访谈直接问：有没有一个可以拉进来的人、是谁、为什么不愿公开；Stage 0 只看意向，Stage 1 用 <code>friend_invite_shared</code> 与好友绑定率验证；G1 门槛 ≥ 30% 活跃用户绑定至少 1 位好友</td>
+</tr>
+<tr>
+<td>H10（伦理，证伪即停）</td>
+<td>克制的破戒呈现与温和召回不会加重羞耻或导致流失</td>
+<td>看 <code>checkin_bad</code> 后 24h 回访率 ≥ 40%（&lt; 20% 视为把人推走，需立即复盘文案）；访谈中确认无人表示被文案羞辱；一旦证伪即停并改文案</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>下一步动作</strong>：按上述画像写招募筛选问卷（18 岁以上男性、近 30 天至少 1 次没守住、愿意连续 14 天使用并接受结项访谈、能接受本地匿名导出）；D0 基线访谈先验证 H1，再进入 D1–D13 使用与 D7 轻回访。</p>
+  </div>
+  <footer>
+    <span>熄 QUENCH · Stage 0 验证包 · 用户画像与 JTBD · v4.2 基线</span>
+    <span>2026-12-17 · 仅保存在本地 docs/</span>
+  </footer>
+</div>
+</body>
+</html>
