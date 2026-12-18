@@ -5,6 +5,7 @@ import android.app.Activity;
 import android.app.AlertDialog;
 import android.content.ClipData;
 import android.content.Intent;
+import android.content.SharedPreferences;
 import android.content.pm.PackageManager;
 import android.graphics.Color;
 import android.graphics.Insets;
@@ -45,14 +46,20 @@ import java.nio.charset.StandardCharsets;
 import java.util.Locale;
 
 public class MainActivity extends Activity {
-    static final int VERSION_CODE = 9;
-    static final String VERSION_NAME = "4.12";
+    static final int VERSION_CODE = 11;
+    static final String VERSION_NAME = "4.12.2";
 
     private static final String APP_HOST = "appassets.androidplatform.net";
     private static final String START_URL = "https://" + APP_HOST + "/index.html";
     private static final String UPDATE_URL =
             "https://zichi-d6g4hl1uo44213fbe-1325799323.tcloudbaseapp.com/app-update.json";
     private static final int FILE_CHOOSER_REQUEST = 1001;
+
+    private static final String CHANGELOG_TITLE = "本次更新内容";
+    private static final String CHANGELOG_TEXT =
+            "1. 新增：手机本地通知提醒，每晚 20:00 提醒你回来打卡。\n" +
+            "2. 新增：仓库版本履历文件 CHANGELOG.md，逐版记录功能差异。\n" +
+            "3. 修复：构建脚本自动同步 dist/index.html，避免旧版网页被误部署。";
 
     private WebView webView;
     private ValueCallback<Uri[]> filePathCallback;
@@ -65,6 +72,7 @@ public class MainActivity extends Activity {
     private boolean waitingInstallPermission = false;
     private boolean waitingInstallAfterDownload = false;
     private boolean updateDownloading = false;
+    private boolean installChangelogShown = false;
     private AlertDialog updateDialog;
     private ProgressBar updateProgressBar;
     private TextView updateProgressText;
@@ -72,6 +80,14 @@ public class MainActivity extends Activity {
     @Override
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
+        NotificationHelper.ensureChannel(this);
+        NotificationHelper.scheduleDailyReminder(this);
+        if (Build.VERSION.SDK_INT >= 33) {
+            if (checkSelfPermission("android.permission.POST_NOTIFICATIONS")
+                    != PackageManager.PERMISSION_GRANTED) {
+                requestPermissions(new String[]{"android.permission.POST_NOTIFICATIONS"}, 1003);
+            }
+        }
 
         webView = new WebView(this);
         webView.setBackgroundColor(Color.parseColor("#FBF9F3"));
@@ -140,6 +156,14 @@ public class MainActivity extends Activity {
             public void onPageFinished(WebView view, String url) {
                 pageLoaded = true;
                 applySafeInsetsToPage();
+                if (!installChangelogShown) {
+                    view.postDelayed(new Runnable() {
+                        @Override
+                        public void run() {
+                            showInstallChangelogIfNeeded();
+                        }
+                    }, 500);
+                }
                 if (!updateChecked) {
                     updateChecked = true;
                     view.postDelayed(new Runnable() {
@@ -281,6 +305,16 @@ public class MainActivity extends Activity {
 
     private class NativeBridge {
         @JavascriptInterface
+        public void showNotification(final String title, final String message) {
+            runOnUiThread(new Runnable() {
+                @Override
+                public void run() {
+                    NotificationHelper.showNotification(MainActivity.this, title, message);
+                }
+            });
+        }
+
+        @JavascriptInterface
         public void checkUpdate() {
             runOnUiThread(new Runnable() {
                 @Override
@@ -373,6 +407,24 @@ public class MainActivity extends Activity {
                 }
             }
         });
+    }
+
+    private void showInstallChangelogIfNeeded() {
+        if (isFinishing() || isDestroyed()) return;
+        SharedPreferences sp = getPreferences(MODE_PRIVATE);
+        int lastShown = sp.getInt("last_changelog_version", 0);
+        if (lastShown >= VERSION_CODE) {
+            installChangelogShown = true;
+            return;
+        }
+        sp.edit().putInt("last_changelog_version", VERSION_CODE).apply();
+        installChangelogShown = true;
+        new AlertDialog.Builder(this)
+                .setTitle(CHANGELOG_TITLE)
+                .setMessage("已更新到 v" + VERSION_NAME + "\n\n" + CHANGELOG_TEXT)
+                .setPositiveButton("开始使用", null)
+                .setCancelable(true)
+                .show();
     }
 
     private void checkForUpdate(final boolean manual) {

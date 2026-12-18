@@ -20,6 +20,7 @@ WWW="$ANDROID_DIR/assets/www"
 rm -rf "$WWW"
 mkdir -p "$WWW/assets/xiaoxiaoxi"
 cp "$ROOT/index.html" "$WWW/index.html"
+cp "$ROOT/index.html" "$ROOT/dist/index.html"
 for f in sfx-good-nature.wav sfx-bad-loud.wav sfx-blow.wav xiquench-icon.png; do
   cp "$ROOT/assets/$f" "$WWW/assets/$f"
 done
@@ -31,6 +32,7 @@ DIST="$ANDROID_DIR/build"
 rm -rf "$DIST"
 mkdir -p "$DIST/classes" "$DIST/dex"
 "$BT/aapt2" compile --dir "$ANDROID_DIR/res" -o "$DIST/res.zip"
+mkdir -p "$DIST/gen"
 "$BT/aapt2" link \
   -o "$DIST/base.apk" \
   -I "$AJ" \
@@ -41,10 +43,12 @@ mkdir -p "$DIST/classes" "$DIST/dex"
   --version-code "$VERSION_CODE" \
   --version-name "$VERSION_NAME" \
   --auto-add-overlay \
+  --java "$DIST/gen" \
   "$DIST/res.zip"
 
 # 3) 编译 Java 并转 dex
 find "$ANDROID_DIR/java" -name '*.java' > "$DIST/sources.txt"
+find "$DIST/gen" -name '*.java' >> "$DIST/sources.txt"
 javac -encoding UTF-8 --release 11 -classpath "$AJ" -d "$DIST/classes" @"$DIST/sources.txt"
 find "$DIST/classes" -name '*.class' > "$DIST/classes.txt"
 "$BT/d8" --lib "$AJ" --min-api 24 --output "$DIST/dex" @"$DIST/classes.txt"
