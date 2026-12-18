@@ -45,8 +45,8 @@ import java.nio.charset.StandardCharsets;
 import java.util.Locale;
 
 public class MainActivity extends Activity {
-    static final int VERSION_CODE = 7;
-    static final String VERSION_NAME = "4.9";
+    static final int VERSION_CODE = 9;
+    static final String VERSION_NAME = "4.12";
 
     private static final String APP_HOST = "appassets.androidplatform.net";
     private static final String START_URL = "https://" + APP_HOST + "/index.html";
@@ -308,6 +308,7 @@ public class MainActivity extends Activity {
         String p = path.toLowerCase();
         if (p.endsWith(".html")) return "text/html";
         if (p.endsWith(".png")) return "image/png";
+        if (p.endsWith(".webp")) return "image/webp";
         if (p.endsWith(".jpg") || p.endsWith(".jpeg")) return "image/jpeg";
         if (p.endsWith(".svg")) return "image/svg+xml";
         if (p.endsWith(".wav")) return "audio/wav";

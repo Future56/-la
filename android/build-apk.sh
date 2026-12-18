@@ -18,11 +18,13 @@ echo "Building 熄 QUENCH Android v$VERSION_NAME ($VERSION_CODE)"
 # 1) 同步网页资源到 APK assets
 WWW="$ANDROID_DIR/assets/www"
 rm -rf "$WWW"
-mkdir -p "$WWW/assets"
+mkdir -p "$WWW/assets/xiaoxiaoxi"
 cp "$ROOT/index.html" "$WWW/index.html"
-for f in fallen-avatar-v7.png mascot1.png mascot2.png mascot3.png mascot4.png sfx-good-nature.wav sfx-bad-loud.wav sfx-blow.wav xiquench-icon.png; do
+for f in sfx-good-nature.wav sfx-bad-loud.wav sfx-blow.wav xiquench-icon.png; do
   cp "$ROOT/assets/$f" "$WWW/assets/$f"
 done
+# v4.12 起页面使用 3D 小小熄 webp 素材（含子目录），需完整带入 APK 本地资源
+cp "$ROOT/assets/xiaoxiaoxi/"*.webp "$WWW/assets/xiaoxiaoxi/"
 
 # 2) 编译资源
 DIST="$ANDROID_DIR/build"

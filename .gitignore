@@ -29,3 +29,7 @@ releases/
 # 安卓签名与生成资源（严禁提交）
 android/keystore/
 android/assets/www/
+
+# 历史形象探索稿仅本地存档；仅 3D 定稿母图随仓库版本存档
+assets/character/*
+!assets/character/xiaoxiaoxi-3d-master.png

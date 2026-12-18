@@ -13,6 +13,17 @@
  */
 const crypto = require('crypto');
 const https = require('https');
+const { AsyncLocalStorage } = require('async_hooks');
+
+/* 测试环境与正式环境数据完全隔离：测试请求带 env:'dev'，所有表名/索引名自动加 dev_ 前缀。
+ * 通过 AsyncLocalStorage 按请求绑定命名空间，避免云函数并发处理正式/测试请求时串库。 */
+const DATA_ALS = new AsyncLocalStorage();
+const DEV_TABLE_PREFIX = 'dev_';
+const TABLE_IDENT_RE = /\b(sos_sessions|sos_messages|friend_requests|friend_cheers|friendships|app_meta|checkins|sessions|users|idx_users_invite|idx_sessions_uid|idx_fr_to|idx_fr_from|idx_checkins_uid|idx_cheers_to|idx_cheers_pair|idx_sos_status|idx_sos_requester|idx_sos_helper|idx_sos_msg|uniq_sos_open_requester|uniq_open_one_per_requester)\b/g;
+function isDevStore(){
+  const st = DATA_ALS.getStore();
+  return !!(st && st.prefix);
+}
 
 const API_BASE = process.env.ZICHI_API_BASE || 'https://zichi-d6g4hl1uo44213fbe.api.tcloudbasegateway.com';
 const API_KEY = process.env.TCB_API_KEY || '';
@@ -46,7 +57,7 @@ const SCHEMA_SQL = [
     show_streak BOOLEAN NOT NULL DEFAULT TRUE,
     show_history BOOLEAN NOT NULL DEFAULT TRUE,
     allow_add BOOLEAN NOT NULL DEFAULT TRUE,
-    on_call BOOLEAN NOT NULL DEFAULT FALSE,
+    on_call BOOLEAN NOT NULL DEFAULT TRUE,
     streak INTEGER NOT NULL DEFAULT 0,
     last_checkin_date TEXT NOT NULL DEFAULT '',
     fail_count INTEGER NOT NULL DEFAULT 0,
@@ -90,14 +101,49 @@ const SCHEMA_SQL = [
     created_at BIGINT NOT NULL,
     read_at BIGINT
   )`,
+  `CREATE TABLE IF NOT EXISTS sos_sessions (
+    id TEXT PRIMARY KEY,
+    requester_uid TEXT NOT NULL,
+    helper_uid TEXT,
+    status TEXT NOT NULL DEFAULT 'waiting',
+    created_at BIGINT NOT NULL,
+    expires_at BIGINT NOT NULL,
+    claimed_at BIGINT,
+    ended_at BIGINT,
+    end_reason TEXT,
+    pull_used_at BIGINT,
+    last_action TEXT,
+    last_action_at BIGINT,
+    action_seq INTEGER NOT NULL DEFAULT 0,
+    breathe_until BIGINT NOT NULL DEFAULT 0
+  )`,
+  `CREATE TABLE IF NOT EXISTS sos_messages (
+    id TEXT PRIMARY KEY,
+    session_id TEXT NOT NULL,
+    sender_uid TEXT NOT NULL,
+    kind TEXT NOT NULL DEFAULT 'text',
+    content TEXT NOT NULL,
+    created_at BIGINT NOT NULL
+  )`,
+  `CREATE TABLE IF NOT EXISTS app_meta (
+    key TEXT PRIMARY KEY,
+    value TEXT NOT NULL,
+    updated_at BIGINT NOT NULL
+  )`,
   `ALTER TABLE users ADD COLUMN IF NOT EXISTS show_history BOOLEAN NOT NULL DEFAULT TRUE`,
+  `ALTER TABLE users ALTER COLUMN on_call SET DEFAULT TRUE`,
   `CREATE INDEX IF NOT EXISTS idx_users_invite ON users(invite_code)`,
   `CREATE INDEX IF NOT EXISTS idx_sessions_uid ON sessions(uid)`,
   `CREATE INDEX IF NOT EXISTS idx_fr_to ON friend_requests(to_uid, status)`,
   `CREATE INDEX IF NOT EXISTS idx_fr_from ON friend_requests(from_uid, status)`,
   `CREATE INDEX IF NOT EXISTS idx_checkins_uid ON checkins(uid)`,
   `CREATE INDEX IF NOT EXISTS idx_cheers_to ON friend_cheers(to_uid, read_at)`,
-  `CREATE INDEX IF NOT EXISTS idx_cheers_pair ON friend_cheers(from_uid, to_uid, created_at)`
+  `CREATE INDEX IF NOT EXISTS idx_cheers_pair ON friend_cheers(from_uid, to_uid, created_at)`,
+  `CREATE INDEX IF NOT EXISTS idx_sos_status ON sos_sessions(status, expires_at)`,
+  `CREATE INDEX IF NOT EXISTS idx_sos_requester ON sos_sessions(requester_uid, created_at)`,
+  `CREATE INDEX IF NOT EXISTS idx_sos_helper ON sos_sessions(helper_uid, status)`,
+  `CREATE INDEX IF NOT EXISTS idx_sos_msg ON sos_messages(session_id, created_at)`,
+  `CREATE UNIQUE INDEX IF NOT EXISTS uniq_sos_open_requester ON sos_sessions(requester_uid) WHERE status IN ('waiting','active')`
 ];
 
 /* ---------------- 基础工具 ---------------- */
@@ -141,6 +187,7 @@ function rowToUser(row) {
     inviteCode: row.invite_code,
     privacy: { showStatus: row.show_status !== false, showStreak: row.show_streak !== false, showHistory: row.show_history !== false },
     allowAdd: row.allow_add !== false,
+    onCall: row.on_call !== false,
     streak: row.streak || 0,
     lastCheckinDate: row.last_checkin_date || '',
     salt: row.salt,
@@ -159,6 +206,7 @@ function publicProfile(u) {
     avatar: u.avatar || null,
     inviteCode: u.inviteCode,
     privacy: { showStatus: u.privacy.showStatus !== false, showStreak: u.privacy.showStreak !== false, showHistory: u.privacy.showHistory !== false },
+    onCall: u.onCall !== false,
     streak: u.streak || 0,
     createdAt: u.createdAt || 0
   };
@@ -201,7 +249,10 @@ function rpcExec(sql, params) {
 }
 
 async function q(text, params) {
-  return rpcExec(text, params || []);
+  const st = DATA_ALS.getStore();
+  const prefix = (st && st.prefix) || '';
+  const sql = prefix ? String(text).replace(TABLE_IDENT_RE, function (m) { return prefix + m; }) : text;
+  return rpcExec(sql, params || []);
 }
 
 /* ---------------- 会话 ---------------- */
@@ -234,6 +285,14 @@ async function handleInit() {
     await q(sql);
     done.push(sql.split('\n')[0].slice(0, 48));
   }
+  // 一次性迁移：SOS 上线时把既有账号默认设为“愿意接收同行呼救”，之后用户可自行关闭
+  try {
+    const marker = await q("SELECT 1 FROM app_meta WHERE key = 'sos_oncall_default_v1'");
+    if (!marker.rows.length) {
+      await q('UPDATE users SET on_call = TRUE');
+      await q("INSERT INTO app_meta (key, value, updated_at) VALUES ('sos_oncall_default_v1','1',$1) ON CONFLICT (key) DO NOTHING", [now()]);
+    }
+  } catch (e) { /* 迁移失败不阻塞初始化 */ }
   return ok({ initialized: true, statements: done.length });
 }
 
@@ -272,7 +331,7 @@ async function handleRegister(p) {
       await q(
         `INSERT INTO users (uid, username, username_lower, salt, pass_hash, nickname, avatar, invite_code,
            show_status, show_streak, allow_add, on_call, streak, last_checkin_date, fail_count, lock_until, created_at, last_seen_at)
-         VALUES ($1,$2,$3,$4,$5,$6,$7,$8, TRUE, TRUE, TRUE, FALSE, 0, '', 0, 0, $9, $9)`,
+         VALUES ($1,$2,$3,$4,$5,$6,$7,$8, TRUE, TRUE, TRUE, TRUE, 0, '', 0, 0, $9, $9)`,
         [uid, username, lower, salt, passHash, nickname, avatar ? JSON.stringify(avatar) : null, inviteCode, t]
       );
       const token = await createSession(uid);
@@ -353,6 +412,9 @@ async function handleUserUpdate(u, p) {
     add('show_status', patch.privacy.showStatus !== false);
     add('show_streak', patch.privacy.showStreak !== false);
     add('show_history', patch.privacy.showHistory !== false);
+  }
+  if (Object.prototype.hasOwnProperty.call(patch, 'onCall')) {
+    add('on_call', !!patch.onCall);
   }
   add('last_seen_at', now());
   if (sets.length <= 1) return fail('EMPTY', '没有可更新的内容');
@@ -705,6 +767,333 @@ async function handleFriendMarkRead(u) {
   return ok({});
 }
 
+/* ---------------- 同行 SOS 呼救（好友互助） ---------------- */
+const SOS_WAIT_MS = 60 * 1000;
+const SOS_ONLINE_MS = 90 * 1000;
+const SOS_ACTIVE_MAX_MS = 15 * 60 * 1000;
+const SOS_COOLDOWN_MS = 15 * 1000;
+const SOS_DAILY_LIMIT = 20;
+
+function rowToSos(row) {
+  if (!row) return null;
+  return {
+    id: row.id,
+    requesterUid: row.requester_uid,
+    helperUid: row.helper_uid || null,
+    status: row.status,
+    createdAt: Number(row.created_at) || 0,
+    expiresAt: Number(row.expires_at) || 0,
+    claimedAt: Number(row.claimed_at) || 0,
+    endedAt: Number(row.ended_at) || 0,
+    endReason: row.end_reason || null,
+    pullUsedAt: Number(row.pull_used_at) || 0,
+    lastAction: row.last_action || null,
+    lastActionAt: Number(row.last_action_at) || 0,
+    actionSeq: Number(row.action_seq) || 0,
+    breatheUntil: Number(row.breathe_until) || 0
+  };
+}
+
+async function getSosJoined(id) {
+  const r = await q(
+    `SELECT s.*,
+       ru.nickname AS req_name, ru.username AS req_username, ru.avatar AS req_avatar,
+       hu.nickname AS helper_name, hu.username AS helper_username, hu.avatar AS helper_avatar
+     FROM sos_sessions s
+     JOIN users ru ON ru.uid = s.requester_uid
+     LEFT JOIN users hu ON hu.uid = s.helper_uid
+     WHERE s.id = $1`,
+    [id]
+  );
+  return r.rows[0] || null;
+}
+
+async function expireStaleSos(t) {
+  await q("UPDATE sos_sessions SET status = 'expired', ended_at = $1 WHERE status = 'waiting' AND expires_at <= $1", [t]);
+  await q("UPDATE sos_sessions SET status = 'ended', ended_at = $1, end_reason = COALESCE(end_reason, 'timeout') WHERE status = 'active' AND claimed_at < $2", [t, t - SOS_ACTIVE_MAX_MS]);
+}
+
+function sosPerson(uid, nickname, username, avatar) {
+  return { uid: uid, name: nickname || username || '同行', avatar: avatar || null };
+}
+
+async function buildSosView(row, meUid) {
+  const base = rowToSos(row);
+  const msgRes = await q(
+    `SELECT m.id, m.sender_uid, m.kind, m.content, m.created_at, u.nickname, u.username
+     FROM sos_messages m JOIN users u ON u.uid = m.sender_uid
+     WHERE m.session_id = $1 ORDER BY m.created_at ASC LIMIT 100`,
+    [row.id]
+  );
+  const messages = msgRes.rows.map(function (m) {
+    return {
+      id: m.id,
+      fromMe: m.sender_uid === meUid,
+      sender: m.nickname || m.username || '同行',
+      kind: m.kind || 'text',
+      content: m.content || '',
+      createdAt: Number(m.created_at) || 0
+    };
+  });
+  return Object.assign({}, base, {
+    role: base.requesterUid === meUid ? 'requester' : 'helper',
+    requester: sosPerson(base.requesterUid, row.req_name, row.req_username, row.req_avatar),
+    helper: base.helperUid ? sosPerson(base.helperUid, row.helper_name, row.helper_username, row.helper_avatar) : null,
+    messages: messages
+  });
+}
+
+async function getOnlineFriends(meUid, t) {
+  const cutoff = t - SOS_ONLINE_MS;
+  const r = await q(
+    `SELECT u.uid, u.nickname, u.username, u.avatar
+     FROM friendships f JOIN users u ON u.uid = f.friend_uid
+     WHERE f.uid = $1 AND u.on_call = TRUE AND u.last_seen_at >= $2
+     ORDER BY u.last_seen_at DESC LIMIT 12`,
+    [meUid, cutoff]
+  );
+  return r.rows.map(function (x) {
+    return { uid: x.uid, name: x.nickname || x.username || '同行', avatar: x.avatar || null };
+  });
+}
+
+async function handleSosPoll(u, p) {
+  const t = now();
+  await q('UPDATE users SET last_seen_at = $1 WHERE uid = $2', [t, u.uid]);
+  await expireStaleSos(t);
+
+  const own = await q(
+    `SELECT id FROM sos_sessions
+     WHERE status IN ('waiting','active') AND (requester_uid = $1 OR helper_uid = $1)
+     ORDER BY created_at DESC LIMIT 1`,
+    [u.uid]
+  );
+  let session = null;
+  if (own.rows.length) {
+    const row = await getSosJoined(own.rows[0].id);
+    if (row) session = await buildSosView(row, u.uid);
+  }
+
+  let incoming = null;
+  if (!session && u.onCall !== false) {
+    const inc = await q(
+      `SELECT s.id FROM sos_sessions s
+       WHERE s.status = 'waiting' AND s.expires_at > $1 AND s.requester_uid <> $2
+         AND s.requester_uid IN (SELECT friend_uid FROM friendships WHERE uid = $2)
+       ORDER BY s.created_at ASC LIMIT 1`,
+      [t, u.uid]
+    );
+    if (inc.rows.length) {
+      const row = await getSosJoined(inc.rows[0].id);
+      if (row) {
+        incoming = {
+          id: row.id,
+          requester: sosPerson(row.requester_uid, row.req_name, row.req_username, row.req_avatar),
+          createdAt: Number(row.created_at) || 0,
+          expiresAt: Number(row.expires_at) || 0
+        };
+      }
+    }
+  }
+
+  // 支援者正在查看某条 incoming 时，若该呼救已被其他同行接走/取消/过期，poll 会返回 watch 状态用于给出准确收尾提示
+  let watch = null;
+  const wid = p && typeof p.watchSessionId === 'string' ? p.watchSessionId.slice(0, 80) : '';
+  if (wid && !session && (!incoming || incoming.id !== wid)) {
+    const wr = await q(
+      `SELECT s.id, s.status, s.requester_uid, s.helper_uid, hu.nickname AS helper_name
+       FROM sos_sessions s LEFT JOIN users hu ON hu.uid = s.helper_uid WHERE s.id = $1`,
+      [wid]
+    );
+    if (wr.rows.length) {
+      const w = wr.rows[0];
+      const fr = await q('SELECT 1 FROM friendships WHERE uid = $1 AND friend_uid = $2', [u.uid, w.requester_uid]);
+      if (fr.rows.length || w.helper_uid === u.uid) {
+        watch = { id: w.id, status: w.status, helperName: w.helper_uid === u.uid ? null : (w.helper_name || null) };
+      }
+    }
+  }
+
+  const online = await getOnlineFriends(u.uid, t);
+  return ok({
+    now: t,
+    onCall: u.onCall !== false,
+    onlineCount: online.length,
+    onlineFriends: online,
+    session: session,
+    incoming: incoming,
+    watch: watch
+  });
+}
+
+async function handleSosStart(u) {
+  const t = now();
+  await expireStaleSos(t);
+
+  const existing = await q(
+    `SELECT id FROM sos_sessions WHERE requester_uid = $1 AND status IN ('waiting','active') ORDER BY created_at DESC LIMIT 1`,
+    [u.uid]
+  );
+  if (existing.rows.length) {
+    const row = await getSosJoined(existing.rows[0].id);
+    return ok({ session: await buildSosView(row, u.uid), reused: true });
+  }
+
+  const helping = await q(`SELECT 1 FROM sos_sessions WHERE helper_uid = $1 AND status = 'active' LIMIT 1`, [u.uid]);
+  if (helping.rows.length) return fail('BUSY', '你正在陪一位同行，先陪他缓过来');
+
+  const last = await q(`SELECT created_at FROM sos_sessions WHERE requester_uid = $1 ORDER BY created_at DESC LIMIT 1`, [u.uid]);
+  if (last.rows.length && t - Number(last.rows[0].created_at) < SOS_COOLDOWN_MS) {
+    return fail('COOLDOWN', '先缓一缓，稍等几秒再发起');
+  }
+  const dayStart = Date.parse(todayCN() + 'T00:00:00+08:00');
+  const cntRes = await q(`SELECT COUNT(*) AS c FROM sos_sessions WHERE requester_uid = $1 AND created_at >= $2`, [u.uid, dayStart]);
+  const count = Number((cntRes.rows[0] && cntRes.rows[0].c) || 0);
+  if (count >= SOS_DAILY_LIMIT) return fail('LIMIT', '今天发起次数已用完，先按自救卡做一做');
+
+  const id = 'sos_' + now().toString(36) + '_' + randHex(4);
+  try {
+    await q(
+      `INSERT INTO sos_sessions (id, requester_uid, status, created_at, expires_at, action_seq, breathe_until)
+       VALUES ($1,$2,'waiting',$3,$4,0,0)`,
+      [id, u.uid, t, t + SOS_WAIT_MS]
+    );
+  } catch (e) {
+    // 并发重复点击/重试：唯一索引兜底，只保留一条进行中的呼救，其余请求复用已有会话
+    if (/duplicate key|unique constraint|uniq_sos_open_requester/i.test(String(e && e.message))) {
+      const again = await q(
+        `SELECT id FROM sos_sessions WHERE requester_uid = $1 AND status IN ('waiting','active') ORDER BY created_at DESC LIMIT 1`,
+        [u.uid]
+      );
+      if (again.rows.length) {
+        const row2 = await getSosJoined(again.rows[0].id);
+        return ok({ session: await buildSosView(row2, u.uid), reused: true });
+      }
+    }
+    throw e;
+  }
+  const row = await getSosJoined(id);
+  return ok({ session: await buildSosView(row, u.uid), reused: false });
+}
+
+async function handleSosClaim(u, p) {
+  const id = String(p.sessionId || '');
+  if (!id) return fail('INVALID', '缺少呼救编号');
+  const t = now();
+  await expireStaleSos(t);
+  // 单条条件 UPDATE 保证并发抢单只有一个人成功；同时限制同一位支援者不能同时接住两个人
+  await q(
+    `UPDATE sos_sessions SET status = 'active', helper_uid = $1, claimed_at = $2
+     WHERE id = $3 AND status = 'waiting' AND expires_at > $2 AND requester_uid <> $1
+       AND EXISTS (SELECT 1 FROM friendships f WHERE f.uid = $1 AND f.friend_uid = sos_sessions.requester_uid)
+       AND NOT EXISTS (SELECT 1 FROM sos_sessions s2 WHERE s2.helper_uid = $1 AND s2.status = 'active' AND s2.id <> $3)`,
+    [u.uid, t, id]
+  );
+  const row = await getSosJoined(id);
+  if (!row || row.status !== 'active' || row.helper_uid !== u.uid) {
+    const busy = await q(`SELECT 1 FROM sos_sessions WHERE helper_uid = $1 AND status = 'active' LIMIT 1`, [u.uid]);
+    if (busy.rows.length && row && row.status === 'waiting' && !row.helper_uid) {
+      return fail('BUSY', '你正在陪另一位同行，先专心陪他缓过来');
+    }
+    return fail('TAKEN', '已经有人接住了，或呼救已结束');
+  }
+  return ok({ session: await buildSosView(row, u.uid), now: t });
+}
+
+async function handleSosAction(u, p) {
+  const id = String(p.sessionId || '');
+  const type = String(p.type || '');
+  if (!id || ['pull', 'knock', 'breathe'].indexOf(type) < 0) return fail('INVALID', '无效的支援动作');
+  const t = now();
+  await expireStaleSos(t);
+  const pre = await q('SELECT status, helper_uid, pull_used_at FROM sos_sessions WHERE id = $1', [id]);
+  if (!pre.rows.length || pre.rows[0].status !== 'active' || pre.rows[0].helper_uid !== u.uid) {
+    return fail('NOT_FOUND', '这次陪伴已结束');
+  }
+  if (type === 'pull') {
+    if (pre.rows[0].pull_used_at) return fail('PULL_USED', '这一把已经拉过了，换成敲敲门或陪他呼吸');
+    await q(
+      `UPDATE sos_sessions SET pull_used_at = $1, last_action = 'pull', last_action_at = $1, action_seq = action_seq + 1
+       WHERE id = $2 AND helper_uid = $3 AND status = 'active' AND pull_used_at IS NULL`,
+      [t, id, u.uid]
+    );
+    const chk = await q('SELECT pull_used_at FROM sos_sessions WHERE id = $1 AND helper_uid = $2 AND status = $3', [id, u.uid, 'active']);
+    if (!chk.rows.length || Number(chk.rows[0].pull_used_at) !== t) {
+      return fail('PULL_USED', '这一把已经拉过了，换成敲敲门或陪他呼吸');
+    }
+  } else if (type === 'knock') {
+    await q(
+      `UPDATE sos_sessions SET last_action = 'knock', last_action_at = $1, action_seq = action_seq + 1
+       WHERE id = $2 AND helper_uid = $3 AND status = 'active'`,
+      [t, id, u.uid]
+    );
+  } else {
+    await q(
+      `UPDATE sos_sessions SET breathe_until = $1, last_action = 'breathe', last_action_at = $1, action_seq = action_seq + 1
+       WHERE id = $2 AND helper_uid = $3 AND status = 'active'`,
+      [t + 60000, id, u.uid]
+    );
+  }
+
+  const row = await getSosJoined(id);
+  if (!row || row.status !== 'active' || row.helper_uid !== u.uid) {
+    return fail('NOT_FOUND', '这次陪伴已结束');
+  }
+  return ok({ session: await buildSosView(row, u.uid), now: t });
+}
+
+async function handleSosMessage(u, p) {
+  const id = String(p.sessionId || '');
+  let content = String(p.content || '').replace(/[\u0000-\u001f\u007f]/g, ' ').trim().slice(0, 160);
+  if (!id) return fail('INVALID', '缺少会话编号');
+  if (!content) return fail('EMPTY', '写点什么再发');
+  const t = now();
+  const r = await q('SELECT id, requester_uid, helper_uid, status FROM sos_sessions WHERE id = $1', [id]);
+  if (!r.rows.length) return fail('NOT_FOUND', '这次陪伴已结束');
+  const row = r.rows[0];
+  if (row.status !== 'active') return fail('NOT_FOUND', '这次陪伴已结束');
+  if (row.requester_uid !== u.uid && row.helper_uid !== u.uid) return fail('NOT_FOUND', '这次陪伴已结束');
+
+  const mid = 'sosm_' + now().toString(36) + '_' + randHex(4);
+  await q('INSERT INTO sos_messages (id, session_id, sender_uid, kind, content, created_at) VALUES ($1,$2,$3,$4,$5,$6)',
+    [mid, id, u.uid, 'text', content, t]);
+  return ok({ message: { id: mid, fromMe: true, sender: u.nickname || u.username, kind: 'text', content: content, createdAt: t }, now: t });
+}
+
+async function handleSosEnd(u, p) {
+  const id = String(p.sessionId || '');
+  if (!id) return fail('INVALID', '缺少会话编号');
+  const r = await q('SELECT id, requester_uid, helper_uid, status FROM sos_sessions WHERE id = $1', [id]);
+  if (!r.rows.length) return ok({ ended: false, status: 'ended' });
+  const row = r.rows[0];
+  if (row.requester_uid !== u.uid && row.helper_uid !== u.uid) return fail('NOT_FOUND', '这次陪伴已结束');
+  if (row.status !== 'waiting' && row.status !== 'active') return ok({ ended: false, status: row.status });
+
+  const isRequester = row.requester_uid === u.uid;
+  const status = row.status === 'waiting' ? (isRequester ? 'cancelled' : 'ended') : 'ended';
+  const reason = String(p.reason || (isRequester ? 'resolved' : 'helper_end')).slice(0, 24) || (isRequester ? 'resolved' : 'helper_end');
+  const t = now();
+  await q(
+    `UPDATE sos_sessions SET status = $1, ended_at = $2, end_reason = $3
+     WHERE id = $4 AND status IN ('waiting','active')`,
+    [status, t, reason, id]
+  );
+  return ok({ ended: true, status: status, now: t });
+}
+
+/* ---------------- 测试环境专用：只清空当前测试账号数据 ---------------- */
+async function handleDevReset(u) {
+  if (!isDevStore()) return fail('FORBIDDEN', '仅测试环境可用');
+  await q('DELETE FROM sos_messages WHERE session_id IN (SELECT id FROM sos_sessions WHERE requester_uid = $1 OR helper_uid = $1)', [u.uid]);
+  await q('DELETE FROM sos_sessions WHERE requester_uid = $1 OR helper_uid = $1', [u.uid]);
+  await q('DELETE FROM checkins WHERE uid = $1', [u.uid]);
+  await q('DELETE FROM friend_cheers WHERE from_uid = $1 OR to_uid = $1', [u.uid]);
+  await q('DELETE FROM friend_requests WHERE from_uid = $1 OR to_uid = $1', [u.uid]);
+  await q('DELETE FROM friendships WHERE uid = $1 OR friend_uid = $1', [u.uid]);
+  await q("UPDATE users SET streak = 0, last_checkin_date = '' WHERE uid = $1", [u.uid]);
+  return ok({ cleared: true });
+}
+
 /* ---------------- 路由 ---------------- */
 async function dispatch(body) {
   const action = String(body.action || '');
@@ -716,7 +1105,8 @@ async function dispatch(body) {
   if (action === 'auth.logout') return handleLogout(body);
 
   const PROTECTED = ['auth.me', 'user.update', 'checkin.sync', 'checkin.clear', 'friend.list', 'friend.send',
-    'friend.accept', 'friend.reject', 'friend.remove', 'friend.cheer', 'friend.notifications', 'friend.markRead'];
+    'friend.accept', 'friend.reject', 'friend.remove', 'friend.cheer', 'friend.notifications', 'friend.markRead',
+    'sos.poll', 'sos.start', 'sos.claim', 'sos.action', 'sos.message', 'sos.end', 'dev.reset'];
   if (PROTECTED.indexOf(action) < 0) return fail('UNKNOWN_ACTION', '未知操作');
 
   const u = await authUser(token);
@@ -734,6 +1124,13 @@ async function dispatch(body) {
   if (action === 'friend.cheer') return handleFriendCheer(u, body);
   if (action === 'friend.notifications') return handleFriendNotifications(u);
   if (action === 'friend.markRead') return handleFriendMarkRead(u);
+  if (action === 'sos.poll') return handleSosPoll(u, body);
+  if (action === 'sos.start') return handleSosStart(u);
+  if (action === 'sos.claim') return handleSosClaim(u, body);
+  if (action === 'sos.action') return handleSosAction(u, body);
+  if (action === 'sos.message') return handleSosMessage(u, body);
+  if (action === 'sos.end') return handleSosEnd(u, body);
+  if (action === 'dev.reset') return handleDevReset(u);
   return fail('UNKNOWN_ACTION', '未知操作');
 }
 
@@ -757,8 +1154,9 @@ exports.main = async function (event) {
   }
 
   let result;
+  const storePrefix = (body && body.env === 'dev') ? DEV_TABLE_PREFIX : '';
   try {
-    result = await dispatch(body);
+    result = await DATA_ALS.run({ prefix: storePrefix }, function () { return dispatch(body); });
   } catch (e) {
     console.error('dispatch error:', body && body.action, e && e.message, e && e.stack);
     result = fail('SERVER', '服务开小差了，请稍后重试：' + (e && e.message ? String(e.message).slice(0, 120) : ''));

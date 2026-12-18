@@ -20,35 +20,66 @@
   --glass-inset:inset 0 1px 0 rgba(255,255,255,.9);
   --hairline:rgba(17,27,52,.08);
   --ink:#111b34; --sub:#566176; --faint:#959eaf;
-  --green:#2f63c6; --green-deep:#244f9f; --green-soft:rgba(47,99,198,.13); --green-line:rgba(47,99,198,.28);
-  --red:#e24a31; --red-deep:#b23422; --red-soft:rgba(238,84,47,.10); --red-line:rgba(238,84,47,.26);
-  --coral:#ee542f; --coral-deep:#c43b22; --coral-soft:rgba(238,84,47,.11); --coral-line:rgba(238,84,47,.28);
-  --brand:#2f63c6; --brand-deep:#244f9f; --brand-light:#8fb4ff; --cream:#f9e7a2; --cream-light:#fff4ce; --cream-deep:#efcf8c; --night:#17223f;
-  --amber:#f59e0b;
-  --orb1:rgba(47,99,198,.18); --orb2:rgba(249,214,120,.34); --orb3:rgba(238,84,47,.10);
+  --green:#346FCF; --green-deep:#2856A8; --green-soft:rgba(52,111,207,.13); --green-line:rgba(52,111,207,.28);
+  --red:#7B1220; --red-deep:#4D0C16; --red-soft:rgba(123,18,32,.10); --red-line:rgba(123,18,32,.26);
+  --coral:#F65B22; --coral-deep:#C84316; --coral-soft:rgba(246,91,34,.11); --coral-line:rgba(246,91,34,.28);
+  --brand:#346FCF; --brand-deep:#2856A8; --brand-light:#8FB6F2; --cream:#FBEDD0; --cream-light:#FEF7E7; --cream-deep:#EBCFA6; --night:#0D2242;
+  --amber:#F65B22;
+  --orb1:rgba(52,111,207,.18); --orb2:rgba(251,237,208,.38); --orb3:rgba(246,91,34,.10);
   --shadow:0 10px 30px rgba(17,27,52,.08),0 2px 8px rgba(17,27,52,.05);
   --serif:"Noto Serif SC","Songti SC",serif;
   --sans:"Noto Sans SC","PingFang SC","Microsoft YaHei",sans-serif;
   --r:26px;
   --scrim-top:rgba(251,249,243,.92);
 }
-/* ============ 失败黑暗态：整个App坠入暗夜玻璃 ============ */
+/* ============ 失败阴天态：蒙尘灰粉的白天低饱和玻璃 ============ */
 body[data-mood="fallen"]{
-  background:linear-gradient(168deg,#d4c4ca 0%,#c8b5bd 48%,#b8a4ad 100%) fixed;
-  --bg0:#d6c6cc; --bg1:#c8b5bd;
-  --glass:rgba(255,250,251,.56);
-  --glass-strong:rgba(253,246,248,.93);
-  --glass-border:rgba(255,255,255,.72);
-  --glass-inset:inset 0 1px 0 rgba(255,255,255,.86);
-  --hairline:rgba(64,42,52,.13);
-  --ink:#35262e; --sub:#5b4650; --faint:#7c6771;
-  --green:#2F63C6; --green-deep:#214f9f; --green-soft:rgba(47,99,198,.11); --green-line:rgba(47,99,198,.26);
-  --red:#c4422d; --red-deep:#a63320; --red-soft:rgba(200,67,46,.12); --red-line:rgba(200,67,46,.28);
-  --coral:#d2533c; --coral-deep:#b03c27; --coral-soft:rgba(212,85,60,.13); --coral-line:rgba(212,85,60,.30);
-  --orb1:rgba(164,92,112,.34); --orb2:rgba(222,154,118,.42); --orb3:rgba(112,120,150,.22);
-  --shadow:0 10px 30px rgba(74,46,58,.13),0 2px 8px rgba(74,46,58,.07);
-  --scrim-top:rgba(214,198,204,.90);
+  background:
+    radial-gradient(88% 58% at 82% 6%,rgba(160,136,148,.24) 0%,rgba(160,136,148,0) 64%),
+    radial-gradient(78% 56% at 10% 96%,rgba(116,134,160,.24) 0%,rgba(116,134,160,0) 66%),
+    linear-gradient(166deg,#b7b2b7 0%,#a8a3a9 48%,#969197 100%) fixed;
+  --bg0:#b7b2b7; --bg1:#a39ea5;
+  --glass:rgba(222,219,222,.80);
+  --glass-strong:rgba(229,226,229,.95);
+  --glass-border:rgba(255,255,255,.42);
+  --glass-inset:inset 0 1px 0 rgba(255,255,255,.55);
+  --hairline:rgba(53,43,49,.12);
+  --ink:#302c31; --sub:#504b51; --faint:#706a72;
+  --green:#58779F; --green-deep:#3D587B; --green-soft:rgba(88,119,159,.13); --green-line:rgba(88,119,159,.28);
+  --red:#8E3B46; --red-deep:#5E1F2A; --red-soft:rgba(142,59,70,.13); --red-line:rgba(142,59,70,.28);
+  --coral:#B45732; --coral-deep:#8E4224; --coral-soft:rgba(180,87,50,.13); --coral-line:rgba(180,87,50,.28);
+  --orb1:rgba(124,144,172,.24); --orb2:rgba(158,132,144,.22); --orb3:rgba(118,112,132,.20);
+  --shadow:0 16px 34px rgba(59,48,55,.18),0 3px 10px rgba(59,48,55,.10);
+  --scrim-top:rgba(183,178,183,.96);
 }
+body[data-mood="fallen"] .mesh::after{content:"";position:absolute;inset:0;pointer-events:none;
+  background:radial-gradient(ellipse at 50% 30%,transparent 38%,rgba(74,64,70,.20) 100%)}
+body[data-mood="fallen"] .quote-bar{background:linear-gradient(180deg,#8a7d86,#7B1220)}
+body[data-mood="fallen"] .hero-card{
+  background:linear-gradient(180deg,rgba(229,226,229,.90) 0%,rgba(206,202,207,.84) 100%);
+  border-color:rgba(255,255,255,.42);
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.55),0 18px 38px rgba(59,48,55,.18),0 3px 10px rgba(59,48,55,.10);
+}
+body[data-mood="fallen"] .hero-card::after{background:linear-gradient(90deg,transparent,rgba(255,255,255,.62),transparent)}
+body[data-mood="fallen"] .hero-card .ring-fg{stroke:#6D86A8}
+body[data-mood="fallen"] .quote-card{
+  background:linear-gradient(180deg,rgba(219,216,220,.74) 0%,rgba(197,193,198,.80) 100%);
+  border-color:rgba(255,255,255,.36);
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.46),0 12px 26px rgba(59,48,55,.14);
+}
+body[data-mood="fallen"] .quote-card p{color:#4b474d}
+body[data-mood="fallen"] .done-mask{
+  background:linear-gradient(180deg,rgba(225,222,225,.86) 0%,rgba(202,198,203,.84) 100%);
+  border-color:rgba(255,255,255,.40);
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.50),0 14px 30px rgba(59,48,55,.16);
+  color:var(--sub);
+}
+body[data-mood="fallen"] .done-mask .big{color:#7B1220}
+body[data-mood="fallen"] .tabbar{background:rgba(223,220,224,.94);border-color:rgba(255,255,255,.52);
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.62),0 10px 24px rgba(59,48,55,.17)}
+body[data-mood="fallen"] .tabbar button{color:#706971}
+body[data-mood="fallen"] .tabbar button.on{color:#3D587B}
+body[data-mood="fallen"] .tabbar button.on .ico{background:rgba(88,119,159,.13);border-color:rgba(88,119,159,.26);box-shadow:inset 0 1px 0 rgba(255,255,255,.44)}
 *{margin:0;padding:0;box-sizing:border-box;-webkit-tap-highlight-color:transparent}
 html,body{height:100%;overflow:hidden;overscroll-behavior:none}
 body{background:var(--bg1);color:var(--ink);font-family:var(--sans);position:fixed;top:0;left:0;right:0;height:var(--app-h,100vh);display:flex;justify-content:center;overflow:hidden;overscroll-behavior:none;transition:background .6s ease,color .6s ease}
@@ -117,7 +148,6 @@ button{font-family:inherit;cursor:pointer;border:none;background:none;color:inhe
 .hero-card{position:relative;padding:28px 22px 118px;text-align:center;overflow:hidden;flex:none}
 .hero-card::after{content:"";position:absolute;top:0;left:24px;right:24px;height:1px;
   background:linear-gradient(90deg,transparent,rgba(255,255,255,.9),transparent)}
-body[data-mood="fallen"] .hero-card::after{background:linear-gradient(90deg,transparent,rgba(255,255,255,.68),transparent)}
 .ring-wrap{position:relative;width:154px;height:154px;margin:0 auto}
 .ring-wrap svg{display:block;width:100%;height:100%;transform:rotate(-90deg)}
 .ring-bg{fill:none;stroke:var(--hairline);stroke-width:7}
@@ -134,26 +164,35 @@ body[data-mood="fallen"] .hero-card::after{background:linear-gradient(90deg,tran
 /* 成长小人 */
 .mascot{position:absolute;right:-14px;bottom:0;width:134px;height:152px;z-index:3}
 .mascot .stage{position:absolute;left:50%;bottom:6px;transform:translateX(-50%);width:106px;height:25px;border-radius:50%;
-  background:radial-gradient(ellipse,rgba(47,99,198,.20),transparent 70%)}
-body[data-mood="fallen"] .mascot .stage{background:radial-gradient(ellipse,rgba(200,67,46,.18),transparent 70%)}
+  background:radial-gradient(ellipse,rgba(52,111,207,.20),transparent 70%)}
+body[data-mood="fallen"] .mascot .stage{width:116px;height:46px;bottom:2px;background:radial-gradient(ellipse,rgba(158,80,82,.26) 0%,rgba(120,76,86,.12) 48%,transparent 72%)}
 .mascot img{position:absolute;bottom:14px;left:50%;transform:translateX(-50%);height:130px;width:auto;max-width:122px;cursor:pointer;
   filter:drop-shadow(0 10px 14px rgba(17,27,52,.18));animation:floaty 3.4s ease-in-out infinite;transition:transform .15s}
 .mascot img:active{transform:translateX(-50%) scale(.94)}
-.mascot.is-fallen img{animation:none;filter:drop-shadow(0 8px 12px rgba(0,0,0,.35)) saturate(.85)}
+.mascot.is-fallen img{animation:fallenSink 4.6s ease-in-out infinite;filter:drop-shadow(0 8px 12px rgba(0,0,0,.34)) saturate(.74) brightness(.94)}
 @keyframes floaty{0%,100%{transform:translateX(-50%) translateY(0)}50%{transform:translateX(-50%) translateY(-7px)}}
+@keyframes fallenSink{0%,100%{transform:translateX(-50%) translateY(0) rotate(0)}50%{transform:translateX(-50%) translateY(3px) rotate(-.7deg)}}
+.mascot.is-fallen.is-regret img{transform-origin:50% 100%;animation:fallenRegret 2.7s cubic-bezier(.25,.8,.3,1) both}
+@keyframes fallenRegret{
+  0%{transform:translateX(-50%) translateY(0) rotate(0) scale(1)}
+  9%{transform:translateX(-50%) translateY(-1px) rotate(-.4deg) scale(1)}
+  24%{transform:translateX(-50%) translateY(2px) rotate(.8deg) scale(.996)}
+  46%{transform:translateX(-50%) translateY(10px) rotate(3.2deg) scale(.978)}
+  55%{transform:translateX(-50%) translateY(9px) rotate(2.5deg) scale(.981)}
+  67%{transform:translateX(-50%) translateY(11px) rotate(3.6deg) scale(.974)}
+  82%{transform:translateX(-50%) translateY(10px) rotate(3.2deg) scale(.977)}
+  100%{transform:translateX(-50%) translateY(0) rotate(0) scale(1)}
+}
 /* 小人对话气泡（紧贴小人头顶） */
 .mascot-bubble{position:absolute;right:8px;bottom:146px;width:202px;max-width:66%;z-index:8;pointer-events:none;
   padding:11px 14px;border-radius:17px;font-size:.76rem;line-height:1.7;color:var(--ink);text-align:left;
   background:rgba(255,255,255,.95);-webkit-backdrop-filter:blur(22px) saturate(180%);backdrop-filter:blur(22px) saturate(180%);
   border:1px solid rgba(255,255,255,.9);box-shadow:0 14px 32px rgba(17,27,52,.18),0 2px 8px rgba(17,27,52,.08);
   opacity:0;transform:translateY(10px) scale(.94);transform-origin:82% 100%;transition:.28s cubic-bezier(.22,1,.36,1)}
-body[data-mood="fallen"] .mascot-bubble{background:rgba(255,248,250,.95);border-color:rgba(255,255,255,.85);
-  box-shadow:0 14px 32px rgba(74,46,58,.16),0 2px 8px rgba(74,46,58,.08)}
 .mascot-bubble.show{opacity:1;transform:none;animation:bubblePop .34s cubic-bezier(.22,1,.36,1)}
 @keyframes bubblePop{0%{transform:translateY(10px) scale(.9)}60%{transform:translateY(-2px) scale(1.02)}100%{transform:none}}
 .mascot-bubble::after{content:"";position:absolute;right:30px;bottom:-6px;width:12px;height:12px;transform:rotate(45deg);
   background:rgba(255,255,255,.95);border-right:1px solid rgba(255,255,255,.9);border-bottom:1px solid rgba(255,255,255,.9)}
-body[data-mood="fallen"] .mascot-bubble::after{background:rgba(255,248,250,.95);border-color:rgba(255,255,255,.85)}
 /* 气泡展开时淡化其余信息（保留可见，仅突出对话） */
 .ring-wrap,.hero-status,.hero-goal{transition:opacity .25s ease,filter .25s ease}
 .hero-card.speaking .ring-wrap,
@@ -175,8 +214,8 @@ body[data-mood="fallen"] .mascot-bubble::after{background:rgba(255,248,250,.95);
   display:flex;align-items:center;justify-content:center;font-size:.96rem;font-weight:700;letter-spacing:.1em;
   transition:transform .12s}
 .btn-hold:active{transform:scale(.97)}
-.btn-good{color:#fff;background:linear-gradient(135deg,#3f77e0,#244f9f);
-  box-shadow:0 10px 24px rgba(36,79,159,.34),inset 0 1px 0 rgba(255,255,255,.35)}
+.btn-good{color:#fff;background:linear-gradient(135deg,#4C84DF,#2856A8);
+  box-shadow:0 10px 24px rgba(40,86,168,.34),inset 0 1px 0 rgba(255,255,255,.35)}
 .btn-bad{--hold:1.5s;color:var(--red);background:var(--glass);backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px);
   border:1.5px solid var(--red-line);box-shadow:var(--glass-inset);touch-action:none}
 .btn-bad .fill{position:absolute;inset:0;background:linear-gradient(135deg,var(--red),var(--red-deep));transform:scaleX(0);transform-origin:left;pointer-events:none;z-index:1}
@@ -186,36 +225,86 @@ body[data-mood="fallen"] .mascot-bubble::after{background:rgba(255,248,250,.95);
   clip-path:inset(0 100% 0 0);pointer-events:none}
 .btn-bad.holding .txt-white{transition:clip-path var(--hold) linear;clip-path:inset(0 0 0 0)}
 .hold-hint{text-align:center;font-size:.66rem;color:var(--faint);margin-top:11px;letter-spacing:.05em;line-height:1.6}
-.done-mask{margin-top:0;padding:18px 20px;display:flex;align-items:center;gap:16px;text-align:left;color:var(--sub);font-size:.82rem;line-height:1.65}
+.done-mask{width:100%;margin-top:0;padding:18px 20px;display:flex;align-items:center;gap:16px;text-align:left;color:var(--sub);font-size:.82rem;line-height:1.65;cursor:pointer;transition:transform .12s ease;-webkit-tap-highlight-color:transparent;user-select:none;-webkit-user-select:none}
+.done-mask:active{transform:scale(.985)}
+.done-mask:focus-visible{outline:2px solid var(--green);outline-offset:2px}
 .done-mask .done-text{min-width:0}
 .done-mask .big{font-size:1.08rem;font-weight:800;letter-spacing:.04em;margin-bottom:3px}
 .done-mask .ico{width:58px;height:58px;flex:none;border-radius:19px;display:flex;align-items:center;justify-content:center;
   background:radial-gradient(circle at 50% 34%,rgba(255,255,255,.95),var(--green-soft));border:1px solid var(--green-line);
-  box-shadow:inset 0 1px 0 rgba(255,255,255,.8),0 8px 18px rgba(36,79,159,.10);overflow:hidden}
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.8),0 8px 18px rgba(40,86,168,.10);overflow:hidden}
 .done-mask .ico.bad{background:radial-gradient(circle at 50% 34%,rgba(255,255,255,.9),var(--red-soft));border-color:var(--red-line);
   box-shadow:inset 0 1px 0 rgba(255,255,255,.7),0 8px 18px rgba(190,18,60,.10)}
 .done-mask .ico img{width:100%;height:100%;object-fit:contain;display:block;padding:3px}
-.done-mask .ico.quench-ico{width:74px;height:74px;padding:0;border-radius:22px;background:#2F63C6;border:none;box-shadow:0 12px 24px rgba(36,79,159,.26);overflow:visible;cursor:pointer;transition:transform .15s}
-.done-mask .ico.quench-ico:active{transform:scale(.96)}
+.done-mask .ico.quench-ico{width:74px;height:74px;padding:0;border-radius:22px;background:#346FCF;border:none;box-shadow:0 12px 24px rgba(40,86,168,.26);overflow:visible;cursor:pointer;transition:transform .15s}
+.done-mask .ico.quench-ico:active{transform:scale(.94)}
+.done-mask .ico.quench-ico:focus-visible,.done-mask .ico.fallen-ico:focus-visible{outline:2px solid rgba(255,255,255,.9);outline-offset:2px}
 .done-mask .ico.quench-ico svg{width:100%;height:100%;border-radius:22px;display:block}
-/* 破戒卡头像：与品牌小小熄统一的无手脚沮丧形象，只留火光氛围 */
-.done-mask .ico.fallen-ico{width:74px;height:74px;border-radius:22px;padding:0;overflow:hidden;position:relative;
-  background:#b27f8c;border:1px solid rgba(255,255,255,.46);box-shadow:0 8px 18px rgba(120,45,68,.16)}
-.done-mask .ico.fallen-ico img{display:block;width:100%;height:100%;object-fit:cover;object-position:50% 50%;padding:0}
+/* 破戒结果色块：危机氛围深酒红/暗褐+余烬橙，与沉溺呼救场景同一情绪色系 */
+.done-mask .ico.fallen-ico{width:74px;height:74px;border-radius:22px;padding:0;overflow:visible;position:relative;
+  background:linear-gradient(145deg,#46151F 0%,#250C12 56%,#3A1418 100%);border:none;box-shadow:0 12px 24px rgba(30,8,14,.38),0 0 18px rgba(200,67,22,.16);cursor:pointer;transition:transform .15s ease}
+.done-mask .ico.fallen-ico:active{transform:scale(.94)}
+.done-mask.state-enter{animation:doneStateIn .56s cubic-bezier(.22,1,.36,1) both}
+@keyframes doneStateIn{0%{opacity:.55;transform:translateY(10px) scale(.975)}60%{opacity:1;transform:translateY(-2px) scale(1.008)}100%{opacity:1;transform:none}}
+/* 破戒小小熄：无眉睁眼难过团子 + 炭火余烬红光；点击后慢慢垮下、眼眶蓄泪滑落，结束后回到初始无泪状态 */
+.fallen-emblem{width:100%;height:100%;display:block;overflow:hidden;border-radius:22px}
+.fallen-emblem *{transform-box:view-box}
+.fallen-emblem .f-glow{transform-box:fill-box;transform-origin:86% 88%;animation:emberBreath 4.2s ease-in-out infinite}
+.fallen-emblem .f-embers{animation:emberTwinkle 3.4s ease-in-out infinite alternate}
+.fallen-emblem .f-murk{transform-box:fill-box;transform-origin:50% 50%;animation:emberBreath 4.2s ease-in-out infinite}
+.fallen-emblem .f-drops{animation:emberTwinkle 3.8s ease-in-out infinite alternate}
+.fallen-emblem .f-blob{transform-origin:64px 132px;transform:translateY(2.5px) rotate(1.2deg) scale(.992)}
+.fallen-emblem .f-mouth,.fallen-emblem .f-eye,.fallen-emblem .f-cheek{transform-box:fill-box;transform-origin:center}
+.fallen-emblem .f-tear-drop{opacity:0;transform-origin:70px 90px}
+.fallen-emblem.is-playing .f-glow{animation:fEmberFade 3.4s ease both}
+.fallen-emblem.is-playing .f-embers{animation:fEmbersFade 3.4s ease both}
+.fallen-emblem.is-playing .f-blob{animation:fSlump 3.4s cubic-bezier(.25,.8,.3,1) both}
+.fallen-emblem.is-playing .f-mouth{animation:fQuiver 3.4s ease both}
+.fallen-emblem.is-playing .f-eye{animation:fEyesDown 3.4s ease both}
+.fallen-emblem.is-playing .f-cheek{animation:fCheekFade 3.4s ease both}
+.fallen-emblem.is-playing .f-tear-drop{animation:fTear 3.4s ease both}
+@keyframes emberBreath{0%,100%{opacity:.86;transform:scale(.985)}50%{opacity:1;transform:scale(1.035)}}
+@keyframes emberTwinkle{0%{opacity:.45}100%{opacity:1}}
+@keyframes fEmberFade{0%{opacity:.86;transform:scale(1)}10%{opacity:1;transform:scale(1.04)}42%{opacity:.62;transform:scale(.95)}68%{opacity:.5;transform:scale(.92)}88%{opacity:.74;transform:scale(.98)}100%{opacity:.86;transform:scale(1)}}
+@keyframes fEmbersFade{0%{opacity:.7}10%{opacity:1}50%{opacity:.25}80%{opacity:.2}100%{opacity:.7}}
+@keyframes fSlump{
+  0%{transform:translateY(2.5px) rotate(1.2deg) scale(.992)}
+  10%{transform:translateY(0) rotate(.1deg) scale(1.006)}
+  25%{transform:translateY(7.5px) rotate(3.1deg) scale(.978)}
+  42%{transform:translateY(9.5px) rotate(3.9deg) scale(.972)}
+  52%{transform:translateY(8.5px) rotate(3.2deg) scale(.975)}
+  62%{transform:translateY(10px) rotate(4deg) scale(.97)}
+  78%{transform:translateY(8px) rotate(3deg) scale(.977)}
+  90%{transform:translateY(4px) rotate(1.8deg) scale(.988)}
+  100%{transform:translateY(2.5px) rotate(1.2deg) scale(.992)}
+}
+@keyframes fQuiver{0%,22%,100%{transform:translateY(0) scaleX(1)}30%{transform:translateY(.7px) scaleX(1.05)}40%{transform:translateY(.2px) scaleX(.96)}50%{transform:translateY(.6px) scaleX(1.04)}62%{transform:translateY(.2px) scaleX(.97)}72%{transform:translateY(.3px) scaleX(1.02)}}
+@keyframes fEyesDown{0%{transform:scaleY(1)}10%{transform:scaleY(1.12)}26%{transform:scaleY(.82)}42%{transform:scaleY(.56)}62%{transform:scaleY(.5)}78%{transform:scaleY(.58)}90%{transform:scaleY(.86)}100%{transform:scaleY(1)}}
+@keyframes fCheekFade{0%{opacity:.42}28%{opacity:.36}60%{opacity:.2}80%{opacity:.24}100%{opacity:.42}}
+@keyframes fTear{0%,18%{opacity:0;transform:translateY(-2px) scale(.35)}28%{opacity:1;transform:translateY(1px) scale(.82)}40%{opacity:1;transform:translateY(2px) scale(1.08)}54%{opacity:.98;transform:translateY(7px) scale(1.04)}72%{opacity:.92;transform:translateY(22px) scale(.95)}84%{opacity:.6;transform:translateY(34px) scale(.86)}90%,100%{opacity:0;transform:translateY(38px) scale(.8)}}
+@media (prefers-reduced-motion:reduce){.fallen-emblem .f-glow,.fallen-emblem .f-embers,.fallen-emblem.is-playing *{animation:none!important}.mascot.is-fallen img,.mascot.is-fallen.is-regret img{animation:none}}
 
 /* ============ 情绪剧场（全屏强干预） ============ */
-.theater{position:fixed;inset:0;z-index:100;overscroll-behavior:contain;display:none;flex-direction:column;justify-content:center;justify-content:safe center;padding:calc(clamp(22px,4vh,36px) + var(--safe-top,0px)) 28px calc(clamp(22px,4vh,36px) + var(--safe-bottom,0px));margin:0 auto;max-width:480px;overflow-y:auto;-webkit-overflow-scrolling:touch}
+.theater{position:fixed;inset:0;z-index:100;overscroll-behavior:contain;display:none;flex-direction:column;justify-content:center;justify-content:safe center;padding:calc(clamp(22px,4vh,36px) + var(--safe-top,0px)) 28px calc(clamp(22px,4vh,36px) + var(--safe-bottom,0px));margin:0 auto;max-width:480px;overflow-x:hidden;overflow-y:auto;-webkit-overflow-scrolling:touch}
 .theater.show{display:flex}
-.theater-shame{background:linear-gradient(165deg,#704c5d 0%,#89566a 54%,#9a5b70 100%)}
-.theater-shame::before{content:"";position:absolute;inset:0;background:radial-gradient(ellipse at 50% 24%,rgba(238,84,47,.24),rgba(255,255,255,.10) 44%,transparent 70%);animation:bloodPulse 2.6s ease-in-out infinite;pointer-events:none}
-.theater-shame::after{content:"";position:absolute;inset:0;box-shadow:inset 0 0 130px rgba(56,26,40,.36);pointer-events:none}
+.theater-shame{--red:#ff5a45;background:
+  radial-gradient(ellipse at 50% 18%,rgba(255,96,72,.42) 0%,rgba(255,96,72,0) 58%),
+  linear-gradient(160deg,#4d0c16 0%,#7b1220 48%,#a31c2b 100%)}
+.theater-shame::before{content:"";position:absolute;inset:0;background:
+  radial-gradient(ellipse at 50% 22%,rgba(255,108,82,.46),rgba(200,38,44,.14) 46%,transparent 74%);
+  animation:bloodPulse 2.2s ease-in-out infinite;pointer-events:none}
+.theater-shame::after{content:"";position:absolute;inset:0;box-shadow:inset 0 0 150px rgba(30,3,10,.62),inset 0 0 46px rgba(255,72,54,.20);pointer-events:none}
 @keyframes bloodPulse{0%,100%{opacity:.5}50%{opacity:1}}
 .shake{animation:shake .5s cubic-bezier(.36,.07,.19,.97) .1s}
 @keyframes shake{10%,90%{transform:translate(-2px,1px)}20%,80%{transform:translate(4px,-2px)}30%,50%,70%{transform:translate(-7px,3px)}40%,60%{transform:translate(7px,-3px)}}
 .seal{position:relative;align-self:center;width:104px;height:104px;border:3px solid var(--red);border-radius:10px;display:none;align-items:center;justify-content:center;transform:rotate(-8deg);opacity:0;margin-bottom:32px;box-shadow:0 0 44px rgba(224,36,78,.4),inset 0 0 22px rgba(224,36,78,.28);z-index:2}
 .seal span{font-family:var(--serif);font-size:4rem;font-weight:900;color:var(--red);text-shadow:0 0 26px rgba(224,36,78,.65)}
 .seal::after{content:"";position:absolute;inset:5px;border:1px solid rgba(224,36,78,.5);border-radius:5px}
-.seal.stamp{animation:stampIn .45s cubic-bezier(.2,2.2,.4,1) .25s forwards}
+.seal.stamp{animation:stampIn .42s cubic-bezier(.2,2.2,.4,1) .05s forwards}
+.theater-shame .seal{border-color:#ff6a55;box-shadow:0 0 54px rgba(255,86,64,.62),inset 0 0 26px rgba(255,86,64,.42)}
+.theater-shame .seal span{color:#ff7460;text-shadow:0 0 30px rgba(255,96,74,.85)}
+.theater-shame .seal::after{border-color:rgba(255,116,96,.62)}
+.theater-shame .shame-tag{color:#ffd9d4;text-shadow:0 2px 16px rgba(255,96,72,.42)}
 @keyframes stampIn{0%{opacity:0;transform:rotate(-8deg) scale(2.4)}60%{opacity:1;transform:rotate(-8deg) scale(.92)}100%{opacity:1;transform:rotate(-8deg) scale(1)}}
 .shame-tag{font-size:.68rem;font-weight:500;letter-spacing:.7em;text-indent:.7em;color:#f6d3db;text-align:center;margin-bottom:26px;opacity:0;position:relative;z-index:2}
 .theater-main{font-family:var(--serif);font-size:clamp(1.55rem,6.1vw,1.92rem);font-weight:900;line-height:1.55;opacity:0;letter-spacing:.04em;position:relative;z-index:2;white-space:pre-line;text-wrap:balance;line-break:strict;overflow-wrap:break-word;width:100%}
@@ -223,25 +312,30 @@ body[data-mood="fallen"] .mascot-bubble::after{background:rgba(255,248,250,.95);
 /* 中文句读自带较大右侧字面留白，居中时做光学补偿，避免标题相对图标偏左 */
 .punct-end{margin-right:-.7em}
 .theater-sub .punct-end{margin-right:-.42em}
-.theater-shame .theater-main{color:#fff8f9;text-align:center;text-shadow:0 2px 30px rgba(238,84,47,.25)}
-.theater-shame .theater-sub{color:#f0dbe0;text-align:center}
+.theater-shame .theater-main{color:#fff5f4;text-align:center;font-size:clamp(1.7rem,6.8vw,2.1rem);letter-spacing:.06em;text-shadow:0 2px 34px rgba(255,86,64,.50),0 2px 0 rgba(62,6,14,.32)}
+.theater-shame .theater-sub{color:#ffd2cf;text-align:center}
 .theater-stat{margin-top:24px;font-size:.9rem;font-weight:600;letter-spacing:.18em;opacity:0;align-self:center;position:relative;z-index:2}
-.theater-shame .theater-stat{color:#f2c2cd}
+.theater-shame .theater-stat{color:#ffc2bf}
 .theater-stat .strike{position:relative}
 .theater-stat .strike::after{content:"";position:absolute;left:-6%;right:-6%;top:52%;height:2px;background:var(--red);transform:scaleX(0);transform-origin:left;animation:strikeIn .5s ease .3s forwards}
 @keyframes strikeIn{to{transform:scaleX(1)}}
-.theater-anim{animation:lineIn .8s ease forwards}
-@keyframes lineIn{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:none}}
-.theater-btn{margin-top:32px;align-self:center;padding:15px 52px;border-radius:999px;font-size:.9rem;font-weight:600;letter-spacing:.28em;text-indent:.28em;opacity:0;position:relative;z-index:2}
-.theater-shame .theater-btn{border:1.5px solid rgba(255,255,255,.42);color:#fff7f8;background:rgba(238,84,47,.22)}
+.theater-anim{animation:lineIn .72s cubic-bezier(.22,.75,.25,1) forwards}
+@keyframes lineIn{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+/* 破戒剧场：文字缓慢由下往上浮现（回到最初版的上浮观感，但节奏连续不空档） */
+.theater-shame .theater-anim{animation:shameRise 1.08s cubic-bezier(.22,.58,.28,1) forwards}
+@keyframes shameRise{from{opacity:0;transform:translateY(24px)}to{opacity:1;transform:none}}
+.theater-btn{margin-top:32px;align-self:center;padding:15px 52px;border-radius:999px;font-size:.9rem;font-weight:600;letter-spacing:.28em;text-indent:.28em;opacity:0;position:relative;z-index:2;pointer-events:none}
+.theater-btn.theater-ready{pointer-events:auto}
+.theater-shame .theater-btn{border:1.5px solid rgba(255,222,217,.68);color:#fff7f4;background:rgba(255,96,70,.22);box-shadow:0 10px 28px rgba(52,4,12,.34)}
 .theater-btn:active{transform:scale(.97)}
-.theater-encourage{background:linear-gradient(170deg,#eefaf2 0%,#fff1d0 55%,#c8ecd7 100%)}
-.theater-encourage::before{content:"";position:absolute;top:-22%;left:50%;width:620px;height:620px;transform:translateX(-50%);background:radial-gradient(circle,rgba(255,255,240,.95),transparent 62%);animation:sunRise 2.4s ease forwards;pointer-events:none}
+.theater-encourage{background:linear-gradient(170deg,#FEF7E7 0%,#FBEDD0 55%,#D6E3FA 100%)}
+.theater-encourage::before{content:"";position:absolute;top:-22%;left:50%;width:min(620px,100vw);height:min(620px,100vw);transform:translateX(-50%);background:radial-gradient(circle,rgba(255,255,240,.95),transparent 62%);animation:sunRise 2.4s ease forwards;pointer-events:none}
 @keyframes sunRise{from{transform:translateX(-50%) translateY(130px);opacity:0}to{transform:translateX(-50%) translateY(0);opacity:1}}
 /* ============ 熄 QUENCH 吹灭火焰动效 ============ */
-.leaf-ring{position:relative;align-self:center;width:136px;height:136px;margin-bottom:26px;opacity:0;display:none;z-index:2;border-radius:33px;box-shadow:0 18px 38px rgba(36,79,159,.30)}
+.leaf-ring{position:relative;align-self:center;width:136px;height:136px;margin-bottom:26px;opacity:0;display:none;z-index:2;border-radius:33px;box-shadow:0 18px 38px rgba(40,86,168,.30)}
 .leaf-ring svg{width:100%;height:100%;border-radius:33px;overflow:hidden;display:block}
-.leaf-ring::after{content:"";position:absolute;inset:-14px;border:2px solid rgba(47,99,198,.38);border-radius:46px;opacity:0;pointer-events:none}
+.leaf-ring img{width:100%;height:100%;object-fit:cover;object-position:center;border-radius:33px;display:block}
+.leaf-ring::after{content:"";position:absolute;inset:-14px;border:2px solid rgba(52,111,207,.38);border-radius:46px;opacity:0;pointer-events:none}
 .leaf-ring.theater-anim::after{animation:qHalo 1.7s ease-out .25s forwards}
 @keyframes qHalo{0%{opacity:.75;transform:scale(.86)}70%{opacity:.3;transform:scale(1.06)}100%{opacity:0;transform:scale(1.14)}}
 .quench-emblem{width:100%;height:100%;display:block;overflow:hidden;border-radius:22px}
@@ -280,20 +374,21 @@ body[data-mood="fallen"] .mascot-bubble::after{background:rgba(255,248,250,.95);
 @keyframes qFlameOut{0%{transform:rotate(0deg) scale(1);opacity:1}7%{transform:rotate(-6deg) scale(1.04,1.08);opacity:1}14%{transform:rotate(5deg) scale(.97,1.03);opacity:1}20%{transform:rotate(-4deg) scale(1.03,1.06);opacity:1}27%{transform:rotate(4deg) scale(1.02,1.02);opacity:1}34%{transform:rotate(-3deg) scale(1.04,1.05);opacity:1}42%{transform:rotate(12deg) translateX(2px) scale(1.08,.9);opacity:1}54%{transform:rotate(24deg) translateX(5px) scale(.9,.8);opacity:.95}64%{transform:rotate(38deg) translateX(9px) scale(.5,.5);opacity:.6}72%{transform:rotate(52deg) translateX(13px) scale(.1,.16);opacity:0}100%{transform:rotate(52deg) translateX(14px) scale(.05,.1);opacity:0}}
 @keyframes qSmoke{0%{opacity:0;transform:translate(0,8px) scale(.7)}22%{opacity:.9;transform:translate(1px,-2px) scale(.95)}55%{opacity:.7;transform:translate(3px,-10px) scale(1.02)}100%{opacity:.5;transform:translate(4px,-14px) scale(1.06)}}
 @keyframes qSpark{0%{opacity:0;transform:scale(.2) rotate(-20deg)}35%{opacity:1;transform:scale(1.25) rotate(8deg)}100%{opacity:.85;transform:scale(1) rotate(0)}}
-.theater-encourage .theater-main{color:#173b82;text-align:center;font-size:clamp(1.42rem,5.5vw,1.72rem)}
-.theater-encourage .theater-sub{color:#3f6b4f;text-align:center}
-.theater-encourage .theater-stat{color:#4c7a5b}
-.theater-encourage .theater-btn{background:linear-gradient(135deg,#3f77e0,#244f9f);color:#fff;box-shadow:0 10px 26px rgba(36,79,159,.35)}
-.theater-comfort{background:linear-gradient(175deg,#161d2e 0%,#232e46 55%,#39415a 100%)}
-.theater-comfort::before{content:"";position:absolute;bottom:0;left:0;right:0;height:38%;background:linear-gradient(to top,rgba(251,191,36,.16),transparent);pointer-events:none}
-.theater-comfort .theater-main{color:#ece5d3;font-size:clamp(1.34rem,5.2vw,1.55rem);text-align:center}
-.theater-comfort .theater-sub{color:#9aa4ba;text-align:center}
-.theater-comfort .theater-btn{border:1.5px solid #4d5b7c;color:#bcc8de}
-.trigger-panel{margin-top:24px;opacity:0;width:100%;position:relative;z-index:2}
+.theater-encourage .theater-main{color:#2856A8;text-align:center;font-size:clamp(1.42rem,5.5vw,1.72rem)}
+.theater-encourage .theater-sub{color:#2856A8;text-align:center}
+.theater-encourage .theater-stat{color:#4C84DF}
+.theater-encourage .theater-btn{background:linear-gradient(135deg,#4C84DF,#2856A8);color:#fff;box-shadow:0 10px 26px rgba(40,86,168,.35)}
+.theater-comfort{background:linear-gradient(175deg,#0D2242 0%,#162E58 55%,#22406E 100%)}
+.theater-comfort::before{content:"";position:absolute;bottom:0;left:0;right:0;height:38%;background:linear-gradient(to top,rgba(246,91,34,.14),transparent);pointer-events:none}
+.theater-comfort .theater-main{color:#FBEDD0;font-size:clamp(1.34rem,5.2vw,1.55rem);text-align:center}
+.theater-comfort .theater-sub{color:#8FB6F2;text-align:center}
+.theater-comfort .theater-btn{border:1.5px solid rgba(251,237,208,.34);color:#FBEDD0}
+.trigger-panel{margin-top:24px;opacity:0;width:100%;position:relative;z-index:2;pointer-events:none}
+.trigger-panel.theater-anim{pointer-events:auto}
 .trigger-panel p{font-size:.7rem;color:#f2d6dd;letter-spacing:.22em;text-align:center;margin-bottom:14px}
 .trigger-tags{display:flex;flex-wrap:wrap;gap:10px;justify-content:center}
 .trigger-tags button{padding:9px 16px;border-radius:999px;border:1px solid rgba(255,255,255,.30);color:#f7e6ea;font-size:.8rem;background:rgba(70,34,50,.22)}
-.trigger-tags button.on{border-color:#fff0f2;color:#fff;background:rgba(238,84,47,.32)}
+.trigger-tags button.on{border-color:#fff0f2;color:#fff;background:rgba(246,91,34,.32)}
 .trigger-custom{display:none;gap:9px;margin-top:14px;justify-content:center;align-items:center}
 .trigger-custom.show{display:flex}
 .trigger-custom input{flex:1;max-width:220px;min-width:0;background:rgba(70,34,50,.28);border:1px solid rgba(255,255,255,.30);border-radius:999px;
@@ -301,7 +396,7 @@ body[data-mood="fallen"] .mascot-bubble::after{background:rgba(255,248,250,.95);
 .trigger-custom input::placeholder{color:#e4c6ce}
 .trigger-custom input:focus{border-color:var(--red)}
 .trigger-custom button{flex:none;padding:10px 18px;border-radius:999px;border:none;font-size:.8rem;font-weight:700;
-  color:#fff;background:linear-gradient(135deg,#d95a3e,#b03c2a);box-shadow:0 8px 18px rgba(160,50,35,.24)}
+  color:#fff;background:linear-gradient(135deg,#F65B22,#C84316);box-shadow:0 8px 18px rgba(160,50,35,.24)}
 .trigger-row .t-name{width:84px;flex:none;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 
 /* ============ 内页标题 ============ */
@@ -316,14 +411,10 @@ body[data-mood="fallen"] .mascot-bubble::after{background:rgba(255,248,250,.95);
 .stat-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:12px}
 .stat-card{display:flex;align-items:center;gap:11px;padding:12px 14px;min-height:70px}
 .stat-ico{width:38px;height:38px;flex:none;border-radius:12px;display:flex;align-items:center;justify-content:center;margin-bottom:0;overflow:hidden;
-  background:#2F63C6;border:1px solid rgba(255,255,255,.26);
-  box-shadow:inset 0 1px 0 rgba(255,255,255,.28),0 7px 15px rgba(36,79,159,.22)}
+  background:linear-gradient(145deg,#4C84DF 0%,#346FCF 55%,#2856A8 100%);border:1px solid rgba(254,247,231,.28);
+  box-shadow:0 6px 13px rgba(40,86,168,.18),inset 0 1px 0 rgba(254,247,231,.30)}
 .stat-ico svg,.stat-ico img{width:100%;height:100%;display:block}
 .stat-ico img{object-fit:cover}
-.stat-ico.tone-wine{background:#b27f8c;border-color:rgba(255,255,255,.42);
-  box-shadow:inset 0 1px 0 rgba(255,255,255,.25),0 7px 15px rgba(120,45,68,.16)}
-body[data-mood="fallen"] .stat-ico{background:#2F63C6;border-color:rgba(255,255,255,.36);box-shadow:inset 0 1px 0 rgba(255,255,255,.28),0 7px 15px rgba(47,99,198,.20)}
-body[data-mood="fallen"] .stat-ico.tone-wine{background:#b27f8c;border-color:rgba(255,255,255,.42)}
 .stat-body{flex:1;min-width:0;display:flex;flex-direction:column;justify-content:center;text-align:left}
 .stat-card .num{font-size:1.4rem;font-weight:800;letter-spacing:-.02em;font-variant-numeric:tabular-nums;line-height:1.12}
 .stat-card .num small{font-size:.66rem;font-weight:500;color:var(--faint);margin-left:3px}
@@ -353,7 +444,7 @@ body[data-mood="fallen"] .stat-ico.tone-wine{background:#b27f8c;border-color:rgb
 .trigger-stat{display:flex;flex-direction:column;gap:13px}
 .trigger-row{display:flex;align-items:center;gap:10px;font-size:.8rem;color:var(--sub)}
 .trigger-row .bar{flex:1;height:8px;border-radius:4px;background:var(--hairline);overflow:hidden}
-.trigger-row .bar i{display:block;height:100%;background:linear-gradient(90deg,#fb7185,var(--red));border-radius:4px}
+.trigger-row .bar i{display:block;height:100%;background:linear-gradient(90deg,#F65B22,var(--red));border-radius:4px}
 .trigger-row .cnt{width:36px;text-align:right;font-weight:600;color:var(--faint)}
 .trigger-more{margin-top:11px;width:100%;padding:8px 10px;border-radius:11px;font-size:.7rem;font-weight:600;letter-spacing:.03em;color:var(--red-deep);background:var(--red-soft);border:1px solid var(--red-line);display:flex;align-items:center;justify-content:center;gap:4px;transition:transform .12s}
 .trigger-more:active{transform:scale(.985)}
@@ -389,7 +480,7 @@ body[data-mood="fallen"] .stat-ico.tone-wine{background:#b27f8c;border-color:rgb
 .me-ic.coral{background:var(--coral-soft);border-color:var(--coral-line);color:var(--coral-deep)}
 .about{margin-top:24px;text-align:center;font-size:.66rem;color:var(--faint);line-height:2.1}
 .about .serif{font-family:var(--serif);font-weight:600}
-.about-logo{width:30px;height:30px;border-radius:9px;display:block;margin:0 auto 8px;box-shadow:0 6px 14px rgba(36,79,159,.18)}
+.about-logo{width:30px;height:30px;border-radius:9px;display:block;margin:0 auto 8px;box-shadow:0 6px 14px rgba(40,86,168,.18)}
 .about-brand{display:flex;align-items:center;justify-content:center;gap:6px;font-weight:700;letter-spacing:.08em;color:var(--sub)}
 
 /* ============ 弹层 ============ */
@@ -402,13 +493,23 @@ body[data-mood="fallen"] .stat-ico.tone-wine{background:#b27f8c;border-color:rgb
 .sheet h3{font-family:var(--serif);font-size:1.05rem;font-weight:700;margin-bottom:20px;text-align:center}
 .sheet p{text-align:center;color:var(--sub);font-size:.85rem;line-height:2}
 .sheet input{width:100%;padding:14px 16px;border-radius:15px;border:1.5px solid var(--hairline);background:rgba(255,255,255,.6);color:var(--ink);font-size:.95rem;outline:none;font-family:var(--sans)}
-body[data-mood="fallen"] .sheet input{background:rgba(255,255,255,.78)}
+body[data-mood="fallen"] .sheet input,
+body[data-mood="fallen"] .rec-trigger-custom input{background:rgba(255,255,255,.44);border-color:var(--glass-border);color:var(--ink)}
+body[data-mood="fallen"] .rec-choice button,
+body[data-mood="fallen"] .rec-trigger-tags button,
+body[data-mood="fallen"] .av-opt{background:rgba(255,255,255,.32);border-color:var(--hairline);color:var(--sub)}
+body[data-mood="fallen"] .cal-cell.editable{background:rgba(255,255,255,.34);border-color:var(--glass-border)}
+body[data-mood="fallen"] .fd-rows,
+body[data-mood="fallen"] .fd-week-wrap,
+body[data-mood="fallen"] .fd-week-locked{background:rgba(255,255,255,.26);border-color:var(--hairline)}
+body[data-mood="fallen"] .sheet .b-cancel,
+body[data-mood="fallen"] .av-reset{background:rgba(255,255,255,.34);color:var(--sub)}
 .sheet input:focus{border-color:var(--green)}
 .sheet .sheet-btns{display:flex;gap:12px;margin-top:24px}
 .sheet .sheet-btns button{flex:1;padding:14px;border-radius:999px;font-size:.9rem;font-weight:700}
 .sheet .b-cancel{background:var(--hairline);color:var(--sub)}
-.sheet .b-ok{background:linear-gradient(135deg,#3f77e0,#244f9f);color:#fff}
-.sheet .b-danger{background:linear-gradient(135deg,#f43f5e,#be123c);color:#fff}
+.sheet .b-ok{background:linear-gradient(135deg,#4C84DF,#2856A8);color:#fff}
+.sheet .b-danger{background:linear-gradient(135deg,#7B1220,#4D0C16);color:#fff}
 /* 补记/修改记录弹层 */
 .rec-edit-date{text-align:center;font-size:.74rem;color:var(--faint);margin:-12px 0 18px;letter-spacing:.04em}
 .rec-choice{display:grid;grid-template-columns:1fr 1fr;gap:10px}
@@ -436,9 +537,8 @@ body[data-mood="fallen"] .sheet input{background:rgba(255,255,255,.78)}
 .tabbar{pointer-events:auto;display:flex;background:var(--glass-strong);backdrop-filter:blur(24px) saturate(180%);-webkit-backdrop-filter:blur(24px) saturate(180%);
   border:1px solid var(--glass-border);box-shadow:var(--glass-inset),0 10px 26px rgba(17,27,52,.13);
   border-radius:999px;padding:5px 6px}
-body[data-mood="fallen"] .tabbar{box-shadow:var(--glass-inset),0 10px 26px rgba(74,46,58,.16)}
 .tabbar button{position:relative;flex:1;display:flex;flex-direction:column;align-items:center;gap:2px;padding:5px 4px;border-radius:999px;color:var(--faint);font-size:.6rem;font-weight:600;letter-spacing:.12em;transition:.25s}
-.tab-badge{position:absolute;top:3px;left:calc(50% + 8px);min-width:16px;height:16px;padding:0 4px;border-radius:999px;background:#ee542f;color:#fff;font-size:.56rem;font-weight:800;letter-spacing:0;display:flex;align-items:center;justify-content:center;box-shadow:0 2px 6px rgba(238,84,47,.38),0 0 0 2px var(--glass-strong);pointer-events:none;z-index:2}
+.tab-badge{position:absolute;top:3px;left:calc(50% + 8px);min-width:16px;height:16px;padding:0 4px;border-radius:999px;background:#F65B22;color:#fff;font-size:.56rem;font-weight:800;letter-spacing:0;display:flex;align-items:center;justify-content:center;box-shadow:0 2px 6px rgba(246,91,34,.38),0 0 0 2px var(--glass-strong);pointer-events:none;z-index:2}
 .tab-badge[hidden]{display:none}
 .tabbar button .ico{width:28px;height:28px;border-radius:10px;display:flex;align-items:center;justify-content:center;font-size:.92rem;line-height:1;
   background:transparent;transition:.25s}
@@ -529,6 +629,17 @@ body[data-mood="fallen"] .tabbar{box-shadow:var(--glass-inset),0 10px 26px rgba(
   #meRecords .trigger-stat{gap:7px}
   #meRecords .trigger-row{font-size:.72rem}
   #meRecords .trigger-more{margin-top:6px;padding:6px 10px}
+  /* 矮屏破戒剧场：压缩留白，保证原因面板与按钮同屏可点 */
+  .seal{width:68px;height:68px;margin-bottom:12px}
+  .seal span{font-size:2.6rem}
+  .shame-tag{margin-bottom:10px}
+  .theater-sub{margin-top:10px;line-height:1.65}
+  .theater-stat{margin-top:14px}
+  .trigger-panel{margin-top:12px}
+  .trigger-panel p{margin-bottom:9px}
+  .trigger-tags{gap:7px}
+  .trigger-tags button{padding:7px 13px;font-size:.76rem}
+  .theater-btn{margin-top:16px;padding:12px 44px}
 }
 
 /* ============ 测试工具（仅测试版显示） ============ */
@@ -555,7 +666,7 @@ body[data-mood="fallen"] .avatar-edit-badge{border-color:var(--bg1)}
 .me-avatar,.profile-avatar{overflow:hidden;cursor:pointer}
 .me-avatar img,.profile-avatar img{width:100%;height:100%;display:block;object-fit:contain;padding:3px}
 .me-avatar.has-photo img,.profile-avatar.has-photo img{object-fit:cover;padding:0}
-.me-avatar.brand-av,.profile-avatar.brand-av{background:#2F63C6;border-color:rgba(47,99,198,.26);padding:0}
+.me-avatar.brand-av,.profile-avatar.brand-av{background:#346FCF;border-color:rgba(52,111,207,.26);padding:0}
 .me-avatar.brand-av img,.profile-avatar.brand-av img{padding:0;object-fit:cover}
 /* 头像设置弹层 */
 .av-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:10px}
@@ -564,10 +675,10 @@ body[data-mood="fallen"] .avatar-edit-badge{border-color:var(--bg1)}
 .av-opt.on{border-color:var(--green);background:var(--green-soft);color:var(--green-deep);font-weight:600}
 .av-actions{display:flex;gap:10px;margin-top:14px}
 .av-actions button,.av-actions label{flex:1;text-align:center;padding:12px 8px;border-radius:999px;font-size:.8rem;font-weight:600;cursor:pointer}
-.av-upload{background:linear-gradient(135deg,#3f77e0,#244f9f);color:#fff;box-shadow:0 8px 18px rgba(36,79,159,.22)}
+.av-upload{background:linear-gradient(135deg,#4C84DF,#2856A8);color:#fff;box-shadow:0 8px 18px rgba(40,86,168,.22)}
 .av-reset{background:var(--hairline);color:var(--sub)}
 .av-tip{font-size:.66rem;color:var(--faint);line-height:1.7;margin-top:12px}
-body[data-mood="fallen"] .av-opt{background:rgba(255,255,255,.56)}
+body[data-mood="fallen"] .av-opt.on{border-color:var(--green);background:var(--green-soft);color:var(--green-deep)}
 .acct-btn{flex:none;padding:8px 12px;border-radius:999px;font-size:.7rem;font-weight:600;color:var(--green-deep);background:var(--green-soft);border:1px solid var(--green-line)}
 .acct-btn:active{transform:scale(.96)}
 
@@ -581,16 +692,16 @@ body[data-mood="fallen"] .av-opt{background:rgba(255,255,255,.56)}
 .auth-en{font-family:var(--sans);font-size:.72rem;font-weight:700;letter-spacing:.48em;text-indent:.48em;color:var(--green);margin-top:10px}
 .auth-slogan{font-size:.76rem;color:#566176;margin-top:10px;letter-spacing:.06em}
 .auth-card{padding:20px 18px 16px;border-radius:26px}
-.auth-tabs{display:flex;background:rgba(47,99,198,.08);border-radius:999px;padding:4px;margin-bottom:14px}
+.auth-tabs{display:flex;background:rgba(52,111,207,.08);border-radius:999px;padding:4px;margin-bottom:14px}
 .auth-tabs button{flex:1;padding:9px;border-radius:999px;font-size:.82rem;font-weight:600;color:#566176}
-.auth-tabs button.on{background:#fff;color:var(--green-deep);box-shadow:0 3px 10px rgba(36,79,159,.14)}
+.auth-tabs button.on{background:#fff;color:var(--green-deep);box-shadow:0 3px 10px rgba(40,86,168,.14)}
 .auth-field{display:block;margin-top:11px}
 .auth-field span{display:block;font-size:.68rem;color:#667289;margin:0 4px 6px;letter-spacing:.08em}
 .auth-field input{width:100%;padding:13px 15px;border-radius:15px;border:1.5px solid rgba(17,27,52,.10);background:rgba(255,255,255,.72);font-size:.92rem;color:#111b34;outline:none;font-family:var(--sans)}
 .auth-field input:focus{border-color:var(--green)}
 .auth-field input::placeholder{color:#9ba6b8;font-size:.8rem}
 .auth-error{min-height:1.4em;font-size:.7rem;color:var(--red);margin:8px 4px 0;line-height:1.4}
-.auth-submit{width:100%;padding:14px;border-radius:999px;margin-top:6px;background:linear-gradient(135deg,#3f77e0,#244f9f);color:#fff;font-size:.92rem;font-weight:700;letter-spacing:.14em;box-shadow:0 10px 24px rgba(36,79,159,.26)}
+.auth-submit{width:100%;padding:14px;border-radius:999px;margin-top:6px;background:linear-gradient(135deg,#4C84DF,#2856A8);color:#fff;font-size:.92rem;font-weight:700;letter-spacing:.14em;box-shadow:0 10px 24px rgba(40,86,168,.26)}
 .auth-submit:disabled{opacity:.6}
 .auth-tip{font-size:.64rem;color:#7f8da3;line-height:1.7;text-align:center;margin-top:14px}
 .auth-guest{display:block;margin:18px auto 0;font-size:.76rem;color:#566176;padding:8px 14px;text-decoration:underline;text-underline-offset:3px}
@@ -608,7 +719,7 @@ body[data-mood="fallen"] .av-opt{background:rgba(255,255,255,.56)}
   font-size:.86rem;color:var(--ink);outline:none;text-transform:uppercase;letter-spacing:.08em;font-family:var(--sans)}
 .friend-add input:focus{border-color:var(--green)}
 .friend-add input::placeholder{color:var(--faint);text-transform:none;letter-spacing:0;font-size:.78rem}
-.friend-add button{flex:none;padding:0 18px;border-radius:14px;background:linear-gradient(135deg,#3f77e0,#244f9f);color:#fff;font-size:.84rem;font-weight:700;box-shadow:0 8px 18px rgba(36,79,159,.25)}
+.friend-add button{flex:none;padding:0 18px;border-radius:14px;background:linear-gradient(135deg,#4C84DF,#2856A8);color:#fff;font-size:.84rem;font-weight:700;box-shadow:0 8px 18px rgba(40,86,168,.25)}
 .friend-add button:active{transform:scale(.97)}
 .friend-note{font-size:.68rem;color:var(--faint);line-height:1.8;margin-top:8px;padding:0 3px;min-height:1.2em}
 .friend-note.good{color:var(--green-deep)}
@@ -669,19 +780,19 @@ body[data-mood="fallen"] .av-opt{background:rgba(255,255,255,.56)}
 .inbox-info{flex:1;min-width:0;display:flex;flex-direction:column;gap:2px}
 .inbox-title{font-size:.82rem;font-weight:700;color:var(--ink)}
 .inbox-sub{font-size:.68rem;color:var(--sub);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.inbox-count{flex:none;min-width:22px;height:22px;padding:0 6px;border-radius:999px;background:#ee542f;color:#fff;font-size:.68rem;font-weight:800;display:flex;align-items:center;justify-content:center}
+.inbox-count{flex:none;min-width:22px;height:22px;padding:0 6px;border-radius:999px;background:#F65B22;color:#fff;font-size:.68rem;font-weight:800;display:flex;align-items:center;justify-content:center}
 .inbox-sec-title{margin:18px 4px 6px;font-size:.7rem;font-weight:600;color:var(--faint);letter-spacing:.12em;display:flex;justify-content:space-between;align-items:baseline}
 .inbox-sec-title:first-child{margin-top:0}
 .inbox-sec-title small{font-size:.64rem;font-weight:400;letter-spacing:.04em}
 .inbox-empty{text-align:center;padding:26px 16px;line-height:1.9;color:var(--faint);font-size:.78rem;border-radius:18px}
 .cheer-item{padding:11px 12px;display:flex;align-items:center;gap:11px;margin-top:8px}
-.cheer-item.unread{border-color:rgba(238,84,47,.32);box-shadow:0 0 0 2px rgba(238,84,47,.08)}
+.cheer-item.unread{border-color:rgba(246,91,34,.32);box-shadow:0 0 0 2px rgba(246,91,34,.08)}
 .cheer-ava{width:38px;height:38px;border-radius:12px}
 .cheer-ava img{width:34px;height:36px}
 .cheer-ava img.photo{width:100%;height:100%}
 .cheer-item .friend-info{display:flex;flex-direction:column;min-width:0}
 .cheer-item .friend-name{display:flex;align-items:center;gap:5px;font-size:.8rem}
-.cheer-unread-dot{width:6px;height:6px;border-radius:50%;background:#ee542f;display:inline-block;flex:none}
+.cheer-unread-dot{width:6px;height:6px;border-radius:50%;background:#F65B22;display:inline-block;flex:none}
 .cheer-time{flex:none;align-self:flex-start;font-size:.62rem;color:var(--faint);padding-top:2px}
 .fd-ava{position:relative;cursor:pointer;touch-action:manipulation;user-select:none;-webkit-user-select:none}
 .fd-week-wrap{margin-top:14px;background:rgba(255,255,255,.42);border:1px solid var(--hairline);border-radius:16px;padding:12px 12px 10px;text-align:left}
@@ -696,19 +807,328 @@ body[data-mood="fallen"] .av-opt{background:rgba(255,255,255,.56)}
 .fd-day.today .fd-mark{outline:1.5px solid var(--green);outline-offset:-1.5px}
 .fd-legend{display:flex;justify-content:center;gap:14px;margin-top:9px;font-size:.62rem;color:var(--faint)}
 .fd-legend i{display:inline-block;width:7px;height:7px;border-radius:50%;background:var(--hairline);margin-right:4px;vertical-align:1px}
-.fd-legend i.good{background:#86b9a3}
-.fd-legend i.bad{background:#e99a9a}
+.fd-legend i.good{background:var(--green)}
+.fd-legend i.bad{background:var(--red)}
 .fd-week-locked{margin-top:14px;padding:14px;border-radius:16px;background:rgba(255,255,255,.42);border:1px solid var(--hairline);color:var(--faint);font-size:.74rem;text-align:center}
-.fd-cheer-btn{width:100%;margin-top:16px;padding:14px;border-radius:999px;display:flex;align-items:center;justify-content:center;gap:7px;background:linear-gradient(135deg,#f16a45,#d9422a);color:#fff;font-size:.88rem;font-weight:700;box-shadow:0 9px 20px rgba(217,66,42,.24);position:relative;overflow:visible;transition:transform .12s ease,opacity .2s ease}
+.fd-cheer-btn{width:100%;margin-top:16px;padding:14px;border-radius:999px;display:flex;align-items:center;justify-content:center;gap:7px;background:linear-gradient(135deg,#F65B22,#C84316);color:#fff;font-size:.88rem;font-weight:700;box-shadow:0 9px 20px rgba(217,66,42,.24);position:relative;overflow:visible;transition:transform .12s ease,opacity .2s ease}
 .fd-cheer-btn:active{transform:scale(.98)}
 .fd-cheer-btn:disabled{background:var(--hairline);color:var(--faint);box-shadow:none;transform:none}
 .fd-cheer-btn svg{width:17px;height:17px;display:block}
-.cheer-burst{position:absolute;left:50%;top:8%;transform:translate(-50%,0);font-size:.8rem;font-weight:800;color:#ee542f;pointer-events:none;z-index:5;text-shadow:0 1px 0 rgba(255,255,255,.9);animation:cheerFloat .72s ease-out forwards;white-space:nowrap}
+.cheer-burst{position:absolute;left:50%;top:8%;transform:translate(-50%,0);font-size:.8rem;font-weight:800;color:#F65B22;pointer-events:none;z-index:5;text-shadow:0 1px 0 rgba(255,255,255,.9);animation:cheerFloat .72s ease-out forwards;white-space:nowrap}
 @keyframes cheerFloat{0%{opacity:0;transform:translate(-50%,4px) scale(.8)}22%{opacity:1}100%{opacity:0;transform:translate(-50%,-36px) scale(1.12)}}
 .friend-login-card{margin-top:0;padding:24px 20px;text-align:center}
 .friend-login-card .fl-title{font-family:var(--serif);font-size:1rem;font-weight:700;margin-bottom:8px}
 .friend-login-card p{font-size:.76rem;color:var(--faint);line-height:1.8;margin-bottom:16px}
-.friend-login-card button{padding:12px 30px;border-radius:999px;background:linear-gradient(135deg,#3f77e0,#244f9f);color:#fff;font-size:.84rem;font-weight:700;box-shadow:0 8px 18px rgba(36,79,159,.25)}
+.friend-login-card button{padding:12px 30px;border-radius:999px;background:linear-gradient(135deg,#4C84DF,#2856A8);color:#fff;font-size:.84rem;font-weight:700;box-shadow:0 8px 18px rgba(40,86,168,.25)}
+/* ============ 同行页 v4.11：呼救中心 ============ */
+#view-friends{padding-bottom:28px}
+.peer-hero{position:relative;overflow:hidden;padding:15px 18px 17px;border-radius:28px;
+  background:linear-gradient(180deg,rgba(255,255,255,.76),rgba(255,255,255,.44));
+  border:1px solid var(--glass-border);box-shadow:var(--glass-inset),var(--shadow);
+  backdrop-filter:blur(22px) saturate(180%);-webkit-backdrop-filter:blur(22px) saturate(180%)}
+body[data-mood="fallen"] .peer-hero{background:linear-gradient(180deg,rgba(229,226,229,.92),rgba(206,202,207,.84));border-color:rgba(255,255,255,.42)}
+.peer-hero::before{content:"";position:absolute;width:230px;height:230px;right:-76px;top:-100px;border-radius:50%;pointer-events:none;
+  background:radial-gradient(circle,rgba(255,199,125,.42) 0%,rgba(255,174,103,.16) 44%,rgba(255,174,103,0) 72%);filter:blur(2px)}
+.peer-hero::after{content:"";position:absolute;width:180px;height:180px;left:-80px;bottom:-110px;border-radius:50%;pointer-events:none;
+  background:radial-gradient(circle,rgba(245,128,79,.16) 0%,rgba(245,128,79,0) 70%)}
+.peer-hero-top{display:flex;justify-content:space-between;align-items:center;position:relative;z-index:1}
+.peer-kicker{font-size:.64rem;font-weight:700;letter-spacing:.18em;color:var(--faint)}
+.peer-actions{display:flex;align-items:center;gap:8px}
+.peer-icon-btn{position:relative;width:34px;height:34px;border-radius:12px;display:flex;align-items:center;justify-content:center;color:var(--sub);
+  background:rgba(255,255,255,.46);border:1px solid var(--glass-border);box-shadow:var(--glass-inset);transition:transform .14s ease,background .2s ease}
+body[data-mood="fallen"] .peer-icon-btn{background:rgba(255,255,255,.28);border-color:rgba(255,255,255,.38)}
+.peer-icon-btn:active{transform:scale(.94)}
+.peer-icon-btn svg{width:17px;height:17px;display:block}
+.peer-badge{position:absolute;top:-5px;right:-5px;min-width:17px;height:17px;padding:0 4px;border-radius:999px;background:#F65B22;color:#fff;font-size:.58rem;font-weight:800;display:flex;align-items:center;justify-content:center;line-height:1;box-shadow:0 2px 6px rgba(180,60,30,.3)}
+.peer-badge[hidden]{display:none}
+.sos-title{font-family:var(--serif);font-size:1.26rem;font-weight:700;line-height:1.56;letter-spacing:.01em;color:var(--ink);margin-top:12px;position:relative;z-index:1}
+.sos-orb-wrap{display:flex;justify-content:center;margin:13px 0 5px;position:relative;z-index:1}
+.sos-orb{position:relative;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:0;border-radius:0;background:none;box-shadow:none;color:#FEF7E7;isolation:isolate;transition:transform .16s ease}
+.sos-orb-face{position:relative;display:block;width:146px;height:146px;border-radius:50%;background:#d9e8ff url("assets/xiaoxiaoxi/sos-beg.webp") center/cover no-repeat;border:3px solid rgba(255,255,255,.92);
+  box-shadow:0 16px 34px rgba(31,74,158,.28),0 0 0 8px rgba(169,199,248,.24),0 0 0 17px rgba(169,199,248,.10);transition:transform .16s ease,box-shadow .2s ease}
+.sos-orb-face::before,.sos-orb-face::after{content:"";position:absolute;border-radius:50%;pointer-events:none;border:1.4px solid rgba(69,118,212,.34);animation:sosOrbRing 3.8s ease-out infinite}
+.sos-orb-face::before{inset:-12px}
+.sos-orb-face::after{inset:-12px;border-color:rgba(69,118,212,.22);animation-delay:1.7s}
+@keyframes sosOrbRing{0%{transform:scale(.96);opacity:.65}70%{transform:scale(1.16);opacity:0}100%{transform:scale(1.16);opacity:0}}
+.sos-orb:active .sos-orb-face{transform:scale(.955);box-shadow:0 10px 22px rgba(31,74,158,.24),0 0 0 7px rgba(169,199,248,.18)}
+.sos-orb-label{position:relative;z-index:2;margin-top:-11px;display:inline-flex;align-items:center;justify-content:center;padding:6px 17px 7px;border-radius:999px;font-family:var(--serif);font-size:.94rem;font-weight:900;letter-spacing:.07em;line-height:1.15;white-space:nowrap;color:#FEF7E7;
+  background:linear-gradient(135deg,#4C84DF,#224c9e);box-shadow:0 8px 18px rgba(28,64,144,.28),inset 0 1px 0 rgba(255,255,255,.32)}
+.sos-sub{font-size:.72rem;color:var(--sub);text-align:center;line-height:1.6;position:relative;z-index:1}
+.sos-online{display:flex;justify-content:center;align-items:center;gap:7px;min-height:24px;margin-top:8px;font-size:.66rem;color:var(--faint);line-height:1.5;position:relative;z-index:1;text-align:center}
+.sos-online-avas{display:flex;align-items:center;flex:none}
+.sos-online-ava{width:20px;height:20px;border-radius:50%;overflow:hidden;border:1.5px solid rgba(255,255,255,.92);margin-left:-6px;background:var(--glass);box-shadow:0 1px 3px rgba(30,20,20,.1)}
+.sos-online-ava:first-child{margin-left:0}
+.sos-online-ava img{width:100%;height:100%;object-fit:cover;display:block}
+.peer-req-strip{margin-top:10px;padding:10px 14px;border-radius:16px;display:flex;align-items:center;justify-content:space-between;gap:10px;width:100%;text-align:left;
+  background:rgba(255,246,232,.78);border:1px solid rgba(209,142,86,.24);color:#7c4a2d;font-size:.74rem;font-weight:600;box-shadow:0 6px 16px rgba(130,78,44,.08);transition:transform .14s ease}
+body[data-mood="fallen"] .peer-req-strip{background:rgba(238,224,216,.72);border-color:rgba(156,74,83,.18);color:#713f40}
+.peer-req-strip:active{transform:scale(.985)}
+.peer-req-strip span:last-child{flex:none;font-size:.66rem;color:var(--faint);font-weight:500}
+.peer-sec{margin-top:17px}
+.peer-sec-head{display:flex;justify-content:space-between;align-items:baseline;padding:0 4px;margin-bottom:8px}
+.peer-sec-title{font-family:var(--serif);font-size:.94rem;font-weight:700;color:var(--ink);letter-spacing:.02em}
+.peer-sec-head small{font-size:.64rem;color:var(--faint);letter-spacing:.04em}
+.peer-list{display:flex;flex-direction:column;gap:9px}
+.peer-list .friend-card{margin-top:0}
+.friend-ava{position:relative}
+.friend-ava.online::after{content:"";position:absolute;right:-2px;bottom:-2px;width:11px;height:11px;border-radius:50%;background:#4ea77a;border:2px solid rgba(252,250,244,.96);box-shadow:0 0 0 2px rgba(78,167,122,.16)}
+.friend-line .online-pill{display:inline-flex;align-items:center;gap:4px;margin-right:5px;padding:1px 6px;border-radius:999px;background:rgba(78,167,122,.12);color:#3f8460;font-size:.6rem;font-weight:700;vertical-align:1px}
+.peer-empty{margin-top:0;padding:24px 18px 22px;text-align:center;border-radius:24px}
+.peer-empty-title{font-family:var(--serif);font-size:1rem;font-weight:700;color:var(--ink);margin-bottom:7px}
+.peer-empty p{font-size:.75rem;color:var(--faint);line-height:1.85;margin:0 auto;max-width:250px}
+.peer-empty button{margin-top:15px;padding:11px 24px;border-radius:999px;background:linear-gradient(135deg,#4C84DF,#2856A8);color:#fff;font-size:.82rem;font-weight:700;box-shadow:0 8px 18px rgba(40,86,168,.24);transition:transform .14s ease}
+.peer-empty button:active{transform:scale(.97)}
+.peer-loading{padding:22px 0;text-align:center;color:var(--faint);font-size:.74rem}
+.peer-login{padding:26px 20px 24px;text-align:center;border-radius:26px}
+.peer-login-orb{width:76px;height:76px;margin:0 auto 14px;border-radius:50%;display:flex;align-items:center;justify-content:center;background:radial-gradient(circle at 50% 36%,#fff6e0,#ffd398 55%,#e9945f);box-shadow:0 12px 26px rgba(180,92,52,.24),0 0 0 8px rgba(255,193,129,.12);color:#8a4526}
+.peer-login-orb svg{width:34px;height:34px}
+.peer-login .fl-title{font-family:var(--serif);font-size:1.1rem;font-weight:700;margin-bottom:8px}
+.peer-login p{font-size:.76rem;color:var(--faint);line-height:1.85;margin-bottom:17px}
+.peer-login button{padding:12px 30px;border-radius:999px;background:linear-gradient(135deg,#4C84DF,#2856A8);color:#fff;font-size:.84rem;font-weight:700;box-shadow:0 8px 18px rgba(40,86,168,.25)}
+
+/* 添加同行弹层 */
+.add-code-box{display:flex;align-items:center;gap:12px;padding:14px 16px;border-radius:18px;background:rgba(255,255,255,.44);border:1px solid var(--hairline);margin-bottom:12px;text-align:left}
+.add-code-box>div:first-child{flex:1;min-width:0}
+.add-code-label{font-size:.64rem;color:var(--faint);letter-spacing:.12em;margin-bottom:4px}
+.add-code-val{font-family:var(--serif);font-size:1.38rem;font-weight:900;letter-spacing:.12em;color:var(--green-deep);line-height:1.1}
+.add-copy-btn{flex:none;padding:8px 14px;border-radius:999px;background:var(--green-soft);border:1px solid var(--green-line);color:var(--green-deep);font-size:.74rem;font-weight:700}
+.add-sheet-note{font-size:.7rem;color:var(--faint);line-height:1.7;text-align:center;margin-top:10px;min-height:1.2em}
+.add-sheet-note.good{color:var(--green-deep)}
+.add-sheet-note.bad{color:var(--red)}
+.add-sheet-sub{display:flex;justify-content:space-between;align-items:baseline;margin:18px 3px 6px;font-size:.68rem;font-weight:600;letter-spacing:.1em;color:var(--faint)}
+.add-sheet-sub small{font-weight:400;letter-spacing:.02em;font-size:.62rem}
+.add-sheet-empty{font-size:.74rem;color:var(--faint);text-align:center;line-height:1.8;padding:10px 0 2px}
+.add-sheet .friend-add{margin-top:0}
+.add-sheet .sheet-btns{margin-top:18px}
+
+/* ============ 同行 SOS 呼救剧场 ============ */
+body.sos-open{overflow:hidden}
+.sos-overlay{position:fixed;inset:0;z-index:300;display:none;align-items:stretch;justify-content:center;background:#7a5c54;opacity:0;transition:opacity .2s ease}
+.sos-overlay.show{display:flex;opacity:1}
+.sos-stage{position:relative;width:100%;max-width:480px;height:100%;display:flex;flex-direction:column;overflow:hidden;color:#0D2242;
+  padding:calc(18px + var(--safe-top,0px)) 22px calc(18px + var(--safe-bottom,0px));
+  background:
+    radial-gradient(72% 46% at 50% 22%,rgba(255,247,226,.98) 0%,rgba(255,225,184,.78) 38%,rgba(255,201,148,0) 74%),
+    radial-gradient(90% 70% at 50% 102%,rgba(120,74,68,.72) 0%,rgba(120,74,68,0) 62%),
+    linear-gradient(170deg,#fbf0df 0%,#efd8c3 40%,#d5b29f 72%,#a17d72 100%)}
+.sos-stage::before{content:"";position:absolute;inset:0;pointer-events:none;background:radial-gradient(ellipse at 50% 34%,transparent 40%,rgba(88,52,46,.22) 100%)}
+.sos-stage::after{content:"";position:absolute;left:50%;top:24%;width:280px;height:280px;transform:translate(-50%,-50%);border-radius:50%;pointer-events:none;
+  background:radial-gradient(circle,rgba(255,220,164,.46) 0%,rgba(255,181,108,.16) 42%,rgba(255,181,108,0) 72%);animation:sosWarmBreath 5.2s ease-in-out infinite}
+@keyframes sosWarmBreath{0%,100%{opacity:.72;transform:translate(-50%,-50%) scale(.96)}50%{opacity:1;transform:translate(-50%,-50%) scale(1.07)}}
+.sos-stage>*{position:relative;z-index:1}
+.sos-stage-top{flex:none;display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:34px}
+.sos-stage-brand{font-family:var(--sans);font-size:.72rem;font-weight:800;letter-spacing:.12em;color:rgba(74,46,38,.72)}
+.sos-stage-brand em{font-style:normal;font-size:.5rem;letter-spacing:.26em;font-weight:700;color:rgba(74,46,38,.48);margin-left:4px}
+.sos-top-btn{flex:none;padding:7px 12px;border-radius:999px;font-size:.7rem;font-weight:700;color:#6c4436;background:rgba(255,255,255,.38);border:1px solid rgba(130,82,62,.16);box-shadow:0 2px 8px rgba(84,48,38,.06)}
+.sos-top-btn:active{transform:scale(.96)}
+.sos-top-btn.strong{color:#fff7ee;background:rgba(124,60,42,.72);border-color:rgba(255,230,206,.24)}
+.sos-center{flex:1;min-height:0;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:6px 0 10px}
+.sos-beacon{position:relative;width:190px;height:190px;flex:none;display:flex;align-items:center;justify-content:center;margin-bottom:12px}
+.sos-beacon-ring{position:absolute;border-radius:50%;border:1.5px solid rgba(225,120,68,.34);pointer-events:none}
+.sos-beacon-ring.r1{inset:24px;background:radial-gradient(circle at 50% 42%,rgba(255,245,218,.92),rgba(255,192,116,.56) 48%,rgba(230,122,70,.18) 76%,rgba(230,122,70,0) 100%);border:none;box-shadow:0 0 48px rgba(239,134,72,.32);animation:sosBeaconBreathe 3.2s ease-in-out infinite}
+.sos-beacon-ring.r2{inset:10px;animation:sosBeaconRipple 2.8s ease-out infinite}
+.sos-beacon-ring.r3{inset:10px;animation:sosBeaconRipple 2.8s ease-out 1.4s infinite}
+@keyframes sosBeaconBreathe{0%,100%{transform:scale(.94);opacity:.84}50%{transform:scale(1.06);opacity:1}}
+@keyframes sosBeaconRipple{0%{transform:scale(.66);opacity:.68}80%{transform:scale(1.14);opacity:0}100%{transform:scale(1.14);opacity:0}}
+.sos-beacon-ember{position:relative;width:86px;height:86px;border-radius:50%;display:flex;align-items:center;justify-content:center;
+  background:radial-gradient(circle at 50% 34%,#fff8e7 0%,#ffd896 36%,#f29a54 70%,#c56643 100%);
+  box-shadow:0 14px 30px rgba(164,80,44,.28),inset 0 2px 0 rgba(255,255,255,.68),0 0 0 7px rgba(255,206,148,.24)}
+.sos-beacon-ember svg{width:42px;height:42px;display:block;filter:drop-shadow(0 2px 4px rgba(120,46,20,.2))}
+.sos-beacon-face{padding:6px;overflow:hidden}
+.sos-beacon-face img{width:100%;height:100%;object-fit:contain;padding:4px;border-radius:50%;display:block}
+.sos-beacon-face img.photo{object-fit:cover;padding:0}
+.sos-beacon-ava{position:absolute;width:32px;height:32px;border-radius:50%;overflow:hidden;border:2px solid rgba(255,249,236,.96);background:#f5e6d5;box-shadow:0 4px 10px rgba(84,48,38,.18)}
+.sos-beacon-ava img{width:100%;height:100%;object-fit:contain;padding:2px;display:block}
+.sos-beacon-ava img.photo{object-fit:cover;padding:0}
+.sos-beacon-ava.a1{left:15px;top:58px}
+.sos-beacon-ava.a2{right:13px;top:34px}
+.sos-beacon-ava.a3{right:38px;bottom:18px}
+.sos-stage-title{font-family:var(--serif);font-size:1.66rem;font-weight:900;line-height:1.35;letter-spacing:.015em;color:#0D2242;text-wrap:balance}
+.sos-stage-sub{margin-top:9px;max-width:290px;font-size:.8rem;line-height:1.85;color:#6e5045;text-wrap:balance}
+.sos-countdown{margin-top:13px;display:inline-flex;align-items:center;gap:7px;padding:7px 14px;border-radius:999px;background:rgba(255,255,255,.38);border:1px solid rgba(126,78,58,.14);font-size:.72rem;font-weight:700;letter-spacing:.04em;color:#7a4b37}
+.sos-countdown-dot{width:6px;height:6px;border-radius:50%;background:#d96c40;animation:sosDot 1.2s ease-in-out infinite}
+@keyframes sosDot{0%,100%{opacity:.35;transform:scale(.8)}50%{opacity:1;transform:scale(1.2)}}
+.sos-breath-hint{margin-top:11px;font-family:var(--serif);font-size:.9rem;font-weight:700;letter-spacing:.12em;color:#7d4b36;min-height:1.5em}
+.sos-stage-foot{flex:none;padding-top:6px;display:flex;justify-content:center}
+.sos-soft-btn{padding:10px 20px;border-radius:999px;font-size:.76rem;font-weight:600;color:#6d4a3d;background:rgba(255,255,255,.34);border:1px solid rgba(124,78,60,.14)}
+.sos-soft-btn:active{transform:scale(.97)}
+.sos-primary-btn{padding:13px 28px;border-radius:999px;font-family:var(--serif);font-size:.94rem;font-weight:900;letter-spacing:.04em;color:#FEF7E7;
+  background:linear-gradient(135deg,#b9522f,#8c3527);box-shadow:0 12px 26px rgba(110,40,24,.30),inset 0 1px 0 rgba(255,220,190,.32);transition:transform .14s ease,opacity .2s ease}
+.sos-primary-btn:active{transform:scale(.97)}
+.sos-primary-btn:disabled{opacity:.55;transform:none}
+
+/* 等待/接听/被接住 */
+.sos-waiting .sos-beacon{width:178px;height:178px;margin-bottom:16px}
+.sos-waiting .sos-stage-title{font-size:1.56rem}
+.sos-waiting .sos-top-btn{background:rgba(255,255,255,.3)}
+.sos-connected{padding-top:calc(14px + var(--safe-top,0px));padding-bottom:calc(14px + var(--safe-bottom,0px))}
+.sos-link-head{flex:none;display:flex;align-items:center;justify-content:center;gap:10px;margin-top:2px}
+.sos-person{display:flex;flex-direction:column;align-items:center;gap:5px;width:70px}
+.sos-person-ava{width:46px;height:46px;border-radius:16px;overflow:hidden;background:rgba(255,255,255,.5);border:2px solid rgba(255,250,240,.86);box-shadow:0 6px 14px rgba(95,55,42,.16);display:flex;align-items:center;justify-content:center}
+.sos-person-ava img{width:100%;height:100%;object-fit:contain;padding:2px;display:block}
+.sos-person-ava img.photo{object-fit:cover;padding:0}
+.sos-person span{font-size:.64rem;font-weight:700;color:#6b4a3d;max-width:70px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.sos-link-line{flex:none;display:flex;align-items:center;gap:4px;margin-bottom:19px}
+.sos-link-line i{display:block;width:7px;height:7px;border-radius:50%;background:#e28351;box-shadow:0 0 10px rgba(232,128,72,.6);animation:sosLinkDot 1.6s ease-in-out infinite}
+.sos-link-line i:nth-child(2){width:12px;height:12px;animation-delay:.2s;background:#f2a15f}
+.sos-link-line i:nth-child(3){animation-delay:.4s}
+@keyframes sosLinkDot{0%,100%{opacity:.35;transform:scale(.78)}50%{opacity:1;transform:scale(1.12)}}
+.sos-link-head.pull-now{animation:sosPullUp 1.15s cubic-bezier(.2,.75,.25,1)}
+@keyframes sosPullUp{0%{transform:translateY(0) scale(1)}28%{transform:translateY(10px) scale(.97)}62%{transform:translateY(-11px) scale(1.025)}100%{transform:translateY(0) scale(1)}}
+.sos-connect-copy{flex:none;text-align:center;margin-top:8px}
+.sos-connect-title{font-family:var(--serif);font-size:1.3rem;font-weight:900;line-height:1.4;color:#0D2242;letter-spacing:.015em}
+.sos-connect-sub{margin-top:4px;font-size:.72rem;line-height:1.65;color:#77574a}
+.sos-breath-zone{flex:1;min-height:148px;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:4px 0 30px;position:relative}
+.sos-breath{position:relative;width:156px;height:156px;display:flex;align-items:center;justify-content:center;flex:none}
+.sos-breath-ring{position:absolute;border-radius:50%;pointer-events:none}
+.sos-breath-ring.a{inset:4px;border:1.4px solid rgba(213,116,68,.24)}
+.sos-breath-ring.b{inset:22px;border:1.4px solid rgba(213,116,68,.20)}
+.sos-breath-halo{position:absolute;inset:30px;border-radius:50%;
+  background:radial-gradient(circle at 50% 38%,rgba(255,251,238,.98) 0%,rgba(255,213,154,.88) 42%,rgba(238,148,88,.58) 74%,rgba(238,148,88,.12) 100%);
+  box-shadow:0 0 38px rgba(235,138,79,.32),inset 0 2px 6px rgba(255,255,255,.6);transform:scale(.82)}
+.sos-breath.active .sos-breath-halo{animation:sosBreathCycle 10s ease-in-out infinite}
+@keyframes sosBreathCycle{0%{transform:scale(.74);opacity:.82}40%{transform:scale(1.16);opacity:1}100%{transform:scale(.74);opacity:.82}}
+.sos-breath-core{position:relative;width:52px;height:52px;border-radius:50%;display:flex;align-items:center;justify-content:center;background:radial-gradient(circle at 50% 34%,#fff2d6 0%,#ffd08a 42%,#ef9a5c 78%,#d77a4c 100%);border:1px solid rgba(255,244,226,.9);box-shadow:0 6px 18px rgba(150,74,40,.26),inset 0 2px 0 rgba(255,255,255,.55)}
+.sos-breath-core svg{width:27px;height:27px;display:block}
+.sos-breath-label{margin-top:4px;text-align:center;font-family:var(--serif);font-size:.86rem;font-weight:700;letter-spacing:.1em;color:#744633;line-height:1.4;white-space:nowrap}
+.sos-breath-time{font-size:.64rem;letter-spacing:.04em;color:#9a7160;font-weight:600;margin-top:3px;line-height:1.4}
+.sos-breath-time:empty{display:none}
+.sos-feed{flex:none;display:flex;flex-direction:column;gap:7px;max-height:142px;overflow-y:auto;padding:2px 2px 4px;margin-top:4px;scrollbar-width:none}
+.sos-feed::-webkit-scrollbar{display:none}
+.sos-feed:empty{display:none}
+.sos-msg{display:flex;align-items:flex-end;gap:6px;max-width:88%;align-self:flex-start}
+.sos-msg.me{align-self:flex-end;flex-direction:row-reverse}
+.sos-msg-bubble{padding:8px 11px;border-radius:14px 14px 14px 5px;background:rgba(255,255,255,.56);border:1px solid rgba(122,74,52,.10);font-size:.74rem;line-height:1.55;color:#442f28;word-break:break-word}
+.sos-msg.me .sos-msg-bubble{border-radius:14px 14px 5px 14px;background:rgba(185,88,51,.84);border-color:rgba(255,222,198,.22);color:#fff8ef}
+.sos-msg-who{display:none}
+.sos-event{align-self:center;padding:5px 11px;border-radius:999px;background:rgba(255,255,255,.42);border:1px solid rgba(126,78,58,.10);font-size:.64rem;color:#8a5b46;text-align:center;line-height:1.45}
+.sos-event.hot{background:rgba(255,236,212,.78);border-color:rgba(214,126,76,.22);color:#7a3f2a;font-weight:700}
+.sos-compose{flex:none;position:relative;margin-top:8px}
+.sos-quick-panel{position:absolute;left:0;right:0;bottom:calc(100% + 8px);z-index:6;display:none;padding:11px 11px 12px;border-radius:18px;background:rgba(255,247,236,.96);border:1px solid rgba(124,78,60,.16);box-shadow:0 16px 36px rgba(84,46,34,.22),inset 0 1px 0 rgba(255,255,255,.7);-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px)}
+.sos-quick-panel.show{display:block;animation:quickPanelIn .18s ease-out both}
+@keyframes quickPanelIn{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+.sos-quick-head{display:flex;align-items:center;justify-content:space-between;padding:0 3px 8px;font-size:.62rem;font-weight:700;letter-spacing:.06em;color:#8a5b46}
+.sos-quick-close{flex:none;font-size:.62rem;line-height:1;color:#9a5a3f;padding:5px 9px;border-radius:999px;background:rgba(255,255,255,.62);border:1px solid rgba(124,78,60,.12)}
+.sos-chips{display:grid;grid-template-columns:1fr 1fr;gap:7px;margin:0;padding:0}
+.sos-chip{min-width:0;min-height:36px;display:flex;align-items:center;justify-content:center;white-space:normal;text-align:center;padding:7px 6px;border-radius:11px;background:rgba(255,255,255,.62);border:1px solid rgba(124,78,60,.13);font-size:.68rem;color:#624235;line-height:1.3;transition:transform .12s ease,background .2s ease}
+.sos-chip:active{transform:scale(.96);background:rgba(255,255,255,.82)}
+.sos-quick-toggle{flex:none;height:38px;padding:0 10px;border-radius:13px;background:rgba(255,255,255,.42);border:1px solid rgba(124,78,60,.15);color:#6a4436;font-size:.68rem;font-weight:700;letter-spacing:.04em;transition:transform .12s ease,background .2s ease}
+.sos-quick-toggle.on{background:rgba(255,236,212,.92);border-color:rgba(190,102,62,.34);color:#7d412a}
+.sos-quick-toggle:active{transform:scale(.96)}
+.sos-input-row{display:flex;gap:8px;align-items:center;margin-top:9px}
+.sos-input-row input{flex:1;min-width:0;height:38px;padding:0 12px;border-radius:13px;border:1px solid rgba(124,78,60,.16);background:rgba(255,255,255,.48);color:#0D2242;font-size:.78rem;outline:none;font-family:var(--sans)}
+.sos-input-row input::placeholder{color:rgba(112,78,62,.56)}
+.sos-input-row input:focus{border-color:rgba(185,88,51,.46);background:rgba(255,255,255,.66)}
+.sos-send-btn{flex:none;height:38px;padding:0 14px;border-radius:13px;background:rgba(145,73,50,.86);color:#fff7ed;font-size:.74rem;font-weight:700}
+.sos-send-btn:active{transform:scale(.96)}
+.sos-helper-actions{flex:none;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-top:2px}
+.sos-act-btn{padding:8px 4px;border-radius:15px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;min-width:0;background:rgba(255,255,255,.48);border:1px solid rgba(124,78,60,.14);color:#5f3e31;font-size:.72rem;font-weight:700;line-height:1.25;white-space:nowrap;transition:transform .14s ease,background .2s ease,opacity .2s ease;min-height:48px}
+.sos-act-btn small{font-size:.56rem;font-weight:500;opacity:.72;white-space:nowrap}
+.sos-act-btn:active{transform:scale(.97);background:rgba(255,255,255,.68)}
+.sos-act-btn.primary{grid-column:auto;flex-direction:row;gap:4px;min-height:48px;padding:8px 4px;font-size:.74rem;background:linear-gradient(135deg,#b75531,#8b3628);border-color:rgba(255,220,190,.2);color:#fff8ed;box-shadow:0 7px 16px rgba(112,42,26,.24)}
+.sos-act-btn.primary:active{background:linear-gradient(135deg,#a94b2b,#7d2f23)}
+.sos-act-btn.primary svg{width:15px;height:15px;flex:none}
+.sos-act-btn.primary span{white-space:nowrap}
+.sos-act-btn:disabled{opacity:.72;transform:none}
+.sos-act-btn.active{background:rgba(255,239,215,.9);border-color:rgba(205,112,63,.36);color:#7c4029}
+.sos-act-btn.primary:disabled{background:rgba(255,248,238,.58);color:#7a574a;border-color:rgba(124,78,60,.16);box-shadow:none}
+.sos-requester-end{flex:none;margin-top:9px;width:100%;padding:12px;border-radius:16px;background:rgba(96,58,47,.78);color:#fff5e8;font-family:var(--serif);font-size:.9rem;font-weight:900;letter-spacing:.05em;box-shadow:0 8px 18px rgba(74,40,30,.2)}
+.sos-requester-end:active{transform:scale(.98)}
+.sos-action-flash{position:absolute;left:50%;top:44%;transform:translate(-50%,-50%) scale(.86);z-index:8;pointer-events:none;opacity:0;padding:12px 22px;border-radius:999px;background:rgba(255,248,234,.94);border:1px solid rgba(208,118,68,.32);box-shadow:0 16px 40px rgba(105,56,38,.26);font-family:var(--serif);font-size:1rem;font-weight:900;color:#7d3d28;white-space:nowrap}
+.sos-action-flash.play{animation:sosFlash 1.75s ease-out both}
+@keyframes sosFlash{0%{opacity:0;transform:translate(-50%,-42%) scale(.82)}16%{opacity:1;transform:translate(-50%,-50%) scale(1.04)}70%{opacity:1;transform:translate(-50%,-50%) scale(1)}100%{opacity:0;transform:translate(-50%,-56%) scale(.98)}}
+.sos-catch-flash{position:absolute;inset:0;z-index:9;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;pointer-events:none;opacity:0;text-align:center;background:radial-gradient(circle at 50% 44%,rgba(255,244,222,.94) 0%,rgba(255,226,188,.72) 45%,rgba(255,214,170,0) 76%)}
+.sos-catch-flash.play{animation:sosCatchFlash 2.1s ease-out both}
+@keyframes sosCatchFlash{0%{opacity:0;transform:scale(1.1)}18%{opacity:1;transform:scale(1)}72%{opacity:1;transform:scale(1)}100%{opacity:0;transform:scale(.98)}}
+.sos-catch-flash b{font-family:var(--serif);font-size:2.1rem;font-weight:900;letter-spacing:.08em;color:#7b3725;text-shadow:0 6px 22px rgba(255,238,214,.9)}
+.sos-catch-flash span{font-size:.8rem;font-weight:700;color:#8a4e37;letter-spacing:.04em}
+
+/* 接起前的强提醒 */
+.sos-incoming .sos-stage-title{font-size:1.58rem}
+.sos-incoming .sos-beacon{width:172px;height:172px;margin-bottom:10px}
+.sos-incoming .sos-beacon-ring.r1{background:radial-gradient(circle at 50% 42%,rgba(255,246,221,.95),rgba(255,186,108,.6) 48%,rgba(235,116,66,.2) 76%,rgba(235,116,66,0) 100%);box-shadow:0 0 54px rgba(240,126,64,.42)}
+.sos-incoming-actions{flex:none;display:flex;flex-direction:column;gap:9px;align-items:center;margin-top:4px;width:100%}
+.sos-incoming-actions .sos-primary-btn{width:100%;padding:15px 20px;font-size:1rem}
+.sos-incoming-note{font-size:.66rem;color:rgba(255,245,230,.86);line-height:1.65;text-align:center;margin-top:2px;text-shadow:0 1px 6px rgba(72,36,28,.35)}
+
+/* 超时兜底与结束 */
+.sos-fallback,.sos-ended{overflow-y:auto}
+.sos-fallback .sos-center,.sos-ended .sos-center{justify-content:flex-start;padding-top:16px}
+.sos-fallback-mark{width:72px;height:72px;margin:4px auto 13px;border-radius:50%;display:flex;align-items:center;justify-content:center;background:radial-gradient(circle at 50% 36%,#fff7e5,#ffd59a 58%,#e7965e);box-shadow:0 12px 26px rgba(160,82,44,.22),0 0 0 8px rgba(255,198,138,.12);flex:none}
+.sos-fallback-mark svg{width:34px;height:34px}
+.sos-steps{width:100%;margin:14px 0 10px;display:grid;grid-template-columns:1fr 1fr;gap:8px;text-align:left}
+.sos-step{padding:11px 12px;border-radius:15px;background:rgba(255,255,255,.42);border:1px solid rgba(124,78,60,.12);font-size:.72rem;line-height:1.55;color:#5d3d31}
+.sos-step b{display:block;font-size:.64rem;letter-spacing:.1em;color:#99664e;margin-bottom:2px;font-weight:700}
+.sos-hotline{width:100%;padding:13px 14px;border-radius:17px;background:rgba(255,248,235,.62);border:1px solid rgba(190,102,62,.22);text-align:left;margin-top:2px}
+.sos-hotline-main{display:flex;align-items:baseline;justify-content:space-between;gap:10px}
+.sos-hotline-main span{font-size:.7rem;color:#7b5343;font-weight:600}
+.sos-hotline-main a{color:inherit;text-decoration:none}
+.sos-hotline small a{color:#7B1220;font-weight:700;text-decoration:underline;text-underline-offset:2px}
+.sos-hotline-main strong{font-family:var(--serif);font-size:1.26rem;font-weight:900;letter-spacing:.06em;color:#8a3d27}
+.sos-hotline small{display:block;margin-top:3px;font-size:.64rem;color:#987060;line-height:1.6}
+.sos-fallback-btns{width:100%;display:flex;flex-direction:column;gap:8px;margin-top:13px}
+.sos-fallback-btns .row{display:flex;gap:8px}
+.sos-fallback-btns .row>*{flex:1}
+.sos-fallback .sos-soft-btn{width:100%}
+.sos-ended .sos-primary-btn{margin-top:16px}
+
+/* 小屏适配 */
+@media (max-height:700px){
+  .sos-stage{padding-top:calc(12px + var(--safe-top,0px));padding-bottom:calc(12px + var(--safe-bottom,0px))}
+  .sos-beacon{width:158px;height:158px;margin-bottom:8px}
+  .sos-beacon-ember{width:74px;height:74px}
+  .sos-beacon-ember svg{width:36px;height:36px}
+  .sos-stage-title{font-size:1.44rem}
+  .sos-waiting .sos-stage-title{font-size:1.4rem}
+  .sos-connect-title{font-size:1.14rem}
+  .sos-breath-zone{min-height:126px}
+  .sos-breath{width:128px;height:128px}
+  .sos-breath-core{width:44px;height:44px}
+  .sos-breath-core svg{width:23px;height:23px}
+  .sos-feed{max-height:112px}
+  .sos-act-btn{min-height:46px;padding:6px 4px}
+  .sos-act-btn.primary{min-height:46px}
+  .sos-requester-end{padding:10px;margin-top:8px}
+  .sos-chip{padding:7px 5px;font-size:.64rem}
+  .sos-steps{margin:10px 0 8px;gap:6px}
+  .sos-step{padding:9px 10px;font-size:.68rem}
+}
+@media (max-height:590px){
+  .sos-beacon{width:132px;height:132px}
+  .sos-beacon-ember{width:62px;height:62px}
+  .sos-beacon-ember svg{width:30px;height:30px}
+  .sos-stage-title{font-size:1.28rem}
+  .sos-stage-sub{font-size:.74rem;line-height:1.7}
+  .sos-breath{width:108px;height:108px}
+  .sos-breath-zone{min-height:108px;padding-bottom:18px}
+  .sos-breath-core{width:38px;height:38px}
+  .sos-breath-core svg{width:20px;height:20px}
+  .sos-breath-label{font-size:.78rem;margin-top:1px}
+  .sos-breath-time{margin-top:1px}
+  .sos-link-head .sos-person-ava{width:40px;height:40px;border-radius:14px}
+  .sos-link-line{margin-bottom:17px}
+  .sos-feed{max-height:84px}
+  .sos-connect-sub{display:none}
+  .sos-helper-actions{gap:6px;margin-top:0}
+  .sos-act-btn{min-height:42px;padding:5px 3px;font-size:.68rem}
+  .sos-act-btn.primary{min-height:42px;font-size:.7rem}
+  .sos-act-btn small{font-size:.52rem}
+  .sos-act-btn.primary svg{width:13px;height:13px}
+  .sos-input-row{margin-top:7px;gap:6px}
+  .sos-input-row input,.sos-quick-toggle,.sos-send-btn{height:36px}
+  .sos-quick-toggle{padding:0 8px;font-size:.64rem}
+  .sos-send-btn{padding:0 12px;font-size:.7rem}
+  .sos-quick-panel{bottom:calc(100% + 6px);padding:9px 9px 10px;border-radius:15px}
+  .sos-quick-head{padding-bottom:6px;font-size:.58rem}
+  .sos-chips{gap:5px}
+  .sos-chip{min-height:34px;padding:6px 4px;font-size:.62rem}
+}
+@media (prefers-reduced-motion:reduce){
+  .peer-hero::before,.sos-orb-face::before,.sos-orb-face::after,.sos-stage::after,.sos-beacon-ring,.sos-link-line i,.sos-breath.active .sos-breath-halo,.sos-countdown-dot,.sos-link-head.pull-now{animation:none!important}
+  .sos-overlay{transition:none}
+  .sos-action-flash.play,.sos-catch-flash.play{animation-duration:.01ms!important}
+}
+
 /* ============ 检查更新 ============ */
 .update-btn{width:100%;margin-top:14px;padding:13px 14px;display:flex;align-items:center;gap:11px;text-align:left;transition:transform .14s ease,opacity .2s ease}
 .update-btn:active{transform:scale(.985)}
@@ -739,6 +1159,115 @@ body[data-mood="fallen"] .av-opt{background:rgba(255,255,255,.56)}
   .friend-detail .sheet-btns{margin-top:14px}
   .friend-detail .sheet-btns button{padding:12px}
 }
+/* ============ 小小熄六状态角色接入（v4.12-dev3 3D软胶版） ============ */
+.mascot{right:-16px;width:140px;height:152px}
+.mascot img{height:132px;max-width:130px;filter:drop-shadow(0 9px 12px rgba(17,27,52,.15));backface-visibility:hidden}
+.mascot .stage{width:92px;height:18px;bottom:9px}
+/* 破戒态：小人更小、更轻，点击只轻微下沉，不做大幅晃动 */
+.mascot.is-fallen{width:122px;height:136px}
+.mascot.is-fallen img{height:110px;max-width:106px;filter:drop-shadow(0 5px 8px rgba(90,40,44,.16));will-change:transform;animation:fallenSink 4.6s ease-in-out infinite}
+.mascot.is-fallen .stage{width:72px;height:13px;bottom:12px;background:radial-gradient(ellipse,rgba(158,80,82,.20),rgba(120,76,86,.05) 52%,transparent 72%)}
+.mascot.is-fallen.is-regret img{transform-origin:50% 100%;animation:fallenRegret 1.4s ease-in-out both}
+@keyframes fallenSink{0%,100%{transform:translateX(-50%) translateY(0)}50%{transform:translateX(-50%) translateY(2px)}}
+@keyframes fallenRegret{0%,100%{transform:translateX(-50%) translateY(0)}35%{transform:translateX(-50%) translateY(3px)}70%{transform:translateX(-50%) translateY(1.5px)}}
+.mascot.is-fallen + .mascot-bubble{bottom:128px}
+.mascot-bubble{bottom:146px;right:4px}
+/* 同行主卡只保留中间请帮帮我主图，右上角不再放多余小小熄 */
+/* 同行的人标题行：添加同行胶囊 */
+.peer-sec-head{align-items:center}
+.peer-sec-actions{display:flex;align-items:center;gap:7px;flex:none}
+.peer-sec-actions small{font-size:.62rem;color:var(--faint);letter-spacing:.03em;white-space:nowrap}
+.peer-add-pill{flex:none;display:inline-flex;align-items:center;justify-content:center;gap:2px;padding:6px 10px;border-radius:999px;font-size:.65rem;font-weight:700;color:var(--green-deep);line-height:1.2;white-space:nowrap;background:rgba(52,111,207,.09);border:1px solid rgba(52,111,207,.16);transition:transform .14s ease,background .2s ease}
+body[data-mood="fallen"] .peer-add-pill{background:rgba(255,255,255,.32);border-color:rgba(255,255,255,.48);color:#5f3d44}
+.peer-add-pill:active{transform:scale(.95);background:rgba(52,111,207,.14)}
+/* 方形新头像适配：好友列表、资料、头像选择、SOS 双人栏 */
+.friend-ava img,.fd-ava img{width:100%;height:100%;object-fit:cover}
+.me-avatar.has-img:not(.brand-av) img,.profile-avatar.has-img:not(.brand-av) img{padding:0;object-fit:cover}
+.av-opt img{width:48px;height:48px;object-fit:cover;border-radius:12px}
+.sos-person-ava img{object-fit:cover;padding:0}
+/* 呼救等待/接听：全屏沉溺泥潭氛围场景，无卡片 */
+.sos-beacon-ava img{object-fit:cover;padding:0}
+.sos-stage.sos-scene{padding:calc(16px + var(--safe-top,0px)) 22px calc(16px + var(--safe-bottom,0px));background:#1b070f;color:#fff5ee}
+.sos-stage.sos-scene::before,.sos-stage.sos-scene::after{display:none}
+.sos-scene .sos-bg{position:absolute;inset:0;z-index:0;overflow:hidden;pointer-events:none;background:#1b070f}
+.sos-scene .sos-bg img{width:100%;height:100%;object-fit:cover;object-position:center 38%;display:block}
+.sos-scene .sos-bg::after{content:"";position:absolute;inset:0;pointer-events:none;
+  background:linear-gradient(180deg,rgba(16,4,10,.64) 0%,rgba(16,4,10,.22) 14%,rgba(16,4,10,0) 28%,rgba(16,4,10,0) 49%,rgba(16,4,10,.46) 62%,rgba(12,3,8,.88) 82%,rgba(8,2,6,.96) 100%)}
+.sos-scene .sos-center{justify-content:flex-end;padding:6px 0 2px}
+.sos-scene .sos-stage-brand{color:rgba(255,240,232,.94);text-shadow:0 2px 12px rgba(0,0,0,.55)}
+.sos-scene .sos-stage-brand em{color:rgba(255,220,210,.62)}
+.sos-scene .sos-top-btn{color:#fff4ea;background:rgba(30,10,18,.48);border-color:rgba(255,224,212,.28);box-shadow:0 2px 10px rgba(0,0,0,.22);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px)}
+.sos-scene .sos-top-btn:active{background:rgba(46,16,26,.6);transform:scale(.96)}
+.sos-scene .sos-stage-title{color:#fff7f1;text-shadow:0 3px 18px rgba(0,0,0,.62),0 1px 0 rgba(40,4,12,.4);font-size:1.72rem}
+.sos-scene .sos-stage-sub{color:rgba(255,228,220,.94);text-shadow:0 2px 10px rgba(0,0,0,.55);max-width:300px}
+.sos-scene .sos-countdown{margin-top:10px;background:rgba(25,8,14,.58);border-color:rgba(255,214,204,.22);color:#ffe7dc;box-shadow:0 4px 14px rgba(0,0,0,.18);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px)}
+.sos-scene .sos-countdown-dot{background:#ff7a5c}
+.sos-scene .sos-breath-hint{color:#ffd9cc;text-shadow:0 2px 10px rgba(0,0,0,.55);margin-top:8px}
+.sos-scene .sos-stage-foot{padding-top:8px}
+.sos-scene .sos-stage-foot span{color:rgba(255,228,220,.84) !important;text-shadow:0 2px 8px rgba(0,0,0,.65) !important}
+.sos-scene-avas{display:flex;justify-content:center;align-items:center;min-height:26px;margin-top:7px}
+.sos-scene-avas:empty{display:none}
+.sos-scene-avas .sos-beacon-ava{position:relative;left:auto;top:auto;right:auto;bottom:auto;width:28px;height:28px;border-width:2px;margin-left:-7px;background:#e8f1ff;box-shadow:0 3px 8px rgba(0,0,0,.28)}
+.sos-scene-avas .sos-beacon-ava:first-child{margin-left:0}
+.sos-scene.sos-incoming .sos-center{padding-bottom:8px}
+.sos-scene.sos-incoming .sos-stage-title{font-size:1.66rem}
+.sos-scene .sos-incoming-actions{gap:8px;margin-top:6px}
+.sos-scene .sos-incoming-actions .sos-primary-btn{padding:15px 20px;font-size:1rem;background:linear-gradient(135deg,#c83935,#7c1424);box-shadow:0 12px 28px rgba(40,2,10,.48),inset 0 1px 0 rgba(255,205,190,.34)}
+.sos-scene .sos-soft-btn{color:#ffe8e0;background:rgba(255,238,230,.13);border-color:rgba(255,220,210,.26);-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px)}
+.sos-scene .sos-soft-btn:active{background:rgba(255,238,230,.2);transform:scale(.97)}
+.sos-scene .sos-incoming-note{color:rgba(255,228,220,.86);text-shadow:0 2px 8px rgba(0,0,0,.6)}
+.sos-ended-art{width:174px;max-width:52vw;height:auto;display:block;margin:2px auto 12px;filter:drop-shadow(0 12px 18px rgba(88,46,38,.18))}
+@media (max-width:375px){
+  .mascot{right:-6px;width:96px;height:112px}
+  .mascot img{height:90px;max-width:90px}
+  .mascot .stage{width:64px;height:12px;bottom:7px}
+  .mascot.is-fallen{width:88px;height:104px}
+  .mascot.is-fallen img{height:84px;max-width:82px}
+  .mascot.is-fallen .stage{width:52px;height:10px;bottom:9px}
+  .mascot.is-fallen + .mascot-bubble{bottom:96px}
+  .mascot-bubble{bottom:108px}
+}
+@media (max-width:350px){
+  .mascot{right:-6px;width:88px;height:104px}
+  .mascot img{height:80px;max-width:80px}
+  .mascot .stage{width:56px;height:11px;bottom:7px}
+  .mascot.is-fallen{width:82px;height:98px}
+  .mascot.is-fallen img{height:74px;max-width:74px}
+  .mascot.is-fallen .stage{width:48px;height:9px;bottom:9px}
+  .mascot.is-fallen + .mascot-bubble{bottom:86px}
+  .mascot-bubble{bottom:96px}
+  .peer-sec-actions{gap:5px}
+  .peer-sec-actions small{font-size:.58rem}
+  .peer-add-pill{padding:5px 8px;font-size:.62rem}
+  .sos-scene .sos-stage-title{font-size:1.52rem}
+  .sos-scene.sos-incoming .sos-stage-title{font-size:1.44rem}
+}
+@media (max-height:700px){
+  .sos-ended-art{width:132px;margin-bottom:8px}
+  .sos-scene .sos-stage-title{font-size:1.5rem}
+  .sos-scene.sos-incoming .sos-stage-title{font-size:1.44rem}
+  .sos-scene .sos-stage-sub{font-size:.74rem;line-height:1.7;margin-top:7px}
+  .sos-scene .sos-countdown{margin-top:8px;padding:5px 12px}
+  .sos-scene .sos-breath-hint{font-size:.8rem;margin-top:6px}
+  .sos-scene-avas{min-height:22px;margin-top:4px}
+  .sos-scene-avas .sos-beacon-ava{width:24px;height:24px}
+}
+@media (max-height:590px){
+  .sos-ended-art{width:104px;margin-bottom:6px}
+  .sos-scene .sos-stage-title{font-size:1.36rem}
+  .sos-scene.sos-incoming .sos-stage-title{font-size:1.3rem}
+  .sos-scene .sos-stage-sub{font-size:.7rem;line-height:1.62;margin-top:5px}
+  .sos-scene .sos-countdown{margin-top:6px;padding:4px 11px;font-size:.66rem}
+  .sos-scene .sos-breath-hint{font-size:.74rem;margin-top:4px}
+  .sos-scene-avas{min-height:20px;margin-top:3px}
+  .sos-scene-avas .sos-beacon-ava{width:22px;height:22px}
+  .sos-scene .sos-incoming-actions{gap:6px;margin-top:4px}
+  .sos-scene .sos-incoming-actions .sos-primary-btn{padding:12px 18px;font-size:.92rem}
+  .sos-scene .sos-stage-foot span{font-size:.6rem !important}
+}
+@media (prefers-reduced-motion:reduce){
+  .sos-orb-face::before,.sos-orb-face::after{animation:none!important}
+}
 </style>
 </head>
 <body data-mood="light">
@@ -757,7 +1286,7 @@ body[data-mood="fallen"] .av-opt{background:rgba(255,255,255,.56)}
       <div class="ring-wrap">
         <svg width="158" height="158" viewBox="0 0 196 196">
           <defs><linearGradient id="ringGrad" x1="0" y1="0" x2="1" y2="1">
-            <stop offset="0%" stop-color="#7aa7ff"/><stop offset="100%" stop-color="#244f9f"/>
+            <stop offset="0%" stop-color="#7aa7ff"/><stop offset="100%" stop-color="#2856A8"/>
           </linearGradient></defs>
           <circle class="ring-bg" cx="98" cy="98" r="76"/>
           <circle class="ring-fg" id="ringFg" cx="98" cy="98" r="76"/>
@@ -772,7 +1301,7 @@ body[data-mood="fallen"] .av-opt{background:rgba(255,255,255,.56)}
       <div><span class="hero-goal" id="heroGoal"></span></div>
       <div class="mascot" id="mascotBox">
         <span class="stage"></span>
-        <img id="mascotImg" alt="熄的小精灵">
+        <img id="mascotImg" alt="小小熄" data-init="1">
       </div>
       <div class="mascot-bubble" id="mascotBubble"></div>
     </div>
@@ -808,8 +1337,8 @@ body[data-mood="fallen"] .av-opt{background:rgba(255,255,255,.56)}
         </div>
         <div class="cal-grid" id="calGrid"></div>
         <div class="cal-legend">
-          <span><i style="background:var(--green-line)"></i>守住</span>
-          <span><i style="background:var(--red-line)"></i>破戒</span>
+          <span><i style="background:var(--green-soft);border:1px solid var(--green-line)"></i>守住</span>
+          <span><i style="background:var(--red-soft);border:1px solid var(--red-line)"></i>破戒</span>
           <span><i style="background:rgba(255,255,255,.7);border:1px solid var(--hairline)"></i>未打卡</span>
         </div>
         <div class="cal-tip">点击近 30 天日期可补记或修改 · 今天打卡后也可修改</div>
@@ -856,8 +1385,8 @@ body[data-mood="fallen"] .av-opt{background:rgba(255,255,255,.56)}
     </div>
     <div class="me-list glass">
       <button class="me-item" id="editName"><span class="me-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4.5 19.5l1-4.2L15.8 5a2.1 2.1 0 0 1 3 3L8.7 18.5l-4.2 1Z"/><path d="M14.2 6.6l3.1 3.1"/></svg></span><span class="me-label">昵称</span><span class="val" id="nameVal"></span></button>
-      <button class="me-item" id="editGoal"><span class="me-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6.3 20V4.6"/><path d="M6.3 5.3c3.1-1.3 5.4 1.2 8.6-.2v6c-3.2 1.4-5.5-1.1-8.6.2Z" fill="#EE542F" fill-opacity=".82" stroke="currentColor"/></svg></span><span class="me-label">目标天数</span><span class="val" id="goalVal"></span></button>
-      <button class="me-item" id="editStart"><span class="me-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4.4" y="5.6" width="15.2" height="14" rx="3.4"/><path d="M8.2 3.4v3.4M15.8 3.4v3.4M4.8 10.2h14.4"/><circle cx="12" cy="14.6" r="1.5" fill="#EE542F" stroke="none"/></svg></span><span class="me-label">起始日期</span><span class="val" id="startVal"></span></button>
+      <button class="me-item" id="editGoal"><span class="me-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6.3 20V4.6"/><path d="M6.3 5.3c3.1-1.3 5.4 1.2 8.6-.2v6c-3.2 1.4-5.5-1.1-8.6.2Z" fill="#F65B22" fill-opacity=".82" stroke="currentColor"/></svg></span><span class="me-label">目标天数</span><span class="val" id="goalVal"></span></button>
+      <button class="me-item" id="editStart"><span class="me-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4.4" y="5.6" width="15.2" height="14" rx="3.4"/><path d="M8.2 3.4v3.4M15.8 3.4v3.4M4.8 10.2h14.4"/><circle cx="12" cy="14.6" r="1.5" fill="#F65B22" stroke="none"/></svg></span><span class="me-label">起始日期</span><span class="val" id="startVal"></span></button>
     </div>
     <div class="profile-sec-title">好友可见范围</div>
     <div class="me-list glass profile-privacy">
@@ -865,7 +1394,11 @@ body[data-mood="fallen"] .av-opt{background:rgba(255,255,255,.56)}
       <button type="button" class="me-item" id="privacyStreakBtn"><span class="me-label">好友可见我的连续天数</span><span class="val" id="privacyStreakVal">已开启</span></button>
       <button type="button" class="me-item" id="privacyHistoryBtn"><span class="me-label">好友可见我的近 7 天记录</span><span class="val" id="privacyHistoryVal">已开启</span></button>
     </div>
-    <p class="profile-tip">头像与昵称会同步给好友；好友只能看到你允许公开的今日状态、连续天数与近 7 天记录，看不到诱因；目标天数与起始日期只用于你自己。</p>
+    <div class="profile-sec-title">同行呼救</div>
+    <div class="me-list glass profile-privacy">
+      <button type="button" class="me-item" id="onCallBtn"><span class="me-label">愿意接收同行呼救</span><span class="val" id="onCallVal">已开启</span></button>
+    </div>
+    <p class="profile-tip">头像与昵称会同步给好友；好友只能看到你允许公开的今日状态、连续天数与近 7 天记录，看不到诱因；关闭“愿意接收同行呼救”后，好友按“请帮帮我”时不会弹到你这里。目标天数与起始日期只用于你自己。</p>
   </div>
 
   <!-- ===== 同行 ===== -->
@@ -936,6 +1469,7 @@ body[data-mood="fallen"] .av-opt{background:rgba(255,255,255,.56)}
 </div>
 
 <div class="sheet-mask" id="sheetMask"><div class="sheet" id="sheetBody"></div></div>
+<div class="sos-overlay" id="sosOverlay" aria-hidden="true"><div class="sos-stage" id="sosStage"></div></div>
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
 <audio id="sfxGood" preload="auto" src="assets/sfx-good-nature.wav"></audio>
@@ -943,51 +1477,124 @@ body[data-mood="fallen"] .av-opt{background:rgba(255,255,255,.56)}
 <audio id="sfxBlow" preload="auto" src="assets/sfx-blow.wav"></audio>
 <template id="quenchTpl">
 <svg class="quench-emblem" viewBox="0 0 200 200" role="img" aria-label="熄 QUENCH 吹灭火焰">
-  <rect x="2" y="2" width="196" height="196" rx="45" fill="#326BCB"/>
-  <ellipse cx="78" cy="42" rx="60" ry="32" fill="#4F86E8" opacity=".10"/>
+  <rect x="2" y="2" width="196" height="196" rx="45" fill="#346FCF"/>
+  <ellipse cx="78" cy="42" rx="60" ry="32" fill="#FEF7E7" opacity=".10"/>
   <g class="q-blob">
-    <path d="M23 94 C23 69 43 51 67 51 C86 51 98 64 101 81 C102 86 106 88 108 93 C111 100 107 108 99 108 C98 126 83 146 58 146 C37 146 24 126 23 94 Z" fill="#F9E7A2"/>
-    <ellipse cx="60" cy="76" rx="26" ry="17" fill="#FFF2BD" opacity=".45"/>
-    <ellipse class="q-cheek" cx="57" cy="105" rx="14" ry="18.5" fill="#F2CE96" opacity=".42"/>
-    <ellipse cx="92" cy="112" rx="9" ry="7" fill="#F2CE96" opacity=".26"/>
-    <circle class="q-eye q-eye-l" cx="71" cy="81" r="3.8" fill="#17223F"/>
-    <circle class="q-eye q-eye-r" cx="83" cy="82" r="3.8" fill="#17223F"/>
-    <circle cx="95" cy="102" r="10" fill="#F7DD93"/>
-    <ellipse class="q-mouth" cx="95" cy="102" rx="3.2" ry="4.4" fill="#1B355F"/>
+    <path d="M23 94 C23 69 43 51 67 51 C86 51 98 64 101 81 C102 86 106 88 108 93 C111 100 107 108 99 108 C98 126 83 146 58 146 C37 146 24 126 23 94 Z" fill="#FBEDD0"/>
+    <ellipse cx="60" cy="76" rx="26" ry="17" fill="#FEF7E7" opacity=".48"/>
+    <ellipse class="q-cheek" cx="57" cy="105" rx="14" ry="18.5" fill="#EBCFA6" opacity=".55"/>
+    <ellipse cx="92" cy="112" rx="9" ry="7" fill="#EBCFA6" opacity=".32"/>
+    <circle class="q-eye q-eye-l" cx="71" cy="81" r="3.8" fill="#0D2242"/>
+    <circle class="q-eye q-eye-r" cx="83" cy="82" r="3.8" fill="#0D2242"/>
+    <circle cx="95" cy="102" r="10" fill="#F1DEC0"/>
+    <ellipse class="q-mouth" cx="95" cy="102" rx="3.2" ry="4.4" fill="#0D2242"/>
   </g>
   <g transform="translate(160 87)">
-    <g class="q-smoke" fill="none" stroke="#F7E8D2" stroke-width="3.2" stroke-linecap="round">
+    <g class="q-smoke" fill="none" stroke="#FEF7E7" stroke-width="3.2" stroke-linecap="round">
       <path d="M 4 12 C -5 6 4 1 0 -4 C -4 -8 2 -11 -1 -14"/>
     </g>
   </g>
   <g class="q-puff q-puff2">
-    <circle cx="119" cy="102" r="6.5" fill="#FCF2E2"/>
-    <circle cx="125" cy="96" r="6" fill="#FCF2E2"/>
-    <circle cx="126" cy="108" r="6.5" fill="#FCF2E2"/>
+    <circle cx="119" cy="102" r="6.5" fill="#FEF7E7"/>
+    <circle cx="125" cy="96" r="6" fill="#FEF7E7"/>
+    <circle cx="126" cy="108" r="6.5" fill="#FEF7E7"/>
   </g>
   <g class="q-puff q-puff1">
-    <path d="M 97 98 L 113 93 C 116 98 116 108 112 114 L 98 105 Z" fill="#FCF2E2"/>
-    <circle cx="114" cy="104" r="8.5" fill="#FCF2E2"/>
-    <circle cx="126" cy="95" r="10.5" fill="#FCF2E2"/>
-    <circle cx="135" cy="106" r="10.5" fill="#FCF2E2"/>
-    <circle cx="126" cy="114" r="11" fill="#FCF2E2"/>
-    <circle cx="126" cy="106" r="6" fill="#F8E9D6" opacity=".65"/>
+    <path d="M 97 98 L 113 93 C 116 98 116 108 112 114 L 98 105 Z" fill="#FEF7E7"/>
+    <circle cx="114" cy="104" r="8.5" fill="#FEF7E7"/>
+    <circle cx="126" cy="95" r="10.5" fill="#FEF7E7"/>
+    <circle cx="135" cy="106" r="10.5" fill="#FEF7E7"/>
+    <circle cx="126" cy="114" r="11" fill="#FEF7E7"/>
+    <circle cx="126" cy="106" r="6" fill="#E7D4B4" opacity=".55"/>
   </g>
   <g transform="translate(159 117)">
     <g class="q-flame">
-      <path d="M 10 -13 C 7 -7 5 -4 0 -1 C -2 -4 -5 -6 -7 -5 C -12 0 -12 7 -8 11 C -4 15 4 15 8 11 C 13 6 12 -3 10 -13 Z" fill="#F5571F"/>
+      <path d="M 10 -13 C 7 -7 5 -4 0 -1 C -2 -4 -5 -6 -7 -5 C -12 0 -12 7 -8 11 C -4 15 4 15 8 11 C 13 6 12 -3 10 -13 Z" fill="#F65B22"/>
     </g>
   </g>
-  <g transform="translate(151 94)"><g class="q-spark q-spark1"><path d="M0 -5.5 L1.5 -1.5 L5.5 0 L1.5 1.5 L0 5.5 L-1.5 1.5 L-5.5 0 L-1.5 -1.5 Z" fill="#FFF5D6"/></g></g>
-  <g transform="translate(177 111)"><g class="q-spark q-spark2"><path d="M0 -4 L1.1 -1.1 L4 0 L1.1 1.1 L0 4 L-1.1 1.1 L-4 0 L-1.1 -1.1 Z" fill="#FFF5D6"/></g></g>
-  <g transform="translate(142 78)"><g class="q-spark q-spark3"><path d="M0 -3.6 L0.9 -0.9 L3.6 0 L0.9 0.9 L0 3.6 L-0.9 0.9 L-3.6 0 L-0.9 -0.9 Z" fill="#FFF5D6"/></g></g>
+  <g transform="translate(151 94)"><g class="q-spark q-spark1"><path d="M0 -5.5 L1.5 -1.5 L5.5 0 L1.5 1.5 L0 5.5 L-1.5 1.5 L-5.5 0 L-1.5 -1.5 Z" fill="#FBEDD0"/></g></g>
+  <g transform="translate(177 111)"><g class="q-spark q-spark2"><path d="M0 -4 L1.1 -1.1 L4 0 L1.1 1.1 L0 4 L-1.1 1.1 L-4 0 L-1.1 -1.1 Z" fill="#FBEDD0"/></g></g>
+  <g transform="translate(142 78)"><g class="q-spark q-spark3"><path d="M0 -3.6 L0.9 -0.9 L3.6 0 L0.9 0.9 L0 3.6 L-0.9 0.9 L-3.6 0 L-0.9 -0.9 Z" fill="#FBEDD0"/></g></g>
+</svg>
+</template>
+<template id="fallenTpl">
+<svg class="fallen-emblem" viewBox="0 0 200 200" role="img" aria-label="陷入泥潭难过的小小熄">
+  <defs>
+    <linearGradient id="fallBg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#46151F"/><stop offset="56%" stop-color="#250C12"/><stop offset="100%" stop-color="#361016"/>
+    </linearGradient>
+    <radialGradient id="fallEmber" cx="88%" cy="96%" r="84%">
+      <stop offset="0%" stop-color="#FFD1A8" stop-opacity=".86"/>
+      <stop offset="16%" stop-color="#F65B22" stop-opacity=".68"/>
+      <stop offset="38%" stop-color="#C84316" stop-opacity=".34"/>
+      <stop offset="66%" stop-color="#6B1F2A" stop-opacity=".16"/>
+      <stop offset="100%" stop-color="#250C12" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="fallRim" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#F65B22" stop-opacity=".30"/>
+      <stop offset="100%" stop-color="#F65B22" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="fallEdge" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#FBEDD0" stop-opacity=".30"/><stop offset="45%" stop-color="#FBEDD0" stop-opacity=".06"/><stop offset="100%" stop-color="#F65B22" stop-opacity=".28"/>
+    </linearGradient>
+  </defs>
+  <rect x="2" y="2" width="196" height="196" rx="45" fill="url(#fallBg)"/>
+  <g class="f-glow">
+    <ellipse cx="182" cy="194" rx="164" ry="146" fill="url(#fallEmber)"/>
+    <ellipse cx="150" cy="160" rx="70" ry="56" fill="url(#fallRim)"/>
+  </g>
+  <path d="M8 176 C42 156 58 184 96 170 C130 157 150 182 196 160" fill="none" stroke="#7A2430" stroke-width="10" stroke-linecap="round" opacity=".42"/>
+  <rect x="3" y="3" width="194" height="194" rx="44" fill="none" stroke="url(#fallEdge)" stroke-width="2"/>
+  <g class="f-embers">
+    <circle cx="166" cy="52" r="2.4" fill="#FBEDD0" opacity=".82"/>
+    <circle cx="181" cy="82" r="1.7" fill="#FEF7E7" opacity=".72"/>
+    <circle cx="37" cy="48" r="1.6" fill="#F65B22" opacity=".74"/>
+    <circle cx="174" cy="150" r="2.1" fill="#FFB066" opacity=".86"/>
+  </g>
+  <g>
+    <g class="f-blob">
+      <path d="M23 94 C23 69 43 51 67 51 C86 51 98 64 101 81 C102 86 106 88 108 93 C111 100 107 108 99 108 C98 126 83 146 58 146 C37 146 24 126 23 94 Z" fill="#FBEDD0"/>
+      <ellipse cx="60" cy="76" rx="26" ry="17" fill="#FEF7E7" opacity=".42"/>
+      <ellipse class="f-cheek" cx="57" cy="105" rx="14" ry="18.5" fill="#EBCFA6" opacity=".50"/>
+      <ellipse cx="92" cy="112" rx="9" ry="7" fill="#EBCFA6" opacity=".30"/>
+      <g class="f-eyes">
+        <ellipse class="f-eye f-eye-l" cx="70" cy="83.4" rx="3.1" ry="2.8" fill="#0D2242"/>
+        <ellipse class="f-eye f-eye-r" cx="83" cy="84" rx="3.1" ry="2.8" fill="#0D2242"/>
+      </g>
+      <path class="f-mouth" d="M85 102.5 C88.5 96.6 96.5 96 102.5 100.8" fill="none" stroke="#0D2242" stroke-width="3.3" stroke-linecap="round"/>
+      <path class="f-tear-drop" d="M69.5 88.8 C66.2 94.2 66.8 98.4 69.5 100.2 C72.8 98.4 73.2 94.2 69.5 88.8 Z" fill="#FEF7E7" stroke="#EBCFA6" stroke-width=".9"/>
+    </g>
+  </g>
+  <g class="f-murk" aria-hidden="true">
+    <circle cx="124" cy="104" r="11" fill="#5A1822"/>
+    <circle cx="133" cy="93" r="10" fill="#6B1F2A"/>
+    <circle cx="139" cy="107" r="10.5" fill="#4A141D"/>
+    <circle cx="128" cy="115" r="8" fill="#3B1018"/>
+    <circle cx="134" cy="104" r="5.4" fill="#F65B22" opacity=".72"/>
+    <circle cx="134" cy="104" r="2.5" fill="#FFD1A8" opacity=".9"/>
+  </g>
+  <g transform="translate(154 86)" fill="none" stroke="#FBEDD0" stroke-opacity=".38" stroke-width="2.6" stroke-linecap="round" aria-hidden="true">
+    <path d="M4 14 C-3 8 4 3 0 -2 C-3 -6 2 -9 -1 -12"/>
+  </g>
+  <g class="f-drops" fill="#FEF7E7" aria-hidden="true">
+    <path d="M149 106 C146.6 110 147 113 149.4 114.6 C151.8 113 152 110 149 106 Z" opacity=".82"/>
+    <path d="M159 124 C157.4 127 157.7 129.2 159.4 130.4 C161.2 129.2 161.4 127 159 124 Z" fill="#EBCFA6" opacity=".8"/>
+  </g>
 </svg>
 </template>
 <div hidden aria-hidden="true">
-  <img src="assets/mascot1.png" alt="">
-  <img src="assets/mascot2.png" alt="">
-  <img src="assets/mascot3.png" alt="">
-  <img src="assets/mascot4.png" alt="">
+  <img src="assets/xiaoxiaoxi/mascot-daily.webp" alt="">
+  <img src="assets/xiaoxiaoxi/mascot-urge.webp" alt="">
+  <img src="assets/xiaoxiaoxi/mascot-held.webp" alt="">
+  <img src="assets/xiaoxiaoxi/mascot-relapse.webp" alt="">
+  <img src="assets/xiaoxiaoxi/mascot-rescued.webp" alt="">
+  <img src="assets/xiaoxiaoxi/avatar-normal.webp" alt="">
+  <img src="assets/xiaoxiaoxi/avatar-streak.webp" alt="">
+  <img src="assets/xiaoxiaoxi/avatar-tired.webp" alt="">
+  <img src="assets/xiaoxiaoxi/avatar-energy.webp" alt="">
+  <img src="assets/xiaoxiaoxi/avatar-fallen.webp" alt="">
+  <img src="assets/xiaoxiaoxi/sos-beg.webp" alt="">
+  <img src="assets/xiaoxiaoxi/scene-sos-full.webp" alt="">
 </div>
 
 <script>
@@ -1077,12 +1684,19 @@ body[data-mood="fallen"] .av-opt{background:rgba(255,255,255,.56)}
   app.addEventListener("touchcancel",endTouch,{passive:true});
 })();
 
-/* ================= 小人素材（平台托管） ================= */
+/* ================= 小小熄素材（六状态角色） ================= */
+/* MASCOT：头像 / 好友 / SOS 用的方形形象；MASCOT_ART：首页右下角透明小人 */
 const MASCOT = {
-  fallen:"assets/mascot1.png",
-  tired: "assets/mascot2.png",
-  normal:"assets/mascot3.png",
-  energy:"assets/mascot4.png"
+  fallen:"assets/xiaoxiaoxi/avatar-fallen.webp",
+  tired: "assets/xiaoxiaoxi/avatar-tired.webp",
+  normal:"assets/xiaoxiaoxi/avatar-normal.webp",
+  energy:"assets/xiaoxiaoxi/avatar-energy.webp"
+};
+const MASCOT_ART = {
+  fallen:"assets/xiaoxiaoxi/mascot-relapse.webp",
+  tired: "assets/xiaoxiaoxi/mascot-urge.webp",
+  normal:"assets/xiaoxiaoxi/mascot-daily.webp",
+  energy:"assets/xiaoxiaoxi/mascot-held.webp"
 };
 /* 小人互动台词：按当前状态区分 */
 const MASCOT_WORDS = {
@@ -1118,9 +1732,17 @@ function hideMascotBubble(){
   const hc=document.querySelector(".hero-card");
   if(hc) hc.classList.remove("speaking");
 }
+let mascotRegretTimer=null;
 function pokeMascot(){
   const b=document.getElementById("mascotBubble");
   const hc=document.querySelector(".hero-card");
+  const box=document.getElementById("mascotBox");
+  if(mascotKey==="fallen" && box){
+    box.classList.remove("is-regret"); void box.offsetWidth; box.classList.add("is-regret");
+    vibrate(15);
+    clearTimeout(mascotRegretTimer);
+    mascotRegretTimer=setTimeout(()=>{ if(box.isConnected) box.classList.remove("is-regret"); },1500);
+  }
   b.textContent=pick(MASCOT_WORDS[mascotKey]||MASCOT_WORDS.normal);
   b.classList.remove("show");
   void b.offsetWidth; /* 重放弹出动画 */
@@ -1172,8 +1794,8 @@ const DAILY_QUOTES = [
 ];
 const TRIGGERS = ["深夜独处","压力大","无聊","刷到刺激内容","情绪低落","其他"];
 /* 当前网页版本：每次发布同步更新这里与 dist/version.json 的 versionCode/versionName */
-const WEB_VERSION_CODE = 7;
-const WEB_VERSION_NAME = "4.9";
+const WEB_VERSION_CODE = 29;
+const WEB_VERSION_NAME = "4.12-dev11";
 
 /* ================= 账号层（v4.0 云端账号：token + 云端资料；游客仍可用本机数据） ================= */
 const DEV_MODE = /(^|\/)dev\.html$/.test(location.pathname) || /[?&]dev=1(&|$)/.test(location.search);
@@ -1190,20 +1812,21 @@ function loadAuth(){
 let AUTH = loadAuth();
 let cloudReady = false, syncTimer = null, suppressSync = false;
 let FRIEND_DATA = null, FRIEND_NOTIF = null, inboxOpen = false;
+let SOS_STATE = null;
 function saveAuth(){ localStorage.setItem(AUTH_KEY, JSON.stringify(AUTH)); }
 function curUser(){
   if(!AUTH.token || !AUTH.profile) return null;
   const p = AUTH.profile;
   return { uid:p.uid, account:p.username, name:p.nickname||p.username, code:p.inviteCode,
-    avatar:p.avatar||null, privacy:Object.assign({showStatus:true,showStreak:true,showHistory:true},p.privacy||{}) };
+    avatar:p.avatar||null, onCall:p.onCall!==false,
+    privacy:Object.assign({showStatus:true,showStreak:true,showHistory:true},p.privacy||{}) };
 }
 function dbKey(){ const u = curUser(); return u ? BASE_KEY+"@"+u.uid : BASE_KEY; }
 async function api(action, payload){
-  if(DEV_MODE) throw {code:"DEV_OFFLINE", error:"当前是本地测试版，不连接云端"};
   let res;
   try{
     res = await fetch(API_URL, {method:"POST", headers:{"Content-Type":"text/plain"},
-      body: JSON.stringify(Object.assign({action:action}, payload||{}))});
+      body: JSON.stringify(Object.assign({action:action}, DEV_MODE?{env:"dev"}:{}, payload||{}))});
   }catch(e){ throw {code:"NET", error:"网络连接失败，请检查网络后重试"}; }
   let j;
   try{ j = await res.json(); }catch(e){ throw {code:"NET", error:"服务返回异常，请稍后重试"}; }
@@ -1219,9 +1842,10 @@ function save(){
   localStorage.setItem(KEY, JSON.stringify(DB));
   if(!suppressSync) queueCloudSync();
 }
-let DB = load() || { name:"修行者", goal:100, startDate: todayStr(), records:{}, pendingComfort:false, createdAt: Date.now(), privacy:{showStatus:true, showStreak:true, showHistory:true} };
+let DB = load() || { name:"修行者", goal:100, startDate: todayStr(), records:{}, pendingComfort:false, createdAt: Date.now(), onCall:true, privacy:{showStatus:true, showStreak:true, showHistory:true} };
 if(!DB.privacy) DB.privacy = {showStatus:true, showStreak:true, showHistory:true};
 if(DB.privacy.showHistory===undefined) DB.privacy.showHistory = true;
+if(DB.onCall===undefined) DB.onCall = true;
 save();
 
 /* ================= 云端同步 ================= */
@@ -1237,7 +1861,7 @@ function recordsPayload(){
 async function pushCloudProfile(){
   const u = curUser(); if(!u || !AUTH.token) return;
   try{
-    const d = await api("user.update", {token:AUTH.token, patch:{nickname:DB.name, avatar:DB.avatar||null, privacy:DB.privacy||{showStatus:true,showStreak:true,showHistory:true}}});
+    const d = await api("user.update", {token:AUTH.token, patch:{nickname:DB.name, avatar:DB.avatar||null, onCall:DB.onCall!==false, privacy:DB.privacy||{showStatus:true,showStreak:true,showHistory:true}}});
     if(d && d.profile){ AUTH.profile = d.profile; saveAuth(); }
   }catch(e){ if(e && e.code==="UNAUTHORIZED") handleSessionExpired(); }
 }
@@ -1312,8 +1936,11 @@ function showView(viewId){
   });
   if(viewId==="view-me"){ triggerExpanded=false; renderMe(); renderRecords(); }
   if(viewId==="view-profile") renderMe();
-  if(viewId==="view-friends"){ FRIEND_DATA=null; renderFriends(); }
-  if(viewId==="view-home") requestAnimationFrame(fitHome);
+  if(viewId==="view-friends"){ FRIEND_DATA=null; renderFriends(); if(curUser()) sosPollNow(); }
+  if(viewId==="view-home"){
+    if(homeStateChanged) renderHome();
+    requestAnimationFrame(fitHome);
+  }
   const app=document.getElementById("appScroll"); if(app){ try{ app.scrollTop=0; }catch(e){} }
   if(window.resetRubberBand) window.resetRubberBand();
 }
@@ -1324,6 +1951,26 @@ document.querySelectorAll(".tabbar button").forEach(b=>{
 /* ================= 首页 ================= */
 const RING_C = 2*Math.PI*76;
 let doneAnimPlayedFor="";
+let homeStateChanged=false;
+let homeChangeLock=false;
+function markHomeStateChanged(){ doneAnimPlayedFor=""; homeStateChanged=true; }
+function mountFallenEmblem(box){
+  if(!box) return null;
+  let svg=box.querySelector(".fallen-emblem");
+  if(svg) return svg;
+  const tpl=document.getElementById("fallenTpl");
+  if(!tpl) return null;
+  box.appendChild(tpl.content.firstElementChild.cloneNode(true));
+  return box.querySelector(".fallen-emblem");
+}
+function playFallenRegret(ico){
+  const svg=ico && ico.querySelector(".fallen-emblem");
+  if(!svg) return;
+  svg.classList.remove("is-playing");
+  void svg.getBoundingClientRect();
+  svg.classList.add("is-playing");
+  vibrate(16);
+}
 function mountQuenchEmblem(box){
   if(!box) return null;
   let svg=box.querySelector(".quench-emblem");
@@ -1372,7 +2019,7 @@ function applyMood(state){
   else box.classList.remove("is-fallen");
   mascotKey=state;
   if(bubble) bubble.classList.remove("show");
-  if(img.dataset.key!==state){ img.dataset.key=state; img.src=MASCOT[state]; }
+  if(img.dataset.key!==state){ img.dataset.key=state; img.src=MASCOT_ART[state] || MASCOT_ART.normal; }
 }
 function renderHome(){
   const now=new Date();
@@ -1389,6 +2036,7 @@ function renderHome(){
   document.getElementById("homeQuote").innerHTML = formatQuote(pick(DAILY_QUOTES));
   const status=document.getElementById("homeStatus");
   const area=document.getElementById("checkinArea");
+  if(holdAbort){ holdAbort.abort(); holdAbort=null; }
   const rec=DB.records[todayStr()];
   const state=currentMascotState();
   const fallen = state==="fallen";
@@ -1410,19 +2058,37 @@ function renderHome(){
     bindHold(document.getElementById("btnBad"));
   }else if(rec.r==="good"){
     status.textContent = "今日已打卡 · 守住了";
-    area.innerHTML = `<div class="done-mask glass"><div class="ico quench-ico" id="doneQuenchIco" role="button" tabindex="0" aria-label="今日已守住，点一下再吹一次"></div><div class="done-text"><div class="big" style="color:var(--green-deep)">今日已守住</div><div>火焰熄了，状态在线，继续保持。</div></div></div>`;
+    const animate=homeStateChanged && document.getElementById("view-home").classList.contains("active");
+    area.innerHTML = `<div class="done-mask glass${animate?" state-enter":""}" id="doneCard" role="button" tabindex="0" aria-label="今日已守住，点击更改今日状态；点小小熄重温吹灭动画"><button type="button" class="ico quench-ico" id="doneQuenchIco" aria-label="点一下重温吹灭动画"></button><div class="done-text"><div class="big" style="color:var(--green-deep)">今日已守住</div><div>火焰熄了，状态在线，继续保持。</div></div></div>`;
+    const card=document.getElementById("doneCard");
+    card.onclick=openTodayStateSheet;
+    card.onkeydown=(e)=>{ if(e.target!==card) return; if(e.key==="Enter"||e.key===" "){ e.preventDefault(); openTodayStateSheet(); } };
     const qbox=document.getElementById("doneQuenchIco");
     const qsvg=mountQuenchEmblem(qbox);
     if(qsvg){
       const tk=todayStr();
-      if(doneAnimPlayedFor!==tk){ doneAnimPlayedFor=tk; restartQuenchAnim(qsvg); }
+      if(doneAnimPlayedFor!==tk || animate){ doneAnimPlayedFor=tk; restartQuenchAnim(qsvg); }
       else qsvg.classList.add("is-done");
-      qbox.onclick=()=>{ restartQuenchAnim(qsvg); };
-      qbox.onkeydown=(e)=>{ if(e.key==="Enter"||e.key===" "){ e.preventDefault(); restartQuenchAnim(qsvg); } };
+    }
+    qbox.onclick=(e)=>{ e.stopPropagation(); vibrate(12); restartQuenchAnim(qsvg); };
+    if(animate){
+      homeStateChanged=false;
+      setTimeout(()=>{ if(card.isConnected) card.classList.remove("state-enter"); },650);
     }
   }else{
     status.textContent = "今日已打卡 · 破戒";
-    area.innerHTML = `<div class="done-mask glass"><div class="ico bad fallen-ico"><img src="assets/fallen-avatar-v7.png" alt="难过悲伤的小小熄"></div><div class="done-text"><div class="big" style="color:var(--red)">今天栽了</div><div>别自责太久，明天重新开始。</div></div></div>`;
+    const animate=homeStateChanged && document.getElementById("view-home").classList.contains("active");
+    area.innerHTML = `<div class="done-mask glass${animate?" state-enter":""}" id="doneCard" role="button" tabindex="0" aria-label="今日已破戒，点击更改今日状态；点小小熄看后悔动效"><button type="button" class="ico bad fallen-ico" id="doneFallenIco" aria-label="点一下看后悔的小小熄"></button><div class="done-text"><div class="big" style="color:var(--red)">今天栽了</div><div>别自责太久，明天重新开始。</div></div></div>`;
+    const card=document.getElementById("doneCard");
+    card.onclick=openTodayStateSheet;
+    card.onkeydown=(e)=>{ if(e.target!==card) return; if(e.key==="Enter"||e.key===" "){ e.preventDefault(); openTodayStateSheet(); } };
+    const fico=document.getElementById("doneFallenIco");
+    const fsvg=mountFallenEmblem(fico);
+    fico.onclick=(e)=>{ e.stopPropagation(); playFallenRegret(fico); };
+    if(animate){
+      homeStateChanged=false;
+      setTimeout(()=>{ if(card.isConnected) card.classList.remove("state-enter"); },650);
+    }
   }
   fitHome();
   requestAnimationFrame(fitHome);
@@ -1481,7 +2147,8 @@ syncViewportHeight();
 
 /* 长按 1.5 秒确认破戒：轻微偏移容错，明显滑出按钮取消 */
 let holdAbort=null;
-function bindHold(btn){
+function bindHold(btn, onConfirm){
+  if(!btn) return;
   if(holdAbort){ holdAbort.abort(); holdAbort=null; }
   const area=btn.closest(".checkin-area")||btn;
   const START_PAD=12, KEEP_PAD=24;
@@ -1503,7 +2170,7 @@ function bindHold(btn){
     btn.classList.remove("holding");
     if(holdAbort===ac) holdAbort=null;
     ac.abort();
-    doCheckin("bad");
+    if(typeof onConfirm==="function") onConfirm(); else doCheckin("bad");
   };
   const start=e=>{
     if(active) return;
@@ -1579,10 +2246,12 @@ function primeSfx(type){
 let pendingRecord=null;
 function doCheckin(type){
   const t=todayStr();
-  if(DB.records[t]) return;
-  pendingRecord={r:type, trigger:null};
+  if(DB.records[t]){ changeTodayState(type); return; }
+  const nowTs=Date.now();
+  pendingRecord={r:type, trigger:null, updatedAt:nowTs, ts:nowTs};
   if(type==="good"){
-    DB.records[t]=pendingRecord; pendingRecord=null; save();
+    DB.records[t]=pendingRecord; pendingRecord=null; DB.pendingComfort=false;
+    markHomeStateChanged(); save();
     vibrate([20,60,20]);
     playSfx("good");
     playSfx("blow");
@@ -1595,7 +2264,54 @@ function doCheckin(type){
     showTheater("shame", lost);
   }
 }
+function openTodayStateSheet(){
+  const rec=DB.records[todayStr()]; if(!rec) return;
+  const current=rec.r==="good"?"守住了":"破戒了";
+  openSheet(`<h3>更改今日状态</h3>
+    <div class="rec-edit-date">当前：${current} · 更改后统计、连续天数和小小熄会同步更新</div>
+    <div class="rec-choice">
+      <button type="button" class="good ${rec.r==="good"?"on":""}" onclick="chooseTodayState('good')">守住了</button>
+      <button type="button" class="bad ${rec.r==="bad"?"on":""}" onclick="chooseTodayState('bad')">我破戒了</button>
+    </div>
+    <div class="sheet-btns"><button type="button" class="b-cancel" onclick="closeSheet()">取消</button></div>`);
+}
+function chooseTodayState(type){
+  const rec=DB.records[todayStr()]; if(!rec) return;
+  if(rec.r===type){ closeSheet(); showToast("今天已经是「"+(type==="good"?"守住了":"破戒了")+"」状态"); return; }
+  closeSheet();
+  setTimeout(()=>changeTodayState(type), 120);
+}
+function changeTodayState(type){
+  if(homeChangeLock) return;
+  const t=todayStr(), cur=DB.records[t];
+  if(!cur){ doCheckin(type); return; }
+  if(cur.r===type) return;
+  homeChangeLock=true;
+  try{
+    if(type==="good"){
+      const nowTs=Date.now();
+      const next=Object.assign({}, cur, {r:"good", trigger:null, updatedAt:nowTs, ts:nowTs});
+      delete next.lost;
+      DB.records[t]=next;
+      DB.pendingComfort=false;
+      markHomeStateChanged(); save();
+      vibrate([20,60,20]);
+      playSfx("good"); playSfx("blow");
+      showTheater("encourage");
+    }else{
+      const lost=calcStreak();
+      const nowTs=Date.now();
+      pendingRecord={r:"bad", trigger:null, updatedAt:nowTs, ts:nowTs, lost:lost};
+      vibrate([80,40,80,40,160]);
+      playSfx("bad");
+      showTheater("shame", lost);
+    }
+  }finally{
+    setTimeout(()=>{ homeChangeLock=false; }, 350);
+  }
+}
 
+let theaterSeq=0;
 function showTheater(mode, lostDays){
   const th=document.getElementById("theater");
   const seal=document.getElementById("seal");
@@ -1606,11 +2322,27 @@ function showTheater(mode, lostDays){
   const stat=document.getElementById("theaterStat");
   const btn=document.getElementById("theaterBtn");
   const tp=document.getElementById("triggerPanel");
+  const mySeq=++theaterSeq;
   th.className="theater show theater-"+mode;
   setNativeBarTone(!(mode==="shame" || mode==="comfort"));
-  [tag,main,sub,stat,btn,tp,leaf].forEach(el=>{el.classList.remove("theater-anim"); el.style.opacity=0;});
+  [tag,main,sub,stat,btn,tp,leaf].forEach(el=>{el.classList.remove("theater-anim","theater-ready"); el.style.opacity=0;});
+  btn.disabled=true;
+  btn.setAttribute("aria-disabled","true");
   seal.classList.remove("stamp"); seal.style.opacity=0;
   tp.style.display="none"; seal.style.display="none"; leaf.style.display="none";
+  function revealTheaterBtn(delay, waitMs){
+    waitMs = waitMs || 760;
+    setTimeout(()=>{
+      if(mySeq!==theaterSeq) return;
+      btn.classList.add("theater-anim");
+      setTimeout(()=>{
+        if(mySeq!==theaterSeq) return;
+        btn.classList.add("theater-ready");
+        btn.disabled=false;
+        btn.removeAttribute("aria-disabled");
+      },waitMs);
+    },delay);
+  }
 
   let data, btnText;
   if(mode==="shame"){
@@ -1633,68 +2365,78 @@ function showTheater(mode, lostDays){
   btn.textContent=btnText;
 
   if(mode==="encourage"){
-    mountQuenchEmblem(leaf);
-    setTimeout(()=>{ leaf.classList.add("theater-anim"); restartQuenchAnim(leaf); }, 80);
-    setTimeout(()=>{main.classList.add("theater-anim")},380);
-    setTimeout(()=>{sub.classList.add("theater-anim")},900);
-    setTimeout(()=>{stat.classList.add("theater-anim")},1450);
-    setTimeout(()=>{btn.classList.add("theater-anim")},1700);
-  }else{
-    let t=200;
-    if(mode==="shame"){ setTimeout(()=>{seal.classList.add("stamp"); vibrate(60);},t); t+=600; }
-    setTimeout(()=>{tag.classList.add("theater-anim")},t);
-    setTimeout(()=>{main.classList.add("theater-anim")},t+500);
-    setTimeout(()=>{sub.classList.add("theater-anim")},t+1400);
-    setTimeout(()=>{stat.classList.add("theater-anim")},t+2200);
-    if(mode==="shame"){
-      tp.style.display="block";
-      const box=document.getElementById("triggerTags");
-      const customBox=document.getElementById("triggerCustom");
-      const customInput=document.getElementById("triggerInput");
-      const customOk=document.getElementById("triggerCustomOk");
-      box.innerHTML="";
-      customBox.classList.remove("show");
-      customInput.value="";
-      TRIGGERS.forEach(tg=>{
-        const b=document.createElement("button");
-        b.textContent=tg;
-        b.onclick=()=>{
-          box.querySelectorAll("button").forEach(x=>x.classList.remove("on"));
-          b.classList.add("on");
-          if(tg==="其他"){
-            customBox.classList.add("show");
-            setTimeout(()=>customInput.focus(),60);
-            if(pendingRecord) pendingRecord.trigger=customInput.value.trim()||"其他";
-          }else{
-            customBox.classList.remove("show");
-            customInput.value="";
-            if(pendingRecord) pendingRecord.trigger=tg;
-          }
-        };
-        box.appendChild(b);
-      });
-      customInput.oninput=()=>{
-        if(pendingRecord) pendingRecord.trigger=customInput.value.trim()||"其他";
-      };
-      customOk.onclick=(e)=>{
-        e.stopPropagation();
-        customInput.blur();
-        if(pendingRecord) pendingRecord.trigger=customInput.value.trim()||"其他";
-      };
-      setTimeout(()=>{tp.classList.add("theater-anim")},t+2800);
-      setTimeout(()=>{btn.classList.add("theater-anim")},t+3300);
+    if(Math.random()<0.5){
+      leaf.innerHTML = `<img src="assets/xiaoxiaoxi/avatar-energy.webp" alt="">`;
+      setTimeout(()=>{ leaf.classList.add("theater-anim"); }, 60);
     }else{
-      setTimeout(()=>{btn.classList.add("theater-anim")},t+2600);
+      leaf.innerHTML="";
+      mountQuenchEmblem(leaf);
+      setTimeout(()=>{ leaf.classList.add("theater-anim"); restartQuenchAnim(leaf); }, 60);
     }
+    setTimeout(()=>{main.classList.add("theater-anim")},360);
+    setTimeout(()=>{sub.classList.add("theater-anim")},900);
+    setTimeout(()=>{stat.classList.add("theater-anim")},1440);
+    revealTheaterBtn(1920);
+  }else if(mode==="comfort"){
+    setTimeout(()=>{main.classList.add("theater-anim")},180);
+    setTimeout(()=>{sub.classList.add("theater-anim")},680);
+    setTimeout(()=>{stat.classList.add("theater-anim")},1200);
+    revealTheaterBtn(1640);
+  }else{
+    setTimeout(()=>{ seal.classList.add("stamp"); vibrate(60); },60);
+    setTimeout(()=>{tag.classList.add("theater-anim")},320);
+    setTimeout(()=>{main.classList.add("theater-anim")},920);
+    setTimeout(()=>{sub.classList.add("theater-anim")},1540);
+    setTimeout(()=>{stat.classList.add("theater-anim")},2120);
+    tp.style.display="block";
+    const box=document.getElementById("triggerTags");
+    const customBox=document.getElementById("triggerCustom");
+    const customInput=document.getElementById("triggerInput");
+    const customOk=document.getElementById("triggerCustomOk");
+    box.innerHTML="";
+    customBox.classList.remove("show");
+    customInput.value="";
+    TRIGGERS.forEach(tg=>{
+      const b=document.createElement("button");
+      b.textContent=tg;
+      b.onclick=()=>{
+        box.querySelectorAll("button").forEach(x=>x.classList.remove("on"));
+        b.classList.add("on");
+        if(tg==="其他"){
+          customBox.classList.add("show");
+          setTimeout(()=>customInput.focus(),60);
+          if(pendingRecord) pendingRecord.trigger=customInput.value.trim()||"其他";
+        }else{
+          customBox.classList.remove("show");
+          customInput.value="";
+          if(pendingRecord) pendingRecord.trigger=tg;
+        }
+      };
+      box.appendChild(b);
+    });
+    customInput.oninput=()=>{
+      if(pendingRecord) pendingRecord.trigger=customInput.value.trim()||"其他";
+    };
+    customOk.onclick=(e)=>{
+      e.stopPropagation();
+      customInput.blur();
+      if(pendingRecord) pendingRecord.trigger=customInput.value.trim()||"其他";
+    };
+    setTimeout(()=>{tp.classList.add("theater-anim")},2700);
+    revealTheaterBtn(2700, 1120);
   }
 
   btn.onclick=()=>{
+    if(btn.disabled || mySeq!==theaterSeq) return;
+    theaterSeq++;
     if(mode==="shame" && pendingRecord){
-      DB.records[todayStr()]=pendingRecord;
+      const nowTs=Date.now();
+      DB.records[todayStr()]=Object.assign({}, pendingRecord, {updatedAt:nowTs, ts:nowTs});
       DB.pendingComfort=true;
       pendingRecord=null;
-      save();
+      markHomeStateChanged(); save();
     }
+    homeChangeLock=false;
     th.classList.remove("show");
     setNativeBarTone(true);
     renderHome();
@@ -1710,46 +2452,59 @@ function renderRecords(){
   const bad=days.filter(r=>r.r==="bad").length;
   const blobBase = "M14 60 C14 40 30 26 48 26 C62 26 71 36 74 48 C75 52 80 54 82 60 C85 68 79 75 70 74 C68 86 56 98 38 98 C23 98 14 83 14 60 Z";
   const icoStreak = `<svg viewBox="0 0 48 48" aria-hidden="true">
-    <circle cx="24" cy="24" r="19" fill="none" stroke="#8FB4FF" stroke-opacity=".28" stroke-width="1.5"/>
-    <path d="M24 5 A19 19 0 0 1 41.8 29.5" fill="none" stroke="#F9E7A2" stroke-width="3" stroke-linecap="round"/>
-    <circle cx="41.1" cy="32" r="1.9" fill="#F9E7A2"/>
+    <circle cx="24" cy="24" r="19" fill="none" stroke="#8FB6F2" stroke-opacity=".30" stroke-width="1.5"/>
+    <path d="M24 5 A19 19 0 0 1 41.8 29.5" fill="none" stroke="#FBEDD0" stroke-width="3" stroke-linecap="round"/>
+    <circle cx="41.1" cy="32" r="1.9" fill="#FBEDD0"/>
     <g transform="translate(23.5 24.8) scale(.42) translate(-48 -61)">
-      <path d="${blobBase}" fill="#F9E7A2"/>
-      <ellipse cx="33" cy="69" rx="10" ry="13" fill="#EFCF8C" opacity=".55"/>
-      <circle cx="41" cy="54" r="4.6" fill="#17223F"/><circle cx="60" cy="54" r="4.6" fill="#17223F"/>
-      <path d="M52 71 Q57 67 62 71 Q66 75 71 71" stroke="#17223F" stroke-width="4.2" stroke-linecap="round" fill="none"/>
+      <path d="${blobBase}" fill="#FBEDD0"/>
+      <ellipse cx="33" cy="69" rx="10" ry="13" fill="#EBCFA6" opacity=".58"/>
+      <circle cx="41" cy="54" r="4.6" fill="#0D2242"/><circle cx="60" cy="54" r="4.6" fill="#0D2242"/>
+      <path d="M52 71 Q57 67 62 71 Q66 75 71 71" stroke="#0D2242" stroke-width="4.2" stroke-linecap="round" fill="none"/>
     </g>
   </svg>`;
   const icoLongest = `<svg viewBox="0 0 48 48" aria-hidden="true">
-    <circle cx="24" cy="25" r="19" fill="none" stroke="#8FB4FF" stroke-opacity=".24" stroke-width="1.5"/>
-    <path d="M13 19.2 L11.2 9.6 L18 13.8 L24 6.4 L30 13.8 L36.8 9.6 L35 19.2 Z" fill="#F9E7A2" stroke="#F9E7A2" stroke-width="1.4" stroke-linejoin="round"/>
-    <circle cx="11.6" cy="9.2" r="1.9" fill="#EE542F"/><circle cx="24" cy="6.1" r="2.1" fill="#EE542F"/><circle cx="36.4" cy="9.2" r="1.9" fill="#EE542F"/>
-    <rect x="13.2" y="18.8" width="21.6" height="4" rx="2" fill="#EFCF8C"/>
+    <circle cx="24" cy="25" r="19" fill="none" stroke="#8FB6F2" stroke-opacity=".28" stroke-width="1.5"/>
+    <path d="M13 19.2 L11.2 9.6 L18 13.8 L24 6.4 L30 13.8 L36.8 9.6 L35 19.2 Z" fill="#FBEDD0" stroke="#FBEDD0" stroke-width="1.4" stroke-linejoin="round"/>
+    <circle cx="11.6" cy="9.2" r="1.9" fill="#F65B22"/><circle cx="24" cy="6.1" r="2.1" fill="#F65B22"/><circle cx="36.4" cy="9.2" r="1.9" fill="#F65B22"/>
+    <rect x="13.2" y="18.8" width="21.6" height="4" rx="2" fill="#EBCFA6"/>
     <g transform="translate(24 30.4) scale(.38) translate(-48 -61)">
-      <path d="${blobBase}" fill="#F9E7A2"/>
-      <ellipse cx="33" cy="69" rx="10" ry="13" fill="#EFCF8C" opacity=".55"/>
-      <circle cx="41" cy="54" r="4.6" fill="#17223F"/><circle cx="60" cy="54" r="4.6" fill="#17223F"/>
-      <path d="M55 70 Q60 74 65 70" stroke="#17223F" stroke-width="4.4" stroke-linecap="round" fill="none"/>
+      <path d="${blobBase}" fill="#FBEDD0"/>
+      <ellipse cx="33" cy="69" rx="10" ry="13" fill="#EBCFA6" opacity=".58"/>
+      <circle cx="41" cy="54" r="4.6" fill="#0D2242"/><circle cx="60" cy="54" r="4.6" fill="#0D2242"/>
+      <path d="M55 70 Q60 74 65 70" stroke="#0D2242" stroke-width="4.4" stroke-linecap="round" fill="none"/>
     </g>
   </svg>`;
   const icoGuard = `<svg viewBox="0 0 48 48" aria-hidden="true">
     <g transform="translate(15 27.4) scale(.34) translate(-48 -61)">
-      <path d="${blobBase}" fill="#F9E7A2"/>
-      <ellipse cx="33" cy="69" rx="10" ry="13" fill="#EFCF8C" opacity=".55"/>
-      <circle cx="41" cy="54" r="4.6" fill="#17223F"/><circle cx="60" cy="54" r="4.6" fill="#17223F"/>
-      <circle cx="76" cy="63" r="5" fill="none" stroke="#17223F" stroke-width="3.6"/>
+      <path d="${blobBase}" fill="#FBEDD0"/>
+      <ellipse cx="33" cy="69" rx="10" ry="13" fill="#EBCFA6" opacity=".58"/>
+      <circle cx="41" cy="54" r="4.6" fill="#0D2242"/><circle cx="60" cy="54" r="4.6" fill="#0D2242"/>
+      <circle cx="76" cy="63" r="5" fill="none" stroke="#0D2242" stroke-width="3.6"/>
     </g>
-    <path d="M26 26.4 C26.6 22.2 30 19.6 33.6 20.6 C35.6 17.8 39.6 18.6 40.4 21.6 C43 22.2 44.2 24.8 42.8 27.2 C41.2 29.7 37.8 30.2 34.6 29.8 C31 29.4 27.4 29 26 26.4 Z" fill="#FFF4CE"/>
-    <circle cx="31.4" cy="29.4" r="3.1" fill="#FFF4CE"/><circle cx="36.6" cy="28.8" r="2.7" fill="#FFF4CE"/>
-    <path d="M41 40.2 C36.2 39.2 34.6 34.8 37.4 31 C38.8 33.2 41 32 40.6 28.8 C44.4 31.2 46 34.8 44.2 37.8 C43.4 39.4 42.3 40 41 40.2 Z" fill="#EE542F"/>
-    <path d="M39.8 39.2 C38 38.4 37.4 36.6 38.7 34.9 C39.3 35.8 40.3 35.4 40.3 33.8 C42 34.9 42.6 36.8 41.7 38.1 Z" fill="#FFB15C" opacity=".85"/>
-    <path d="M44.6 22.8 C46.6 20.4 44.6 18.6 46.3 16.2" stroke="#F9E7A2" stroke-opacity=".62" stroke-width="1.6" stroke-linecap="round" fill="none"/>
+    <path d="M26 26.4 C26.6 22.2 30 19.6 33.6 20.6 C35.6 17.8 39.6 18.6 40.4 21.6 C43 22.2 44.2 24.8 42.8 27.2 C41.2 29.7 37.8 30.2 34.6 29.8 C31 29.4 27.4 29 26 26.4 Z" fill="#FEF7E7"/>
+    <circle cx="31.4" cy="29.4" r="3.1" fill="#FEF7E7"/><circle cx="36.6" cy="28.8" r="2.7" fill="#FEF7E7"/>
+    <path d="M41 40.2 C36.2 39.2 34.6 34.8 37.4 31 C38.8 33.2 41 32 40.6 28.8 C44.4 31.2 46 34.8 44.2 37.8 C43.4 39.4 42.3 40 41 40.2 Z" fill="#F65B22"/>
+    <path d="M39.8 39.2 C38 38.4 37.4 36.6 38.7 34.9 C39.3 35.8 40.3 35.4 40.3 33.8 C42 34.9 42.6 36.8 41.7 38.1 Z" fill="#FFA46B" opacity=".9"/>
+    <path d="M44.6 22.8 C46.6 20.4 44.6 18.6 46.3 16.2" stroke="#FBEDD0" stroke-opacity=".68" stroke-width="1.6" stroke-linecap="round" fill="none"/>
+  </svg>`;
+  const icoFallen = `<svg viewBox="0 0 48 48" aria-hidden="true">
+    <circle cx="24" cy="24" r="19" fill="none" stroke="#FBEDD0" stroke-opacity=".22" stroke-width="1.5"/>
+    <g transform="translate(17 25.4) scale(.37) translate(-48 -61)">
+      <path d="${blobBase}" fill="#FBEDD0"/>
+      <ellipse cx="33" cy="69" rx="10" ry="13" fill="#EBCFA6" opacity=".58"/>
+      <circle cx="41" cy="54" r="4.6" fill="#0D2242"/><circle cx="60" cy="54" r="4.6" fill="#0D2242"/>
+      <path d="M52 72 Q58 68 64 72" stroke="#0D2242" stroke-width="4.4" stroke-linecap="round" fill="none"/>
+      <path d="M37 59 C34.6 62.8 35.2 65.6 37.4 67 C39.9 65.6 40.3 62.8 37 59 Z" fill="#FEF7E7"/>
+    </g>
+    <path d="M38.2 16.2 C34.8 21.1 34.4 25.5 38.1 27.7 C42 25.5 41.5 21.1 38.2 16.2 Z" fill="#FEF7E7"/>
+    <path d="M42.1 27.8 C39.9 30.8 40 33.6 42.2 35 C44.6 33.6 44.7 30.8 42.1 27.8 Z" fill="#EBCFA6" opacity=".9"/>
+    <circle cx="34.8" cy="35.8" r="2" fill="#F65B22"/>
   </svg>`;
   document.getElementById("statGrid").innerHTML=`
     <div class="stat-card glass"><div class="stat-ico">${icoStreak}</div><div class="stat-body"><div class="name">当前连续</div><div class="num">${calcStreak()}<small>天</small></div></div></div>
     <div class="stat-card glass"><div class="stat-ico">${icoLongest}</div><div class="stat-body"><div class="name">最长连续</div><div class="num">${longestStreak()}<small>天</small></div></div></div>
     <div class="stat-card glass"><div class="stat-ico">${icoGuard}</div><div class="stat-body"><div class="name">守住</div><div class="num" style="color:var(--green-deep)">${good}<small>次</small></div></div></div>
-    <div class="stat-card glass"><div class="stat-ico tone-wine"><img src="assets/fallen-avatar-v7.png" alt="破戒"></div><div class="stat-body"><div class="name">破戒</div><div class="num" style="color:var(--red)">${bad}<small>次</small></div></div></div>`;
+    <div class="stat-card glass"><div class="stat-ico">${icoFallen}</div><div class="stat-body"><div class="name">破戒</div><div class="num" style="color:var(--red)">${bad}<small>次</small></div></div></div>`;
   renderCal();
   const cnt={};
   days.filter(r=>r.r==="bad"&&r.trigger).forEach(r=>{cnt[r.trigger]=(cnt[r.trigger]||0)+1;});
@@ -1827,7 +2582,7 @@ function showToast(msg){
   clearTimeout(toastTimer); toastTimer=setTimeout(()=>el.classList.remove("show"),2200);
 }
 function openTodayLockedSheet(){
-  openSheet(`<h3>今天还没打卡</h3><p>今天的状态请先在首页选择。<br>“守住了”直接点击，“我破戒了”需长按 1.5 秒确认。</p>
+  openSheet(`<h3>今天还没打卡</h3><p>今天的状态请先在首页选择。<br>“守住了”直接点击，“我破戒了”需长按 1.5 秒确认；打卡后可点首页结果卡或日历修改。</p>
     <div class="sheet-btns"><button type="button" class="b-cancel" onclick="closeSheet()">知道了</button>
     <button type="button" class="b-ok" onclick="closeSheet();showView('view-home')">去首页</button></div>`);
 }
@@ -1890,6 +2645,7 @@ function saveRecordEdit(){
   }
   const nowTs=Date.now();
   DB.records[k]=Object.assign({}, DB.records[k]||{}, {r:editRecChoice, trigger:trigger, updatedAt:nowTs, ts:nowTs});
+  if(k===t) markHomeStateChanged();
   save(); closeSheet();
   renderHome(); renderRecords();
   showToast((k===t?"已更新今天的记录":"已补记 "+dateCN(k))+" · 小小熄状态已同步");
@@ -1921,14 +2677,27 @@ function renderMe(){
 }
 function renderPrivacySettings(){
   const pr=DB.privacy||{showStatus:true,showStreak:true,showHistory:true};
-  const s=document.getElementById("privacyStatusVal"), k=document.getElementById("privacyStreakVal"), h=document.getElementById("privacyHistoryVal");
+  const s=document.getElementById("privacyStatusVal"), k=document.getElementById("privacyStreakVal"), h=document.getElementById("privacyHistoryVal"), oc=document.getElementById("onCallVal");
   if(s) s.textContent=pr.showStatus?"已开启":"已关闭";
   if(k) k.textContent=pr.showStreak?"已开启":"已关闭";
   if(h) h.textContent=pr.showHistory===false?"已关闭":"已开启";
+  if(oc) oc.textContent=DB.onCall===false?"已关闭":"已开启";
 }
 document.getElementById("privacyStatusBtn").onclick=()=>toggleFriendPrivacy("showStatus");
 document.getElementById("privacyStreakBtn").onclick=()=>toggleFriendPrivacy("showStreak");
 document.getElementById("privacyHistoryBtn").onclick=()=>toggleFriendPrivacy("showHistory");
+(function(){
+  const b=document.getElementById("onCallBtn");
+  if(!b) return;
+  b.onclick=function(){
+    DB.onCall = DB.onCall === false;
+    save(); renderPrivacySettings();
+    if(AUTH.token) pushCloudProfile();
+    if(typeof updateSosHero==="function") updateSosHero();
+    if(typeof sosPollNow==="function") sosPollNow();
+    showToast(DB.onCall?"已开启，好友呼救时会弹给你":"已关闭，不再接收同行呼救");
+  };
+})();
 function openSheet(html){ const t=document.getElementById("toast"); if(t) t.classList.remove("show"); document.getElementById("sheetBody").innerHTML=html; document.getElementById("sheetMask").classList.add("show"); }
 function closeSheet(){ document.getElementById("sheetMask").classList.remove("show"); inboxOpen=false; }
 document.getElementById("sheetMask").addEventListener("click",e=>{ if(e.target.id==="sheetMask") closeSheet(); });
@@ -1938,6 +2707,14 @@ window.appBack=function(){
   try{
     const auth=document.getElementById("authScreen");
     if(auth && auth.classList.contains("show")) return true;
+    const sosOv=document.getElementById("sosOverlay");
+    if(sosOv && sosOv.classList.contains("show")){
+      if(SOS_STATE){
+        if(SOS_STATE.phase==="incoming") sosDismissIncoming();
+        else if(SOS_STATE.phase==="fallback" || SOS_STATE.phase==="ended" || SOS_STATE.phase==="error") closeSosOverlay();
+      }
+      return true;
+    }
     const sheet=document.getElementById("sheetMask");
     if(sheet && sheet.classList.contains("show")){ if(typeof closeSheet==="function") closeSheet(); return true; }
     const th=document.getElementById("theater");
@@ -1970,7 +2747,7 @@ function renderMeAvatar(){
 }
 function openAvatarSheet(){
   const cur=DB.avatar||{};
-  const names={tired:"蓄力",normal:"平常",energy:"高能",fallen:"低谷"};
+  const names={tired:"冲动",normal:"日常",energy:"守住",fallen:"失守"};
   const presets=["tired","normal","energy","fallen"].map(k=>`
     <button type="button" class="av-opt ${cur.type==="preset"&&cur.key===k?"on":""}" onclick="setAvatarPreset('${k}')">
       <img src="${MASCOT[k]}" alt=""><span>${names[k]}</span></button>`).join("");
@@ -2039,7 +2816,7 @@ if(DEV_MODE){
   const resetBtn=document.getElementById("resetData");
   if(resetBtn) resetBtn.onclick=()=>{
     openSheet(`<h3 style="color:var(--red)">确认清空全部数据？</h3>
-      <p>所有打卡记录、统计、设置将被永久删除。<br>仅清除本机测试数据，不影响正式版。</p>
+      <p>当前测试账号的打卡记录、同行关系与呼救记录将被清空。<br>只清除测试环境数据，不会影响正式版账号与数据。</p>
       <div class="sheet-btns"><button class="b-cancel" onclick="closeSheet()">再想想</button>
       <button class="b-danger" onclick="resetAllData(this)">确认清空</button></div>`);
   };
@@ -2049,13 +2826,14 @@ async function resetAllData(btn){
   if(btn){ btn.disabled=true; btn.textContent="清空中…"; }
   suppressSync=true;
   try{
+    if(AUTH.token) await api("dev.reset", {token:AUTH.token});
     Object.keys(localStorage).filter(k=>k.indexOf(BASE_KEY)===0).forEach(k=>localStorage.removeItem(k));
     localStorage.removeItem(KEY);
     location.reload();
   }catch(e){
     suppressSync=false;
     if(btn){ btn.disabled=false; btn.textContent="确认清空"; }
-    alert("清空失败，请稍后重试");
+    alert((e && e.error) ? ("清空失败：" + e.error) : "清空失败，请稍后重试");
   }
 }
 
@@ -2103,7 +2881,7 @@ async function submitAuth(){
     AUTH.token=d.token; AUTH.profile=d.profile; AUTH.guest=false; saveAuth();
     if(authMode==="register"){
       try{
-        const up=await api("user.update",{token:AUTH.token, patch:{nickname:DB.name||account, avatar:DB.avatar||null, privacy:DB.privacy||{showStatus:true,showStreak:true,showHistory:true}}});
+        const up=await api("user.update",{token:AUTH.token, patch:{nickname:DB.name||account, avatar:DB.avatar||null, onCall:DB.onCall!==false, privacy:DB.privacy||{showStatus:true,showStreak:true,showHistory:true}}});
         if(up && up.profile){ AUTH.profile=up.profile; saveAuth(); }
       }catch(e){}
     }
@@ -2154,94 +2932,182 @@ function updateTabBadge(n){
   if(num>0){ el.hidden=false; el.textContent=num>9?"9+":String(num); }
   else { el.hidden=true; el.textContent=""; }
 }
-function inboxEntryHTML(){
+function peerReqStripHTML(){
+  const incoming=(FRIEND_DATA&&FRIEND_DATA.incoming)||[];
+  if(!incoming.length) return "";
+  return `<button type="button" class="peer-req-strip" onclick="openAddFriendSheet()"><span>有 ${incoming.length} 位同行想和你一起走</span><span>查看 ›</span></button>`;
+}
+function sosOnlineInnerHTML(){
+  const online=(SOS_STATE&&SOS_STATE.online)||[];
+  if(!online.length) return "现在没有同行在线，按下后我先陪你撑住";
+  const avs=online.slice(0,3).map(f=>`<span class="sos-online-ava">${friendAvatarHTML({avatar:f.avatar})}</span>`).join("");
+  return `<span class="sos-online-avas">${avs}</span><span>现在有 ${online.length} 位同行在线</span>`;
+}
+function updatePeerBadges(){
   const d=FRIEND_NOTIF||{};
-  const pending=Number(d.pendingRequests)||0, cheers=Number(d.unreadCheers)||0;
-  const total=Number(d.unread)||(pending+cheers);
-  const parts=[];
-  if(pending) parts.push(pending+" 条新的好友申请");
-  if(cheers) parts.push(cheers+" 条新鼓励");
-  const sub=parts.length?parts.join(" · "):"好友申请与收到的鼓励会出现在这里";
-  return `<button type="button" class="friend-inbox glass" onclick="openFriendInbox()">
-    <span class="inbox-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9.2a6 6 0 0 1 12 0c0 5 2 6.2 2 6.2H4s2-1.2 2-6.2Z"/><path d="M10 19.2a2.2 2.2 0 0 0 4 0"/></svg></span>
-    <span class="inbox-info"><span class="inbox-title">消息</span><span class="inbox-sub">${esc(sub)}</span></span>
-    ${total>0?`<span class="inbox-count">${total>9?"9+":total}</span>`:`<span class="friend-chevron" aria-hidden="true">›</span>`}
-  </button>`;
+  const total=Number(d.unread)||0;
+  const badge=document.getElementById("peerInboxBadge");
+  if(badge){
+    if(total>0){ badge.hidden=false; badge.textContent=total>9?"9+":String(total); }
+    else { badge.hidden=true; badge.textContent=""; }
+  }
+  const strip=document.getElementById("peerReqStrip");
+  if(strip) strip.innerHTML=peerReqStripHTML();
+  updateTabBadge(total);
 }
-function updateInboxEntry(){
-  const slot=document.getElementById("friendInboxSlot");
-  if(slot) slot.innerHTML=inboxEntryHTML();
-}
+function updateInboxEntry(){ updatePeerBadges(); }
+function sosOrbSvg(){ return '<svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M12.2 2.8c1.5 3.2 4.7 5 4.7 9.3a4.9 4.9 0 0 1-9.8 0c0-1.8.8-3.3 2.1-4.6.2 1.4.9 2.3 1.8 2.8.1-2.6.4-4.8 1.2-7.5Z" fill="#fffaf0"/><path d="M11.8 12.4c.9 1.3 1.9 2.1 1.9 3.5a1.9 1.9 0 0 1-3.8 0c0-1.3.9-2.2 1.9-3.5Z" fill="#f6b26b"/></svg>'; }
 function drawFriends(note){
   const body=document.getElementById("friendsBody");
+  if(!body) return;
   const u=curUser();
   if(!u){
-    body.innerHTML=`<div class="friend-login-card glass"><div class="fl-title">登录后，和同伴互相守望</div>
-      <p>登录后获得专属好友码，添加好友后能看到彼此今天有没有守住。<br>换设备登录同一账号，好友关系还在。</p>
+    body.innerHTML=`<div class="peer-login glass"><div class="peer-login-orb">${sosOrbSvg()}</div>
+      <div class="fl-title">登录后，和同伴互相守望</div>
+      <p>好友之间互相看见今天有没有守住；<br>撑不住的时候按一下，在线同行会立刻收到。</p>
       <button type="button" onclick="openAuth('login')">登录 / 注册</button></div>`;
     return;
   }
   const d=FRIEND_DATA || {friends:[],incoming:[],outgoing:[]};
-  const friends=d.friends||[], outgoing=d.outgoing||[];
-  const noteText=note&&note.text ? note.text : "把好友码发给对方，对方输入后你会收到申请，点上方「消息」同意即可。";
-  const noteCls=note&&note.cls ? note.cls : "";
-  let html=`<div id="friendInboxSlot">${inboxEntryHTML()}</div>
-    <div class="friend-code-card glass" style="margin-top:10px">
-      <div><div class="friend-code-label">我的好友码</div><div class="friend-code">${esc(u.code)}</div></div>
-      <button type="button" class="copy-btn" onclick="copyFriendCode()">复制</button>
-    </div>
-    <div class="friend-add">
-      <input id="friendCodeInput" maxlength="6" placeholder="输入好友的 6 位好友码" autocomplete="off" value="${note&&note.keep?esc(note.keep):""}">
-      <button type="button" id="addFriendBtn">添加</button>
-    </div>
-    <div class="friend-note ${noteCls}" id="friendNote">${esc(noteText)}</div>`;
-  if(outgoing.length){
-    html+=`<div class="friend-note" style="margin-top:-2px">已发出申请：${outgoing.map(r=>esc(r.name||"好友")).join("、")}，等待对方同意。</div>`;
-  }
-  html+=`<div class="friend-sec"><div class="friend-sec-title">我的好友 <small>${friends.length} 位 · 双击卡片可打气</small></div>`;
+  const friends=d.friends||[];
+  const onlineSet=new Set(((SOS_STATE&&SOS_STATE.online)||[]).map(x=>x.uid));
+  const notif=FRIEND_NOTIF||{};
+  const unread=Number(notif.unread)||0;
+  const noteHtml=(note&&note.text)?`<div class="friend-note ${note.cls||""}" style="padding:0 4px;margin-top:8px">${esc(note.text)}</div>`:"";
+  const bell=`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9.2a6 6 0 0 1 12 0c0 5 2 6.2 2 6.2H4s2-1.2 2-6.2Z"/><path d="M10 19.2a2.2 2.2 0 0 0 4 0"/></svg>`;
+  let listHtml="";
   if(!friends.length){
-    html+=`<div class="friend-empty glass"><b>还没有好友</b>把好友码发给对方，或输入对方的好友码。<br>好友之间只看今日状态、连续天数与近 7 天记录，看不到你的诱因和隐私。</div>`;
+    listHtml=`<div class="peer-empty glass"><div class="peer-empty-title">还没有同行</div>
+      <p>邀请一个人一起走。守住的时候互相看见，撑不住的时候有人拉你一把。</p>
+      <button type="button" onclick="openAddFriendSheet()">邀请第一位同行</button></div>`;
   }else{
-    friends.forEach(f=>{
-      html+=`<button type="button" class="friend-card glass" onclick="onFriendCardTap('${f.uid}', this)">
-        <span class="friend-ava ${f.tone||"neutral"}">${friendAvatarHTML(f)}</span>
-        <span class="friend-info"><span class="friend-name">${esc(f.name||"好友")}</span><span class="friend-line ${f.tone||"neutral"}">${esc(f.text||"")}</span></span>
+    listHtml=friends.map(f=>{
+      const on=onlineSet.has(f.uid);
+      return `<button type="button" class="friend-card glass" onclick="onFriendCardTap('${f.uid}', this)">
+        <span class="friend-ava ${f.tone||"neutral"}${on?" online":""}">${friendAvatarHTML(f)}</span>
+        <span class="friend-info"><span class="friend-name">${esc(f.name||"好友")}</span><span class="friend-line ${f.tone||"neutral"}">${on?'<span class="online-pill">在线</span>':''}${esc(f.text||"")}</span></span>
         <span class="friend-chevron" aria-hidden="true">›</span></button>`;
-    });
+    }).join("");
   }
-  html+=`</div>`;
-  body.innerHTML=html;
-  const btn=document.getElementById("addFriendBtn"), inp=document.getElementById("friendCodeInput");
-  if(btn) btn.onclick=submitFriendCode;
-  if(inp) inp.addEventListener("keydown",e=>{ if(e.key==="Enter") submitFriendCode(); });
+  body.innerHTML=`<div class="peer-hero glass">
+      <div class="peer-hero-top">
+        <span class="peer-kicker">同行守望</span>
+        <div class="peer-actions">
+          <button type="button" class="peer-icon-btn" onclick="openFriendInbox()" aria-label="消息">${bell}<span class="peer-badge" id="peerInboxBadge" ${unread>0?"":"hidden"}>${unread>0?(unread>9?"9+":unread):""}</span></button>
+        </div>
+      </div>
+      <div class="sos-title">撑不住的时候，<br>不用一个人扛。</div>
+      <div class="sos-orb-wrap">
+        <button type="button" class="sos-orb" id="sosStartBtn" onclick="startSos()" aria-label="请帮帮我，呼叫在线同行">
+          <span class="sos-orb-face" aria-hidden="true"></span>
+          <span class="sos-orb-label">请帮帮我</span>
+        </button>
+      </div>
+      <div class="sos-sub">按下后，在线同行会立刻收到</div>
+      <div class="sos-online" id="sosOnline">${sosOnlineInnerHTML()}</div>
+    </div>
+    <div id="peerReqStrip">${peerReqStripHTML()}</div>
+    ${noteHtml}
+    <div class="peer-sec">
+      <div class="peer-sec-head"><span class="peer-sec-title">同行的人</span><div class="peer-sec-actions"><small>${friends.length?friends.length+" 位 · 双击打气":""}</small><button type="button" class="peer-add-pill" onclick="openAddFriendSheet()" aria-label="添加同行">＋ 添加同行</button></div></div>
+      <div class="peer-list" id="peerList">${listHtml}</div>
+    </div>`;
 }
 function renderFriends(note){
   const u=curUser();
   if(!u){ drawFriends(note); return; }
   if(FRIEND_DATA) drawFriends(note);
-  else document.getElementById("friendsBody").innerHTML=`<div class="friend-note">正在加载好友列表…</div>`;
+  else {
+    const body=document.getElementById("friendsBody");
+    if(body) body.innerHTML=`<div class="peer-loading">正在加载同行…</div>`;
+  }
   refreshFriendNotifications(true);
-  api("friend.list",{token:AUTH.token}).then(function(d){
+  return api("friend.list",{token:AUTH.token}).then(function(d){
     FRIEND_DATA=d;
     drawFriends(note);
     renderMe();
   }).catch(function(e){
     if(e && e.code==="UNAUTHORIZED"){ handleSessionExpired(); drawFriends(); return; }
-    drawFriends({text:(e&&e.error)||"好友列表加载失败，请稍后重试", cls:"bad", keep:note&&note.keep});
+    drawFriends({text:(e&&e.error)||"同行列表加载失败，请稍后重试", cls:"bad"});
   });
+}
+async function reloadFriendData(){
+  const d=await api("friend.list",{token:AUTH.token});
+  FRIEND_DATA=d;
+  drawFriends();
+  refreshFriendNotifications(true);
+  return d;
+}
+function openAddFriendSheet(note){
+  const u=curUser();
+  if(!u){ openAuth("login"); return; }
+  renderAddFriendSheet(note);
+}
+function renderAddFriendSheet(note){
+  const u=curUser(); if(!u) return;
+  const d=FRIEND_DATA||{friends:[],incoming:[],outgoing:[]};
+  const incoming=d.incoming||[], outgoing=d.outgoing||[];
+  let reqHtml="";
+  if(incoming.length){
+    reqHtml=`<div class="add-sheet-sub"><span>新的申请</span><small>${incoming.length} 位</small></div>`+
+      incoming.map(r=>`<div class="req-card glass"><div class="req-info">${esc(r.name||"有人")} 想和你成为同行<small>好友码 ${esc(r.inviteCode||"")}</small></div>
+        <button type="button" class="req-reject" onclick="answerFriendRequest('${r.id}',false)">忽略</button>
+        <button type="button" class="req-accept" onclick="answerFriendRequest('${r.id}',true)">同意</button></div>`).join("");
+  }else{
+    reqHtml=`<div class="add-sheet-sub"><span>新的申请</span><small>暂无</small></div><div class="add-sheet-empty">有人输入你的好友码后，申请会出现在这里。</div>`;
+  }
+  const outHtml=outgoing.length?`<div class="add-sheet-note">已发出申请：${outgoing.map(r=>esc(r.name||"好友")).join("、")}，等待对方同意。</div>`:"";
+  const noteText=note&&note.text?note.text:"把好友码发给对方，对方输入后你会收到申请。";
+  const noteCls=note&&note.cls?note.cls:"";
+  openSheet(`<div class="add-sheet">
+    <h3>添加同行</h3>
+    <div class="add-code-box">
+      <div><div class="add-code-label">我的好友码</div><div class="add-code-val">${esc(u.code)}</div></div>
+      <button type="button" class="add-copy-btn" onclick="copyFriendCode()">复制</button>
+    </div>
+    <div class="friend-add">
+      <input id="friendCodeInput" maxlength="6" placeholder="输入好友的 6 位好友码" autocomplete="off" value="${note&&note.keep?esc(note.keep):""}">
+      <button type="button" id="addFriendBtn">添加</button>
+    </div>
+    <div class="add-sheet-note ${noteCls}" id="addSheetNote">${esc(noteText)}</div>
+    ${outHtml}
+    ${reqHtml}
+    <div class="sheet-btns"><button type="button" class="b-cancel" onclick="closeSheet()">关闭</button></div>
+  </div>`);
+  const btn=document.getElementById("addFriendBtn"), inp=document.getElementById("friendCodeInput");
+  if(btn) btn.onclick=submitFriendCode;
+  if(inp) inp.addEventListener("keydown",e=>{ if(e.key==="Enter") submitFriendCode(); });
+}
+function setAddSheetNote(text, cls, keep){
+  const el=document.getElementById("addSheetNote");
+  if(el){ el.className="add-sheet-note "+(cls||""); el.textContent=text; }
+  const inp=document.getElementById("friendCodeInput");
+  if(inp && keep!==undefined) inp.value=keep;
+  else if(inp && !keep) inp.value="";
+}
+async function answerFriendRequest(id, accept){
+  try{
+    await api(accept?"friend.accept":"friend.reject",{token:AUTH.token, requestId:id});
+    await reloadFriendData();
+    renderAddFriendSheet({text:accept?"已同意，成为同行":"已忽略该申请", cls:accept?"good":""});
+  }catch(e){
+    if(e && e.code==="UNAUTHORIZED"){ closeSheet(); handleSessionExpired(); return; }
+    setAddSheetNote((e&&e.error)||"操作失败，请稍后重试","bad");
+  }
 }
 async function submitFriendCode(){
   const inp=document.getElementById("friendCodeInput");
   const code=((inp&&inp.value)||"").trim().toUpperCase();
-  if(!code){ drawFriends({text:"先输入对方的好友码",cls:"bad"}); return; }
-  if(code.length!==6){ drawFriends({keep:code,text:"好友码是 6 位字符，核对一下",cls:"bad"}); return; }
+  if(!code){ setAddSheetNote("先输入对方的好友码","bad"); return; }
+  if(code.length!==6){ setAddSheetNote("好友码是 6 位字符，核对一下","bad",code); return; }
   const btn=document.getElementById("addFriendBtn"); if(btn) btn.disabled=true;
   try{
     await api("friend.send",{token:AUTH.token, inviteCode:code});
-    renderFriends({text:"申请已发出，等对方同意即可。",cls:"good"});
+    await reloadFriendData();
+    renderAddFriendSheet({text:"申请已发出，等对方同意即可。",cls:"good"});
   }catch(e){
-    if(e && e.code==="UNAUTHORIZED"){ handleSessionExpired(); drawFriends(); return; }
-    drawFriends({keep:code,text:(e&&e.error)||"发送失败，请稍后重试",cls:"bad"});
+    if(e && e.code==="UNAUTHORIZED"){ closeSheet(); handleSessionExpired(); return; }
+    setAddSheetNote((e&&e.error)||"发送失败，请稍后重试","bad",code);
   }finally{ if(btn) btn.disabled=false; }
 }
 async function acceptFriend(id){
@@ -2276,11 +3142,10 @@ function relTime(ts){
   return (d.getMonth()+1)+"月"+d.getDate()+"日";
 }
 function refreshFriendNotifications(silent){
-  if(!curUser() || DEV_MODE){ updateTabBadge(0); return Promise.resolve(); }
+  if(!curUser()){ updateTabBadge(0); return Promise.resolve(); }
   return api("friend.notifications",{token:AUTH.token}).then(function(d){
     FRIEND_NOTIF=d;
-    updateTabBadge(Number(d.unread)||0);
-    updateInboxEntry();
+    updatePeerBadges();
     if(inboxOpen) drawInbox();
   }).catch(function(e){
     if(e && e.code==="UNAUTHORIZED"){ handleSessionExpired(); }
@@ -2302,8 +3167,7 @@ async function openFriendInbox(){
       }catch(e){}
     }
     FRIEND_NOTIF=d;
-    updateTabBadge(Number(d.unread)||0);
-    updateInboxEntry();
+    updatePeerBadges();
     drawInbox();
   }catch(e){
     if(e && e.code==="UNAUTHORIZED"){ closeSheet(); handleSessionExpired(); return; }
@@ -2483,12 +3347,831 @@ function toggleFriendPrivacy(k){
 }
 function copyFriendCode(){
   const u=curUser(); if(!u) return;
-  const done=ok=>drawFriends({text:ok?"好友码已复制，发给朋友即可":"复制失败，请手动记下 "+u.code,cls:ok?"good":"bad"});
+  const done=ok=>{
+    const text=ok?"好友码已复制，发给朋友即可":"复制失败，请手动记下 "+u.code;
+    const el=document.getElementById("addSheetNote");
+    if(el){ el.className="add-sheet-note "+(ok?"good":"bad"); el.textContent=text; }
+    else showToast(text);
+  };
   if(navigator.clipboard && navigator.clipboard.writeText){
     navigator.clipboard.writeText(u.code).then(()=>done(true)).catch(()=>done(false));
   }else{
     try{
       const ta=document.createElement("textarea"); ta.value=u.code; ta.style.position="fixed"; ta.style.opacity="0";
+      document.body.appendChild(ta); ta.select(); const ok=document.execCommand("copy"); ta.remove(); done(ok);
+    }catch(e){ done(false); }
+  }
+}
+
+/* ================= 同行 SOS 呼救（好友互助 · 强体感陪伴） ================= */
+SOS_STATE = {
+  pollTimer:null, polling:false, tickTimer:null, offset:0,
+  online:[], onlineCount:0, onlineSig:"", onCall:true,
+  session:null, incoming:null, dismissedIncoming:null,
+  overlayOpen:false, phase:"", role:"", renderKey:"", error:"",
+  starting:false, claiming:false, acting:false, sending:false,
+  seenSeq:0, seenBreathe:0, seenMsgIds:new Set(), events:[], feedSig:"",
+  waitStart:0, expiryPolled:false, incomingExpiryPolled:false,
+  incomingVibeTimer:null, flashTimer:null, claimJustNow:false,
+  endedTitle:"", endedSub:""
+};
+
+let sosAudioCtx = null;
+function sosNow(){ return Date.now() + (SOS_STATE.offset || 0); }
+function sosAudio(){
+  if(DB && DB.sound === false) return null;
+  try{
+    const AC = window.AudioContext || window.webkitAudioContext;
+    if(!AC) return null;
+    if(!sosAudioCtx) sosAudioCtx = new AC();
+    if(sosAudioCtx.state === "suspended") sosAudioCtx.resume().catch(function(){});
+    return sosAudioCtx;
+  }catch(e){ return null; }
+}
+function sosTone(notes, type){
+  const ctx = sosAudio(); if(!ctx) return;
+  try{
+    const base = ctx.currentTime + .012;
+    notes.forEach(function(n){
+      const o = ctx.createOscillator(), g = ctx.createGain();
+      o.type = n[3] || type || "sine";
+      o.frequency.setValueAtTime(n[0], base + n[1]);
+      if(n[4]) o.frequency.exponentialRampToValueAtTime(Math.max(80, n[4]), base + n[1] + n[2] * .82);
+      const vol = n[5] || .055;
+      g.gain.setValueAtTime(.0001, base + n[1]);
+      g.gain.exponentialRampToValueAtTime(vol, base + n[1] + .035);
+      g.gain.exponentialRampToValueAtTime(.0001, base + n[1] + n[2]);
+      o.connect(g); g.connect(ctx.destination);
+      o.start(base + n[1]); o.stop(base + n[1] + n[2] + .05);
+    });
+  }catch(e){}
+}
+function playSosTone(kind){
+  if(kind === "start") sosTone([[220,0,.38],[330.3,.13,.5]], "sine");
+  else if(kind === "incoming") sosTone([[392,0,.26],[523.25,.16,.3],[659.25,.34,.5],[523.25,.52,.45]], "sine");
+  else if(kind === "catch") sosTone([[261.6,0,.4],[392,.08,.5],[523.25,.18,.75]], "sine");
+  else if(kind === "pull") sosTone([[261.6,0,.36,0,523.25]], "sine");
+  else if(kind === "breathe") sosTone([[329.6,0,.5,0,220]], "sine");
+  else if(kind === "knock") sosTone([[180,0,.09],[180,.16,.11]], "triangle");
+  else if(kind === "soft") sosTone([[329.6,0,.32],[261.6,.14,.45]], "sine");
+  else if(kind === "good") sosTone([[392,0,.26],[523.25,.14,.42]], "sine");
+  else sosTone([[220,0,.14]], "sine");
+}
+
+function sosAvatarImg(av, fallbackMascot){
+  if(av && av.type === "image" && av.data) return `<img class="photo" src="${esc(av.data)}" alt="">`;
+  if(av && av.type === "preset" && MASCOT[av.key]) return `<img class="preset" src="${MASCOT[av.key]}" alt="">`;
+  return `<img src="${MASCOT[fallbackMascot] || MASCOT.normal}" alt="">`;
+}
+function sosBeaconAvatarsHTML(){
+  const list = (SOS_STATE.online || []).slice(0,3);
+  return list.map(function(f, i){
+    return `<span class="sos-beacon-ava a${i+1}">${friendAvatarHTML({avatar:f.avatar})}</span>`;
+  }).join("");
+}
+function sosStageTop(rightHtml){
+  return `<div class="sos-stage-top"><span class="sos-stage-brand">熄<em>QUENCH</em></span>${rightHtml||""}</div>`;
+}
+function sosWaitingHtml(){
+  return sosStageTop(`<button type="button" class="sos-top-btn" onclick="sosCancelWaiting()">先不呼救</button>`) + `
+    <div class="sos-bg" aria-hidden="true"><img src="assets/xiaoxiaoxi/scene-sos-full.webp" alt=""></div>
+    <div class="sos-center">
+      <h1 class="sos-stage-title" id="sosWaitTitle">正在叫你的同行</h1>
+      <p class="sos-stage-sub" id="sosWaitSub">别急，先跟着光圈慢慢呼吸</p>
+      <div class="sos-scene-avas" id="sosBeaconAvas" aria-label="在线同行"></div>
+      <div class="sos-countdown"><span class="sos-countdown-dot"></span><span id="sosWaitCount">正在发出信号…</span></div>
+      <div class="sos-breath-hint" id="sosWaitBreath">吸气…</div>
+    </div>
+    <div class="sos-stage-foot"><span style="font-size:.66rem;color:rgba(255,228,220,.84);line-height:1.65;text-align:center;text-shadow:0 2px 8px rgba(0,0,0,.65)">在线同行会立刻收到 · 没人接时我会陪你撑过这一分钟</span></div>`;
+}
+function sosConnectedHtml(){
+  const s = SOS_STATE.session; if(!s) return "";
+  const isHelper = SOS_STATE.role === "helper";
+  const helperName = (s.helper && s.helper.name) || "同行";
+  const reqName = (s.requester && s.requester.name) || "同行";
+  const reqAva = (s.requester && s.requester.avatar) || DB.avatar || null;
+  const helperAva = (s.helper && s.helper.avatar) || null;
+  const selfAva = DB.avatar || null;
+  const leftAva = isHelper ? reqAva : selfAva;
+  const rightAva = isHelper ? selfAva : helperAva;
+  const leftLabel = isHelper ? esc(reqName) : "你";
+  const rightLabel = isHelper ? "你" : esc(helperName);
+  const title = isHelper ? `你接住了 ${esc(reqName)}` : `${esc(helperName)} 接住了你`;
+  const sub = isHelper ? "不用急着说话，先安静陪着他" : "不用急着说话，他正在陪着你";
+  const rightTop = isHelper ? `<button type="button" class="sos-top-btn" onclick="sosEndSession('helper_end')">结束陪伴</button>` : "";
+  const pullUsed = !!s.pullUsedAt;
+  let compose = "";
+  if(isHelper){
+    const chips = ["先离开那个地方","把手机放远一点","做三次深呼吸","我在这儿，先别做决定","去洗把脸喝口水"];
+    compose = `<div class="sos-compose">
+      <div class="sos-quick-panel" id="sosQuickPanel" aria-hidden="true">
+        <div class="sos-quick-head"><span>点一句直接发给他</span><button type="button" class="sos-quick-close" onclick="closeSosQuick()">收起</button></div>
+        <div class="sos-chips">${chips.map(t=>`<button type="button" class="sos-chip" onclick="sosSendMessage('${t}')">${t}</button>`).join("")}</div>
+      </div>
+      <div class="sos-helper-actions">
+        <button type="button" class="sos-act-btn primary" id="sosPullBtn" onclick="sosDoAction('pull')" ${pullUsed?"disabled":""}>
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 13.2V6.5a1.4 1.4 0 0 1 2.8 0v4.6"/><path d="M9.8 11V5.4a1.4 1.4 0 0 1 2.8 0v5.2"/><path d="M12.6 10.6V6.6a1.4 1.4 0 0 1 2.8 0v4.6"/><path d="M15.4 11.2V8.6a1.4 1.4 0 0 1 2.8 0v4.6c0 4.3-2.6 7-6.5 7-2.9 0-4.5-1.4-6.1-3.8l-2-3.2a1.5 1.5 0 0 1 2.4-1.7l1.9 1.7"/></svg>
+          <span>${pullUsed?"已拉过他":"拉你一把"}</span>
+        </button>
+        <button type="button" class="sos-act-btn" id="sosKnockBtn" onclick="sosDoAction('knock')">敲敲门<small>我在</small></button>
+        <button type="button" class="sos-act-btn" id="sosBreatheBtn" onclick="sosDoAction('breathe')">一起呼吸<small>60 秒同步</small></button>
+      </div>
+      <div class="sos-input-row">
+        <button type="button" class="sos-quick-toggle" id="sosQuickToggle" aria-expanded="false" aria-controls="sosQuickPanel" onclick="toggleSosQuick()">短语</button>
+        <input id="sosMsgInput" maxlength="160" aria-label="补充一句话" placeholder="想补充一句…" autocomplete="off" onkeydown="if(event.key==='Enter'){event.preventDefault();sosSendMessage();}">
+        <button type="button" class="sos-send-btn" onclick="sosSendMessage()">发送</button>
+      </div>
+    </div>`;
+  }else{
+    compose = `<div class="sos-compose">
+      <div class="sos-quick-panel" id="sosQuickPanel" aria-hidden="true">
+        <div class="sos-quick-head"><span>点一句发给他</span><button type="button" class="sos-quick-close" onclick="closeSosQuick()">收起</button></div>
+        <div class="sos-chips">
+          <button type="button" class="sos-chip" onclick="sosSendMessage('我还在撑')">我还在撑</button>
+          <button type="button" class="sos-chip" onclick="sosSendMessage('好一点了')">好一点了</button>
+        </div>
+      </div>
+      <div class="sos-input-row">
+        <button type="button" class="sos-quick-toggle" id="sosQuickToggle" aria-expanded="false" aria-controls="sosQuickPanel" onclick="toggleSosQuick()">短语</button>
+        <input id="sosMsgInput" maxlength="160" aria-label="输入想说的话" placeholder="想说什么都可以…" autocomplete="off" onkeydown="if(event.key==='Enter'){event.preventDefault();sosSendMessage();}">
+        <button type="button" class="sos-send-btn" onclick="sosSendMessage()">发送</button>
+      </div>
+      <button type="button" class="sos-requester-end" onclick="sosEndSession('resolved')">我缓过来了</button>
+    </div>`;
+  }
+  return sosStageTop(rightTop) + `
+    <div class="sos-link-head" id="sosLinkHead">
+      <div class="sos-person"><div class="sos-person-ava">${sosAvatarImg(leftAva, isHelper?"energy":"normal")}</div><span>${leftLabel}</span></div>
+      <div class="sos-link-line"><i></i><i></i><i></i></div>
+      <div class="sos-person"><div class="sos-person-ava">${sosAvatarImg(rightAva, "normal")}</div><span>${rightLabel}</span></div>
+    </div>
+    <div class="sos-connect-copy">
+      <div class="sos-connect-title">${title}</div>
+      <div class="sos-connect-sub">${sub}</div>
+    </div>
+    <div class="sos-breath-zone">
+      <div class="sos-breath" id="sosBreath">
+        <span class="sos-breath-ring a"></span><span class="sos-breath-ring b"></span>
+        <div class="sos-breath-halo" id="sosBreathHalo"></div>
+        <div class="sos-breath-core">${sosOrbSvg()}</div>
+      </div>
+      <div class="sos-breath-label" id="sosBreathLabel">${isHelper?"先安静陪着":"跟着光圈，慢慢呼吸"}</div>
+      <div class="sos-breath-time" id="sosBreathTime"></div>
+    </div>
+    <div class="sos-feed" id="sosFeed"></div>
+    ${compose}
+    <div class="sos-action-flash" id="sosActionFlash"></div>
+    <div class="sos-catch-flash" id="sosCatchFlash"><b>接住了</b><span>${isHelper?"你拉住了 "+esc(reqName):"他正在陪着你"}</span></div>`;
+}
+function sosIncomingHtml(){
+  const inc = SOS_STATE.incoming; if(!inc) return "";
+  const name = (inc.requester && inc.requester.name) || "一位同行";
+  return sosStageTop(`<span style="font-size:.64rem;font-weight:700;letter-spacing:.14em;color:rgba(255,225,216,.82);text-shadow:0 2px 8px rgba(0,0,0,.5)">同行呼救</span>`) + `
+    <div class="sos-bg" aria-hidden="true"><img src="assets/xiaoxiaoxi/scene-sos-full.webp" alt=""></div>
+    <div class="sos-center">
+      <h1 class="sos-stage-title">${esc(name)} 快撑不住了</h1>
+      <p class="sos-stage-sub">他按下了「请帮帮我」。<br>不用打字，接住后一个动作就能让他感觉到你在。</p>
+      <div class="sos-countdown"><span class="sos-countdown-dot"></span><span id="sosIncomingCount">还有 60 秒</span></div>
+    </div>
+    <div class="sos-incoming-actions">
+      <button type="button" class="sos-primary-btn" onclick="sosClaim()">我来拉他一把</button>
+      <button type="button" class="sos-soft-btn" onclick="sosDismissIncoming()">这次接不了</button>
+      <div class="sos-incoming-note">接住后只要陪着他，不需要会安慰人。</div>
+    </div>`;
+}
+function sosFallbackHtml(){
+  return sosStageTop(`<button type="button" class="sos-top-btn" onclick="closeSosOverlay()">先缓缓</button>`) + `
+    <div class="sos-center">
+      <div class="sos-fallback-mark">${sosOrbSvg()}</div>
+      <h1 class="sos-stage-title">这一分钟，先一起撑过去</h1>
+      <p class="sos-stage-sub">暂时没有同行接起，不用一个人扛。<br>先跟着下面做一件事。</p>
+      <div class="sos-steps">
+        <div class="sos-step"><b>把气呼长</b>拿稳手机，慢慢呼气</div>
+        <div class="sos-step"><b>换个位置</b>站起来，换个地方</div>
+        <div class="sos-step"><b>洗把脸</b>冷水，或者喝一口水</div>
+        <div class="sos-step"><b>找个真人</b>给现实朋友打个电话</div>
+      </div>
+      <div class="sos-hotline">
+        <div class="sos-hotline-main"><span>心理援助热线</span><strong><a href="tel:12356">12356</a></strong></div>
+        <small>紧急情况请直接拨打 <a href="tel:110">110</a> / <a href="tel:120">120</a>。呼救是同伴陪伴，不替代专业医疗或心理救助。</small>
+      </div>
+      <div class="sos-fallback-btns">
+        <button type="button" class="sos-primary-btn" onclick="sosRetryFromFallback()">再叫一次</button>
+        <div class="row"><button type="button" class="sos-soft-btn" onclick="sosShareToFriend()">发给微信好友</button><button type="button" class="sos-soft-btn" onclick="closeSosOverlay()">我缓过来了</button></div>
+      </div>
+    </div>`;
+}
+function sosEndedHtml(){
+  return sosStageTop(`<button type="button" class="sos-top-btn" onclick="closeSosOverlay()">收起</button>`) + `
+    <div class="sos-center">
+      <img class="sos-ended-art" src="assets/xiaoxiaoxi/mascot-rescued.webp" alt="小小熄慢慢缓过来">
+      <h1 class="sos-stage-title">${esc(SOS_STATE.endedTitle || "这次陪伴先到这里")}</h1>
+      <p class="sos-stage-sub">${esc(SOS_STATE.endedSub || "如果你还需要，随时可以再按一次「请帮帮我」。")}</p>
+      <button type="button" class="sos-primary-btn" onclick="sosRetryFromFallback()">再叫一次</button>
+      <button type="button" class="sos-soft-btn" style="margin-top:10px" onclick="closeSosOverlay()">我缓缓</button>
+    </div>`;
+}
+function sosErrorHtml(){
+  return sosStageTop(`<button type="button" class="sos-top-btn" onclick="closeSosOverlay()">收起</button>`) + `
+    <div class="sos-center">
+      <div class="sos-fallback-mark">${sosOrbSvg()}</div>
+      <h1 class="sos-stage-title">信号没发出去</h1>
+      <p class="sos-stage-sub">${esc(SOS_STATE.error || "网络没有接上，先别急。")}<br>先慢慢呼一口气，再试一次。</p>
+      <button type="button" class="sos-primary-btn" style="margin-top:16px" onclick="sosRetryFromFallback()">再试一次</button>
+      <button type="button" class="sos-soft-btn" style="margin-top:10px" onclick="closeSosOverlay()">先缓一缓</button>
+    </div>`;
+}
+function renderSos(force){
+  if(!SOS_STATE.overlayOpen) return;
+  const stage = document.getElementById("sosStage"); if(!stage) return;
+  const key = [SOS_STATE.phase, SOS_STATE.role || "", SOS_STATE.session ? SOS_STATE.session.id : "", SOS_STATE.incoming ? SOS_STATE.incoming.id : "", SOS_STATE.error || ""].join("|");
+  if(!force && key === SOS_STATE.renderKey){ updateSosLive(); updateSosFeed(); updateSosControls(); return; }
+  SOS_STATE.renderKey = key;
+  let cls = "sos-stage", html = "";
+  if(SOS_STATE.phase === "calling" || SOS_STATE.phase === "waiting"){ cls += " sos-waiting sos-scene"; html = sosWaitingHtml(); }
+  else if(SOS_STATE.phase === "connected"){ cls += " sos-connected"; html = sosConnectedHtml(); }
+  else if(SOS_STATE.phase === "incoming"){ cls += " sos-incoming sos-scene"; html = sosIncomingHtml(); }
+  else if(SOS_STATE.phase === "fallback"){ cls += " sos-fallback"; html = sosFallbackHtml(); }
+  else if(SOS_STATE.phase === "ended"){ cls += " sos-ended"; html = sosEndedHtml(); }
+  else { cls += " sos-ended"; html = sosErrorHtml(); }
+  stage.className = cls;
+  stage.innerHTML = html;
+  updateSosLive(); updateSosFeed(); updateSosControls();
+}
+function openSosOverlay(phase){
+  if(phase) SOS_STATE.phase = phase;
+  SOS_STATE.overlayOpen = true;
+  const ov = document.getElementById("sosOverlay");
+  if(ov){ ov.classList.add("show"); ov.setAttribute("aria-hidden","false"); }
+  document.body.classList.add("sos-open");
+  renderSos(true);
+  if(!SOS_STATE.tickTimer){ SOS_STATE.tickTimer = setInterval(updateSosLive, 250); }
+}
+function closeSosOverlay(){
+  SOS_STATE.overlayOpen = false;
+  SOS_STATE.phase = ""; SOS_STATE.renderKey = ""; SOS_STATE.error = "";
+  const ov = document.getElementById("sosOverlay");
+  if(ov){ ov.classList.remove("show"); ov.setAttribute("aria-hidden","true"); }
+  const stage = document.getElementById("sosStage"); if(stage) stage.innerHTML = "";
+  document.body.classList.remove("sos-open");
+  if(SOS_STATE.tickTimer){ clearInterval(SOS_STATE.tickTimer); SOS_STATE.tickTimer = null; }
+  clearSosIncomingTimer();
+  SOS_STATE.role = "";
+  SOS_STATE.incomingExpiryPolled = false;
+}
+function clearSosIncomingTimer(){
+  if(SOS_STATE.incomingVibeTimer){ clearInterval(SOS_STATE.incomingVibeTimer); SOS_STATE.incomingVibeTimer = null; }
+}
+function updateSosHero(){
+  const el = document.getElementById("sosOnline");
+  if(el) el.innerHTML = sosOnlineInnerHTML();
+}
+function syncOnlineUI(){
+  const sig = (SOS_STATE.online || []).map(function(x){ return x.uid; }).join(",");
+  if(sig === SOS_STATE.onlineSig) return;
+  SOS_STATE.onlineSig = sig;
+  updateSosHero();
+  const view = document.getElementById("view-friends");
+  const sheet = document.getElementById("sheetMask");
+  const ae = document.activeElement;
+  if(view && view.classList.contains("active") && !SOS_STATE.overlayOpen && !(sheet && sheet.classList.contains("show")) && (!ae || ae.id !== "friendCodeInput")){
+    drawFriends();
+  }
+}
+function updateSosLive(){
+  if(!SOS_STATE.overlayOpen) return;
+  const now = sosNow();
+  if(SOS_STATE.phase === "calling" || SOS_STATE.phase === "waiting"){
+    const av = document.getElementById("sosBeaconAvas");
+    if(av){
+      const sig = (SOS_STATE.online || []).slice(0,3).map(function(x){ return x.uid; }).join(",");
+      if(av.dataset.sig !== sig){ av.dataset.sig = sig; av.innerHTML = sosBeaconAvatarsHTML(); }
+    }
+    const title = document.getElementById("sosWaitTitle"), sub = document.getElementById("sosWaitSub");
+    const count = document.getElementById("sosWaitCount"), breath = document.getElementById("sosWaitBreath");
+    const n = Number(SOS_STATE.onlineCount) || 0;
+    if(title) title.textContent = (SOS_STATE.session && n === 0) ? "我先陪你撑住" : "正在叫你的同行";
+    if(sub) sub.textContent = !SOS_STATE.session ? "别急，先跟着光圈慢慢呼吸" : (n > 0 ? "已经有 "+n+" 位同行在线，先跟着光圈慢慢呼吸" : "现在没有同行在线，信号还在继续发出去");
+    if(count){
+      if(!SOS_STATE.session) count.textContent = "正在发出信号…";
+      else {
+        const rem = Math.max(0, Number(SOS_STATE.session.expiresAt) - now);
+        count.textContent = rem > 0 ? "还有 "+Math.ceil(rem/1000)+" 秒" : "正在确认…";
+        if(rem <= 0 && !SOS_STATE.expiryPolled){ SOS_STATE.expiryPolled = true; sosPollNow(); }
+      }
+    }
+    if(breath){
+      const cyc = (Date.now() - (SOS_STATE.waitStart || Date.now())) % 10000;
+      breath.textContent = cyc < 4000 ? "吸气…" : "呼气…";
+    }
+  } else if(SOS_STATE.phase === "connected"){
+    updateSosBreath(now);
+    updateSosControls();
+  } else if(SOS_STATE.phase === "incoming"){
+    const el = document.getElementById("sosIncomingCount");
+    if(el && SOS_STATE.incoming){
+      const rem = Math.max(0, Number(SOS_STATE.incoming.expiresAt) - now);
+      el.textContent = rem > 0 ? "还有 "+Math.ceil(rem/1000)+" 秒" : "正在确认…";
+      if(rem <= 0 && !SOS_STATE.incomingExpiryPolled){ SOS_STATE.incomingExpiryPolled = true; sosPollNow(); }
+    }
+  }
+}
+function updateSosBreath(now){
+  const s = SOS_STATE.session; if(!s) return;
+  const wrap = document.getElementById("sosBreath");
+  const label = document.getElementById("sosBreathLabel");
+  const time = document.getElementById("sosBreathTime");
+  const halo = document.getElementById("sosBreathHalo");
+  if(!wrap) return;
+  const active = !!(s.breatheUntil && Number(s.breatheUntil) > now);
+  wrap.classList.toggle("active", active);
+  if(active){
+    const rem = Math.max(0, Number(s.breatheUntil) - now);
+    const elapsed = 60000 - rem;
+    const cyc = elapsed % 10000;
+    if(halo) halo.style.animationDelay = (-cyc) + "ms";
+    if(label) label.textContent = cyc < 4000 ? "吸气…" : "呼气…";
+    if(time) time.textContent = "一起呼吸 · 还剩 "+Math.ceil(rem/1000)+" 秒";
+  }else{
+    if(halo) halo.style.animationDelay = "";
+    if(label) label.textContent = SOS_STATE.role === "helper" ? "先安静陪着" : "跟着光圈，慢慢呼吸";
+    if(time) time.textContent = SOS_STATE.role === "helper" ? "点「一起呼吸」可同步 60 秒" : "";
+  }
+}
+function updateSosControls(){
+  const s = SOS_STATE.session;
+  if(!s || SOS_STATE.role !== "helper" || SOS_STATE.phase !== "connected") return;
+  const pb = document.getElementById("sosPullBtn");
+  if(pb){
+    const used = !!s.pullUsedAt;
+    pb.disabled = used;
+    const span = pb.querySelector("span");
+    if(span) span.textContent = used ? "已拉过他" : "拉你一把";
+  }
+  const bb = document.getElementById("sosBreatheBtn");
+  if(bb){
+    const active = !!(s.breatheUntil && Number(s.breatheUntil) > sosNow());
+    bb.classList.toggle("active", active);
+    const small = bb.querySelector("small");
+    if(small) small.textContent = active ? "进行中" : "60 秒同步";
+  }
+}
+function sosFeedItems(){
+  const s = SOS_STATE.session; if(!s) return [];
+  const items = (s.messages || []).map(function(m){
+    return { id:"m_"+m.id, at:Number(m.createdAt)||0, kind:"msg", fromMe:!!m.fromMe, text:m.content || "" };
+  });
+  (SOS_STATE.events || []).forEach(function(e){
+    if(e.sessionId === s.id) items.push({ id:e.id, at:e.at, kind:"event", hot:!!e.hot, text:e.text });
+  });
+  items.sort(function(a,b){ return a.at - b.at; });
+  return items;
+}
+function updateSosFeed(){
+  if(SOS_STATE.phase !== "connected" || !SOS_STATE.session) return;
+  const feed = document.getElementById("sosFeed"); if(!feed) return;
+  const items = sosFeedItems();
+  const sig = items.map(function(x){ return x.id; }).join("|");
+  if(sig === SOS_STATE.feedSig) return;
+  SOS_STATE.feedSig = sig;
+  feed.innerHTML = items.map(function(x){
+    if(x.kind === "event") return `<div class="sos-event ${x.hot?"hot":""}">${esc(x.text)}</div>`;
+    return `<div class="sos-msg ${x.fromMe?"me":""}"><div class="sos-msg-bubble">${esc(x.text)}</div></div>`;
+  }).join("");
+  feed.scrollTop = feed.scrollHeight;
+}
+function addSosEvent(text, hot){
+  const s = SOS_STATE.session; if(!s) return;
+  SOS_STATE.events.push({ id:"ev_"+Date.now()+"_"+Math.random().toString(36).slice(2,7), sessionId:s.id, at:sosNow(), text:text, hot:!!hot });
+  if(SOS_STATE.events.length > 40) SOS_STATE.events.shift();
+  updateSosFeed();
+}
+function flashSosAction(text){
+  const el = document.getElementById("sosActionFlash"); if(!el) return;
+  el.textContent = text;
+  el.classList.remove("play");
+  void el.offsetWidth;
+  el.classList.add("play");
+  clearTimeout(SOS_STATE.flashTimer);
+  SOS_STATE.flashTimer = setTimeout(function(){ el.classList.remove("play"); }, 1800);
+}
+function notifySosIncomingMessage(){
+  if(!SOS_STATE.overlayOpen || SOS_STATE.phase !== "connected") return;
+  if(document.visibilityState === "hidden") return;
+  playSosTone("soft"); vibrate([20,35,20]);
+  flashSosAction(SOS_STATE.role === "requester" ? "他发来一句话" : "他回你了");
+}
+function noteSosIncomingMessages(session, notify){
+  if(!SOS_STATE.seenMsgIds) SOS_STATE.seenMsgIds = new Set();
+  let got = false;
+  ((session && session.messages) || []).forEach(function(m){
+    if(!m || !m.id || SOS_STATE.seenMsgIds.has(m.id)) return;
+    SOS_STATE.seenMsgIds.add(m.id);
+    if(!m.fromMe) got = true;
+  });
+  if(got && notify) notifySosIncomingMessage();
+}
+function triggerPullAnimation(){
+  const el = document.getElementById("sosLinkHead"); if(!el) return;
+  el.classList.remove("pull-now");
+  void el.offsetWidth;
+  el.classList.add("pull-now");
+  setTimeout(function(){ el.classList.remove("pull-now"); }, 1250);
+}
+function playCatchFlash(){
+  const cf = document.getElementById("sosCatchFlash"); if(!cf) return;
+  cf.classList.remove("play");
+  void cf.offsetWidth;
+  cf.classList.add("play");
+  setTimeout(function(){ cf.classList.remove("play"); }, 2200);
+}
+function handleRequesterAction(action){
+  if(action === "pull"){
+    addSosEvent("他拉了你一把", true);
+    triggerPullAnimation();
+    flashSosAction("他拉了你一把");
+    playSosTone("pull"); vibrate([40,45,170]);
+  }else if(action === "knock"){
+    addSosEvent("他敲了敲门：我在", true);
+    flashSosAction("他敲了敲门：我在");
+    playSosTone("knock"); vibrate([60,85,60]);
+  }else if(action === "breathe"){
+    addSosEvent("他邀请你一起呼吸", true);
+    flashSosAction("跟着他，一起呼吸");
+    playSosTone("breathe"); vibrate([30]);
+  }
+}
+function applySosSession(session){
+  const prev = SOS_STATE.session;
+  const prevId = prev ? prev.id : "";
+  const prevStatus = prev ? prev.status : "";
+  const prevSeq = prev ? (Number(prev.actionSeq) || 0) : 0;
+  SOS_STATE.session = session;
+  const role = session.role || ((session.requester && curUser() && session.requester.uid === curUser().uid) ? "requester" : "helper");
+  if(session.status === "active"){
+    const newConnected = SOS_STATE.phase !== "connected" || prevId !== session.id;
+    if(newConnected){
+      const pendingAction = (role === "requester" && prevStatus === "waiting" && (Number(session.actionSeq) || 0) > 0) ? session.lastAction : null;
+      SOS_STATE.role = role;
+      SOS_STATE.phase = "connected";
+      SOS_STATE.incoming = null;
+      SOS_STATE.seenSeq = Number(session.actionSeq) || 0;
+      SOS_STATE.seenBreathe = Number(session.breatheUntil) || 0;
+      SOS_STATE.seenMsgIds = new Set();
+      SOS_STATE.events = (SOS_STATE.events || []).filter(function(e){ return e.sessionId === session.id; });
+      SOS_STATE.feedSig = "";
+      if(!SOS_STATE.overlayOpen) openSosOverlay("connected"); else renderSos(true);
+      noteSosIncomingMessages(session, true);
+      if(prevStatus === "waiting" || SOS_STATE.claimJustNow){
+        SOS_STATE.claimJustNow = false;
+        playCatchFlash();
+        playSosTone("catch");
+        vibrate(role === "requester" ? [55,50,110,60,200] : [40,50,130]);
+      }
+      if(pendingAction) setTimeout(function(){ if(SOS_STATE.phase === "connected" && SOS_STATE.session && SOS_STATE.session.id === session.id) handleRequesterAction(pendingAction); }, 420);
+    }else{
+      const seq = Number(session.actionSeq) || 0;
+      if(seq > SOS_STATE.seenSeq && role === "requester"){
+        handleRequesterAction(session.lastAction);
+      }
+      SOS_STATE.seenSeq = Math.max(SOS_STATE.seenSeq, seq);
+      SOS_STATE.seenBreathe = Math.max(SOS_STATE.seenBreathe, Number(session.breatheUntil) || 0);
+      noteSosIncomingMessages(session, true);
+      renderSos(false);
+    }
+  }else if(session.status === "waiting"){
+    if(role === "requester"){
+      SOS_STATE.role = "requester";
+      if(SOS_STATE.phase !== "calling" && SOS_STATE.phase !== "waiting"){
+        SOS_STATE.phase = "waiting";
+        SOS_STATE.waitStart = Date.now();
+        SOS_STATE.expiryPolled = false;
+        if(!SOS_STATE.overlayOpen) openSosOverlay("waiting"); else renderSos(true);
+      }else{
+        renderSos(false);
+      }
+    }
+  }
+}
+function handleIncomingGone(watch){
+  const wasIncoming = SOS_STATE.phase === "incoming" || !!SOS_STATE.incoming;
+  clearSosIncomingTimer();
+  SOS_STATE.incoming = null;
+  if(SOS_STATE.phase === "incoming") closeSosOverlay();
+  if(watch && wasIncoming){
+    let msg = "其他同行已经接住了，谢谢你在";
+    if(watch.status === "active") msg = watch.helperName ? (watch.helperName + " 已经接住了，谢谢你守着") : "其他同行已经接住了，谢谢你守着";
+    else if(watch.status === "cancelled") msg = "对方已经缓过来了，不需要接啦";
+    else if(watch.status === "ended") msg = "这次呼救已经结束了";
+    else if(watch.status === "expired") msg = "这次呼救已经超时结束";
+    playSosTone("soft"); vibrate([24]);
+    showToast(msg);
+  }
+}
+function showIncoming(inc){
+  if(!inc || SOS_STATE.dismissedIncoming === inc.id) return;
+  if(SOS_STATE.overlayOpen && SOS_STATE.phase !== "incoming") return;
+  SOS_STATE.incoming = inc;
+  SOS_STATE.role = "helper";
+  SOS_STATE.phase = "incoming";
+  SOS_STATE.incomingExpiryPolled = false;
+  openSosOverlay("incoming");
+  vibrate([140,90,140,90,260]);
+  playSosTone("incoming");
+  clearSosIncomingTimer();
+  SOS_STATE.incomingVibeTimer = setInterval(function(){
+    if(SOS_STATE.phase !== "incoming" || !SOS_STATE.overlayOpen || document.visibilityState !== "visible") return;
+    vibrate([90,100,200]);
+    playSosTone("incoming");
+  }, 4800);
+}
+function handleSosPoll(data){
+  if(!SOS_STATE) return;
+  SOS_STATE.offset = (Number(data.now) || Date.now()) - Date.now();
+  SOS_STATE.onCall = data.onCall !== false;
+  SOS_STATE.online = Array.isArray(data.onlineFriends) ? data.onlineFriends : [];
+  SOS_STATE.onlineCount = Number(data.onlineCount) || SOS_STATE.online.length;
+  syncOnlineUI();
+
+  const session = data.session || null;
+  const incoming = data.incoming || null;
+
+  if(SOS_STATE.session){
+    const curId = SOS_STATE.session.id;
+    if(session && session.id === curId) applySosSession(session);
+    else if(!session || session.id !== curId){
+      if(SOS_STATE.phase === "waiting" || SOS_STATE.phase === "calling") handleWaitingExpired();
+      else if(SOS_STATE.phase === "connected") handleRemoteEnd();
+    }
+  }else if(session){
+    applySosSession(session);
+  }else if(SOS_STATE.phase === "waiting" && SOS_STATE.overlayOpen){
+    handleWaitingExpired();
+  }
+
+  if(SOS_STATE.phase === "incoming" && SOS_STATE.overlayOpen){
+    const curInc = SOS_STATE.incoming;
+    if(!incoming || !curInc || incoming.id !== curInc.id){
+      const w = (data.watch && curInc && data.watch.id === curInc.id) ? data.watch : null;
+      handleIncomingGone(w);
+    }
+    else { SOS_STATE.incoming = incoming; }
+  }else if(!SOS_STATE.session && !SOS_STATE.overlayOpen && incoming && incoming.id !== SOS_STATE.dismissedIncoming){
+    showIncoming(incoming);
+  }else if(!SOS_STATE.session){
+    SOS_STATE.incoming = incoming;
+  }
+}
+function handleWaitingExpired(){
+  SOS_STATE.session = null;
+  SOS_STATE.incoming = null;
+  SOS_STATE.phase = "fallback";
+  SOS_STATE.role = "requester";
+  SOS_STATE.seenMsgIds = new Set();
+  SOS_STATE.events = [];
+  SOS_STATE.feedSig = "";
+  playSosTone("soft"); vibrate([70,85,70]);
+  if(SOS_STATE.overlayOpen) renderSos(true); else openSosOverlay("fallback");
+}
+function handleRemoteEnd(){
+  const role = SOS_STATE.role;
+  SOS_STATE.session = null;
+  SOS_STATE.incoming = null;
+  SOS_STATE.seenMsgIds = new Set();
+  SOS_STATE.events = [];
+  SOS_STATE.feedSig = "";
+  if(role === "helper"){
+    closeSosOverlay();
+    playSosTone("good"); vibrate([30,50,80]);
+    showToast("他缓过来了，谢谢你接住了他");
+    sosPollNow();
+  }else{
+    SOS_STATE.role = "requester";
+    SOS_STATE.phase = "ended";
+    SOS_STATE.endedTitle = "这次陪伴先到这里";
+    SOS_STATE.endedSub = "如果你还需要，随时可以再按一次「请帮帮我」。";
+    playSosTone("soft"); vibrate([50,70,50]);
+    if(SOS_STATE.overlayOpen) renderSos(true); else openSosOverlay("ended");
+  }
+}
+function sosPollNow(){
+  if(!curUser() || !AUTH.token || SOS_STATE.polling) return Promise.resolve();
+  SOS_STATE.polling = true;
+  const pollPayload = {token:AUTH.token};
+  if(SOS_STATE.phase === "incoming" && SOS_STATE.incoming) pollPayload.watchSessionId = SOS_STATE.incoming.id;
+  return api("sos.poll", pollPayload).then(function(d){
+    handleSosPoll(d);
+  }).catch(function(e){
+    if(e && e.code === "UNAUTHORIZED"){ stopSosPolling(); handleSessionExpired(); }
+  }).finally(function(){ SOS_STATE.polling = false; });
+}
+function startSosPolling(){
+  if(SOS_STATE.pollTimer) return;
+  SOS_STATE.pollTimer = setInterval(function(){
+    if(curUser() && AUTH.token && document.visibilityState === "visible") sosPollNow();
+  }, 3000);
+  document.addEventListener("visibilitychange", function(){
+    if(document.visibilityState === "visible" && curUser() && AUTH.token) sosPollNow();
+  });
+  if(curUser() && AUTH.token) sosPollNow();
+}
+function stopSosPolling(){
+  if(SOS_STATE.pollTimer){ clearInterval(SOS_STATE.pollTimer); SOS_STATE.pollTimer = null; }
+}
+
+async function startSos(){
+  if(!curUser()){ openAuth("login"); return; }
+  if(SOS_STATE.starting) return;
+  if(SOS_STATE.session && SOS_STATE.phase === "connected") return;
+  SOS_STATE.starting = true;
+  SOS_STATE.role = "requester";
+  SOS_STATE.phase = "calling";
+  SOS_STATE.session = null; SOS_STATE.incoming = null; SOS_STATE.error = "";
+  SOS_STATE.events = []; SOS_STATE.seenSeq = 0; SOS_STATE.seenBreathe = 0; SOS_STATE.seenMsgIds = new Set(); SOS_STATE.feedSig = "";
+  SOS_STATE.expiryPolled = false; SOS_STATE.waitStart = Date.now();
+  openSosOverlay("calling");
+  playSosTone("start"); vibrate([90,70,150]);
+  try{
+    const d = await api("sos.start", {token:AUTH.token});
+    SOS_STATE.offset = (Number(d.now) || Date.now()) - Date.now();
+    const s = d.session;
+    if(s.status === "active"){
+      SOS_STATE.claimJustNow = false;
+      applySosSession(s);
+    }else{
+      SOS_STATE.session = s;
+      SOS_STATE.phase = "waiting";
+      SOS_STATE.expiryPolled = false;
+      SOS_STATE.waitStart = Date.now();
+      renderSos(true);
+    }
+    sosPollNow();
+  }catch(e){
+    if(e && e.code === "UNAUTHORIZED"){ closeSosOverlay(); handleSessionExpired(); return; }
+    SOS_STATE.phase = "error";
+    SOS_STATE.error = (e && e.error) || "信号没发出去";
+    SOS_STATE.session = null;
+    renderSos(true);
+  }finally{ SOS_STATE.starting = false; }
+}
+function sosCancelWaiting(){
+  const s = SOS_STATE.session;
+  if(s) api("sos.end", {token:AUTH.token, sessionId:s.id, reason:"cancelled"}).catch(function(){});
+  SOS_STATE.session = null; SOS_STATE.incoming = null; SOS_STATE.events = [];
+  closeSosOverlay();
+  playSosTone("soft"); vibrate([24]);
+  showToast("已取消呼救");
+}
+async function sosClaim(){
+  const inc = SOS_STATE.incoming;
+  if(!inc || SOS_STATE.claiming) return;
+  SOS_STATE.claiming = true;
+  vibrate([28]); playSosTone("tap");
+  try{
+    const d = await api("sos.claim", {token:AUTH.token, sessionId:inc.id});
+    SOS_STATE.offset = (Number(d.now) || Date.now()) - Date.now();
+    SOS_STATE.session = d.session;
+    SOS_STATE.incoming = null;
+    SOS_STATE.role = "helper";
+    SOS_STATE.phase = "connected";
+    SOS_STATE.seenSeq = Number(d.session.actionSeq) || 0;
+    SOS_STATE.seenBreathe = Number(d.session.breatheUntil) || 0;
+    SOS_STATE.seenMsgIds = new Set();
+    SOS_STATE.events = []; SOS_STATE.feedSig = "";
+    clearSosIncomingTimer();
+    openSosOverlay("connected");
+    noteSosIncomingMessages(d.session, false);
+    playCatchFlash();
+    playSosTone("catch"); vibrate([40,50,130]);
+  }catch(e){
+    SOS_STATE.dismissedIncoming = inc.id;
+    SOS_STATE.incoming = null;
+    closeSosOverlay();
+    if(e && e.code === "UNAUTHORIZED"){ handleSessionExpired(); return; }
+    let msg = (e && e.error) || "已经有人接住了，谢谢你在";
+    if(e && e.code === "TAKEN") msg = "慢了一步，" + ((e.error && /有人接住/.test(e.error)) ? "其他同行已经接住了" : e.error);
+    if(e && e.code === "BUSY") msg = "你正在陪另一位同行，先专心陪他缓过来";
+    playSosTone("soft"); vibrate([24]);
+    showToast(msg);
+    sosPollNow();
+  }finally{ SOS_STATE.claiming = false; }
+}
+function sosDismissIncoming(){
+  const inc = SOS_STATE.incoming;
+  if(inc) SOS_STATE.dismissedIncoming = inc.id;
+  clearSosIncomingTimer();
+  SOS_STATE.incoming = null;
+  closeSosOverlay();
+  showToast("这次先不接，已经帮你收起");
+  sosPollNow();
+}
+async function sosDoAction(type){
+  const s = SOS_STATE.session;
+  if(!s || SOS_STATE.role !== "helper" || SOS_STATE.acting || s.status !== "active") return;
+  if(type === "pull" && s.pullUsedAt){ showToast("这一把已经拉过了，换成敲敲门或一起呼吸"); return; }
+  if(type === "knock" && Date.now() - (SOS_STATE.lastKnockAt || 0) < 900) return;
+  if(type === "knock") SOS_STATE.lastKnockAt = Date.now();
+  SOS_STATE.acting = true;
+  try{
+    const d = await api("sos.action", {token:AUTH.token, sessionId:s.id, type:type});
+    if(SOS_STATE.session && SOS_STATE.session.id === s.id){
+      SOS_STATE.session = d.session;
+      SOS_STATE.seenSeq = Math.max(SOS_STATE.seenSeq, Number(d.session.actionSeq) || 0);
+      SOS_STATE.seenBreathe = Math.max(SOS_STATE.seenBreathe, Number(d.session.breatheUntil) || 0);
+      if(type === "pull"){ addSosEvent("你拉了他一把", true); triggerPullAnimation(); flashSosAction("你拉了他一把"); vibrate([30,40,90]); playSosTone("pull"); }
+      else if(type === "knock"){ addSosEvent("你敲了敲门：我在", false); flashSosAction("你敲了敲门：我在"); vibrate([24]); playSosTone("knock"); }
+      else { addSosEvent("你发起了 60 秒同频呼吸", true); flashSosAction("你邀请他一起呼吸"); vibrate([24]); playSosTone("breathe"); }
+      updateSosControls(); updateSosLive(); updateSosFeed();
+    }
+  }catch(e){
+    if(e && e.code === "UNAUTHORIZED"){ closeSosOverlay(); handleSessionExpired(); return; }
+    if(e && e.code === "NOT_FOUND"){ showToast("这次陪伴已结束"); sosPollNow(); return; }
+    if(e && e.code === "PULL_USED"){
+      if(SOS_STATE.session){ SOS_STATE.session.pullUsedAt = Date.now(); updateSosControls(); }
+      showToast("这一把已经拉过了，换成敲敲门或一起呼吸");
+      return;
+    }
+    showToast((e && e.error) || "没发出去，再试一次");
+  }finally{ SOS_STATE.acting = false; }
+}
+function toggleSosQuick(){
+  const p = document.getElementById("sosQuickPanel");
+  if(!p) return;
+  const open = !p.classList.contains("show");
+  p.classList.toggle("show", open);
+  p.setAttribute("aria-hidden", open ? "false" : "true");
+  const b = document.getElementById("sosQuickToggle");
+  if(b){ b.classList.toggle("on", open); b.setAttribute("aria-expanded", open ? "true" : "false"); }
+}
+function closeSosQuick(){
+  const p = document.getElementById("sosQuickPanel");
+  if(!p) return;
+  p.classList.remove("show");
+  p.setAttribute("aria-hidden", "true");
+  const b = document.getElementById("sosQuickToggle");
+  if(b){ b.classList.remove("on"); b.setAttribute("aria-expanded", "false"); }
+}
+document.addEventListener("click", function(e){
+  const p = document.getElementById("sosQuickPanel");
+  if(!p || !p.classList.contains("show")) return;
+  if(e.target && e.target.closest && e.target.closest(".sos-compose")) return;
+  closeSosQuick();
+});
+async function sosSendMessage(quick){
+  const s = SOS_STATE.session;
+  if(!s || SOS_STATE.sending || s.status !== "active") return;
+  const input = document.getElementById("sosMsgInput");
+  let text = (typeof quick === "string" ? quick : (input ? input.value : "")).trim();
+  if(!text){ if(input) input.focus(); return; }
+  if(text.length > 160) text = text.slice(0, 160);
+  SOS_STATE.sending = true;
+  try{
+    const d = await api("sos.message", {token:AUTH.token, sessionId:s.id, content:text});
+    if(typeof quick !== "string" && input) input.value = "";
+    closeSosQuick();
+    if(SOS_STATE.session && SOS_STATE.session.id === s.id){
+      const msgs = SOS_STATE.session.messages || [];
+      if(!msgs.some(function(m){ return m.id === d.message.id; })) msgs.push(d.message);
+      SOS_STATE.session.messages = msgs;
+      if(!SOS_STATE.seenMsgIds) SOS_STATE.seenMsgIds = new Set();
+      SOS_STATE.seenMsgIds.add(d.message.id);
+      updateSosFeed();
+    }
+    vibrate(10);
+  }catch(e){
+    if(e && e.code === "UNAUTHORIZED"){ handleSessionExpired(); return; }
+    if(e && e.code === "NOT_FOUND"){ showToast("这次陪伴已结束"); sosPollNow(); return; }
+    showToast((e && e.error) || "没发出去，再试一次");
+  }finally{ SOS_STATE.sending = false; }
+}
+function sosEndSession(reason){
+  const s = SOS_STATE.session;
+  const sid = s ? s.id : "";
+  SOS_STATE.session = null; SOS_STATE.incoming = null; SOS_STATE.seenMsgIds = new Set(); SOS_STATE.events = []; SOS_STATE.feedSig = "";
+  closeSosOverlay();
+  if(reason === "resolved"){ playSosTone("good"); vibrate([25,40,25]); showToast("缓过来了就好"); }
+  else { playSosTone("soft"); vibrate([28]); showToast("已结束陪伴"); }
+  if(sid) api("sos.end", {token:AUTH.token, sessionId:sid, reason:reason}).catch(function(e){ if(e && e.code === "UNAUTHORIZED") handleSessionExpired(); });
+}
+function sosRetryFromFallback(){
+  if(SOS_STATE.starting) return;
+  startSos();
+}
+function sosShareToFriend(){
+  const text = "我现在有点撑不住，能陪我聊两句吗？";
+  if(navigator.share){
+    navigator.share({title:"熄 QUENCH", text:text}).catch(function(){});
+    return;
+  }
+  const done = function(ok){
+    if(ok) showToast("已复制，去发给一位现实里的朋友");
+    else showToast("发给微信里那位你信得过的朋友");
+  };
+  if(navigator.clipboard && navigator.clipboard.writeText){
+    navigator.clipboard.writeText(text).then(function(){ done(true); }).catch(function(){ done(false); });
+  }else{
+    try{
+      const ta=document.createElement("textarea"); ta.value=text; ta.style.position="fixed"; ta.style.opacity="0";
       document.body.appendChild(ta); ta.select(); const ok=document.execCommand("copy"); ta.remove(); done(ok);
     }catch(e){ done(false); }
   }
@@ -2573,10 +4256,7 @@ document.addEventListener("touchmove",dismissBubbleOnMove,{passive:true,capture:
 document.addEventListener("wheel",dismissBubbleOnMove,{passive:true,capture:true});
 async function boot(){
   startFriendBadgePolling();
-  if(DEV_MODE){
-    AUTH={token:null, profile:null, guest:true};
-    saveAuth();
-  }
+  startSosPolling();
   renderHome(); renderMe();
   if(AUTH.token && AUTH.profile){
     try{
@@ -2589,6 +4269,7 @@ async function boot(){
       if(recRes && recRes.records && typeof recRes.records==="object") DB.records=recRes.records;
       if(p.nickname) DB.name=p.nickname;
       DB.avatar=p.avatar||null;
+      DB.onCall=p.onCall!==false;
       DB.privacy=Object.assign({showStatus:true,showStreak:true,showHistory:true}, p.privacy||{});
       localStorage.setItem(KEY, JSON.stringify(DB));
       suppressSync=false;
