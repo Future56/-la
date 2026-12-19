@@ -17,6 +17,9 @@ public final class NotificationHelper {
     private static final int NOTIFICATION_ID = 1001;
     private static final int ALARM_REQUEST_CODE = 1002;
     private static final int DAILY_REMINDER_HOUR = 20;
+    /* Android 12+ (targetSdk 34) 强制要求 PendingIntent 指定 FLAG_IMMUTABLE 或 FLAG_MUTABLE，缺失会在启动时直接闪退 */
+    private static final int PI_FLAGS =
+            PendingIntent.FLAG_UPDATE_CURRENT | PendingIntent.FLAG_IMMUTABLE;
 
     private NotificationHelper() {
     }
@@ -41,7 +44,7 @@ public final class NotificationHelper {
                 context,
                 ALARM_REQUEST_CODE,
                 intent,
-                PendingIntent.FLAG_UPDATE_CURRENT);
+                PI_FLAGS);
         am.cancel(pi);
 
         Calendar cal = Calendar.getInstance();
@@ -69,7 +72,7 @@ public final class NotificationHelper {
                 context,
                 0,
                 intent,
-                PendingIntent.FLAG_UPDATE_CURRENT);
+                PI_FLAGS);
 
         Notification.Builder builder;
         if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.O) {

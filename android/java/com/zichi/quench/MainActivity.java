@@ -47,8 +47,8 @@ import java.nio.charset.StandardCharsets;
 import java.util.Locale;
 
 public class MainActivity extends Activity {
-    static final int VERSION_CODE = 13;
-    static final String VERSION_NAME = "4.12.4";
+    static final int VERSION_CODE = 14;
+    static final String VERSION_NAME = "4.12.5";
 
     private static final String APP_HOST = "appassets.androidplatform.net";
     private static final String START_URL = "https://" + APP_HOST + "/index.html";
@@ -66,6 +66,7 @@ public class MainActivity extends Activity {
             case 11: return "4.12.2";
             case 12: return "4.12.3";
             case 13: return "4.12.4";
+            case 14: return "4.12.5";
             default: return "";
         }
     }
@@ -84,6 +85,8 @@ public class MainActivity extends Activity {
                 return "• 跨版本升级时，「本次更新内容」会按版本顺序列出你错过的新功能，不再只看当前一版。";
             case 13:
                 return "• 「本次更新内容」只保留功能新增与调整，不再展示界面 / 视觉优化类说明。";
+            case 14:
+                return "• 修复：安装新版本后启动闪退、打不开的问题。";
             default:
                 return "";
         }
@@ -108,12 +111,19 @@ public class MainActivity extends Activity {
     @Override
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
-        NotificationHelper.ensureChannel(this);
-        NotificationHelper.scheduleDailyReminder(this);
+        // 通知初始化失败绝不能阻塞页面启动
+        try {
+            NotificationHelper.ensureChannel(this);
+            NotificationHelper.scheduleDailyReminder(this);
+        } catch (Exception ignored) {
+        }
         if (Build.VERSION.SDK_INT >= 33) {
-            if (checkSelfPermission("android.permission.POST_NOTIFICATIONS")
-                    != PackageManager.PERMISSION_GRANTED) {
-                requestPermissions(new String[]{"android.permission.POST_NOTIFICATIONS"}, 1003);
+            try {
+                if (checkSelfPermission("android.permission.POST_NOTIFICATIONS")
+                        != PackageManager.PERMISSION_GRANTED) {
+                    requestPermissions(new String[]{"android.permission.POST_NOTIFICATIONS"}, 1003);
+                }
+            } catch (Exception ignored) {
             }
         }
 
