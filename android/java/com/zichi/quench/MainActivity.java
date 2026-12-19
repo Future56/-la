@@ -6,6 +6,7 @@ import android.app.AlertDialog;
 import android.content.ClipData;
 import android.content.Intent;
 import android.content.SharedPreferences;
+import android.content.pm.PackageInfo;
 import android.content.pm.PackageManager;
 import android.graphics.Color;
 import android.graphics.Insets;
@@ -46,8 +47,8 @@ import java.nio.charset.StandardCharsets;
 import java.util.Locale;
 
 public class MainActivity extends Activity {
-    static final int VERSION_CODE = 11;
-    static final String VERSION_NAME = "4.12.2";
+    static final int VERSION_CODE = 12;
+    static final String VERSION_NAME = "4.12.3";
 
     private static final String APP_HOST = "appassets.androidplatform.net";
     private static final String START_URL = "https://" + APP_HOST + "/index.html";
@@ -56,10 +57,39 @@ public class MainActivity extends Activity {
     private static final int FILE_CHOOSER_REQUEST = 1001;
 
     private static final String CHANGELOG_TITLE = "本次更新内容";
-    private static final String CHANGELOG_TEXT =
-            "1. 新增：手机本地通知提醒，每晚 20:00 提醒你回来打卡。\n" +
-            "2. 新增：仓库版本履历文件 CHANGELOG.md，逐版记录功能差异。\n" +
-            "3. 修复：构建脚本自动同步 dist/index.html，避免旧版网页被误部署。";
+    private static final int FIRST_CHANGELOG_CODE = 9;
+
+    private static String versionNameFor(int code) {
+        switch (code) {
+            case 9: return "4.12";
+            case 10: return "4.12.1";
+            case 11: return "4.12.2";
+            case 12: return "4.12.3";
+            default: return "";
+        }
+    }
+
+    /* 面向用户的更新内容：只写功能变化，写清每个版本相对上一版的变化 */
+    private static String changelogFor(int code) {
+        switch (code) {
+            case 9:
+                return "• 新增同行「请帮帮我」呼救：一键向好友求助，好友可接起并用「拉你一把」「敲敲门」「一起呼吸 60 秒」陪伴，双方有音效、震动与动画反馈；60 秒无人接自动进入自救页。\n" +
+                        "• 同行页改版为「呼救中心 + 同行的人」，新增「愿意接收同行呼救」开关。\n" +
+                        "• 小小熄升级 3D 定稿形象，全站统一品牌九色板。\n" +
+                        "• 情绪剧场新节奏：破戒文字缓慢上浮、原因与按钮同时出现；守住了顶部图标随机切换（3D 眯眼笑 / 平面吹灭火焰）。\n" +
+                        "• 破戒配色统一为深酒红；破戒结果卡小小熄与守住了同尺寸同位置。\n" +
+                        "• 我的页四格统计改回 2D 矢量图标；SOS 聊天窗下方更清爽。";
+            case 10:
+                return "• 安装或更新到新版本后，首次启动自动弹出「本次更新内容」。";
+            case 11:
+                return "• 新增手机通知提醒：每晚 20:00 提醒你回来打卡。\n" +
+                        "• 首次启动会引导开启通知权限；重启手机后提醒自动恢复。";
+            case 12:
+                return "• 优化「本次更新内容」：跨版本升级时，会按版本顺序列出你错过的新功能，不再只看当前一版。";
+            default:
+                return "";
+        }
+    }
 
     private WebView webView;
     private ValueCallback<Uri[]> filePathCallback;
@@ -409,6 +439,15 @@ public class MainActivity extends Activity {
         });
     }
 
+    private boolean wasAppUpdated() {
+        try {
+            PackageInfo info = getPackageManager().getPackageInfo(getPackageName(), 0);
+            return info.lastUpdateTime - info.firstInstallTime > 5000L;
+        } catch (Exception e) {
+            return false;
+        }
+    }
+
     private void showInstallChangelogIfNeeded() {
         if (isFinishing() || isDestroyed()) return;
         SharedPreferences sp = getPreferences(MODE_PRIVATE);
@@ -417,11 +456,34 @@ public class MainActivity extends Activity {
             installChangelogShown = true;
             return;
         }
-        sp.edit().putInt("last_changelog_version", VERSION_CODE).apply();
         installChangelogShown = true;
+
+        boolean upgraded = lastShown > 0 || (lastShown == 0 && wasAppUpdated());
+        int startCode;
+        if (lastShown > 0) {
+            startCode = Math.max(lastShown + 1, FIRST_CHANGELOG_CODE);
+        } else if (upgraded) {
+            // 旧版本没有记录过 last_changelog_version，升级到新版时补展示自基线版本以来的全部功能变化
+            startCode = FIRST_CHANGELOG_CODE;
+        } else {
+            // 全新安装只展示当前版本的功能说明
+            startCode = VERSION_CODE;
+        }
+
+        StringBuilder sb = new StringBuilder();
+        for (int c = startCode; c <= VERSION_CODE; c++) {
+            String lines = changelogFor(c);
+            if (lines.isEmpty()) continue;
+            if (sb.length() > 0) sb.append("\n\n");
+            sb.append("v").append(versionNameFor(c)).append("\n").append(lines);
+        }
+        if (sb.length() == 0) return;
+
+        sp.edit().putInt("last_changelog_version", VERSION_CODE).apply();
+        String header = (upgraded ? "已更新到 v" : "当前版本 v") + VERSION_NAME;
         new AlertDialog.Builder(this)
                 .setTitle(CHANGELOG_TITLE)
-                .setMessage("已更新到 v" + VERSION_NAME + "\n\n" + CHANGELOG_TEXT)
+                .setMessage(header + "\n\n" + sb)
                 .setPositiveButton("开始使用", null)
                 .setCancelable(true)
                 .show();
