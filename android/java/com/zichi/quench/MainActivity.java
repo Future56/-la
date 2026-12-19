@@ -47,8 +47,8 @@ import java.nio.charset.StandardCharsets;
 import java.util.Locale;
 
 public class MainActivity extends Activity {
-    static final int VERSION_CODE = 12;
-    static final String VERSION_NAME = "4.12.3";
+    static final int VERSION_CODE = 13;
+    static final String VERSION_NAME = "4.12.4";
 
     private static final String APP_HOST = "appassets.androidplatform.net";
     private static final String START_URL = "https://" + APP_HOST + "/index.html";
@@ -65,27 +65,25 @@ public class MainActivity extends Activity {
             case 10: return "4.12.1";
             case 11: return "4.12.2";
             case 12: return "4.12.3";
+            case 13: return "4.12.4";
             default: return "";
         }
     }
 
-    /* 面向用户的更新内容：只写功能变化，写清每个版本相对上一版的变化 */
+    /* 面向用户的更新内容：只写功能新增与调整，不写界面 / 视觉优化 */
     private static String changelogFor(int code) {
         switch (code) {
             case 9:
-                return "• 新增同行「请帮帮我」呼救：一键向好友求助，好友可接起并用「拉你一把」「敲敲门」「一起呼吸 60 秒」陪伴，双方有音效、震动与动画反馈；60 秒无人接自动进入自救页。\n" +
-                        "• 同行页改版为「呼救中心 + 同行的人」，新增「愿意接收同行呼救」开关。\n" +
-                        "• 小小熄升级 3D 定稿形象，全站统一品牌九色板。\n" +
-                        "• 情绪剧场新节奏：破戒文字缓慢上浮、原因与按钮同时出现；守住了顶部图标随机切换（3D 眯眼笑 / 平面吹灭火焰）。\n" +
-                        "• 破戒配色统一为深酒红；破戒结果卡小小熄与守住了同尺寸同位置。\n" +
-                        "• 我的页四格统计改回 2D 矢量图标；SOS 聊天窗下方更清爽。";
+                return "• 新增同行「请帮帮我」呼救：一键向好友求助，好友可接起并用「拉你一把」「敲敲门」「一起呼吸 60 秒」和快捷短语陪伴；60 秒无人接自动进入自救页（即时动作 + 心理援助热线）。\n" +
+                        "• 新增「愿意接收同行呼救」开关：关闭后好友的呼救不会通知到你。";
             case 10:
-                return "• 安装或更新到新版本后，首次启动自动弹出「本次更新内容」。";
+                return "• 安装或更新到新版本后，首次启动自动展示本次更新内容。";
             case 11:
-                return "• 新增手机通知提醒：每晚 20:00 提醒你回来打卡。\n" +
-                        "• 首次启动会引导开启通知权限；重启手机后提醒自动恢复。";
+                return "• 新增手机通知提醒：每晚 20:00 提醒你回来打卡；重启手机后提醒自动恢复。";
             case 12:
-                return "• 优化「本次更新内容」：跨版本升级时，会按版本顺序列出你错过的新功能，不再只看当前一版。";
+                return "• 跨版本升级时，「本次更新内容」会按版本顺序列出你错过的新功能，不再只看当前一版。";
+            case 13:
+                return "• 「本次更新内容」只保留功能新增与调整，不再展示界面 / 视觉优化类说明。";
             default:
                 return "";
         }
