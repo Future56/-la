@@ -167,22 +167,10 @@ button{font-family:inherit;cursor:pointer;border:none;background:none;color:inhe
   background:radial-gradient(ellipse,rgba(52,111,207,.20),transparent 70%)}
 body[data-mood="fallen"] .mascot .stage{width:116px;height:46px;bottom:2px;background:radial-gradient(ellipse,rgba(158,80,82,.26) 0%,rgba(120,76,86,.12) 48%,transparent 72%)}
 .mascot img{position:absolute;bottom:14px;left:50%;transform:translateX(-50%);height:130px;width:auto;max-width:122px;cursor:pointer;
-  filter:drop-shadow(0 10px 14px rgba(17,27,52,.18));animation:floaty 3.4s ease-in-out infinite;transition:transform .15s}
+  filter:drop-shadow(0 10px 14px rgba(17,27,52,.18));transition:transform .15s}
 .mascot img:active{transform:translateX(-50%) scale(.94)}
-.mascot.is-fallen img{animation:fallenSink 4.6s ease-in-out infinite;filter:drop-shadow(0 8px 12px rgba(0,0,0,.34)) saturate(.74) brightness(.94)}
-@keyframes floaty{0%,100%{transform:translateX(-50%) translateY(0)}50%{transform:translateX(-50%) translateY(-7px)}}
-@keyframes fallenSink{0%,100%{transform:translateX(-50%) translateY(0) rotate(0)}50%{transform:translateX(-50%) translateY(3px) rotate(-.7deg)}}
-.mascot.is-fallen.is-regret img{transform-origin:50% 100%;animation:fallenRegret 2.7s cubic-bezier(.25,.8,.3,1) both}
-@keyframes fallenRegret{
-  0%{transform:translateX(-50%) translateY(0) rotate(0) scale(1)}
-  9%{transform:translateX(-50%) translateY(-1px) rotate(-.4deg) scale(1)}
-  24%{transform:translateX(-50%) translateY(2px) rotate(.8deg) scale(.996)}
-  46%{transform:translateX(-50%) translateY(10px) rotate(3.2deg) scale(.978)}
-  55%{transform:translateX(-50%) translateY(9px) rotate(2.5deg) scale(.981)}
-  67%{transform:translateX(-50%) translateY(11px) rotate(3.6deg) scale(.974)}
-  82%{transform:translateX(-50%) translateY(10px) rotate(3.2deg) scale(.977)}
-  100%{transform:translateX(-50%) translateY(0) rotate(0) scale(1)}
-}
+.mascot.is-fallen img{filter:drop-shadow(0 8px 12px rgba(0,0,0,.34)) saturate(.74) brightness(.94)}
+/* v4.12-dev17：首页小小熄本体保持官方原图静态，不浮动、不挥手、不举拳。 */
 /* 小人对话气泡（紧贴小人头顶） */
 .mascot-bubble{position:absolute;right:8px;bottom:146px;width:202px;max-width:66%;z-index:8;pointer-events:none;
   padding:11px 14px;border-radius:17px;font-size:.76rem;line-height:1.7;color:var(--ink);text-align:left;
@@ -880,8 +868,8 @@ body[data-mood="fallen"] .peer-req-strip{background:rgba(238,224,216,.72);border
 .peer-empty button:active{transform:scale(.97)}
 .peer-loading{padding:22px 0;text-align:center;color:var(--faint);font-size:.74rem}
 .peer-login{padding:26px 20px 24px;text-align:center;border-radius:26px}
-.peer-login-orb{width:76px;height:76px;margin:0 auto 14px;border-radius:50%;display:flex;align-items:center;justify-content:center;background:radial-gradient(circle at 50% 36%,#fff6e0,#ffd398 55%,#e9945f);box-shadow:0 12px 26px rgba(180,92,52,.24),0 0 0 8px rgba(255,193,129,.12);color:#8a4526}
-.peer-login-orb svg{width:34px;height:34px}
+.peer-login-orb{width:76px;height:76px;margin:0 auto 14px;border-radius:50%;overflow:hidden;background:#dfeaff;border:2px solid rgba(255,255,255,.94);box-shadow:0 12px 26px rgba(40,86,168,.22),0 0 0 8px rgba(143,179,238,.16)}
+.peer-login-orb img{width:100%;height:100%;display:block;object-fit:cover;object-position:50% 38%}
 .peer-login .fl-title{font-family:var(--serif);font-size:1.1rem;font-weight:700;margin-bottom:8px}
 .peer-login p{font-size:.76rem;color:var(--faint);line-height:1.85;margin-bottom:17px}
 .peer-login button{padding:12px 30px;border-radius:999px;background:linear-gradient(135deg,#4C84DF,#2856A8);color:#fff;font-size:.84rem;font-weight:700;box-shadow:0 8px 18px rgba(40,86,168,.25)}
@@ -987,9 +975,8 @@ body.sos-open{overflow:hidden}
   background:radial-gradient(circle at 50% 38%,rgba(255,251,238,.98) 0%,rgba(255,213,154,.88) 42%,rgba(238,148,88,.58) 74%,rgba(238,148,88,.12) 100%);
   box-shadow:0 0 38px rgba(235,138,79,.32),inset 0 2px 6px rgba(255,255,255,.6);transform:scale(.82)}
 .sos-breath.active .sos-breath-halo{animation:sosBreathCycle 10s ease-in-out infinite}
-@keyframes sosBreathCycle{0%{transform:scale(.74);opacity:.82}40%{transform:scale(1.16);opacity:1}100%{transform:scale(.74);opacity:.82}}
-.sos-breath-core{position:relative;width:52px;height:52px;border-radius:50%;display:flex;align-items:center;justify-content:center;background:radial-gradient(circle at 50% 34%,#fff2d6 0%,#ffd08a 42%,#ef9a5c 78%,#d77a4c 100%);border:1px solid rgba(255,244,226,.9);box-shadow:0 6px 18px rgba(150,74,40,.26),inset 0 2px 0 rgba(255,255,255,.55)}
-.sos-breath-core svg{width:27px;height:27px;display:block}
+@keyframes sosBreathCycle{0%{transform:scale(.82);opacity:.86}40%{transform:scale(1.1);opacity:1}100%{transform:scale(.82);opacity:.86}}
+.sos-breath-core{position:relative;width:52px;height:52px;border-radius:50%;background:radial-gradient(circle at 50% 42%,#ffffff 0%,#fff7e6 32%,#ffe4b5 64%,rgba(255,214,154,.84) 86%,rgba(255,214,154,.36) 100%);border:1px solid rgba(255,255,255,.94);box-shadow:0 0 20px rgba(255,216,158,.65),0 6px 18px rgba(150,74,40,.15),inset 0 2px 5px rgba(255,255,255,.92)}
 .sos-breath-label{margin-top:4px;text-align:center;font-family:var(--serif);font-size:.86rem;font-weight:700;letter-spacing:.1em;color:#744633;line-height:1.4;white-space:nowrap}
 .sos-breath-time{font-size:.64rem;letter-spacing:.04em;color:#9a7160;font-weight:600;margin-top:3px;line-height:1.4}
 .sos-breath-time:empty{display:none}
@@ -1054,8 +1041,8 @@ body.sos-open{overflow:hidden}
 /* 超时兜底与结束 */
 .sos-fallback,.sos-ended{overflow-y:auto}
 .sos-fallback .sos-center,.sos-ended .sos-center{justify-content:flex-start;padding-top:16px}
-.sos-fallback-mark{width:72px;height:72px;margin:4px auto 13px;border-radius:50%;display:flex;align-items:center;justify-content:center;background:radial-gradient(circle at 50% 36%,#fff7e5,#ffd59a 58%,#e7965e);box-shadow:0 12px 26px rgba(160,82,44,.22),0 0 0 8px rgba(255,198,138,.12);flex:none}
-.sos-fallback-mark svg{width:34px;height:34px}
+.sos-fallback-mark{width:72px;height:72px;margin:4px auto 13px;border-radius:50%;overflow:hidden;background:#e5eeff;border:2px solid rgba(255,255,255,.94);box-shadow:0 12px 26px rgba(120,60,32,.2),0 0 0 8px rgba(255,220,172,.18);flex:none}
+.sos-fallback-mark img{width:100%;height:100%;display:block;object-fit:cover;object-position:50% 38%}
 .sos-steps{width:100%;margin:14px 0 10px;display:grid;grid-template-columns:1fr 1fr;gap:8px;text-align:left}
 .sos-step{padding:11px 12px;border-radius:15px;background:rgba(255,255,255,.42);border:1px solid rgba(124,78,60,.12);font-size:.72rem;line-height:1.55;color:#5d3d31}
 .sos-step b{display:block;font-size:.64rem;letter-spacing:.1em;color:#99664e;margin-bottom:2px;font-weight:700}
@@ -1084,7 +1071,6 @@ body.sos-open{overflow:hidden}
   .sos-breath-zone{min-height:126px}
   .sos-breath{width:128px;height:128px}
   .sos-breath-core{width:44px;height:44px}
-  .sos-breath-core svg{width:23px;height:23px}
   .sos-feed{max-height:112px}
   .sos-act-btn{min-height:46px;padding:6px 4px}
   .sos-act-btn.primary{min-height:46px}
@@ -1102,7 +1088,6 @@ body.sos-open{overflow:hidden}
   .sos-breath{width:108px;height:108px}
   .sos-breath-zone{min-height:108px;padding-bottom:18px}
   .sos-breath-core{width:38px;height:38px}
-  .sos-breath-core svg{width:20px;height:20px}
   .sos-breath-label{font-size:.78rem;margin-top:1px}
   .sos-breath-time{margin-top:1px}
   .sos-link-head .sos-person-ava{width:40px;height:40px;border-radius:14px}
@@ -1124,7 +1109,7 @@ body.sos-open{overflow:hidden}
   .sos-chip{min-height:34px;padding:6px 4px;font-size:.62rem}
 }
 @media (prefers-reduced-motion:reduce){
-  .peer-hero::before,.sos-orb-face::before,.sos-orb-face::after,.sos-stage::after,.sos-beacon-ring,.sos-link-line i,.sos-breath.active .sos-breath-halo,.sos-countdown-dot,.sos-link-head.pull-now{animation:none!important}
+  .peer-hero::before,.sos-orb-face::before,.sos-orb-face::after,.sos-stage::after,.sos-beacon-ring,.sos-link-line i,.sos-breath-core,.sos-breath.active .sos-breath-halo,.sos-countdown-dot,.sos-link-head.pull-now{animation:none!important}
   .sos-overlay{transition:none}
   .sos-action-flash.play,.sos-catch-flash.play{animation-duration:.01ms!important}
 }
@@ -1160,18 +1145,15 @@ body.sos-open{overflow:hidden}
   .friend-detail .sheet-btns button{padding:12px}
 }
 /* ============ 小小熄六状态角色接入（v4.12-dev3 3D软胶版） ============ */
-.mascot{right:-16px;width:140px;height:152px}
-.mascot img{height:132px;max-width:130px;filter:drop-shadow(0 9px 12px rgba(17,27,52,.15));backface-visibility:hidden}
-.mascot .stage{width:92px;height:18px;bottom:9px}
-/* 破戒态：小人更小、更轻，点击只轻微下沉，不做大幅晃动 */
-.mascot.is-fallen{width:122px;height:136px}
-.mascot.is-fallen img{height:110px;max-width:106px;filter:drop-shadow(0 5px 8px rgba(90,40,44,.16));will-change:transform;animation:fallenSink 4.6s ease-in-out infinite}
-.mascot.is-fallen .stage{width:72px;height:13px;bottom:12px;background:radial-gradient(ellipse,rgba(158,80,82,.20),rgba(120,76,86,.05) 52%,transparent 72%)}
-.mascot.is-fallen.is-regret img{transform-origin:50% 100%;animation:fallenRegret 1.4s ease-in-out both}
-@keyframes fallenSink{0%,100%{transform:translateX(-50%) translateY(0)}50%{transform:translateX(-50%) translateY(2px)}}
-@keyframes fallenRegret{0%,100%{transform:translateX(-50%) translateY(0)}35%{transform:translateX(-50%) translateY(3px)}70%{transform:translateX(-50%) translateY(1.5px)}}
-.mascot.is-fallen + .mascot-bubble{bottom:128px}
-.mascot-bubble{bottom:146px;right:4px}
+.mascot{right:-16px;width:130px;height:142px}
+.mascot img{height:121px;max-width:120px;filter:drop-shadow(0 9px 12px rgba(17,27,52,.15));backface-visibility:hidden}
+.mascot .stage{width:84px;height:16px;bottom:9px}
+/* 破戒态：小人更小、更轻，本体保持静态 */
+.mascot.is-fallen{width:114px;height:127px}
+.mascot.is-fallen img{height:102px;max-width:98px;filter:drop-shadow(0 5px 8px rgba(90,40,44,.16))}
+.mascot.is-fallen .stage{width:66px;height:12px;bottom:12px;background:radial-gradient(ellipse,rgba(158,80,82,.20),rgba(120,76,86,.05) 52%,transparent 72%)}
+.mascot.is-fallen + .mascot-bubble{bottom:119px}
+.mascot-bubble{bottom:134px;right:4px}
 /* 同行主卡只保留中间请帮帮我主图，右上角不再放多余小小熄 */
 /* 同行的人标题行：添加同行胶囊 */
 .peer-sec-head{align-items:center}
@@ -1216,26 +1198,76 @@ body[data-mood="fallen"] .peer-add-pill{background:rgba(255,255,255,.32);border-
 .sos-scene .sos-soft-btn{color:#ffe8e0;background:rgba(255,238,230,.13);border-color:rgba(255,220,210,.26);-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px)}
 .sos-scene .sos-soft-btn:active{background:rgba(255,238,230,.2);transform:scale(.97)}
 .sos-scene .sos-incoming-note{color:rgba(255,228,220,.86);text-shadow:0 2px 8px rgba(0,0,0,.6)}
+/* ===== v4.12-dev13：等待救援页——让画面本身动起来（沉溺、挣扎、伸手、泥水流动），不再叠加几何圆圈 ===== */
+.sos-scene.sos-waiting .sos-bg{background:#12040a}
+.sos-wait-cam{position:absolute;inset:0;overflow:hidden;transform-origin:50% 54%;animation:sosCamSink 9.5s ease-in-out infinite;will-change:transform}
+@keyframes sosCamSink{
+  0%,100%{transform:scale(1.035) translate3d(0,0,0) rotate(0deg)}
+  22%{transform:scale(1.06) translate3d(.35%,-.45%,0) rotate(.22deg)}
+  45%{transform:scale(1.075) translate3d(-.45%,.55%,0) rotate(-.25deg)}
+  64%{transform:scale(1.052) translate3d(.25%,.2%,0) rotate(.16deg)}
+  82%{transform:scale(1.068) translate3d(-.25%,-.35%,0) rotate(-.18deg)}
+}
+.sos-wait-cam-inner{position:absolute;inset:0;animation:sosCamTread 3.1s ease-in-out infinite;will-change:transform}
+@keyframes sosCamTread{0%,100%{transform:translateY(0)}48%{transform:translateY(5px)}56%{transform:translateY(3.5px)}}
+.sos-scene.sos-waiting .sos-bg .sos-shot{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center 38%;display:block;pointer-events:none}
+.sos-reach-layer{position:absolute;inset:0;pointer-events:none;transform-origin:38% 54%;will-change:transform;
+  -webkit-mask-image:radial-gradient(ellipse 15% 11% at 31.5% 50%, #000 38%, rgba(0,0,0,.72) 62%, transparent 96%);
+  mask-image:radial-gradient(ellipse 15% 11% at 31.5% 50%, #000 38%, rgba(0,0,0,.72) 62%, transparent 96%);
+  animation:sosReachStrain 2.7s ease-in-out infinite}
+@keyframes sosReachStrain{
+  0%,100%{transform:translate3d(0,0,0) rotate(0deg)}
+  18%{transform:translate3d(-2px,-7px,0) rotate(-2.1deg)}
+  34%{transform:translate3d(-1px,-4px,0) rotate(1.1deg)}
+  50%{transform:translate3d(-3px,-8px,0) rotate(-1.6deg)}
+  68%{transform:translate3d(-1px,-3px,0) rotate(.9deg)}
+  84%{transform:translate3d(-2px,-6px,0) rotate(-1deg)}
+}
+.sos-mud-shift{position:absolute;inset:0;pointer-events:none;opacity:.7;
+  -webkit-mask-image:linear-gradient(180deg, transparent 52%, rgba(0,0,0,.7) 65%, #000 78%, rgba(0,0,0,.6) 92%, transparent 100%);
+  mask-image:linear-gradient(180deg, transparent 52%, rgba(0,0,0,.7) 65%, #000 78%, rgba(0,0,0,.6) 92%, transparent 100%);
+  animation:sosMudCurrent 5.6s ease-in-out infinite alternate}
+@keyframes sosMudCurrent{0%{transform:translate3d(-1.1%,.5%,0) scale(1.015)}100%{transform:translate3d(1.3%,-.7%,0) scale(1.035)}}
+.sos-mud-rise{position:absolute;left:-4%;right:-4%;bottom:-2px;height:46%;pointer-events:none;z-index:1;
+  background:linear-gradient(180deg,rgba(26,6,13,0) 0%,rgba(24,6,12,.42) 18%,rgba(16,4,9,.82) 46%,rgba(8,2,6,.98) 100%);
+  animation:sosMudRise 7.2s ease-in-out infinite}
+@keyframes sosMudRise{0%,100%{transform:translateY(5px);opacity:.9}50%{transform:translateY(-9px);opacity:1}}
+.sos-wait-vignette{position:absolute;inset:0;pointer-events:none;z-index:2;background:radial-gradient(ellipse at 48% 46%,transparent 36%,rgba(96,6,18,.30) 74%,rgba(38,0,6,.64) 100%);animation:sosHeartVignette 1.32s ease-in-out infinite}
+@keyframes sosHeartVignette{0%,100%{opacity:.58}16%{opacity:.98}30%{opacity:.72}47%{opacity:1}66%{opacity:.8}}
+.sos-wait-copy-em{display:block;margin-top:5px;font-family:var(--sans);font-size:.7rem;font-weight:600;letter-spacing:.14em;color:#ffd2bf;opacity:.92}
+
+/* ===== v4.12-dev12：安静陪伴页常驻呼吸波动 + 烛火摇曳 ===== */
+.sos-connected .sos-breath-halo{animation:sosHaloIdle 5.4s ease-in-out infinite;transform:scale(.84)}
+.sos-breath.active .sos-breath-halo{animation:sosBreathCycle 10s ease-in-out infinite;transform:scale(.74)}
+@keyframes sosHaloIdle{0%,100%{transform:scale(.86);opacity:.8}50%{transform:scale(1.07);opacity:1}}
+.sos-connected .sos-breath-ring.a{animation:sosRingWave 4.8s ease-out infinite}
+.sos-connected .sos-breath-ring.b{animation:sosRingWave 4.8s ease-out 2.4s infinite}
+@keyframes sosRingWave{0%{transform:scale(.86);opacity:0}16%{opacity:.8}100%{transform:scale(1.1);opacity:0}}
+.sos-breath-core{animation:sosCandleGlow 3.4s ease-in-out infinite}
+.sos-breath.active .sos-breath-core{animation-duration:2.6s}
+@keyframes sosCandleGlow{0%,100%{box-shadow:0 0 18px rgba(255,216,158,.58),0 6px 18px rgba(150,74,40,.15),inset 0 2px 5px rgba(255,255,255,.9)}
+  50%{box-shadow:0 0 28px 4px rgba(255,214,150,.78),0 8px 24px rgba(150,74,40,.2),inset 0 2px 5px rgba(255,255,255,.94)}}
+
 .sos-ended-art{width:174px;max-width:52vw;height:auto;display:block;margin:2px auto 12px;filter:drop-shadow(0 12px 18px rgba(88,46,38,.18))}
 @media (max-width:375px){
-  .mascot{right:-6px;width:96px;height:112px}
-  .mascot img{height:90px;max-width:90px}
-  .mascot .stage{width:64px;height:12px;bottom:7px}
-  .mascot.is-fallen{width:88px;height:104px}
-  .mascot.is-fallen img{height:84px;max-width:82px}
-  .mascot.is-fallen .stage{width:52px;height:10px;bottom:9px}
-  .mascot.is-fallen + .mascot-bubble{bottom:96px}
-  .mascot-bubble{bottom:108px}
+  .mascot{right:-6px;width:90px;height:104px}
+  .mascot img{height:84px;max-width:84px}
+  .mascot .stage{width:60px;height:12px;bottom:7px}
+  .mascot.is-fallen{width:82px;height:96px}
+  .mascot.is-fallen img{height:78px;max-width:76px}
+  .mascot.is-fallen .stage{width:50px;height:10px;bottom:9px}
+  .mascot.is-fallen + .mascot-bubble{bottom:88px}
+  .mascot-bubble{bottom:99px}
 }
 @media (max-width:350px){
-  .mascot{right:-6px;width:88px;height:104px}
-  .mascot img{height:80px;max-width:80px}
-  .mascot .stage{width:56px;height:11px;bottom:7px}
-  .mascot.is-fallen{width:82px;height:98px}
-  .mascot.is-fallen img{height:74px;max-width:74px}
-  .mascot.is-fallen .stage{width:48px;height:9px;bottom:9px}
-  .mascot.is-fallen + .mascot-bubble{bottom:86px}
-  .mascot-bubble{bottom:96px}
+  .mascot{right:-6px;width:82px;height:96px}
+  .mascot img{height:74px;max-width:74px}
+  .mascot .stage{width:52px;height:10px;bottom:7px}
+  .mascot.is-fallen{width:76px;height:90px}
+  .mascot.is-fallen img{height:68px;max-width:68px}
+  .mascot.is-fallen .stage{width:46px;height:9px;bottom:9px}
+  .mascot.is-fallen + .mascot-bubble{bottom:79px}
+  .mascot-bubble{bottom:90px}
   .peer-sec-actions{gap:5px}
   .peer-sec-actions small{font-size:.58rem}
   .peer-add-pill{padding:5px 8px;font-size:.62rem}
@@ -1267,6 +1299,525 @@ body[data-mood="fallen"] .peer-add-pill{background:rgba(255,255,255,.32);border-
 }
 @media (prefers-reduced-motion:reduce){
   .sos-orb-face::before,.sos-orb-face::after{animation:none!important}
+  .sos-wait-cam,.sos-wait-cam-inner,.sos-reach-layer,.sos-mud-shift,.sos-mud-rise,.sos-wait-vignette,.sos-scene.sos-waiting .sos-bg img{animation:none!important}
+  .mascot[class*="act-"]{animation:none!important}
+  .sos-thanks-bg .th-ring,.sos-thanks-bg .th-halo,.sos-thanks-bg .th-mote,.sos-thanks-art,.sos-thanks-art img,.sos-thanks-badge,.sos-thanks-title,.sos-thanks-sub,.sos-thanks-actions{animation:none!important}
+  .sos-clip-card,.sos-clip-lyric,.sos-clip-lyric-sub,.sos-clip-encourage,.sos-clip-wake-text,.sos-clip-bars i{animation:none!important}
+}
+
+/* ===== v4.12-dev14：温暖陪伴场景整体重构（暖灯小房间 / 完整小小熄 / 无抠手拼接） ===== */
+.sos-stage.sos-scene{padding:calc(16px + var(--safe-top,0px)) 22px calc(14px + var(--safe-bottom,0px));background:#0b1425;color:#fff7ea}
+.sos-scene .sos-warm-bg{position:absolute;inset:0;z-index:0;overflow:hidden;pointer-events:none;background:#0b1425}
+.sos-warm-cam{position:absolute;inset:-2.4%;transform-origin:52% 58%;animation:sosWarmDrift 16s ease-in-out infinite alternate;will-change:transform}
+@keyframes sosWarmDrift{0%{transform:scale(1.02) translate3d(-.25%,.2%,0)}100%{transform:scale(1.055) translate3d(.35%,-.45%,0)}}
+.sos-scene .sos-warm-cam img.sos-warm-shot{width:100%;height:100%;object-fit:cover;object-position:center 44%;display:block;pointer-events:none}
+.sos-warm-lamp{position:absolute;left:82.5%;top:57.5%;width:34%;aspect-ratio:1;transform:translate(-50%,-50%);border-radius:50%;pointer-events:none;mix-blend-mode:screen;
+  background:radial-gradient(circle,rgba(255,214,132,.52) 0%,rgba(255,188,96,.22) 36%,rgba(255,172,74,0) 70%);
+  filter:blur(10px);animation:sosLampFlicker 4.6s ease-in-out infinite}
+@keyframes sosLampFlicker{0%,100%{opacity:.72;transform:translate(-50%,-50%) scale(.97)}38%{opacity:1;transform:translate(-50%,-50%) scale(1.035)}62%{opacity:.86;transform:translate(-50%,-50%) scale(1.01)}80%{opacity:.97;transform:translate(-50%,-50%) scale(1.025)}}
+.sos-warm-motes{position:absolute;inset:0;pointer-events:none;overflow:hidden}
+.sos-warm-motes i{position:absolute;width:5px;height:5px;border-radius:50%;background:radial-gradient(circle,rgba(255,224,160,.9) 0%,rgba(255,200,120,0) 72%);opacity:0;filter:blur(.4px);animation:sosMoteFloat 15s ease-in-out infinite}
+.sos-warm-motes i:nth-child(1){left:16%;top:61%;animation-delay:-2s;animation-duration:17s}
+.sos-warm-motes i:nth-child(2){left:36%;top:56%;width:4px;height:4px;animation-delay:-9s;animation-duration:19s}
+.sos-warm-motes i:nth-child(3){left:62%;top:53%;animation-delay:-5s;animation-duration:16s}
+.sos-warm-motes i:nth-child(4){left:74%;top:62%;width:6px;height:6px;animation-delay:-13s;animation-duration:21s}
+.sos-warm-motes i:nth-child(5){left:48%;top:67%;width:3px;height:3px;animation-delay:-7s;animation-duration:18s}
+.sos-warm-motes i:nth-child(6){left:88%;top:51%;animation-delay:-11s;animation-duration:20s}
+@keyframes sosMoteFloat{0%{opacity:0;transform:translate3d(0,10px,0) scale(.7)}18%{opacity:.7}52%{opacity:.48;transform:translate3d(14px,-56px,0) scale(1)}86%{opacity:.18}100%{opacity:0;transform:translate3d(-8px,-118px,0) scale(.8)}}
+.sos-scene .sos-warm-bg::after{content:"";position:absolute;inset:0;pointer-events:none;z-index:2;
+  background:linear-gradient(180deg,rgba(7,13,29,.72) 0%,rgba(9,16,34,.46) 13%,rgba(10,16,30,.16) 27%,rgba(10,14,26,0) 41%,rgba(20,12,8,0) 72%,rgba(20,12,7,.36) 88%,rgba(12,8,5,.72) 100%)}
+.sos-scene .sos-center{justify-content:flex-start;padding:8px 0 4px;z-index:2}
+.sos-scene .sos-stage-brand{color:rgba(255,244,224,.94);text-shadow:0 2px 12px rgba(3,8,20,.6)}
+.sos-scene .sos-stage-brand em{color:rgba(255,222,176,.66)}
+.sos-scene .sos-top-btn{color:#fff6e8;background:rgba(15,24,43,.46);border-color:rgba(255,228,186,.28);box-shadow:0 2px 12px rgba(3,8,18,.24);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px)}
+.sos-scene .sos-top-btn:active{background:rgba(24,34,56,.62);transform:scale(.96)}
+.sos-scene .sos-stage-title{max-width:330px;color:#fff9ef;text-shadow:0 3px 18px rgba(4,8,22,.55),0 1px 0 rgba(20,14,8,.25);font-size:1.58rem;line-height:1.42;letter-spacing:.02em;text-wrap:balance}
+.sos-scene .sos-stage-sub{max-width:310px;margin-top:8px;color:rgba(255,236,210,.94);text-shadow:0 2px 10px rgba(4,8,22,.55);font-size:.78rem;line-height:1.82}
+.sos-scene .sos-countdown{margin-top:10px;background:rgba(13,21,39,.46);border-color:rgba(255,226,182,.26);color:#ffe9c8;box-shadow:0 4px 16px rgba(3,8,18,.18);-webkit-backdrop-filter:blur(9px);backdrop-filter:blur(9px)}
+.sos-scene .sos-countdown-dot{background:#ffc46e;box-shadow:0 0 10px rgba(255,188,96,.66)}
+.sos-scene .sos-breath-hint{color:#ffe6c2;text-shadow:0 2px 10px rgba(4,8,22,.55);margin-top:7px;letter-spacing:.14em}
+.sos-scene .sos-stage-foot span{color:rgba(255,235,208,.86) !important;text-shadow:0 2px 9px rgba(4,8,18,.68) !important}
+.sos-scene-avas .sos-beacon-ava{border-color:rgba(255,244,222,.95);background:#f6e7d2;box-shadow:0 4px 12px rgba(5,9,20,.32)}
+.sos-scene .sos-incoming-actions{gap:9px;margin-top:6px}
+.sos-scene .sos-incoming-actions .sos-primary-btn{padding:15px 20px;font-size:.98rem;background:linear-gradient(135deg,#e79a4a,#bb682e);box-shadow:0 12px 28px rgba(74,38,12,.36),inset 0 1px 0 rgba(255,236,204,.48)}
+.sos-scene .sos-incoming-actions .sos-primary-btn:active{background:linear-gradient(135deg,#db8c3d,#aa5a26)}
+.sos-scene .sos-soft-btn{color:#fff1df;background:rgba(20,28,44,.4);border-color:rgba(255,228,190,.28);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px)}
+.sos-scene .sos-soft-btn:active{background:rgba(30,38,56,.56);transform:scale(.97)}
+.sos-scene .sos-incoming-note{color:rgba(255,235,208,.88);text-shadow:0 2px 9px rgba(4,8,18,.68)}
+.sos-scene.sos-incoming .sos-center{padding-bottom:4px}
+.sos-scene.sos-incoming .sos-stage-title{font-size:1.52rem}
+/* ===== v4.12-dev18：接听方 incoming 换为“主动伸手拉他一把”的冷暖对照双人救援场景 ===== */
+.sos-scene .sos-help-bg{position:absolute;inset:0;z-index:0;overflow:hidden;pointer-events:none;background:#070b16}
+.sos-help-cam{position:absolute;inset:-2.2%;transform-origin:50% 56%;animation:sosHelpDrift 18s ease-in-out infinite alternate;will-change:transform}
+@keyframes sosHelpDrift{0%{transform:scale(1.025) translate3d(-.25%,.15%,0)}100%{transform:scale(1.06) translate3d(.3%,-.4%,0)}}
+.sos-scene .sos-help-cam img.sos-help-shot{width:100%;height:100%;object-fit:cover;object-position:center 54%;display:block;pointer-events:none}
+.sos-help-glow{position:absolute;left:66%;top:56%;width:44%;aspect-ratio:1;transform:translate(-50%,-50%);border-radius:50%;pointer-events:none;mix-blend-mode:screen;
+  background:radial-gradient(circle,rgba(255,208,126,.4) 0%,rgba(255,190,100,.17) 38%,rgba(255,172,74,0) 70%);
+  filter:blur(12px);animation:sosLampFlicker 4.8s ease-in-out infinite}
+.sos-help-motes{position:absolute;inset:0;pointer-events:none;overflow:hidden}
+.sos-help-motes i{position:absolute;width:5px;height:5px;border-radius:50%;background:radial-gradient(circle,rgba(255,224,160,.92) 0%,rgba(255,200,120,0) 72%);opacity:0;filter:blur(.4px);animation:sosMoteFloat 13s ease-in-out infinite}
+.sos-help-motes i:nth-child(1){left:52%;top:58%;animation-delay:-2s;animation-duration:13s}
+.sos-help-motes i:nth-child(2){left:58%;top:61%;width:4px;height:4px;animation-delay:-7s;animation-duration:15s}
+.sos-help-motes i:nth-child(3){left:47%;top:59%;width:4px;height:4px;animation-delay:-11s;animation-duration:14s}
+.sos-help-motes i:nth-child(4){left:62%;top:55%;width:6px;height:6px;animation-delay:-4s;animation-duration:16s}
+.sos-help-motes i:nth-child(5){left:44%;top:63%;width:3px;height:3px;animation-delay:-9s;animation-duration:12s}
+.sos-help-motes i:nth-child(6){left:68%;top:52%;width:4px;height:4px;animation-delay:-12s;animation-duration:17s}
+.sos-scene .sos-help-bg::after{content:"";position:absolute;inset:0;pointer-events:none;z-index:2;
+  background:linear-gradient(180deg,rgba(4,8,20,.88) 0%,rgba(5,10,24,.64) 13%,rgba(6,10,22,.22) 27%,rgba(8,10,20,0) 41%,rgba(10,8,8,0) 70%,rgba(8,6,6,.4) 86%,rgba(5,4,6,.82) 100%)}
+.sos-scene.sos-incoming .sos-center{position:relative;z-index:3}
+.sos-scene.sos-incoming .sos-stage-top{position:relative;z-index:4}
+.sos-scene.sos-incoming .sos-incoming-actions{position:relative;z-index:4}
+.sos-scene.sos-incoming .sos-stage-title{text-shadow:0 3px 20px rgba(2,5,16,.88),0 0 28px rgba(90,140,255,.16)}
+.sos-scene.sos-incoming .sos-stage-sub{text-shadow:0 2px 12px rgba(2,5,16,.86)}
+.sos-scene.sos-incoming .sos-incoming-actions .sos-primary-btn{background:linear-gradient(135deg,#f0a44e,#d0702e);box-shadow:0 12px 30px rgba(70,34,10,.44),inset 0 1px 0 rgba(255,240,214,.56)}
+/* ===== v4.12-dev15：等候阶段深夜冷蓝焦急氛围（仅 requester waiting；接听/陪伴保留暖色） ===== */
+.sos-scene .sos-urgent-bg{position:absolute;inset:0;z-index:0;overflow:hidden;pointer-events:none;background:#050a14}
+.sos-urgent-cam{position:absolute;inset:-2.6%;transform-origin:54% 68%;animation:sosUrgentBreath 2.15s ease-in-out infinite;will-change:transform}
+@keyframes sosUrgentBreath{0%,100%{transform:scale(1.03) translate3d(-2px,1px,0)}30%{transform:scale(1.062) translate3d(2px,-2px,0)}52%{transform:scale(1.045) translate3d(-1px,0,0)}74%{transform:scale(1.07) translate3d(2px,-3px,0)}}
+.sos-urgent-cam img.sos-urgent-shot{width:100%;height:100%;object-fit:cover;object-position:center 64%;display:block;pointer-events:none}
+.sos-scene .sos-urgent-bg::before{content:"";position:absolute;inset:0;z-index:1;pointer-events:none;background:radial-gradient(120% 85% at 50% 62%,rgba(5,10,22,0) 38%,rgba(2,6,14,.72) 100%);animation:sosUrgentPulse 1.15s ease-in-out infinite}
+@keyframes sosUrgentPulse{0%,100%{opacity:.62}38%{opacity:1}56%{opacity:.74}72%{opacity:.96}}
+.sos-scene .sos-urgent-bg::after{content:"";position:absolute;inset:0;z-index:2;pointer-events:none;background:linear-gradient(180deg,rgba(2,6,16,.9) 0%,rgba(3,8,20,.68) 15%,rgba(3,8,20,.24) 31%,rgba(3,8,18,0) 46%,rgba(2,6,14,.2) 74%,rgba(1,4,10,.78) 100%)}
+.sos-scene.sos-waiting .sos-center{z-index:3}
+.sos-scene.sos-waiting .sos-stage-brand{color:rgba(238,245,255,.96);text-shadow:0 2px 14px rgba(1,5,14,.8)}
+.sos-scene.sos-waiting .sos-stage-brand em{color:#8fb6ff}
+.sos-scene.sos-waiting .sos-top-btn{color:#eef4ff;background:rgba(8,17,35,.6);border-color:rgba(137,175,255,.32);box-shadow:0 2px 14px rgba(1,4,12,.4)}
+.sos-scene.sos-waiting .sos-top-btn:active{background:rgba(16,29,54,.78)}
+.sos-scene.sos-waiting .sos-stage-title{color:#f5f8ff;text-shadow:0 3px 22px rgba(1,5,16,.85),0 0 26px rgba(98,147,255,.22);font-size:1.68rem;line-height:1.38;letter-spacing:.015em}
+.sos-scene.sos-waiting .sos-stage-sub{color:rgba(213,227,255,.92);text-shadow:0 2px 12px rgba(1,5,16,.8);font-size:.8rem;line-height:1.76}
+.sos-scene.sos-waiting .sos-countdown{margin-top:12px;padding:7px 15px;background:rgba(6,14,30,.72);border-color:rgba(128,168,255,.46);color:#eef4ff;font-weight:800;letter-spacing:.04em;box-shadow:0 0 0 1px rgba(96,141,255,.14),0 7px 24px rgba(0,0,0,.36);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px)}
+.sos-scene.sos-waiting .sos-countdown-dot{background:#ff8a5c;box-shadow:0 0 12px rgba(255,122,76,.9);animation:sosUrgentDot .9s ease-in-out infinite}
+@keyframes sosUrgentDot{0%,100%{opacity:.45;transform:scale(.82)}50%{opacity:1;transform:scale(1.25)}}
+.sos-scene.sos-waiting .sos-breath-hint{margin-top:9px;padding:5px 13px;border-radius:999px;color:#eaf1ff;background:rgba(10,20,42,.48);border:1px solid rgba(132,170,255,.25);text-shadow:0 2px 10px rgba(1,5,16,.8);letter-spacing:.08em;font-weight:700;animation:sosUrgentMantra 2.4s ease-in-out infinite}
+@keyframes sosUrgentMantra{0%,100%{opacity:.82;transform:scale(.985)}50%{opacity:1;transform:scale(1.015)}}
+.sos-scene.sos-waiting .sos-stage-foot span{color:rgba(183,205,248,.84) !important;text-shadow:0 2px 10px rgba(1,4,12,.85) !important}
+.sos-scene.sos-waiting .sos-beacon-ava{border-color:rgba(210,226,255,.96);background:#172a4c;box-shadow:0 3px 12px rgba(1,5,16,.45)}
+/* 陪伴页统一暖灯色，不再冷白/暗红 */
+.sos-stage.sos-connected{background:
+  radial-gradient(58% 34% at 88% 8%,rgba(255,215,146,.86) 0%,rgba(255,192,112,.30) 44%,rgba(255,192,112,0) 72%),
+  radial-gradient(86% 62% at 12% 100%,rgba(255,235,202,.72) 0%,rgba(246,216,176,.24) 46%,rgba(246,216,176,0) 72%),
+  linear-gradient(168deg,#fffaf0 0%,#fbf0dd 32%,#f4e0c4 64%,#e9caa4 100%)}
+.sos-stage.sos-connected::before{background:radial-gradient(ellipse at 50% 40%,transparent 44%,rgba(138,88,44,.16) 100%)}
+.sos-stage.sos-connected::after{left:auto;right:6%;top:7%;width:260px;height:260px;transform:none;
+  background:radial-gradient(circle,rgba(255,216,148,.52) 0%,rgba(255,184,104,.18) 44%,rgba(255,184,104,0) 72%);
+  animation:sosLampWarm 5.8s ease-in-out infinite}
+@keyframes sosLampWarm{0%,100%{opacity:.7;transform:scale(.96)}50%{opacity:1;transform:scale(1.06)}}
+.sos-connected .sos-connect-title{color:#3d2b21}
+.sos-connected .sos-connect-sub{color:#80604a}
+.sos-connected .sos-person span{color:#76533e}
+.sos-connected .sos-person-ava{background:rgba(255,250,240,.66);border-color:rgba(255,250,240,.94);box-shadow:0 6px 16px rgba(119,74,40,.16)}
+.sos-connected .sos-link-line i{background:#e09a4e;box-shadow:0 0 10px rgba(224,154,78,.55)}
+.sos-connected .sos-link-line i:nth-child(2){background:#f0b56a}
+.sos-connected .sos-connected .sos-breath-halo,.sos-connected .sos-breath-halo{background:radial-gradient(circle at 50% 38%,rgba(255,252,240,.98) 0%,rgba(255,216,158,.9) 42%,rgba(239,156,92,.58) 74%,rgba(239,156,92,.12) 100%);box-shadow:0 0 42px rgba(238,148,82,.34),inset 0 2px 6px rgba(255,255,255,.62)}
+.sos-connected .sos-breath-label{color:#6f4835}
+.sos-connected .sos-breath-time{color:#9a7259}
+.sos-connected .sos-act-btn{background:rgba(255,251,243,.62);border-color:rgba(152,100,58,.18);color:#6a4735}
+.sos-connected .sos-act-btn small{color:#95705a}
+.sos-connected .sos-act-btn:active{background:rgba(255,252,246,.86)}
+.sos-connected .sos-act-btn.primary{background:linear-gradient(135deg,#e09040,#b7652c);border-color:rgba(255,230,196,.24);color:#fffaf0;box-shadow:0 8px 18px rgba(118,64,22,.24)}
+.sos-connected .sos-act-btn.primary:active{background:linear-gradient(135deg,#d48335,#a95824)}
+.sos-connected .sos-act-btn.primary:disabled{background:rgba(255,249,238,.64);color:#886652;border-color:rgba(152,100,58,.18);box-shadow:none}
+.sos-connected .sos-act-btn.active{background:rgba(255,236,204,.94);border-color:rgba(213,139,72,.4);color:#7d4827}
+.sos-connected .sos-requester-end{background:linear-gradient(135deg,#98603f,#7a4a32);box-shadow:0 8px 18px rgba(82,48,30,.2)}
+.sos-connected .sos-msg-bubble{background:rgba(255,252,246,.7);border-color:rgba(138,92,58,.12);color:#4b3327}
+.sos-connected .sos-msg.me .sos-msg-bubble{background:rgba(196,118,62,.88);border-color:rgba(255,230,204,.26);color:#fffaf2}
+.sos-connected .sos-event{background:rgba(255,250,240,.62);border-color:rgba(152,100,58,.14);color:#8d6045}
+.sos-connected .sos-event.hot{background:rgba(255,235,206,.9);border-color:rgba(220,146,82,.3);color:#7d4627}
+.sos-connected .sos-quick-toggle,.sos-connected .sos-input-row input{background:rgba(255,251,244,.62);border-color:rgba(152,100,58,.18);color:#4b3327}
+.sos-connected .sos-send-btn{background:rgba(176,102,54,.9);color:#fff9ef}
+.sos-connected .sos-requester-end:active,.sos-connected .sos-act-btn:active{transform:scale(.97)}
+.sos-action-wave{position:absolute;inset:0;z-index:5;pointer-events:none;opacity:0;background:radial-gradient(circle at 50% 48%,rgba(255,222,166,.55) 0%,rgba(255,198,124,.24) 38%,rgba(255,198,124,0) 70%)}
+.sos-action-wave.play{animation:sosActionWave 1.25s ease-out both}
+@keyframes sosActionWave{0%{opacity:0;transform:scale(.84)}22%{opacity:1;transform:scale(1)}100%{opacity:0;transform:scale(1.08)}}
+.sos-link-head.knock-now .sos-link-line i{animation:sosKnockDots .62s ease-in-out 2}
+@keyframes sosKnockDots{0%,100%{transform:translateY(0) scale(1);opacity:.6}35%{transform:translateY(-5px) scale(1.18);opacity:1}65%{transform:translateY(1px) scale(.94);opacity:.82}}
+/* ===== v4.12-dev19：接听方结束感谢界面 ===== */
+.sos-stage.sos-thanks{overflow-y:auto;
+  background:
+    radial-gradient(70% 46% at 50% 18%,rgba(255,244,214,.98) 0%,rgba(255,214,150,.58) 40%,rgba(255,200,140,0) 76%),
+    radial-gradient(90% 70% at 50% 104%,rgba(184,114,62,.44) 0%,rgba(160,98,54,0) 64%),
+    linear-gradient(168deg,#fffaf0 0%,#fbeed7 36%,#f1d6b2 70%,#d9ad84 100%)}
+.sos-stage.sos-thanks::before{background:radial-gradient(ellipse at 50% 36%,transparent 42%,rgba(122,74,36,.2) 100%)}
+.sos-stage.sos-thanks::after{display:none}
+.sos-thanks-bg{position:absolute!important;inset:0;z-index:0!important;pointer-events:none;overflow:hidden}
+.sos-thanks-bg .th-halo{position:absolute;left:50%;top:32%;width:250px;height:250px;border-radius:50%;transform:translate(-50%,-50%);
+  background:radial-gradient(circle,rgba(255,234,182,.92) 0%,rgba(255,196,118,.38) 46%,rgba(255,186,104,0) 74%);animation:sosThanksHalo 4.2s ease-in-out infinite}
+@keyframes sosThanksHalo{0%,100%{opacity:.72;transform:translate(-50%,-50%) scale(.94)}50%{opacity:1;transform:translate(-50%,-50%) scale(1.08)}}
+.sos-thanks-bg .th-ring{position:absolute;left:50%;top:32%;border-radius:50%;border:1.5px solid rgba(224,142,76,.36);transform:translate(-50%,-50%);opacity:0;animation:sosThanksRing 4.8s ease-out infinite}
+.sos-thanks-bg .th-ring.r1{width:190px;height:190px}
+.sos-thanks-bg .th-ring.r2{width:272px;height:272px;animation-delay:1.6s}
+.sos-thanks-bg .th-ring.r3{width:356px;height:356px;animation-delay:3.2s}
+@keyframes sosThanksRing{0%{opacity:.56;transform:translate(-50%,-50%) scale(.72)}70%{opacity:.18}100%{opacity:0;transform:translate(-50%,-50%) scale(1.16)}}
+.sos-thanks-bg .th-mote{position:absolute;bottom:22%;left:50%;width:6px;height:6px;border-radius:50%;opacity:0;background:radial-gradient(circle,rgba(255,224,150,.96) 0%,rgba(255,196,104,0) 72%);animation:sosThanksMote 5.2s ease-in infinite}
+.sos-thanks-bg .th-mote:nth-child(5){left:19%;animation-delay:.2s}
+.sos-thanks-bg .th-mote:nth-child(6){left:31%;animation-delay:1.4s;width:4px;height:4px}
+.sos-thanks-bg .th-mote:nth-child(7){left:44%;animation-delay:2.6s}
+.sos-thanks-bg .th-mote:nth-child(8){left:57%;animation-delay:.8s;width:4px;height:4px}
+.sos-thanks-bg .th-mote:nth-child(9){left:69%;animation-delay:2s}
+.sos-thanks-bg .th-mote:nth-child(10){left:80%;animation-delay:3.1s;width:5px;height:5px}
+@keyframes sosThanksMote{0%{opacity:0;transform:translateY(0) scale(.7)}18%{opacity:.85}70%{opacity:.55}100%{opacity:0;transform:translateY(-190px) scale(1.05)}}
+.sos-thanks .sos-center{position:relative;z-index:2;justify-content:center;padding-top:6px;padding-bottom:10px}
+.sos-thanks-art{position:relative;width:172px;max-width:48vw;margin:2px auto 6px;animation:sosThanksPop .78s cubic-bezier(.2,.8,.25,1.1) both}
+.sos-thanks-art img{width:100%;height:auto;display:block;filter:drop-shadow(0 16px 22px rgba(120,68,32,.22));animation:sosThanksFloat 4.8s ease-in-out 1s infinite}
+@keyframes sosThanksPop{0%{opacity:0;transform:scale(.78) translateY(14px)}100%{opacity:1;transform:scale(1) translateY(0)}}
+@keyframes sosThanksFloat{0%,100%{transform:translateY(0)}50%{transform:translateY(-5px)}}
+.sos-thanks-badge{display:inline-flex;align-items:center;gap:6px;padding:5px 13px;border-radius:999px;background:rgba(255,255,255,.54);border:1px solid rgba(190,116,62,.22);font-size:.66rem;font-weight:800;letter-spacing:.14em;color:#9a5b2e;animation:sosThanksUp .6s ease-out .18s both}
+.sos-thanks-title{margin-top:10px;font-size:1.64rem;color:#3c2618;animation:sosThanksUp .68s ease-out .3s both}
+.sos-thanks-sub{margin-top:10px;max-width:296px;color:#77513b;font-size:.84rem;line-height:1.95;animation:sosThanksUp .7s ease-out .46s both}
+.sos-thanks-actions{display:flex;flex-direction:column;align-items:center;gap:9px;margin-top:22px;width:100%;animation:sosThanksUp .72s ease-out .64s both}
+.sos-thanks-actions .sos-primary-btn{width:100%;max-width:280px;background:linear-gradient(135deg,#e79a4a,#bb682e);box-shadow:0 12px 28px rgba(74,38,12,.3),inset 0 1px 0 rgba(255,236,204,.48)}
+.sos-thanks-actions .sos-soft-btn{width:100%;max-width:280px}
+@keyframes sosThanksUp{0%{opacity:0;transform:translateY(12px)}100%{opacity:1;transform:translateY(0)}}
+@media (max-height:700px){.sos-thanks-art{width:128px}.sos-thanks-title{font-size:1.42rem}.sos-thanks-sub{font-size:.78rem;line-height:1.8}.sos-thanks-actions{margin-top:14px;gap:7px}}
+@media (max-height:590px){.sos-thanks-art{width:100px}.sos-thanks-title{font-size:1.28rem}.sos-thanks-sub{font-size:.72rem;line-height:1.68;margin-top:6px}.sos-thanks-actions{margin-top:10px;gap:6px}.sos-thanks-actions .sos-primary-btn{padding:11px 22px}.sos-thanks-actions .sos-soft-btn{padding:8px 18px}}
+/* ===== v4.12-dev19：接听方「点一首 / 醒一醒」面板与 4 列动作栏 ===== */
+.sos-connected .sos-helper-actions{grid-template-columns:repeat(4,minmax(0,1fr));gap:6px}
+.sos-connected .sos-act-btn{padding:7px 2px;font-size:.68rem;min-height:50px}
+.sos-connected .sos-act-btn small{font-size:.52rem}
+.sos-connected .sos-act-btn.primary{gap:3px;font-size:.68rem}
+.sos-connected .sos-act-btn.primary svg{width:13px;height:13px}
+.sos-inspire-panel{position:absolute;left:0;right:0;bottom:calc(100% + 8px);z-index:7;display:none;padding:12px 12px 13px;border-radius:20px;background:rgba(255,248,238,.98);border:1px solid rgba(150,96,52,.22);box-shadow:0 18px 44px rgba(78,42,20,.32),inset 0 1px 0 rgba(255,255,255,.75);-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);max-height:min(58vh,450px);overflow-y:auto;text-align:left;-webkit-overflow-scrolling:touch}
+.sos-inspire-panel.show{display:block;animation:quickPanelIn .18s ease-out both}
+.sos-inspire-head{display:flex;align-items:flex-start;justify-content:space-between;gap:10px;padding:0 2px 8px}
+.sos-inspire-head b{display:block;font-family:var(--serif);font-size:.94rem;color:#5a3524;letter-spacing:.02em}
+.sos-inspire-head small{display:block;font-size:.58rem;font-weight:500;color:#9a7160;margin-top:3px;letter-spacing:.01em;line-height:1.5}
+.sos-inspire-sec{margin-top:5px}
+.sos-inspire-sec + .sos-inspire-sec{margin-top:12px;padding-top:10px;border-top:1px dashed rgba(160,102,58,.22)}
+.sos-inspire-sec-title{display:flex;align-items:center;gap:6px;font-size:.68rem;font-weight:800;color:#8e4a25;letter-spacing:.08em;margin:0 2px 7px}
+.sos-inspire-sec-title i{font-style:normal;font-size:.76rem}
+.sos-song-list{display:flex;flex-direction:column;gap:7px}
+.sos-song-btn{display:flex;align-items:center;gap:10px;width:100%;text-align:left;padding:9px 10px;border-radius:14px;background:linear-gradient(135deg,rgba(255,244,226,.96),rgba(255,231,204,.9));border:1px solid rgba(196,116,58,.24);transition:transform .12s ease}
+.sos-song-btn:active{transform:scale(.98)}
+.sos-song-ico{flex:none;width:38px;height:38px;border-radius:12px;display:flex;align-items:center;justify-content:center;background:linear-gradient(135deg,#3d6fd6,#274b9b);color:#fff3dc;font-size:1rem;box-shadow:0 5px 12px rgba(36,64,130,.32)}
+.sos-song-txt{min-width:0;flex:1}
+.sos-song-txt b{display:block;font-size:.78rem;color:#432a1c;line-height:1.35}
+.sos-song-txt span{display:block;font-size:.64rem;color:#8c6650;margin-top:2px;line-height:1.45;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.sos-song-go{flex:none;font-size:.6rem;font-weight:800;color:#a35528;padding:4px 7px;border-radius:999px;background:rgba(255,255,255,.56);border:1px solid rgba(180,104,54,.18)}
+.sos-wake-list{display:grid;grid-template-columns:1fr 1fr;gap:7px}
+.sos-wake-btn{min-width:0;text-align:left;padding:9px 9px 10px;border-radius:13px;background:rgba(255,255,255,.62);border:1px solid rgba(160,100,58,.16);font-size:.7rem;line-height:1.45;color:#5b3928;transition:transform .12s ease}
+.sos-wake-btn:active{transform:scale(.97);background:rgba(255,240,222,.92)}
+.sos-wake-btn small{display:block;margin-top:4px;font-size:.56rem;font-weight:700;color:#b0643a;letter-spacing:.04em}
+/* ===== v4.12-dev19：发起方收到「点歌 / 醒一醒」时的大字卡片层 ===== */
+.sos-clip-layer{position:absolute;inset:0;z-index:20;display:none;align-items:center;justify-content:center;padding:24px;pointer-events:none;opacity:1;transition:opacity .36s ease}
+.sos-clip-layer.show{display:flex}
+.sos-clip-layer.fading{opacity:0}
+.sos-clip-layer::before{content:"";position:absolute;inset:0;background:radial-gradient(82% 62% at 50% 42%,rgba(10,18,44,.92) 0%,rgba(5,9,24,.97) 100%)}
+.sos-clip-card{position:relative;width:100%;max-width:332px;text-align:center;color:#fff5e4;padding:26px 18px 24px;border-radius:26px;
+  background:linear-gradient(165deg,rgba(34,62,140,.96),rgba(19,32,78,.98));
+  border:1px solid rgba(255,216,150,.38);box-shadow:0 24px 60px rgba(2,6,20,.55),0 0 0 1px rgba(255,216,150,.12) inset,0 0 54px rgba(255,170,80,.24);
+  animation:sosClipCardIn .5s cubic-bezier(.18,.82,.25,1.08) both}
+/* v4.12-dev20：点歌卡片整体上移，下方给能配着歌读完的鼓励文字留出空间 */
+.sos-clip-stack{position:relative;width:100%;max-width:332px;display:flex;flex-direction:column;align-items:center}
+.sos-clip-stack.song{transform:translateY(-4.2vh)}
+.sos-clip-encourage{position:relative;margin-top:18px;max-width:326px;padding:0 4px;text-align:center;font-family:var(--serif);font-size:.86rem;font-weight:600;line-height:1.86;letter-spacing:.03em;color:#fff1d8;text-shadow:0 2px 14px rgba(2,6,20,.82);text-wrap:balance;animation:sosClipLineIn .72s ease-out .52s both}
+.sos-clip-encourage::before{content:"";display:block;width:36px;height:1px;margin:0 auto 11px;background:linear-gradient(90deg,transparent,rgba(255,214,150,.74),transparent)}
+.sos-clip-card.wake{background:linear-gradient(165deg,rgba(104,38,26,.97),rgba(46,16,14,.98));border-color:rgba(255,190,128,.44);box-shadow:0 24px 60px rgba(20,4,2,.6),0 0 54px rgba(255,120,64,.26)}
+@keyframes sosClipCardIn{0%{opacity:0;transform:translateY(18px) scale(.9)}100%{opacity:1;transform:translateY(0) scale(1)}}
+.sos-clip-kicker{font-size:.68rem;font-weight:800;letter-spacing:.2em;color:#ffd79a;opacity:.95}
+.sos-clip-card.wake .sos-clip-kicker{color:#ffbf96}
+.sos-clip-song-title{margin-top:8px;font-family:var(--serif);font-size:1.36rem;font-weight:900;color:#fff8ea;letter-spacing:.02em;line-height:1.3}
+.sos-clip-song-title em{font-style:normal;display:block;font-size:.68rem;font-weight:700;letter-spacing:.12em;color:#ffd79a;margin-bottom:5px}
+.sos-clip-bars{display:flex;justify-content:center;align-items:flex-end;gap:4px;height:26px;margin:14px 0 6px}
+.sos-clip-bars i{width:4px;height:40%;border-radius:3px;background:linear-gradient(180deg,#ffe0a6,#ff9d58);animation:sosClipBar .72s ease-in-out infinite alternate}
+.sos-clip-bars i:nth-child(2n){animation-delay:.18s}
+.sos-clip-bars i:nth-child(3n){animation-delay:.34s}
+.sos-clip-bars i:nth-child(4n){animation-delay:.5s}
+.sos-clip-bars i:nth-child(5n){animation-delay:.26s}
+@keyframes sosClipBar{0%{height:22%}100%{height:100%}}
+.sos-clip-lyric{margin-top:9px;font-family:var(--serif);font-size:1.18rem;font-weight:800;line-height:1.72;color:#fff7e6;letter-spacing:.04em;text-wrap:balance;animation:sosClipLineIn .7s ease-out .16s both}
+.sos-clip-lyric-sub{margin-top:8px;font-size:.74rem;color:rgba(255,231,196,.78);line-height:1.65;animation:sosClipLineIn .7s ease-out .32s both}
+.sos-clip-wake-text{margin-top:6px;font-family:var(--serif);font-size:1.4rem;font-weight:900;line-height:1.58;color:#fff2de;letter-spacing:.03em;text-wrap:balance;animation:sosClipLineIn .62s ease-out .1s both}
+.sos-clip-card.wake .sos-clip-bars i{background:linear-gradient(180deg,#ffd09a,#ff6e46)}
+@keyframes sosClipLineIn{0%{opacity:0;transform:translateY(10px) scale(.97)}100%{opacity:1;transform:translateY(0) scale(1)}}
+@media (max-width:350px){
+  .sos-clip-layer{padding:14px 16px}
+  .sos-clip-card{padding:20px 14px 18px;border-radius:22px}
+  .sos-clip-stack.song{transform:translateY(-1.8vh)}
+  .sos-clip-song-title{font-size:1.22rem}
+  .sos-clip-bars{margin:10px 0 4px;height:22px}
+  .sos-clip-lyric{font-size:1.08rem;line-height:1.66}
+  .sos-clip-lyric-sub{font-size:.7rem}
+  .sos-clip-encourage{font-size:.8rem;line-height:1.78;margin-top:13px}
+}
+@media (max-height:620px){
+  .sos-clip-layer{padding-top:10px;padding-bottom:10px}
+  .sos-clip-stack.song{transform:translateY(-1.2vh)}
+  .sos-clip-card{padding-top:18px;padding-bottom:16px}
+  .sos-clip-bars{margin:9px 0 3px;height:20px}
+  .sos-clip-song-title{font-size:1.2rem}
+  .sos-clip-lyric{font-size:1.04rem;line-height:1.6}
+  .sos-clip-encourage{font-size:.78rem;line-height:1.72;margin-top:11px}
+  .sos-clip-encourage::before{margin-bottom:8px}
+}
+@media (max-width:350px){
+  .sos-connected .sos-helper-actions{gap:5px}
+  .sos-connected .sos-act-btn{font-size:.62rem;min-height:48px;border-radius:13px}
+  .sos-connected .sos-act-btn small{font-size:.48rem}
+  .sos-connected .sos-act-btn.primary{font-size:.62rem;gap:2px}
+  .sos-connected .sos-act-btn.primary svg{width:11px;height:11px}
+}
+/* v4.12-dev17：小小熄只保留官方静态状态图与气泡反馈。 */
+@media (max-width:350px){
+  .sos-scene .sos-stage-title{font-size:1.4rem}
+  .sos-scene.sos-incoming .sos-stage-title{font-size:1.36rem}
+  .sos-scene .sos-stage-sub{font-size:.72rem}
+}
+@media (max-height:700px){
+  .sos-scene .sos-center{padding-top:2px}
+  .sos-scene .sos-stage-title{font-size:1.4rem;line-height:1.36}
+  .sos-scene.sos-incoming .sos-stage-title{font-size:1.38rem}
+  .sos-scene .sos-stage-sub{font-size:.72rem;line-height:1.68;margin-top:6px}
+  .sos-scene .sos-countdown{margin-top:7px;padding:5px 12px}
+  .sos-scene .sos-breath-hint{font-size:.76rem;margin-top:5px}
+  .sos-scene-avas{min-height:22px;margin-top:3px}
+  .sos-scene-avas .sos-beacon-ava{width:24px;height:24px}
+  .sos-scene .sos-incoming-actions{gap:7px;margin-top:4px}
+  .sos-scene .sos-incoming-actions .sos-primary-btn{padding:13px 18px;font-size:.94rem}
+  .sos-warm-lamp{width:30%}
+  .sos-help-glow{width:38%}
+}
+@media (max-height:590px){
+  .sos-scene .sos-stage-title{font-size:1.24rem;line-height:1.32}
+  .sos-scene.sos-incoming .sos-stage-title{font-size:1.24rem}
+  .sos-scene .sos-stage-sub{font-size:.66rem;line-height:1.58;margin-top:4px}
+  .sos-scene .sos-countdown{margin-top:5px;padding:4px 10px;font-size:.64rem}
+  .sos-scene .sos-breath-hint{font-size:.7rem;margin-top:3px}
+  .sos-scene .sos-stage-foot span{font-size:.58rem !important}
+  .sos-scene .sos-incoming-actions .sos-primary-btn{padding:11px 16px;font-size:.88rem}
+  .sos-scene .sos-soft-btn{padding:8px 16px;font-size:.7rem}
+  .sos-scene .sos-incoming-note{font-size:.6rem;line-height:1.5}
+}
+@media (prefers-reduced-motion:reduce){
+  .sos-warm-cam,.sos-warm-lamp,.sos-warm-motes i,.sos-help-cam,.sos-help-glow,.sos-help-motes i,.sos-stage.sos-connected::after,.sos-action-wave.play,.sos-link-head.knock-now .sos-link-line i,.sos-urgent-cam,.sos-scene .sos-urgent-bg::before,.sos-scene.sos-waiting .sos-countdown-dot,.sos-scene.sos-waiting .sos-breath-hint{animation:none!important}
+  .sos-action-wave.play{opacity:0}
+}
+
+/* ============================================================
+   v4.12-dev21：五入口底栏 / 请帮帮我独立页 / 探索 · 内心路线图
+   ============================================================ */
+/* ---- 五入口底栏：中间「请帮帮我」为凸起主按钮 ---- */
+#appScroll{padding-bottom:calc(86px + var(--safe-bottom,0px))}
+.tabbar-wrap{padding:0 12px calc(7px + var(--safe-bottom,0px))}
+.tabbar{padding:5px 3px;align-items:flex-end;overflow:visible}
+.tabbar button{min-width:0;padding:5px 1px 4px;gap:2px;letter-spacing:.02em;font-size:.57rem;border-radius:20px}
+.tabbar button>span:last-child{white-space:nowrap;line-height:1.15}
+.tabbar button .ico{width:27px;height:27px;border-radius:9px}
+.tabbar button .ico svg{width:20px;height:20px}
+.tabbar .tab-badge{top:1px;left:calc(50% + 8px)}
+.tabbar button.tab-sos{flex:1.08;justify-content:flex-end;padding:0 0 4px;gap:0;color:var(--faint);overflow:visible}
+.tabbar button.tab-sos .tab-sos-circle{width:50px;height:50px;margin-top:-24px;border-radius:50%;display:flex;align-items:center;justify-content:center;overflow:hidden;
+  background:#eef5ff url("assets/xiquench-icon.png?v=23") center/cover no-repeat;
+  border:2px solid rgba(255,250,240,.96);box-shadow:0 9px 20px rgba(28,64,144,.36),0 0 0 4px rgba(52,111,207,.14);
+  transition:transform .2s ease,box-shadow .2s ease}
+.tabbar button.tab-sos .tab-sos-circle .tab-sos-ico{width:100%;height:100%;display:block;object-fit:cover;object-position:50% 50%;border-radius:50%;transform:scale(1.26);flex:none}
+.tabbar button.tab-sos .tab-sos-label{margin-top:3px;font-family:var(--serif);font-size:.62rem;font-weight:900;letter-spacing:.055em;color:var(--sub);line-height:1.1;text-shadow:0 1px 0 rgba(255,255,255,.6)}
+.tabbar button.tab-sos.on .tab-sos-circle{transform:translateY(-2px) scale(1.04);box-shadow:0 11px 24px rgba(28,64,144,.42),0 0 0 5px rgba(52,111,207,.2)}
+.tabbar button.tab-sos.on .tab-sos-label{color:var(--green-deep)}
+.tabbar button.tab-sos:active .tab-sos-circle{transform:translateY(1px) scale(.96)}
+body[data-mood="fallen"] .tabbar button.tab-sos .tab-sos-label{color:#706971}
+body[data-mood="fallen"] .tabbar button.tab-sos.on .tab-sos-label{color:#3D587B}
+@media (max-width:350px){
+  .tabbar-wrap{padding-left:8px;padding-right:8px}
+  .tabbar button{font-size:.54rem}
+  .tabbar button.tab-sos .tab-sos-label{font-size:.58rem}
+  .tabbar button.tab-sos .tab-sos-circle{width:46px;height:46px;margin-top:-22px}
+  .tabbar button.tab-sos .tab-sos-label{letter-spacing:.04em}
+}
+
+/* ---- 请帮帮我独立页 ---- */
+#view-sos{padding-bottom:28px}
+.sos-page-hero{padding-bottom:19px}
+.sos-page-chip{display:inline-flex;align-items:center;gap:5px;padding:4px 9px;border-radius:999px;background:rgba(255,255,255,.46);border:1px solid var(--hairline);font-size:.6rem;font-weight:700;color:var(--sub);letter-spacing:.02em;white-space:nowrap}
+.sos-page-chip::before{content:"";width:6px;height:6px;border-radius:50%;flex:none;background:#4ea77a;box-shadow:0 0 0 2px rgba(78,167,122,.15)}
+.sos-page-chip.is-idle::before{background:#E38A4F;box-shadow:0 0 0 2px rgba(227,138,79,.16)}
+.sos-peers-card{margin-top:12px;padding:12px 15px 13px;border-radius:22px;background:rgba(255,255,255,.58);border:1px solid var(--glass-border);box-shadow:var(--glass-inset),0 8px 20px rgba(17,27,52,.06)}
+body[data-mood="fallen"] .sos-peers-card{background:rgba(229,226,229,.84);border-color:rgba(255,255,255,.42)}
+.sos-peers-head{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:10px}
+.sos-peers-title{display:inline-flex;align-items:center;gap:6px;font-family:var(--serif);font-size:.82rem;font-weight:800;color:var(--ink);letter-spacing:.02em;line-height:1.3}
+.sos-peers-title svg{width:15px;height:15px;display:block;flex:none;color:var(--green-deep)}
+.sos-peers-all{flex:none;display:inline-flex;align-items:center;gap:2px;padding:4px 9px;border-radius:999px;font-size:.66rem;font-weight:700;color:var(--green-deep);background:var(--green-soft);border:1px solid var(--green-line);white-space:nowrap;transition:transform .14s ease}
+.sos-peers-all:active{transform:scale(.97)}
+.sos-peers-list{display:flex;align-items:center;flex-wrap:wrap;gap:8px 12px}
+.sos-peer-mini{display:inline-flex;align-items:center;gap:6px;min-width:0}
+.sos-peer-ava{width:30px;height:30px;border-radius:50%;overflow:hidden;flex:none;border:2px solid rgba(255,255,255,.94);background:var(--glass);box-shadow:0 3px 7px rgba(17,27,52,.1)}
+.sos-peer-ava img{width:100%;height:100%;object-fit:cover;display:block}
+.sos-peer-name{font-size:.72rem;font-weight:700;color:var(--ink);max-width:4.6em;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.sos-peer-more{font-size:.66rem;font-weight:700;color:var(--faint);margin-left:1px}
+.sos-peers-sub{margin-top:9px;font-size:.7rem;line-height:1.65;color:var(--sub)}
+.sos-peers-empty{font-size:.72rem;line-height:1.75;color:var(--sub);padding:1px 0}
+.sos-warm-line{margin-top:13px;text-align:center;font-family:var(--serif);font-size:.78rem;font-weight:700;letter-spacing:.02em;color:var(--ink);opacity:.86;line-height:1.6;text-shadow:0 1px 0 rgba(255,255,255,.6)}
+.sos-emergency{margin-top:12px;padding:11px 14px;border-radius:16px;background:rgba(255,246,232,.66);border:1px solid rgba(209,142,86,.22);font-size:.66rem;line-height:1.7;color:#7c4a2d;text-align:center}
+body[data-mood="fallen"] .sos-emergency{background:rgba(238,224,216,.72);border-color:rgba(156,74,83,.18);color:#713f40}
+
+/* ---- 好友页：去掉呼救主卡后的独立头部 ---- */
+.friends-head-card{position:relative;overflow:hidden;padding:15px 17px 16px;border-radius:26px;
+  background:linear-gradient(180deg,rgba(255,255,255,.76),rgba(255,255,255,.44));
+  border:1px solid var(--glass-border);box-shadow:var(--glass-inset),var(--shadow);
+  backdrop-filter:blur(22px) saturate(180%);-webkit-backdrop-filter:blur(22px) saturate(180%)}
+body[data-mood="fallen"] .friends-head-card{background:linear-gradient(180deg,rgba(229,226,229,.92),rgba(206,202,207,.84));border-color:rgba(255,255,255,.42)}
+.friends-head-card::before{content:"";position:absolute;width:200px;height:200px;right:-80px;top:-110px;border-radius:50%;pointer-events:none;
+  background:radial-gradient(circle,rgba(124,163,234,.26) 0%,rgba(124,163,234,0) 70%)}
+.friends-head-title{position:relative;z-index:1;font-family:var(--serif);font-size:1.26rem;font-weight:800;line-height:1.36;color:var(--ink);margin-top:8px;letter-spacing:.01em}
+.friends-head-sub{position:relative;z-index:1;font-size:.68rem;color:var(--faint);line-height:1.6;margin-top:4px}
+.friends-head-card .peer-hero-top{position:relative;z-index:1}
+.friend-login-orb{width:76px;height:76px;margin:0 auto 14px;border-radius:50%;display:flex;align-items:center;justify-content:center;background:radial-gradient(circle at 50% 36%,#eef5ff,#c5dcff 55%,#8fb3ee);box-shadow:0 12px 26px rgba(40,86,168,.2),0 0 0 8px rgba(143,179,238,.12);color:#2856A8}
+.friend-login-orb svg{width:33px;height:33px;display:block}
+.friend-login-card2{padding:26px 20px 24px;text-align:center;border-radius:26px}
+.friend-login-card2 .fl-title{font-family:var(--serif);font-size:1.1rem;font-weight:700;margin-bottom:8px}
+.friend-login-card2 p{font-size:.76rem;color:var(--faint);line-height:1.85;margin-bottom:17px}
+.friend-login-card2 button{padding:12px 30px;border-radius:999px;background:linear-gradient(135deg,#4C84DF,#2856A8);color:#fff;font-size:.84rem;font-weight:700;box-shadow:0 8px 18px rgba(40,86,168,.25)}
+
+/* ---- 探索：内心欲望路线图 ---- */
+#view-explore{padding-bottom:28px;position:relative}
+#appScroll.ex-locked-scroll{overflow-y:hidden}
+.ex-lock{position:fixed;top:0;bottom:0;left:50%;width:100%;max-width:480px;transform:translateX(-50%);z-index:15;display:flex;align-items:center;justify-content:center;padding:calc(26px + var(--safe-top,0px)) 26px calc(108px + var(--safe-bottom,0px));background:linear-gradient(180deg,rgba(241,244,250,.56),rgba(248,246,241,.64));backdrop-filter:blur(9px) saturate(115%);-webkit-backdrop-filter:blur(9px) saturate(115%);touch-action:none;overscroll-behavior:contain}
+body[data-mood="fallen"] .ex-lock{background:linear-gradient(180deg,rgba(224,221,225,.62),rgba(210,206,212,.68))}
+.ex-lock-card{width:100%;max-width:292px;padding:26px 22px 24px;border-radius:28px;text-align:center;background:linear-gradient(165deg,rgba(255,255,255,.92),rgba(246,249,255,.82));border:1px solid var(--glass-border);box-shadow:var(--glass-inset),0 18px 40px rgba(17,27,52,.14);animation:exLockIn .5s ease both}
+body[data-mood="fallen"] .ex-lock-card{background:linear-gradient(165deg,rgba(244,242,245,.94),rgba(228,225,231,.88))}
+.ex-lock-ico{width:62px;height:62px;margin:0 auto 12px;border-radius:20px;display:flex;align-items:center;justify-content:center;color:#346FCF;background:radial-gradient(circle at 50% 30%,#fff,#dfeaff 58%,#c3d8fb);border:1px solid rgba(255,255,255,.92);box-shadow:0 10px 22px rgba(40,86,168,.18),inset 0 1px 0 rgba(255,255,255,.88)}
+.ex-lock-ico svg{width:30px;height:30px;display:block}
+.ex-lock-badge{display:inline-flex;align-items:center;gap:5px;padding:4px 10px;border-radius:999px;font-size:.6rem;font-weight:700;letter-spacing:.08em;color:#2856A8;background:rgba(52,111,207,.1);border:1px solid rgba(52,111,207,.18)}
+.ex-lock-badge::before{content:"";width:5px;height:5px;border-radius:50%;background:#346FCF}
+.ex-lock-title{margin-top:10px;font-family:var(--serif);font-size:1.24rem;font-weight:800;letter-spacing:.03em;color:var(--ink);line-height:1.3}
+.ex-lock-sub{margin-top:8px;font-size:.74rem;line-height:1.75;color:var(--sub)}
+body[data-mood="fallen"] .ex-lock-title{color:#493d42}
+@keyframes exLockIn{from{opacity:0;transform:translateY(10px) scale(.98)}to{opacity:1;transform:none}}
+.ex-head{display:flex;justify-content:space-between;align-items:center;gap:10px;margin:2px 2px 10px}
+.ex-sub{font-size:.7rem;color:var(--faint);line-height:1.55;margin-top:0}
+.ex-local-chip{flex:none;display:inline-flex;align-items:center;gap:4px;padding:4px 9px;border-radius:999px;background:rgba(255,255,255,.5);border:1px solid var(--hairline);font-size:.58rem;color:var(--faint);letter-spacing:.02em;white-space:nowrap}
+.ex-local-chip svg{width:11px;height:11px;display:block}
+.ex-summary{position:relative;overflow:hidden;padding:14px 16px;border-radius:24px;background:linear-gradient(160deg,rgba(255,255,255,.78),rgba(251,237,208,.5));border:1px solid var(--glass-border);box-shadow:var(--glass-inset),0 8px 22px rgba(17,27,52,.06)}
+body[data-mood="fallen"] .ex-summary{background:linear-gradient(160deg,rgba(229,226,229,.92),rgba(206,202,207,.8));border-color:rgba(255,255,255,.42)}
+.ex-summary::after{content:"";position:absolute;width:130px;height:130px;right:-44px;top:-58px;border-radius:50%;pointer-events:none;background:radial-gradient(circle,rgba(255,196,122,.38),rgba(255,196,122,0) 70%)}
+.ex-sum-top{display:flex;justify-content:space-between;align-items:center;gap:10px;position:relative;z-index:1}
+.ex-kicker{font-size:.62rem;font-weight:800;letter-spacing:.14em;color:var(--faint)}
+.ex-count{font-size:.68rem;font-weight:700;color:var(--green-deep);white-space:nowrap}
+.ex-count b{font-family:var(--serif);font-size:1.08rem;font-weight:900;margin:0 1px}
+.ex-bar{height:6px;border-radius:999px;background:rgba(52,111,207,.11);overflow:hidden;margin:10px 0 9px;position:relative;z-index:1}
+.ex-bar i{display:block;height:100%;border-radius:inherit;background:linear-gradient(90deg,#75A2EC,#346FCF);transition:width .45s ease}
+.ex-sum-text{font-size:.73rem;color:var(--sub);line-height:1.68;position:relative;z-index:1;text-wrap:pretty}
+.ex-map-card{position:relative;margin-top:12px;border-radius:26px;padding:8px 6px 10px;background:linear-gradient(165deg,rgba(255,255,255,.68),rgba(244,248,255,.46));border:1px solid var(--glass-border);box-shadow:var(--glass-inset),var(--shadow);overflow:hidden;scroll-margin-top:10px}
+body[data-mood="fallen"] .ex-map-card{background:linear-gradient(165deg,rgba(229,226,229,.9),rgba(206,202,207,.76));border-color:rgba(255,255,255,.42)}
+.ex-map-card::before{content:"";position:absolute;inset:0;pointer-events:none;background:radial-gradient(circle at 82% 12%,rgba(251,237,208,.85),transparent 40%),radial-gradient(circle at 14% 88%,rgba(52,111,207,.1),transparent 44%)}
+body[data-mood="fallen"] .ex-map-card::before{opacity:.45}
+.ex-map{position:relative;width:100%;max-width:330px;margin:0 auto;aspect-ratio:320/322;z-index:1}
+.ex-map svg.ex-route{position:absolute;inset:0;width:100%;height:100%;overflow:visible;pointer-events:none}
+.ex-route .ex-seg-base{fill:none;stroke:rgba(52,111,207,.22);stroke-width:2.2;stroke-linecap:round;stroke-dasharray:1 7}
+.ex-route .ex-seg-on{fill:none;stroke:#346FCF;stroke-width:3;stroke-linecap:round;opacity:0;transition:opacity .4s ease}
+.ex-route .ex-seg-on.on{opacity:.92}
+.ex-node{position:absolute;transform:translate(-50%,-50%);width:74px;display:flex;flex-direction:column;align-items:center;gap:4px;padding:0;touch-action:manipulation}
+.ex-node-dot{position:relative;width:42px;height:42px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-family:var(--serif);font-size:.9rem;font-weight:900;line-height:1;color:var(--faint);background:rgba(255,255,255,.72);border:1.5px solid rgba(52,111,207,.14);box-shadow:0 4px 10px rgba(17,27,52,.06);transition:transform .2s ease,background .2s ease,color .2s ease,box-shadow .2s ease}
+.ex-node-dot svg{width:19px;height:19px;display:block}
+.ex-node-name{font-size:.67rem;font-weight:700;line-height:1.25;color:var(--faint);letter-spacing:.01em;text-align:center;white-space:nowrap;text-shadow:0 1px 0 rgba(255,255,255,.7)}
+.ex-node.done .ex-node-dot{background:linear-gradient(150deg,#5C93E8,#2856A8);color:#fff;border-color:rgba(255,255,255,.9);box-shadow:0 7px 14px rgba(40,86,168,.24)}
+.ex-node.done .ex-node-name{color:var(--green-deep)}
+.ex-node.current .ex-node-dot{background:#fff;color:var(--coral);border-color:rgba(246,91,34,.65);box-shadow:0 0 0 5px rgba(246,91,34,.12),0 7px 14px rgba(120,52,22,.16)}
+.ex-node.current .ex-node-dot::after{content:"";position:absolute;inset:-7px;border-radius:50%;border:1.5px solid rgba(246,91,34,.42);animation:exPulse 2s ease-out infinite;pointer-events:none}
+.ex-node.current .ex-node-name{color:var(--coral-deep)}
+.ex-node.active .ex-node-dot{transform:scale(1.08)}
+.ex-node.locked{opacity:.72}
+.ex-node:not(:disabled):active .ex-node-dot{transform:scale(.94)}
+@keyframes exPulse{0%{transform:scale(.9);opacity:.75}75%{transform:scale(1.22);opacity:0}100%{transform:scale(1.22);opacity:0}}
+.ex-legend{position:relative;z-index:1;display:flex;justify-content:center;gap:14px;padding:0 8px 3px;font-size:.58rem;color:var(--faint);line-height:1.4}
+.ex-legend span{display:inline-flex;align-items:center;gap:4px}
+.ex-legend i{width:8px;height:8px;border-radius:50%;display:inline-block;background:rgba(52,111,207,.25)}
+.ex-legend i.done{background:#346FCF}
+.ex-legend i.cur{background:#fff;border:1.5px solid var(--coral)}
+.ex-station{margin-top:12px;padding:18px 17px 17px;border-radius:26px;scroll-margin-top:10px;position:relative;overflow:hidden}
+.ex-station-head{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:8px}
+.ex-step{font-size:.62rem;font-weight:800;letter-spacing:.12em;color:var(--faint)}
+.ex-theory{display:inline-flex;align-items:center;gap:4px;padding:4px 9px;border-radius:999px;background:var(--green-soft);border:1px solid var(--green-line);color:var(--green-deep);font-size:.6rem;font-weight:700;white-space:nowrap}
+.ex-theory::before{content:"";width:5px;height:5px;border-radius:50%;background:currentColor;opacity:.7}
+.ex-station h3{font-family:var(--serif);font-size:1.24rem;font-weight:800;line-height:1.42;color:var(--ink);letter-spacing:.01em;margin:0 0 7px}
+.ex-lead{font-size:.8rem;color:var(--sub);line-height:1.82}
+.ex-hint{font-size:.64rem;color:var(--faint);margin:12px 2px 7px;line-height:1.5;letter-spacing:.02em}
+.ex-opts{display:flex;flex-wrap:wrap;gap:8px}
+.ex-opt{position:relative;display:inline-flex;align-items:center;justify-content:flex-start;gap:6px;padding:10px 13px 10px 11px;border-radius:14px;border:1.5px solid var(--hairline);background:rgba(255,255,255,.5);color:var(--sub);font-size:.77rem;font-weight:600;line-height:1.35;text-align:left;transition:background .18s ease,border-color .18s ease,color .18s ease,transform .12s ease}
+.ex-opt::before{content:"";width:6px;height:6px;border-radius:50%;background:currentColor;opacity:.2;flex:none}
+.ex-opt:active{transform:scale(.97)}
+.ex-opt.on{border-color:rgba(52,111,207,.55);background:rgba(52,111,207,.1);color:var(--green-deep);font-weight:700;box-shadow:0 0 0 2px rgba(52,111,207,.07)}
+.ex-opt.on::before{opacity:1;background:var(--green-deep)}
+.ex-opt:disabled{opacity:.72;pointer-events:none}
+.ex-opt.wide{width:100%;padding:12px 14px 12px 12px}
+.ex-opt.wide .ex-opt-txt{display:flex;flex-direction:column;gap:2px}
+.ex-opt.wide small{display:block;font-size:.64rem;color:var(--faint);font-weight:500;line-height:1.55}
+.ex-opt.wide.on small{color:var(--green-deep);opacity:.82}
+.ex-insight{margin-top:13px;padding:12px 14px;border-radius:16px;background:linear-gradient(135deg,rgba(251,237,208,.64),rgba(255,255,255,.46));border:1px solid rgba(235,207,166,.55);color:#694836;font-size:.76rem;line-height:1.78;text-wrap:pretty}
+body[data-mood="fallen"] .ex-insight{background:rgba(238,224,216,.66);border-color:rgba(156,74,83,.16);color:#623e40}
+.ex-insight b{font-weight:800;color:#8a4526}
+.ex-theory-note{margin-top:11px;padding-top:10px;border-top:1px dashed var(--hairline);font-size:.66rem;line-height:1.7;color:var(--faint)}
+.ex-theory-note b{color:var(--sub);font-weight:700}
+.ex-actions{display:flex;gap:9px;margin-top:15px;flex-wrap:wrap;align-items:center}
+.ex-btn{flex:1;min-width:130px;padding:13px 16px;border-radius:999px;display:inline-flex;align-items:center;justify-content:center;gap:5px;font-size:.84rem;font-weight:800;line-height:1.3;transition:transform .14s ease,opacity .2s ease}
+.ex-btn:active{transform:scale(.98)}
+.ex-btn.primary{color:#fff;background:linear-gradient(135deg,#4C84DF,#2856A8);box-shadow:0 9px 19px rgba(40,86,168,.25)}
+.ex-btn.primary:disabled{background:var(--hairline);color:var(--faint);box-shadow:none}
+.ex-btn.ghost{flex:0 0 auto;min-width:0;padding:12px 17px;background:rgba(255,255,255,.5);border:1px solid var(--hairline);color:var(--sub);font-weight:700}
+.ex-btn.warm{background:linear-gradient(135deg,#F77A43,#D65224);color:#fff;box-shadow:0 9px 19px rgba(214,82,36,.22)}
+.ex-btn.small{flex:0 0 auto;min-width:0;padding:10px 14px;font-size:.74rem;font-weight:700;background:rgba(255,255,255,.46);border:1px solid var(--hairline);color:var(--sub);box-shadow:none}
+.ex-surf{margin-top:13px;border-radius:20px;padding:14px 14px 13px;background:linear-gradient(180deg,rgba(52,111,207,.09),rgba(255,255,255,.4));border:1px solid rgba(52,111,207,.16);text-align:center;position:relative;overflow:hidden}
+.ex-surf-steps{display:flex;justify-content:center;gap:6px;flex-wrap:wrap;margin-bottom:11px}
+.ex-surf-steps span{font-size:.62rem;color:var(--sub);padding:4px 8px;border-radius:999px;background:rgba(255,255,255,.6);border:1px solid var(--hairline);line-height:1.4}
+.ex-surf-visual{position:relative;width:152px;height:152px;margin:0 auto 9px;display:flex;align-items:center;justify-content:center}
+.ex-surf-ring{position:absolute;inset:0;border-radius:50%;background:radial-gradient(circle at 50% 42%,rgba(255,255,255,.92),rgba(190,214,255,.44) 56%,rgba(52,111,207,.06) 78%,transparent);border:1.5px solid rgba(52,111,207,.15);transition:transform .4s ease}
+.ex-surf.free .ex-surf-ring{animation:exSurfRing 4s ease-in-out infinite}
+.ex-surf-visual::before,.ex-surf-visual::after{content:"";position:absolute;inset:-7px;border-radius:50%;border:1.4px solid rgba(69,118,212,.26);pointer-events:none;opacity:0}
+.ex-surf.free .ex-surf-visual::before{animation:exSurfRipple 4s ease-out infinite;opacity:1}
+.ex-surf.free .ex-surf-visual::after{animation:exSurfRipple 4s ease-out 2s infinite;opacity:1}
+@keyframes exSurfRing{0%,100%{transform:scale(.9)}50%{transform:scale(1.06)}}
+@keyframes exSurfRipple{0%{transform:scale(.82);opacity:.55}80%{transform:scale(1.16);opacity:0}100%{transform:scale(1.16);opacity:0}}
+.ex-surf-count{position:relative;z-index:1;font-family:var(--serif);font-size:2.45rem;font-weight:900;color:var(--green-deep);line-height:1;font-variant-numeric:tabular-nums}
+.ex-surf-count small{font-size:.7rem;font-weight:700;font-family:var(--sans);color:var(--faint);margin-left:2px}
+.ex-surf-state{font-size:.7rem;color:var(--sub);line-height:1.6;min-height:1.6em;margin-top:4px}
+.ex-surf-track{height:5px;border-radius:999px;background:rgba(52,111,207,.12);overflow:hidden;margin:10px auto 0;max-width:230px}
+.ex-surf-track i{display:block;height:100%;width:0%;border-radius:inherit;background:linear-gradient(90deg,#7FA9EF,#346FCF);transition:width .95s linear}
+.ex-final{padding-top:19px}
+.ex-final-badge{display:inline-flex;align-items:center;gap:5px;padding:5px 11px;border-radius:999px;background:linear-gradient(135deg,#346FCF,#2856A8);color:#FEF7E7;font-size:.62rem;font-weight:800;letter-spacing:.08em;box-shadow:0 5px 12px rgba(40,86,168,.22)}
+.ex-final-badge svg{width:12px;height:12px;display:block}
+.ex-final h3{margin-top:11px;font-family:var(--serif);font-size:1.3rem;font-weight:900;line-height:1.45;color:var(--ink)}
+.ex-final-lead{margin-top:5px;font-size:.76rem;color:var(--sub);line-height:1.8}
+.ex-recap{margin-top:14px;display:flex;flex-direction:column;gap:8px}
+.ex-recap-row{padding:11px 13px;border-radius:16px;background:rgba(255,255,255,.46);border:1px solid var(--hairline);text-align:left}
+.ex-recap-row .k{display:block;font-size:.6rem;font-weight:700;letter-spacing:.1em;color:var(--faint);margin-bottom:3px}
+.ex-recap-row .v{display:block;font-family:var(--serif);font-size:.84rem;font-weight:700;line-height:1.65;color:var(--ink);text-wrap:pretty}
+.ex-recap-row.plan .v{color:var(--green-deep)}
+.ex-final-note{margin-top:12px;font-size:.7rem;line-height:1.75;color:var(--faint)}
+.ex-handbook{margin-top:12px;border-radius:24px;overflow:hidden}
+.ex-handbook summary{list-style:none;display:flex;align-items:center;justify-content:space-between;gap:10px;padding:15px 17px;cursor:pointer;user-select:none;-webkit-user-select:none}
+.ex-handbook summary::-webkit-details-marker{display:none}
+.ex-hb-title{font-family:var(--serif);font-size:.9rem;font-weight:700;color:var(--ink)}
+.ex-hb-title small{display:block;font-family:var(--sans);font-size:.62rem;font-weight:400;color:var(--faint);margin-top:3px;letter-spacing:.01em}
+.ex-hb-chev{font-size:1rem;color:var(--faint);transition:transform .2s ease}
+.ex-handbook[open] .ex-hb-chev{transform:rotate(90deg)}
+.ex-hb-body{padding:0 17px 16px;border-top:1px solid var(--hairline)}
+.ex-hb-item{display:flex;gap:10px;align-items:flex-start;padding:11px 0;border-bottom:1px dashed var(--hairline)}
+.ex-hb-item:last-of-type{border-bottom:none}
+.ex-hb-dot{flex:none;width:22px;height:22px;border-radius:8px;display:flex;align-items:center;justify-content:center;background:var(--green-soft);color:var(--green-deep);font-size:.62rem;font-weight:800}
+.ex-hb-item b{display:block;font-size:.76rem;color:var(--ink);font-weight:700;margin-bottom:2px}
+.ex-hb-item span{display:block;font-size:.68rem;color:var(--faint);line-height:1.7}
+.ex-disclaimer{margin-top:10px;font-size:.62rem;color:var(--faint);line-height:1.7;padding:10px 12px;border-radius:14px;background:rgba(255,255,255,.36);border:1px solid var(--hairline)}
+.ex-foot{margin:14px 4px 2px;display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap}
+.ex-foot-note{font-size:.62rem;color:var(--faint);line-height:1.6;flex:1;min-width:160px}
+.ex-reset-btn{flex:none;padding:8px 12px;border-radius:999px;font-size:.66rem;font-weight:600;color:var(--faint);background:rgba(255,255,255,.36);border:1px solid var(--hairline)}
+.ex-reset-btn.armed{color:var(--red);border-color:var(--red-line);background:var(--red-soft)}
+@media (max-width:350px){
+  #view-explore{padding-left:14px;padding-right:14px}
+  .ex-summary{padding:12px 14px}
+  .ex-map-card{padding-left:2px;padding-right:2px}
+  .ex-map{max-width:268px}
+  .ex-station{padding:16px 14px 15px}
+  .ex-station h3{font-size:1.12rem}
+  .ex-lead{font-size:.76rem}
+  .ex-opt{font-size:.73rem;padding:9px 11px 9px 10px}
+  .ex-opt.wide{padding:11px 12px}
+  .ex-btn{font-size:.78rem;padding:12px 12px}
+  .ex-node{width:66px}
+  .ex-node-name{font-size:.62rem}
+  .ex-node-dot{width:38px;height:38px;font-size:.82rem}
+}
+@media (prefers-reduced-motion:reduce){
+  .ex-node.current .ex-node-dot::after,.ex-surf.free .ex-surf-ring,.ex-surf.free .ex-surf-visual::before,.ex-surf.free .ex-surf-visual::after,.ex-lock-card{animation:none!important}
+  .ex-node.current .ex-node-dot::after{opacity:.4}
 }
 </style>
 </head>
@@ -1401,7 +1952,7 @@ body[data-mood="fallen"] .peer-add-pill{background:rgba(255,255,255,.32);border-
     <p class="profile-tip">头像与昵称会同步给好友；好友只能看到你允许公开的今日状态、连续天数与近 7 天记录，看不到诱因；关闭“愿意接收同行呼救”后，好友按“请帮帮我”时不会弹到你这里。目标天数与起始日期只用于你自己。</p>
   </div>
 
-  <!-- ===== 同行 ===== -->
+  <!-- ===== 好友 ===== -->
   <div class="view" id="view-friends">
     <div class="home-top">
       <span class="home-date" aria-hidden="true">&nbsp;</span>
@@ -1410,19 +1961,52 @@ body[data-mood="fallen"] .peer-add-pill{background:rgba(255,255,255,.32);border-
     <div id="friendsBody"></div>
   </div>
 
+  <!-- ===== 请帮帮我（v4.12-dev21：从好友页拆出的独立呼救页） ===== -->
+  <div class="view" id="view-sos">
+    <div class="home-top">
+      <span class="home-date" aria-hidden="true">&nbsp;</span>
+      <div class="home-brand">熄<em>QUENCH</em></div>
+    </div>
+    <div id="sosPageBody"></div>
+  </div>
+
+  <!-- ===== 探索（v4.12-dev21：内心欲望路线图） ===== -->
+  <div class="view" id="view-explore">
+    <div class="home-top">
+      <span class="home-date" aria-hidden="true">&nbsp;</span>
+      <div class="home-brand">熄<em>QUENCH</em></div>
+    </div>
+    <div id="exploreBody" inert aria-hidden="true"></div>
+    <div class="ex-lock" id="exLock" role="status" aria-live="polite">
+      <div class="ex-lock-card glass">
+        <div class="ex-lock-ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="8.4"/><path d="M15.4 8.6l-2.1 4.7-4.7 2.1 2.1-4.7 4.7-2.1Z"/><circle cx="12" cy="12" r="1" fill="currentColor" stroke="none"/></svg></div>
+        <div class="ex-lock-badge">敬请期待</div>
+        <div class="ex-lock-title">探索开发中</div>
+        <div class="ex-lock-sub">内心探索路线还在打磨，<br>先留个位置，很快见。</div>
+      </div>
+    </div>
+  </div>
+
  </div>
 
-  <!-- ===== 固定悬浮玻璃底栏 ===== -->
+  <!-- ===== 固定悬浮玻璃底栏：首页 / 好友 / 请帮帮我（中间主按钮） / 探索 / 我的 ===== -->
   <div class="tabbar-wrap">
-    <div class="tabbar">
-      <button class="on" data-view="view-home">
+    <div class="tabbar tabbar-5">
+      <button class="on" data-view="view-home" aria-label="首页">
         <span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3.6 10.6 12 3.6l8.4 7"/><path d="M5.7 9.4V20h12.6V9.4"/><path d="M9.7 20v-4.6a2.3 2.3 0 0 1 4.6 0V20"/></svg></span><span>首页</span>
       </button>
-      <button data-view="view-friends">
+      <button data-view="view-friends" aria-label="好友">
         <span class="tab-badge" id="tabBadgeFriends" hidden></span>
-        <span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9" cy="8.6" r="3.1"/><path d="M3.4 19c.6-3 2.5-4.7 5.6-4.7s5 1.7 5.6 4.7"/><path d="M15.7 6.6a2.7 2.7 0 0 1 0 5.2"/><path d="M17.1 14.7c2 .5 3.1 1.8 3.5 4.3"/></svg></span><span>同行</span>
+        <span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9" cy="8.6" r="3.1"/><path d="M3.4 19c.6-3 2.5-4.7 5.6-4.7s5 1.7 5.6 4.7"/><path d="M15.7 6.6a2.7 2.7 0 0 1 0 5.2"/><path d="M17.1 14.7c2 .5 3.1 1.8 3.5 4.3"/></svg></span><span>好友</span>
       </button>
-      <button data-view="view-me">
+      <button class="tab-sos" data-view="view-sos" aria-label="请帮帮我">
+        <span class="tab-sos-circle"><img class="tab-sos-ico" src="assets/xiquench-icon.png?v=23" alt="" aria-hidden="true"></span>
+        <span class="tab-sos-label">QUENCH</span>
+      </button>
+      <button data-view="view-explore" aria-label="探索">
+        <span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="8.4"/><path d="M15.4 8.6l-2.1 4.7-4.7 2.1 2.1-4.7 4.7-2.1Z"/><circle cx="12" cy="12" r="1" fill="currentColor" stroke="none"/></svg></span><span>探索</span>
+      </button>
+      <button data-view="view-me" aria-label="我的">
         <span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><g transform="translate(12 12.2) scale(.27) translate(-49 -62)"><path d="M14 60 C14 40 30 26 48 26 C62 26 71 36 74 48 C75 52 80 54 82 60 C85 68 79 75 70 74 C68 86 56 98 38 98 C23 98 14 83 14 60 Z" stroke-width="6.8" stroke-linejoin="round"/><circle cx="42" cy="55" r="4.5" fill="currentColor" stroke="none"/><circle cx="60" cy="55" r="4.5" fill="currentColor" stroke="none"/></g></svg></span><span>我的</span>
       </button>
     </div>
@@ -1475,6 +2059,15 @@ body[data-mood="fallen"] .peer-add-pill{background:rgba(255,255,255,.32);border-
 <audio id="sfxGood" preload="auto" src="assets/sfx-good-nature.wav"></audio>
 <audio id="sfxBad" preload="auto" src="assets/sfx-bad-loud.wav"></audio>
 <audio id="sfxBlow" preload="auto" src="assets/sfx-blow.wav"></audio>
+<!-- 同行呼救：发起等待页与接听页统一 Park Bird《Are You Lost》、陪伴页安静纯音乐、操作音效与 60 秒呼吸引导（旧 urgent.mp3 已停用留档） -->
+<audio id="sosWaitMusic" preload="auto" loop src="assets/sos/are_you_lost.mp3"></audio>
+<audio id="sosCalmMusic" preload="auto" loop src="assets/sos/calm.mp3?v=17"></audio>
+<audio id="sfxSosPull" preload="auto" src="assets/sos/pull1.mp3?v=20"></audio>
+<audio id="sfxSosPull2" preload="auto" src="assets/sos/pull2.mp3?v=20"></audio>
+<audio id="sfxSosPull3" preload="auto" src="assets/sos/pull3.mp3?v=20"></audio>
+<audio id="sfxSosKnock" preload="auto" src="assets/sos/knock.mp3?v=15"></audio>
+<audio id="sfxSosBreath" preload="auto" src="assets/sos/breath.mp3?v=20"></audio>
+<audio id="sosClipPlayer" preload="auto"></audio>
 <template id="quenchTpl">
 <svg class="quench-emblem" viewBox="0 0 200 200" role="img" aria-label="熄 QUENCH 吹灭火焰">
   <rect x="2" y="2" width="196" height="196" rx="45" fill="#346FCF"/>
@@ -1732,24 +2325,128 @@ function hideMascotBubble(){
   const hc=document.querySelector(".hero-card");
   if(hc) hc.classList.remove("speaking");
 }
-let mascotRegretTimer=null;
 function pokeMascot(){
   const b=document.getElementById("mascotBubble");
   const hc=document.querySelector(".hero-card");
-  const box=document.getElementById("mascotBox");
-  if(mascotKey==="fallen" && box){
-    box.classList.remove("is-regret"); void box.offsetWidth; box.classList.add("is-regret");
-    vibrate(15);
-    clearTimeout(mascotRegretTimer);
-    mascotRegretTimer=setTimeout(()=>{ if(box.isConnected) box.classList.remove("is-regret"); },1500);
-  }
+  if(mascotKey==="fallen") vibrate(15);
   b.textContent=pick(MASCOT_WORDS[mascotKey]||MASCOT_WORDS.normal);
   b.classList.remove("show");
-  void b.offsetWidth; /* 重放弹出动画 */
+  void b.offsetWidth; /* 仅重放气泡弹出动画 */
   b.classList.add("show");
   if(hc) hc.classList.add("speaking");
   clearTimeout(bubbleTimer);
   bubbleTimer=setTimeout(hideMascotBubble,4500);
+  if(typeof scheduleMascotIdle==="function") scheduleMascotIdle(21000+Math.random()*10000);
+}
+
+/* 小小熄自己在首页冒泡；dev17 起本体始终静态，仅气泡出现/收起。 */
+const MASCOT_IDLE_LINES = {
+  fallen:[
+    "没关系，先抱抱自己。",
+    "今天翻篇，明天重新开始。",
+    "别怕，我陪着你。",
+    "先缓一缓，什么都不用想。"
+  ],
+  tired:[
+    "累了就靠一会儿，我在。",
+    "先歇五分钟，不着急。",
+    "慢慢来，我陪你缓一缓。",
+    "喝口水，我等你回来。"
+  ],
+  normal:[
+    "今天也稳稳的，我在呢。",
+    "喝口水，伸个懒腰吧。",
+    "别急，一步一步来。",
+    "我一直在这儿陪着你。",
+    "今天的你，很稳。"
+  ],
+  energy:[
+    "今天的你闪闪发光！",
+    "燃起来啦，继续保持！",
+    "看你这么有劲儿，我也想蹦一下！",
+    "这份好状态，值得记住。"
+  ]
+};
+const MASCOT_ALL_ACTS = ["act-breathe","act-hop","act-sway","act-peek","act-stretch","act-bounce","act-wave","act-cheer","act-palm","arm-wave","arm-cheer","is-regret"];
+let mascotIdleTimer = null, mascotIdleActTimer = null, mascotIdleLastLine = "";
+function clearMascotActClasses(){
+  const box = document.getElementById("mascotBox");
+  if(box) box.classList.remove.apply(box.classList, MASCOT_ALL_ACTS);
+}
+function setMascotImgSrc(src){
+  const img = document.getElementById("mascotImg"); if(!img) return;
+  if(img.getAttribute("src") === src) return;
+  img.src = src;
+  try{ if(img.animate) img.animate([{opacity:.45},{opacity:1}],{duration:220,easing:"ease-out"}); }catch(e){}
+}
+/* 兼容既有状态切换调用：只恢复官方静态图并清理历史动作类。 */
+function resetMascotGesture(){
+  const box = document.getElementById("mascotBox"), img = document.getElementById("mascotImg");
+  if(img){
+    img.dataset.gesture = "";
+    const base = MASCOT_ART[mascotKey] || MASCOT_ART.normal;
+    if(img.getAttribute("src") !== base) img.src = base;
+  }
+  if(box) box.style.removeProperty("--gesture-dur");
+  clearMascotActClasses();
+}
+function mascotIdleEligible(){
+  if(document.visibilityState !== "visible") return false;
+  const home = document.getElementById("view-home");
+  if(!home || !home.classList.contains("active")) return false;
+  const ov = document.getElementById("sosOverlay");
+  if(ov && ov.classList.contains("show")) return false;
+  const sheet = document.getElementById("sheetMask");
+  if(sheet && sheet.classList.contains("show")) return false;
+  const auth = document.getElementById("authScreen");
+  if(auth && auth.classList.contains("show")) return false;
+  const th = document.getElementById("theater");
+  if(th && th.classList.contains("show")) return false;
+  const ae = document.activeElement;
+  if(ae && /^(INPUT|TEXTAREA)$/.test(ae.tagName || "")) return false;
+  return true;
+}
+function pickMascotIdleLine(){
+  const list = MASCOT_IDLE_LINES[mascotKey] || MASCOT_IDLE_LINES.normal;
+  if(!list || !list.length) return "";
+  let line = list[Math.floor(Math.random()*list.length)];
+  if(list.length > 1 && line === mascotIdleLastLine) line = list[(list.indexOf(line)+1) % list.length];
+  mascotIdleLastLine = line;
+  return line;
+}
+function scheduleMascotIdle(delay){
+  clearTimeout(mascotIdleTimer);
+  mascotIdleTimer = setTimeout(mascotIdleTick, typeof delay === "number" ? delay : (6000 + Math.random()*4000));
+}
+function mascotIdleTick(){
+  mascotIdleTimer = null;
+  if(!mascotIdleEligible()){
+    scheduleMascotIdle(18000 + Math.random()*12000);
+    return;
+  }
+  const box = document.getElementById("mascotBox");
+  const b = document.getElementById("mascotBubble");
+  const hc = document.querySelector(".hero-card");
+  if(!box || !b){ scheduleMascotIdle(); return; }
+  if(b.classList.contains("show")){ scheduleMascotIdle(4600 + Math.random()*4200); return; }
+  const line = pickMascotIdleLine();
+  resetMascotGesture();
+  if(line){
+    b.textContent = line;
+    b.classList.remove("show");
+    void b.offsetWidth;
+    b.classList.add("show");
+    if(hc) hc.classList.add("speaking");
+    clearTimeout(bubbleTimer);
+    bubbleTimer = setTimeout(hideMascotBubble, 5200);
+  }
+  scheduleMascotIdle(27000 + Math.random()*16000);
+}
+function stopMascotIdle(){
+  clearTimeout(mascotIdleTimer); mascotIdleTimer = null;
+  clearTimeout(mascotIdleActTimer); mascotIdleActTimer = null;
+  resetMascotGesture();
+  clearMascotActClasses();
 }
 
 /* ================= 文案库 ================= */
@@ -1794,8 +2491,8 @@ const DAILY_QUOTES = [
 ];
 const TRIGGERS = ["深夜独处","压力大","无聊","刷到刺激内容","情绪低落","其他"];
 /* 当前网页版本：每次发布同步更新这里与 dist/version.json 的 versionCode/versionName */
-const WEB_VERSION_CODE = 29;
-const WEB_VERSION_NAME = "4.12-dev11";
+const WEB_VERSION_CODE = 42;
+const WEB_VERSION_NAME = "4.12-dev24";
 
 /* ================= 账号层（v4.0 云端账号：token + 云端资料；游客仍可用本机数据） ================= */
 const DEV_MODE = /(^|\/)dev\.html$/.test(location.pathname) || /[?&]dev=1(&|$)/.test(location.search);
@@ -1813,7 +2510,7 @@ let AUTH = loadAuth();
 let cloudReady = false, syncTimer = null, suppressSync = false;
 let FRIEND_DATA = null, FRIEND_NOTIF = null, inboxOpen = false;
 let SOS_STATE = null;
-function saveAuth(){ localStorage.setItem(AUTH_KEY, JSON.stringify(AUTH)); }
+function saveAuth(){ localStorage.setItem(AUTH_KEY, JSON.stringify(AUTH)); if(typeof syncNativeSession === "function") syncNativeSession(); }
 function curUser(){
   if(!AUTH.token || !AUTH.profile) return null;
   const p = AUTH.profile;
@@ -1929,17 +2626,27 @@ function vibrate(p){ try{ navigator.vibrate && navigator.vibrate(p); }catch(e){}
 function showView(viewId){
   const target=document.getElementById(viewId);
   if(!target) return;
+  if(viewId!=="view-explore" && typeof exStopSurfTimer==="function") exStopSurfTimer();
   document.querySelectorAll(".view").forEach(v=>v.classList.remove("active"));
   target.classList.add("active");
   document.querySelectorAll(".tabbar button").forEach(x=>{
     x.classList.toggle("on", x.dataset.view===viewId || (viewId==="view-profile" && x.dataset.view==="view-me"));
   });
+  if(viewId!=="view-home"){
+    if(typeof stopMascotIdle==="function") stopMascotIdle();
+    hideMascotBubble(); clearTimeout(bubbleTimer);
+  }
   if(viewId==="view-me"){ triggerExpanded=false; renderMe(); renderRecords(); }
   if(viewId==="view-profile") renderMe();
   if(viewId==="view-friends"){ FRIEND_DATA=null; renderFriends(); if(curUser()) sosPollNow(); }
+  if(viewId==="view-sos"){ drawSosPage(); if(curUser()) sosPollNow(); }
+  if(viewId==="view-explore"){ renderExplore(); }
+  const appScrollEl=document.getElementById("appScroll");
+  if(appScrollEl) appScrollEl.classList.toggle("ex-locked-scroll", viewId==="view-explore");
   if(viewId==="view-home"){
     if(homeStateChanged) renderHome();
     requestAnimationFrame(fitHome);
+    if(typeof scheduleMascotIdle==="function") scheduleMascotIdle(5000 + Math.random()*3000);
   }
   const app=document.getElementById("appScroll"); if(app){ try{ app.scrollTop=0; }catch(e){} }
   if(window.resetRubberBand) window.resetRubberBand();
@@ -2017,9 +2724,13 @@ function applyMood(state){
   const bubble=document.getElementById("mascotBubble");
   if(fallen) box.classList.add("is-fallen");
   else box.classList.remove("is-fallen");
+  const stateChanged = img.dataset.key !== state;
+  if(stateChanged && typeof resetMascotGesture === "function"){
+    resetMascotGesture(); clearMascotActClasses();
+  }
   mascotKey=state;
   if(bubble) bubble.classList.remove("show");
-  if(img.dataset.key!==state){ img.dataset.key=state; img.src=MASCOT_ART[state] || MASCOT_ART.normal; }
+  if(stateChanged){ img.dataset.key=state; img.dataset.gesture=""; img.src=MASCOT_ART[state] || MASCOT_ART.normal; }
 }
 function renderHome(){
   const now=new Date();
@@ -2041,6 +2752,7 @@ function renderHome(){
   const state=currentMascotState();
   const fallen = state==="fallen";
   applyMood(state);
+  if(typeof scheduleMascotIdle==="function") scheduleMascotIdle(10000 + Math.random()*5000);
 
   if(!rec){
     status.textContent = state==="tired" ? "昨天摔了一跤。今天，重新站起来。" : (streak>0 ? "别让这个数字，在今天归零" : "从今天开始，种下第一天");
@@ -2827,7 +3539,7 @@ async function resetAllData(btn){
   suppressSync=true;
   try{
     if(AUTH.token) await api("dev.reset", {token:AUTH.token});
-    Object.keys(localStorage).filter(k=>k.indexOf(BASE_KEY)===0).forEach(k=>localStorage.removeItem(k));
+    Object.keys(localStorage).filter(k=>k.indexOf(BASE_KEY)===0 || k.indexOf(exStorePrefix())===0).forEach(k=>localStorage.removeItem(k));
     localStorage.removeItem(KEY);
     location.reload();
   }catch(e){
@@ -2922,6 +3634,36 @@ function friendAvatarHTML(f){
   if(av && av.type==="preset" && MASCOT[av.key]) return `<img src="${MASCOT[av.key]}" alt="">`;
   return `<img src="${MASCOT[(f&&f.mascot)||"normal"]||MASCOT.normal}" alt="">`;
 }
+/* v4.12-dev24：头像本地缓存——v2 轮询不再回传 image dataURL，按 uid 从好友列表/通知补齐 */
+let PEER_AVATARS = {}, peerAvatarFetching = false, peerAvatarFetchedAt = 0;
+function rememberPeerAvatars(list){
+  if(!Array.isArray(list)) return;
+  list.forEach(function(x){
+    if(!x) return;
+    const uid = x.uid || x.fromUid || x.friendUid;
+    if(uid && x.avatar) PEER_AVATARS[String(uid)] = x.avatar;
+  });
+}
+function resolvePeerAvatar(f){
+  if(!f) return null;
+  if(f.avatar) return f.avatar;
+  return PEER_AVATARS[String(f.uid)] || null;
+}
+function ensurePeerAvatarsForOnline(){
+  if(FRIEND_DATA || peerAvatarFetching || !curUser() || !AUTH.token) return;
+  const fv=document.getElementById("view-friends");
+  if(fv && fv.classList.contains("active")) return;
+  if(Date.now() - peerAvatarFetchedAt < 300000) return;
+  const online = (SOS_STATE && SOS_STATE.online) || [];
+  const need = online.some(function(f){ return f && f.hasAvatar && !resolvePeerAvatar(f); });
+  if(!need) return;
+  peerAvatarFetching = true;
+  api("friend.list",{token:AUTH.token}).then(function(d){
+    rememberPeerAvatars((d.friends||[]).concat(d.incoming||[]));
+    peerAvatarFetchedAt = Date.now();
+    if(typeof updateSosHero === "function") updateSosHero();
+  }).catch(function(){}).finally(function(){ peerAvatarFetching = false; });
+}
 const CHEER_LIMIT = 2;
 let friendTapUid = null, friendTapAt = 0, friendTapTimer = null;
 
@@ -2940,8 +3682,15 @@ function peerReqStripHTML(){
 function sosOnlineInnerHTML(){
   const online=(SOS_STATE&&SOS_STATE.online)||[];
   if(!online.length) return "现在没有同行在线，按下后我先陪你撑住";
-  const avs=online.slice(0,3).map(f=>`<span class="sos-online-ava">${friendAvatarHTML({avatar:f.avatar})}</span>`).join("");
+  const avs=online.slice(0,3).map(f=>`<span class="sos-online-ava">${friendAvatarHTML({avatar:resolvePeerAvatar(f)})}</span>`).join("");
   return `<span class="sos-online-avas">${avs}</span><span>现在有 ${online.length} 位同行在线</span>`;
+}
+function sosPeersBodyHtml(){
+  const online=(SOS_STATE&&SOS_STATE.online)||[];
+  if(!online.length) return `<div class="sos-peers-empty">现在暂时没有同行在线。按下去，我先陪你缓一缓；也可以先叫上一位信得过的朋友。</div>`;
+  const peers=online.slice(0,4).map(f=>`<span class="sos-peer-mini"><span class="sos-peer-ava">${friendAvatarHTML({avatar:resolvePeerAvatar(f),mascot:f.mascot})}</span><span class="sos-peer-name">${esc(f.name||"同行")}</span></span>`).join("");
+  const more=online.length>4?`<span class="sos-peer-more">+${online.length-4}</span>`:"";
+  return `<div class="sos-peers-list">${peers}${more}</div><div class="sos-peers-sub">他们此刻在线，会第一时间收到你的信号。</div>`;
 }
 function updatePeerBadges(){
   const d=FRIEND_NOTIF||{};
@@ -2956,15 +3705,15 @@ function updatePeerBadges(){
   updateTabBadge(total);
 }
 function updateInboxEntry(){ updatePeerBadges(); }
-function sosOrbSvg(){ return '<svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M12.2 2.8c1.5 3.2 4.7 5 4.7 9.3a4.9 4.9 0 0 1-9.8 0c0-1.8.8-3.3 2.1-4.6.2 1.4.9 2.3 1.8 2.8.1-2.6.4-4.8 1.2-7.5Z" fill="#fffaf0"/><path d="M11.8 12.4c.9 1.3 1.9 2.1 1.9 3.5a1.9 1.9 0 0 1-3.8 0c0-1.3.9-2.2 1.9-3.5Z" fill="#f6b26b"/></svg>'; }
 function drawFriends(note){
   const body=document.getElementById("friendsBody");
   if(!body) return;
   const u=curUser();
   if(!u){
-    body.innerHTML=`<div class="peer-login glass"><div class="peer-login-orb">${sosOrbSvg()}</div>
-      <div class="fl-title">登录后，和同伴互相守望</div>
-      <p>好友之间互相看见今天有没有守住；<br>撑不住的时候按一下，在线同行会立刻收到。</p>
+    const ppl=`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9" cy="8.6" r="3.1"/><path d="M3.4 19c.6-3 2.5-4.7 5.6-4.7s5 1.7 5.6 4.7"/><path d="M15.7 6.6a2.7 2.7 0 0 1 0 5.2"/><path d="M17.1 14.7c2 .5 3.1 1.8 3.5 4.3"/></svg>`;
+    body.innerHTML=`<div class="peer-login glass friend-login-card2"><div class="friend-login-orb">${ppl}</div>
+      <div class="fl-title">登录后，和好友互相守望</div>
+      <p>好友之间互相看见今天有没有守住；<br>撑不住的时候，点底部「请帮帮我」。</p>
       <button type="button" onclick="openAuth('login')">登录 / 注册</button></div>`;
     return;
   }
@@ -2977,9 +3726,9 @@ function drawFriends(note){
   const bell=`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9.2a6 6 0 0 1 12 0c0 5 2 6.2 2 6.2H4s2-1.2 2-6.2Z"/><path d="M10 19.2a2.2 2.2 0 0 0 4 0"/></svg>`;
   let listHtml="";
   if(!friends.length){
-    listHtml=`<div class="peer-empty glass"><div class="peer-empty-title">还没有同行</div>
+    listHtml=`<div class="peer-empty glass"><div class="peer-empty-title">还没有好友</div>
       <p>邀请一个人一起走。守住的时候互相看见，撑不住的时候有人拉你一把。</p>
-      <button type="button" onclick="openAddFriendSheet()">邀请第一位同行</button></div>`;
+      <button type="button" onclick="openAddFriendSheet()">邀请第一位好友</button></div>`;
   }else{
     listHtml=friends.map(f=>{
       const on=onlineSet.has(f.uid);
@@ -2989,27 +3738,21 @@ function drawFriends(note){
         <span class="friend-chevron" aria-hidden="true">›</span></button>`;
     }).join("");
   }
-  body.innerHTML=`<div class="peer-hero glass">
+  body.innerHTML=`<div class="friends-head-card glass">
       <div class="peer-hero-top">
         <span class="peer-kicker">同行守望</span>
         <div class="peer-actions">
           <button type="button" class="peer-icon-btn" onclick="openFriendInbox()" aria-label="消息">${bell}<span class="peer-badge" id="peerInboxBadge" ${unread>0?"":"hidden"}>${unread>0?(unread>9?"9+":unread):""}</span></button>
+          <button type="button" class="peer-add-pill" onclick="openAddFriendSheet()" aria-label="添加好友">＋ 添加好友</button>
         </div>
       </div>
-      <div class="sos-title">撑不住的时候，<br>不用一个人扛。</div>
-      <div class="sos-orb-wrap">
-        <button type="button" class="sos-orb" id="sosStartBtn" onclick="startSos()" aria-label="请帮帮我，呼叫在线同行">
-          <span class="sos-orb-face" aria-hidden="true"></span>
-          <span class="sos-orb-label">请帮帮我</span>
-        </button>
-      </div>
-      <div class="sos-sub">按下后，在线同行会立刻收到</div>
-      <div class="sos-online" id="sosOnline">${sosOnlineInnerHTML()}</div>
+      <div class="friends-head-title">同行的人</div>
+      <div class="friends-head-sub">${friends.length?esc(friends.length+" 位同行 · 双击头像打个气"):"邀请一个人一起走，守住的时候互相看见"}</div>
     </div>
     <div id="peerReqStrip">${peerReqStripHTML()}</div>
     ${noteHtml}
     <div class="peer-sec">
-      <div class="peer-sec-head"><span class="peer-sec-title">同行的人</span><div class="peer-sec-actions"><small>${friends.length?friends.length+" 位 · 双击打气":""}</small><button type="button" class="peer-add-pill" onclick="openAddFriendSheet()" aria-label="添加同行">＋ 添加同行</button></div></div>
+      <div class="peer-sec-head"><span class="peer-sec-title">好友列表</span><div class="peer-sec-actions"><small>${friends.length?friends.length+" 位":""}</small></div></div>
       <div class="peer-list" id="peerList">${listHtml}</div>
     </div>`;
 }
@@ -3024,6 +3767,7 @@ function renderFriends(note){
   refreshFriendNotifications(true);
   return api("friend.list",{token:AUTH.token}).then(function(d){
     FRIEND_DATA=d;
+    rememberPeerAvatars((d.friends||[]).concat(d.incoming||[]));
     drawFriends(note);
     renderMe();
   }).catch(function(e){
@@ -3034,6 +3778,7 @@ function renderFriends(note){
 async function reloadFriendData(){
   const d=await api("friend.list",{token:AUTH.token});
   FRIEND_DATA=d;
+  rememberPeerAvatars((d.friends||[]).concat(d.incoming||[]));
   drawFriends();
   refreshFriendNotifications(true);
   return d;
@@ -3141,10 +3886,608 @@ function relTime(ts){
   const d=new Date(Number(ts)||Date.now());
   return (d.getMonth()+1)+"月"+d.getDate()+"日";
 }
+/* ================= 请帮帮我独立页（v4.12-dev21：从好友页拆出） ================= */
+function drawSosPage(){
+  const body=document.getElementById("sosPageBody");
+  if(!body) return;
+  const u=curUser();
+  if(!u){
+    body.innerHTML=`<div class="peer-login glass"><div class="peer-login-orb"><img src="assets/xiaoxiaoxi/sos-beg.webp?v=22" alt="小小熄"></div>
+      <div class="fl-title">撑不住的时候，有人能接住你</div>
+      <p>登录后，按下「请帮帮我」，<br>在线同行会立刻收到。</p>
+      <button type="button" onclick="openAuth('login')">登录 / 注册</button></div>`;
+    return;
+  }
+  const onlineN=((SOS_STATE&&SOS_STATE.online)||[]).length;
+  const ppl=`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9" cy="8.6" r="3.1"/><path d="M3.4 19c.6-3 2.5-4.7 5.6-4.7s5 1.7 5.6 4.7"/><path d="M15.7 6.6a2.7 2.7 0 0 1 0 5.2"/><path d="M17.1 14.7c2 .5 3.1 1.8 3.5 4.3"/></svg>`;
+  body.innerHTML=`<div class="peer-hero glass sos-page-hero">
+      <div class="peer-hero-top">
+        <span class="peer-kicker">请帮帮我</span>
+        <span class="sos-page-chip ${onlineN?"is-on":"is-idle"}" id="sosPageChip">${onlineN?"同行在线 "+onlineN+" 位":"先撑住，我陪着你"}</span>
+      </div>
+      <div class="sos-title">撑不住的时候，<br>不用一个人扛。</div>
+      <div class="sos-orb-wrap">
+        <button type="button" class="sos-orb" id="sosStartBtn" onclick="startSos()" aria-label="请帮帮我，呼叫在线同行">
+          <span class="sos-orb-face" aria-hidden="true"></span>
+          <span class="sos-orb-label">请帮帮我</span>
+        </button>
+      </div>
+      <div class="sos-sub">按下后，在线同行会立刻收到</div>
+      <div class="sos-online" id="sosOnline">${sosOnlineInnerHTML()}</div>
+    </div>
+    <div class="sos-peers-card glass">
+      <div class="sos-peers-head">
+        <span class="sos-peers-title">${ppl}此刻在线的同行</span>
+        <button type="button" class="sos-peers-all" onclick="showView('view-friends')"><span>全部同行</span><span aria-hidden="true">›</span></button>
+      </div>
+      <div id="sosPeersBody">${sosPeersBodyHtml()}</div>
+    </div>
+    <div class="sos-warm-line">不用想好怎么开口，按下去就好。</div>
+    <div class="sos-emergency">如果你此刻正处在紧急危险中，请先离开危险环境，优先联系身边可信任的人，或拨打 120 / 110 等当地紧急援助电话。</div>`;
+}
+
+/* ================= 探索 · 内心欲望路线图（v4.12-dev21） ================= */
+function exStorePrefix(){ return DEV_MODE ? "zichi_dev_explore_v1_" : "zichi_explore_v1_"; }
+function exStoreKey(){ const u=curUser(); return exStorePrefix()+(u?encodeURIComponent(String(u.uid)):"guest"); }
+function exDefaultState(){
+  return {
+    done:[false,false,false,false,false,false],
+    answers:{fire:[],need:[],value:[],ifTrigger:"",thenAction:"",micro:[]},
+    active:0, showFinal:false, completedAt:0
+  };
+}
+const EX_NODE_POS=[[60,58],[260,58],[260,160],[60,160],[60,262],[260,262]];
+/* 路径沿节点外缘进出，避开节点下方文字，避免高亮路线压字 */
+const EX_SEGS=[
+  "M82 58 C128 40 192 40 238 58",
+  "M282 58 C312 84 312 136 282 160",
+  "M238 160 C192 178 128 178 82 160",
+  "M38 160 C8 184 8 238 38 262",
+  "M82 262 C128 280 192 280 238 262"
+];
+const EX_CHECK_SVG='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5.5 12.4l4.1 4.1 8.9-9.1"/></svg>';
+const EX_NODES=[
+  {
+    key:"fire", short:"看见火苗", title:"看见火苗", theory:"习惯回路", max:3,
+    lead:"先不急着改变。回想最近一次冲动来得最明显的时刻——那一刻，你身上发生了什么？",
+    hint:"可以多选，最多 3 个",
+    options:[
+      {id:"empty",label:"心里突然空了一下"},
+      {id:"phone",label:"手指已经摸向手机"},
+      {id:"excuse",label:"脑子开始替自己找理由"},
+      {id:"heart",label:"心跳变快，坐不住"},
+      {id:"tired",label:"突然很累，只想逃开"},
+      {id:"want",label:"说不上来，就是很想要"}
+    ],
+    theoryText:"触发 → 渴望 → 反应 → 奖励。看见『火苗』，就是从自动反应里拿回一点点主动权。",
+    insight:function(a){
+      const names=exOptLabels(0,a.fire).join("、")||"那些细小却明显的信号";
+      return `你已经看见了自己的火苗：<b>${names}</b>。这不是软弱，是身体在提醒你：有个需要没有被接住。`;
+    }
+  },
+  {
+    key:"need", short:"它要什么", title:"欲望到底要什么", theory:"动机访谈", max:2,
+    lead:"冲动说它想要『那个』。再往下问一层：它其实想替你补上什么？",
+    hint:"选 1–2 个最接近的",
+    options:[
+      {id:"relax",label:"松一口气"},
+      {id:"comfort",label:"被安慰"},
+      {id:"seen",label:"被看见"},
+      {id:"control",label:"一点掌控感"},
+      {id:"escape",label:"逃离压力"},
+      {id:"connect",label:"真实的联结"}
+    ],
+    theoryText:"不急着评判『想要』，而是好奇它背后在意什么。当你看清真正的需要，就多了别的满足方式。",
+    insight:function(a){
+      const names=exOptLabels(1,a.need).join("、")||"一份还没被说出口的需要";
+      const deep={relax:"你真正想要的是松弛感，而不是再多一次紧绷后的空虚。",comfort:"你真正想要的是被安慰，而不是事后更深的责备。",seen:"你真正想要的是被看见，而不是用消耗自己来证明什么。",control:"你真正想要的是掌控感，而一个小动作就能帮你拿回一点。",escape:"你真正想要的是喘口气，而不是把压力越背越重。",connect:"你真正想要的是联结，而不是一个人躲起来。"};
+      const first=(a.need&&a.need[0])||"comfort";
+      return `你选的是「<b>${names}</b>」。${deep[first]||deep.comfort} 想要这些并不丢人，你只是可以换一种不伤害自己的方式去要。`;
+    }
+  },
+  {
+    key:"surf", short:"冲动冲浪", title:"冲动冲浪", theory:"冲动冲浪", max:0,
+    lead:"冲动像浪：会涨，也会退。接下来 20 秒，不推开它，也不照着它做，只是看着它起落。",
+    hint:"",
+    options:[],
+    theoryText:"冲动通常会升起、到达峰值，再慢慢回落。你不必赢过它，只要不在浪尖上做决定。",
+    insight:function(){
+      return "你刚刚没有照着冲动做，也没有把它硬推开——你只是陪它呆了一会儿。<b>浪没有消失，但它已经开始往下走。</b>";
+    }
+  },
+  {
+    key:"value", short:"价值观罗盘", title:"价值观罗盘", theory:"ACT 价值观", max:3,
+    lead:"如果冲动替你选了方向，你心里更想往哪边走？选出此刻最重要的 3 个。",
+    hint:"选出此刻最重要的 3 个",
+    options:[
+      {id:"clear",label:"清醒"},
+      {id:"free",label:"自由"},
+      {id:"calm",label:"平静"},
+      {id:"real",label:"真诚的关系"},
+      {id:"grow",label:"成长"},
+      {id:"care",label:"照顾自己"}
+    ],
+    theoryText:"价值观不是用来审判自己的标准，而是你在难受时，也愿意朝着的方向。",
+    insight:function(a){
+      const names=exOptLabels(3,a.value).join("、")||"你真正在意的方向";
+      return `你的罗盘指向「<b>${names}</b>」。下一次冲动说『就这一次』时，可以问问自己：<b>这一步，是在靠近它们，还是离它们更远？</b>`;
+    }
+  },
+  {
+    key:"plan", short:"如果—那么", title:"如果—那么计划", theory:"执行意图 / WOOP", max:0,
+    lead:"把方向变成一句真正用得上话：如果……那么……",
+    hint:"选一个触发情境，再选一个你愿意做的小动作",
+    triggers:[
+      {id:"night",label:"晚上一个人躺着时"},
+      {id:"bored",label:"无聊、手又摸向手机时"},
+      {id:"empty",label:"心里突然空了一下时"},
+      {id:"pressure",label:"被压力压得喘不过气时"},
+      {id:"once",label:"已经对自己说过『就这一次』时"}
+    ],
+    actions:[
+      {id:"away",label:"先把手机放到够不到的地方"},
+      {id:"wash",label:"起身去洗把脸、喝杯水"},
+      {id:"msg",label:"给一个好友发条消息"},
+      {id:"walk",label:"离开那个位置走 3 分钟"},
+      {id:"sos",label:"打开「请帮帮我」停一会儿"}
+    ],
+    theoryText:"把『我想改变』改写成『遇到什么情境，就做什么动作』，能让行动更容易自动发生。",
+    insight:function(a){
+      const t=exOptLabels(4,[a.ifTrigger],"trigger")[0]||"某个冲动来的时刻";
+      const c=exOptLabels(4,[a.thenAction],"action")[0]||"先停一下，再选一个动作";
+      return `你就这样告诉自己：<br><b>如果${esc(t)}，我就${esc(c)}。</b><br>计划越具体，越不需要当场靠意志力硬扛。`;
+    }
+  },
+  {
+    key:"micro", short:"小行动", title:"带一个小行动", theory:"自我决定论", max:1,
+    lead:"最后，不用带走一个宏大的决心。只带走一个今天就能做到的小行动。",
+    hint:"选 1 个",
+    options:[
+      {id:"far",label:"把手机放远 2 分钟",desc:"离开屏幕，让手空出来"},
+      {id:"water",label:"喝一杯水，站一会儿",desc:"让身体先从姿势里出来"},
+      {id:"ask",label:"给好友发一句『在吗』",desc:"不用解释太多，先让人接住"},
+      {id:"write",label:"写下此刻的一句话",desc:"把感觉放到纸上，而不是憋在心里"}
+    ],
+    theoryText:"当行动是自己选的，而不是被逼的，我们更容易坚持。这个小行动属于你，不属于任何人的期待。",
+    insight:function(a){
+      const m=exOptLabels(5,a.micro).join("")||"那个由你自己选出的小行动";
+      return `你给自己选的小行动是：<b>${m}</b>。不用做到完美，只要在需要的时候想起它。`;
+    }
+  }
+];
+let EX_STATE=null, EX_STATE_KEY="", EX_SURF_TIMER=null, EX_SURF_END=0, EX_RESET_ARMED=false, EX_RESET_TIMER=null;
+function exOptionPool(nodeIdx, field){
+  const n=EX_NODES[nodeIdx]||{};
+  if(field==="trigger") return n.triggers||[];
+  if(field==="action") return n.actions||[];
+  return n.options||[];
+}
+function exOptLabels(nodeIdx, ids, field){
+  const pool=exOptionPool(nodeIdx, field);
+  return (ids||[]).map(function(id){ const o=pool.find(function(x){ return x.id===id; }); return o?o.label:""; }).filter(Boolean);
+}
+function exDoneCount(s){ return (s.done||[]).filter(Boolean).length; }
+function exFirstIncomplete(s){
+  const i=(s.done||[]).findIndex(function(v){ return !v; });
+  return i<0?EX_NODES.length:i;
+}
+function exNormalize(raw){
+  const s=exDefaultState();
+  if(!raw || typeof raw!=="object") return s;
+  if(Array.isArray(raw.done)) s.done=EX_NODES.map(function(_,i){ return !!raw.done[i]; });
+  const a=raw.answers||{};
+  const pickArr=function(list, nodeIdx, max){
+    const pool=exOptionPool(nodeIdx);
+    return (Array.isArray(list)?list:[]).filter(function(x){ return pool.some(function(o){ return o.id===x; }); }).slice(0,max);
+  };
+  s.answers.fire=pickArr(a.fire,0,3);
+  s.answers.need=pickArr(a.need,1,2);
+  s.answers.value=pickArr(a.value,3,3);
+  s.answers.micro=pickArr(a.micro,5,1);
+  s.answers.ifTrigger=exOptionPool(4,"trigger").some(function(o){ return o.id===a.ifTrigger; })?a.ifTrigger:"";
+  s.answers.thenAction=exOptionPool(4,"action").some(function(o){ return o.id===a.thenAction; })?a.thenAction:"";
+  s.active=(Number.isInteger(raw.active)&&raw.active>=0&&raw.active<EX_NODES.length)?raw.active:0;
+  s.showFinal=!!raw.showFinal;
+  s.completedAt=Number(raw.completedAt)||0;
+  const first=exFirstIncomplete(s);
+  if(!s.done.some(Boolean)) s.active=0;
+  else if(first<EX_NODES.length && s.active>first) s.active=first;
+  return s;
+}
+function exLoad(force){
+  const key=exStoreKey();
+  if(!force && EX_STATE && EX_STATE_KEY===key) return EX_STATE;
+  EX_STATE_KEY=key;
+  try{ EX_STATE=exNormalize(JSON.parse(localStorage.getItem(key)||"null")); }
+  catch(e){ EX_STATE=exDefaultState(); }
+  return EX_STATE;
+}
+function exSave(){
+  if(!EX_STATE) return;
+  try{ localStorage.setItem(EX_STATE_KEY||exStoreKey(), JSON.stringify(EX_STATE)); }catch(e){}
+}
+function exStopSurfTimer(){
+  if(EX_SURF_TIMER){ clearInterval(EX_SURF_TIMER); EX_SURF_TIMER=null; }
+  EX_SURF_END=0;
+}
+function exCanFinish(i, s){
+  const a=s.answers;
+  if(i===0) return (a.fire||[]).length>0;
+  if(i===1) return (a.need||[]).length>0;
+  if(i===3) return (a.value||[]).length===3;
+  if(i===4) return !!a.ifTrigger && !!a.thenAction;
+  if(i===5) return (a.micro||[]).length===1;
+  return false;
+}
+function exHintText(i, s){
+  const node=EX_NODES[i];
+  if(i===3) return `选出此刻最重要的 3 个（已选 ${(s.answers.value||[]).length} / 3）`;
+  if(i===0) return `可以多选，最多 3 个（已选 ${(s.answers.fire||[]).length} / 3）`;
+  if(i===1) return `选 1–2 个最接近的（已选 ${(s.answers.need||[]).length} / 2）`;
+  return node.hint||"";
+}
+function exOptionsHtml(i, s){
+  const node=EX_NODES[i], done=!!s.done[i], dis=done?" disabled":"";
+  if(i===4){
+    const tOn=s.answers.ifTrigger, aOn=s.answers.thenAction;
+    const trig=(node.triggers||[]).map(function(o){ return `<button type="button" class="ex-opt${tOn===o.id?" on":""}"${dis} onclick="exPickPlan('trigger','${o.id}')">${esc(o.label)}</button>`; }).join("");
+    const acts=(node.actions||[]).map(function(o){ return `<button type="button" class="ex-opt${aOn===o.id?" on":""}"${dis} onclick="exPickPlan('action','${o.id}')">${esc(o.label)}</button>`; }).join("");
+    return `<div class="ex-hint">如果（触发情境）</div><div class="ex-opts">${trig}</div><div class="ex-hint">那么（我决定做）</div><div class="ex-opts">${acts}</div>`;
+  }
+  const picked=s.answers[node.key]||[];
+  const wide=(node.options||[]).some(function(o){ return !!o.desc; })?" wide":"";
+  return `<div class="ex-opts">`+(node.options||[]).map(function(o){
+    const txt=o.desc?`<span class="ex-opt-txt"><span>${esc(o.label)}</span><small>${esc(o.desc)}</small></span>`:esc(o.label);
+    return `<button type="button" class="ex-opt${wide}${picked.indexOf(o.id)>=0?" on":""}"${dis} onclick="exPickOption(${i},'${node.key}','${o.id}')">${txt}</button>`;
+  }).join("")+`</div>`;
+}
+function exFinalHtml(s){
+  const a=s.answers;
+  const needs=exOptLabels(1,a.need).join("、")||"还没有选择";
+  const values=exOptLabels(3,a.value).join("、")||"还没有选择";
+  const trig=exOptLabels(4,[a.ifTrigger],"trigger")[0]||"某个冲动来的时刻";
+  const act=exOptLabels(4,[a.thenAction],"action")[0]||"先停一下，再选一个动作";
+  const micro=exOptLabels(5,a.micro).join("")||"还没有选择";
+  return `<div class="ex-final">
+    <span class="ex-final-badge"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3.4l2.5 5.2 5.7.8-4.1 4 1 5.7-5.1-2.7-5.1 2.7 1-5.7-4.1-4 5.7-.8L12 3.4Z" fill="currentColor" stroke="none"/></svg>路线点亮 · 6 / 6</span>
+    <h3>你已经走完这一圈。</h3>
+    <p class="ex-final-lead">把这张地图留给自己。它不是必须做到的标准，而是下一次冲动来时，你多出来的一条路。</p>
+    <div class="ex-recap">
+      <div class="ex-recap-row"><span class="k">你真正想要的</span><span class="v">${esc(needs)}</span></div>
+      <div class="ex-recap-row"><span class="k">你想靠近的方向</span><span class="v">${esc(values)}</span></div>
+      <div class="ex-recap-row plan"><span class="k">你的如果—那么</span><span class="v">如果${esc(trig)}，我就${esc(act)}。</span></div>
+      <div class="ex-recap-row"><span class="k">今天带走的小行动</span><span class="v">${esc(micro)}</span></div>
+    </div>
+    <p class="ex-final-note">如果此刻还是很难受，不用一个人扛。可以去找在线同行，也可以回到地图再看看。</p>
+    <div class="ex-actions">
+      <button type="button" class="ex-btn primary" onclick="exScrollToMap()">回到地图</button>
+      <button type="button" class="ex-btn warm" onclick="showView('view-sos')">去请帮帮我</button>
+    </div>
+  </div>`;
+}
+function exStationInnerHtml(){
+  const s=exLoad();
+  const allDone=exFirstIncomplete(s)===EX_NODES.length;
+  if(allDone && s.showFinal) return exFinalHtml(s);
+  const i=Math.max(0,Math.min(EX_NODES.length-1,Number(s.active)||0));
+  const node=EX_NODES[i], done=!!s.done[i];
+  let mainHtml="";
+  if(i===2){
+    if(done){
+      mainHtml=`<div class="ex-surf done"><div class="ex-surf-visual"><span class="ex-surf-ring"></span><span class="ex-surf-count">20<small>秒</small></span></div><div class="ex-surf-state">你已经完成过一次 20 秒冲浪</div></div>`;
+    }else{
+      mainHtml=`<div class="ex-surf" id="exSurfBox">
+        <div class="ex-surf-steps"><span>承认：它来了</span><span>定位：它在身体哪儿</span><span>呼吸：吸 4 秒，呼 6 秒</span></div>
+        <div class="ex-surf-visual"><span class="ex-surf-ring"></span><span class="ex-surf-count" id="exSurfCount">20<small>秒</small></span></div>
+        <div class="ex-surf-state" id="exSurfState">准备好了就开始</div>
+        <div class="ex-surf-track"><i id="exSurfBar"></i></div>
+      </div>`;
+    }
+  }else{
+    mainHtml=(done?"":`<div class="ex-hint">${esc(exHintText(i,s))}</div>`)+exOptionsHtml(i,s);
+  }
+  const insight=done?`<div class="ex-insight">${node.insight(s.answers)}</div>`:"";
+  let actions="";
+  if(i===2 && !done){
+    actions=`<div class="ex-actions"><button type="button" class="ex-btn primary" id="exSurfBtn" onclick="exStartSurf()">开始 20 秒冲浪</button></div>`;
+  }else if(done){
+    if(allDone){
+      actions=`<div class="ex-actions"><button type="button" class="ex-btn primary" onclick="exShowFinal()">查看探索总结</button><button type="button" class="ex-btn small" onclick="exScrollToMap()">回到地图</button></div>`;
+    }else{
+      const next=exFirstIncomplete(s);
+      actions=`<div class="ex-actions"><button type="button" class="ex-btn primary" onclick="exSelectNode(${next})">下一站：${esc(EX_NODES[next].short)} →</button><button type="button" class="ex-btn small" onclick="exScrollToMap()">看地图</button></div>`;
+    }
+  }else{
+    const can=exCanFinish(i,s);
+    actions=`<div class="ex-actions"><button type="button" class="ex-btn primary" onclick="exFinishStation()" ${can?"":"disabled"}>${i===5?"点亮终点 · 完成探索":"点亮这一站"}</button></div>`;
+  }
+  return `<div class="ex-station-head"><span class="ex-step">第 ${i+1} 站 / 共 ${EX_NODES.length} 站${done?" · 已点亮":""}</span><span class="ex-theory">${esc(node.theory)}</span></div>
+    <h3>${esc(node.title)}</h3>
+    <p class="ex-lead">${esc(node.lead)}</p>
+    ${mainHtml}
+    <div class="ex-theory-note"><b>${esc(node.theory)}</b> · ${esc(node.theoryText)}</div>
+    ${insight}
+    ${actions}`;
+}
+function exHandbookHtml(){
+  const rows=EX_NODES.map(function(n,i){
+    return `<div class="ex-hb-item"><span class="ex-hb-dot">${i+1}</span><div><b>${esc(n.theory)}</b><span>${esc(n.theoryText)}</span></div></div>`;
+  }).join("");
+  return `<details class="ex-handbook glass"><summary><div class="ex-hb-title">理论手册<small>这趟路线背后的 6 个心理学工具</small></div><span class="ex-hb-chev" aria-hidden="true">›</span></summary>
+    <div class="ex-hb-body">${rows}<p class="ex-disclaimer">探索内容仅用于自我觉察，不替代专业心理咨询或医疗建议。如果你或身边的人正处在危机中，请优先联系身边可信任的人或当地紧急援助；需要有人陪一会儿时，可以点底部「请帮帮我」。</p></div></details>`;
+}
+function exFootHtml(){
+  return `<div class="ex-foot"><span class="ex-foot-note">进度与答案只存在这台设备，不上传云端，也没有排行榜。</span><button type="button" class="ex-reset-btn${EX_RESET_ARMED?" armed":""}" id="exResetBtn" onclick="exResetTap()">${EX_RESET_ARMED?"再点一次，清空记录":"重置探索"}</button></div>`;
+}
+function renderExploreMapHtml(s){
+  const first=exFirstIncomplete(s), allDone=first===EX_NODES.length;
+  const base=EX_SEGS.map(function(d){ return `<path class="ex-seg-base" d="${d}"/>`; }).join("");
+  const on=EX_SEGS.map(function(d,idx){ return `<path class="ex-seg-on${s.done[idx]?" on":""}" d="${d}"/>`; }).join("");
+  const nodes=EX_NODES.map(function(n,i){
+    const done=!!s.done[i];
+    const current=!done && i===first;
+    const unlocked=done || i<=first;
+    const active=s.active===i && !(allDone && s.showFinal);
+    const cls="ex-node"+(done?" done":"")+(current?" current":"")+(active?" active":"")+(unlocked?"":" locked");
+    const label=done?"已点亮":current?"当前站点":unlocked?"待回看":"未解锁";
+    const dot=done?EX_CHECK_SVG:String(i+1);
+    return `<button type="button" class="${cls}" style="left:${(EX_NODE_POS[i][0]/320*100).toFixed(2)}%;top:${(EX_NODE_POS[i][1]/322*100).toFixed(2)}%" onclick="exSelectNode(${i}, true)" aria-label="第 ${i+1} 站：${esc(n.title)}，${label}"${unlocked?"":' aria-disabled="true"'}><span class="ex-node-dot">${dot}</span><span class="ex-node-name">${esc(n.short)}</span></button>`;
+  }).join("");
+  return `<div class="ex-map-card" id="exMapCard"><div class="ex-map"><svg class="ex-route" viewBox="0 0 320 322" aria-hidden="true">${base}${on}</svg>${nodes}</div><div class="ex-legend"><span><i class="done"></i>已点亮</span><span><i class="cur"></i>当前站</span><span><i></i>待探索</span></div></div>`;
+}
+function renderExplore(opts){
+  opts=opts||{};
+  exStopSurfTimer();
+  const body=document.getElementById("exploreBody");
+  if(!body) return;
+  const sc=document.getElementById("appScroll");
+  const prevTop=sc?sc.scrollTop:0;
+  const s=exLoad();
+  const doneCount=exDoneCount(s);
+  const sumText=doneCount===0?"不用急着改变什么，先沿着路线看看自己。每一站只花一两分钟，答案只保存在这台设备。"
+    :doneCount<3?"你已经迈出了第一步。慢慢来，不用赶，也不用一次想清楚所有事。"
+    :doneCount<6?"你正在靠近那个更真实的自己。走到下一站，看看冲动背后还在意什么。"
+    :"这一圈已经点亮。你可以随时回来重走，也可以把其中一个行动带回今天。";
+  const shield=`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3.2l7 2.6v5.4c0 4.3-2.8 7.5-7 9.6-4.2-2.1-7-5.3-7-9.6V5.8l7-2.6Z"/><path d="M9 11.8l2.1 2.1 4-4.1"/></svg>`;
+  body.innerHTML=`<div class="ex-head"><div class="ex-sub">走一遍你的内心欲望路线 · 约 6–8 分钟</div><span class="ex-local-chip">${shield}仅存本机</span></div>
+    <div class="ex-summary"><div class="ex-sum-top"><span class="ex-kicker">内心路线图 · 第 1 圈</span><span class="ex-count"><b>${doneCount}</b>/ ${EX_NODES.length} 已点亮</span></div><div class="ex-bar"><i style="width:${Math.round(doneCount/EX_NODES.length*100)}%"></i></div><p class="ex-sum-text">${esc(sumText)}</p></div>
+    ${renderExploreMapHtml(s)}
+    <div class="ex-station glass" id="exStation">${exStationInnerHtml()}</div>
+    ${exHandbookHtml()}
+    ${exFootHtml()}`;
+  if(sc && opts.keepScroll) sc.scrollTop=prevTop;
+  if(opts.scrollStation){
+    requestAnimationFrame(function(){
+      const st=document.getElementById("exStation"); if(!st) return;
+      try{ st.scrollIntoView({behavior:"smooth", block: opts.scrollStart?"start":"nearest"}); }catch(e){}
+    });
+  }
+}
+function renderExploreStation(){
+  const st=document.getElementById("exStation");
+  if(!st) return;
+  st.innerHTML=exStationInnerHtml();
+}
+function exSelectNode(i, scrollStart){
+  const s=exLoad();
+  const first=exFirstIncomplete(s);
+  if(i>first && !s.done[i]){ showToast("先走完上一站，再到这里"); vibrate([10]); return; }
+  exStopSurfTimer();
+  s.active=i; s.showFinal=false; exSave();
+  renderExplore({keepScroll:true, scrollStation:true, scrollStart:!!scrollStart});
+}
+function exPickOption(nodeIndex, group, optId){
+  const s=exLoad(); if(s.done[nodeIndex]) return;
+  const node=EX_NODES[nodeIndex], max=node.max||1;
+  let arr=Array.isArray(s.answers[group])?s.answers[group].slice():[];
+  if(arr.indexOf(optId)>=0){
+    arr=arr.filter(function(x){ return x!==optId; });
+  }else if(max===1){
+    arr=[optId];
+  }else if(arr.length>=max){
+    showToast(max===2?"最多选 2 个，先把最贴近的留下":(nodeIndex===3?"已经选满 3 个，可以先取消一个":"最多选 3 个，先留下最重要的"));
+    vibrate([10]); return;
+  }else{
+    arr.push(optId);
+  }
+  s.answers[group]=arr; exSave();
+  renderExploreStation();
+}
+function exPickPlan(kind, optId){
+  const s=exLoad(); if(s.done[4]) return;
+  const key=kind==="trigger"?"ifTrigger":"thenAction";
+  s.answers[key]=s.answers[key]===optId?"":optId;
+  exSave();
+  renderExploreStation();
+}
+function exStartSurf(){
+  const s=exLoad(); if(s.done[2] || EX_SURF_TIMER) return;
+  exStopSurfTimer();
+  const total=20;
+  EX_SURF_END=Date.now()+total*1000;
+  const box=document.getElementById("exSurfBox");
+  if(box) box.classList.add("free");
+  const btn=document.getElementById("exSurfBtn");
+  if(btn){ btn.disabled=true; btn.textContent="正在冲浪…"; }
+  function paint(){
+    const left=Math.max(0,Math.ceil((EX_SURF_END-Date.now())/1000));
+    const elapsed=Math.min(total,total-left);
+    const cnt=document.getElementById("exSurfCount");
+    if(cnt) cnt.innerHTML=left+`<small>秒</small>`;
+    const bar=document.getElementById("exSurfBar");
+    if(bar) bar.style.width=(elapsed/total*100)+"%";
+    const st=document.getElementById("exSurfState");
+    if(st){
+      st.textContent=left>14?"看见它：冲动来了，先不评价。":left>8?"找到它：注意它在身体哪个位置。":left>3?"陪着它：吸气 4 秒，呼气 6 秒。":"再等三秒，看它会不会自己退一点。";
+    }
+  }
+  paint();
+  EX_SURF_TIMER=setInterval(function(){
+    if(Date.now()>=EX_SURF_END){
+      exStopSurfTimer();
+      const cur=exLoad();
+      if(!cur.done[2]){ cur.done[2]=true; cur.active=2; exSave(); }
+      renderExplore({keepScroll:true, scrollStation:true});
+      showToast("你刚刚完成了一次 20 秒冲浪"); vibrate([25]);
+      return;
+    }
+    paint();
+  },250);
+}
+function exFinishStation(){
+  const s=exLoad(), i=s.active;
+  if(i===2 || s.done[i]) return;
+  if(!exCanFinish(i,s)) return;
+  s.done[i]=true;
+  if(i===EX_NODES.length-1){ s.completedAt=Date.now(); s.showFinal=true; }
+  exSave();
+  renderExplore({keepScroll:true, scrollStation:true});
+  showToast(i===EX_NODES.length-1?"路线已点亮 · 6 / 6":"第 "+(i+1)+" 站已点亮");
+  vibrate(i===EX_NODES.length-1?[40,50,80]:[22]);
+}
+function exShowFinal(){
+  const s=exLoad();
+  if(exFirstIncomplete(s)!==EX_NODES.length) return;
+  exStopSurfTimer();
+  s.showFinal=true; s.active=EX_NODES.length-1; exSave();
+  renderExplore({keepScroll:true, scrollStation:true});
+}
+function exScrollToMap(){
+  const el=document.getElementById("exMapCard");
+  if(el){ try{ el.scrollIntoView({behavior:"smooth", block:"start"}); }catch(e){} }
+}
+function exResetTap(){
+  const btn=document.getElementById("exResetBtn");
+  if(!EX_RESET_ARMED){
+    EX_RESET_ARMED=true;
+    if(btn){ btn.classList.add("armed"); btn.textContent="再点一次，清空记录"; }
+    clearTimeout(EX_RESET_TIMER);
+    EX_RESET_TIMER=setTimeout(function(){
+      EX_RESET_ARMED=false;
+      const b=document.getElementById("exResetBtn");
+      if(b){ b.classList.remove("armed"); b.textContent="重置探索"; }
+    },3200);
+    return;
+  }
+  clearTimeout(EX_RESET_TIMER); EX_RESET_ARMED=false;
+  exStopSurfTimer();
+  try{ localStorage.removeItem(exStoreKey()); }catch(e){}
+  EX_STATE=exDefaultState(); EX_STATE_KEY=exStoreKey(); exSave();
+  renderExplore();
+  showToast("探索记录已重置");
+}
+
+/* ================= 互动通知（v4.12-dev12：云端事件 + 轮询 + 手机弹窗） ================= */
+const NOTIFY_POLL_MS = 60000;       // v4.12-dev24：互动通知轮询 30s → 60s
+const FRIEND_NOTIF_POLL_MS = 90000; // v4.12-dev24：好友通知角标轮询 30s → 90s
+let NOTIFY_POLL_TIMER = null, notifyPollBusy = false;
+const NOTIFIED_IDS = {};
+function notifyNativeBridge(){
+  return (window.QuenchNative && typeof window.QuenchNative.showInteractionNotification === "function") ? window.QuenchNative : null;
+}
+function syncNativeSession(){
+  try{
+    if(window.QuenchNative && typeof window.QuenchNative.setAuthSession === "function"){
+      window.QuenchNative.setAuthSession(AUTH && AUTH.token ? AUTH.token : "", !!DEV_MODE);
+    }
+  }catch(e){}
+}
+function notifyRouteFor(ev){
+  const d = (ev && ev.data) || {};
+  if(ev.kind === "sos") return "sos:" + (d.sessionId || "");
+  if(ev.kind === "friend_request") return "friends:requests";
+  if(ev.kind === "friend_accept") return "friends:list";
+  if(ev.kind === "friend_cheer") return "friends:list";
+  return "friends";
+}
+function handleNotifyRoute(route){
+  if(!route) return;
+  if(route.indexOf("sos") === 0){
+    if(typeof sosPollNow === "function") sosPollNow();
+    return;
+  }
+  if(route.indexOf("friends") === 0 || route.indexOf("friend") === 0){
+    try{ showView("view-friends"); }catch(e){}
+    if(typeof refreshFriendNotifications === "function") refreshFriendNotifications(true);
+    if(route === "friends:requests" && typeof openFriendInbox === "function"){ try{ openFriendInbox(); }catch(e){} }
+  }
+}
+function consumeNativeRoute(){
+  try{
+    if(window.QuenchNative && typeof window.QuenchNative.consumeRoute === "function"){
+      const r = window.QuenchNative.consumeRoute();
+      if(r) handleNotifyRoute(String(r));
+    }
+  }catch(e){}
+}
+function showInteractionNotice(ev){
+  const route = notifyRouteFor(ev);
+  const bridge = notifyNativeBridge();
+  if(bridge){
+    try{ bridge.showInteractionNotification(ev.title || "熄 QUENCH", ev.body || "", route); return; }catch(e){}
+  }
+  if(typeof Notification !== "undefined" && Notification.permission === "granted"){
+    try{
+      const n = new Notification(ev.title || "熄 QUENCH", { body: ev.body || "", tag: ev.id, icon: "assets/xiquench-icon.png" });
+      n.onclick = function(){ try{ window.focus(); }catch(e){} n.close(); handleNotifyRoute(route); };
+      return;
+    }catch(e){}
+  }
+  showToast((ev.title ? ev.title + "：" : "") + (ev.body || ""));
+}
+async function notifyPollNow(){
+  if(notifyPollBusy) return;
+  const u = curUser(); if(!u || !AUTH.token) return;
+  notifyPollBusy = true;
+  try{
+    const d = await api("notify.poll", {token: AUTH.token});
+    const events = (d && d.events) || [];
+    if(!events.length) return;
+    const visible = document.visibilityState === "visible";
+    const ids = [];
+    events.forEach(function(ev){
+      if(!ev || !ev.id) return;
+      ids.push(ev.id);
+      if(NOTIFIED_IDS[ev.id]) return;
+      NOTIFIED_IDS[ev.id] = Date.now();
+      if(ev.kind === "sos"){
+        if(DB && DB.onCall === false) return;
+        if(visible){
+          /* 前台正在用：交给 sos.poll 立刻弹出接听页，不再重复弹系统通知 */
+          if(typeof sosPollNow === "function") sosPollNow();
+          return;
+        }
+      }
+      showInteractionNotice(ev);
+    });
+    if(ids.length){
+      try{ await api("notify.ack", {token: AUTH.token, ids: ids}); }catch(e){}
+      if(typeof refreshFriendNotifications === "function") refreshFriendNotifications(true);
+    }
+  }catch(e){
+    if(e && e.code === "UNAUTHORIZED"){ /* 由现有会话过期流程处理 */ }
+  }finally{ notifyPollBusy = false; }
+}
+function startNotifyPolling(){
+  if(NOTIFY_POLL_TIMER) return;
+  NOTIFY_POLL_TIMER = setInterval(function(){
+    if(curUser() && AUTH.token && document.visibilityState === "visible") notifyPollNow();
+  }, NOTIFY_POLL_MS);
+  document.addEventListener("visibilitychange", function(){
+    if(document.visibilityState === "visible"){
+      consumeNativeRoute();
+      if(curUser() && AUTH.token) notifyPollNow();
+    }
+  });
+  window.addEventListener("focus", function(){ consumeNativeRoute(); });
+  if(curUser() && AUTH.token) notifyPollNow();
+}
+
 function refreshFriendNotifications(silent){
   if(!curUser()){ updateTabBadge(0); return Promise.resolve(); }
   return api("friend.notifications",{token:AUTH.token}).then(function(d){
     FRIEND_NOTIF=d;
+    rememberPeerAvatars(d.items||[]);
     updatePeerBadges();
     if(inboxOpen) drawInbox();
   }).catch(function(e){
@@ -3364,8 +4707,13 @@ function copyFriendCode(){
 }
 
 /* ================= 同行 SOS 呼救（好友互助 · 强体感陪伴） ================= */
+/* v4.12-dev24：轮询分级——空闲待命 15s（轻量单 SQL），呼救/接听/陪伴期间高频（测试版 1.2s；正式版同步时 2s） */
+const SOS_POLL_ACTIVE_MS = 1200;
+const SOS_POLL_STANDBY_MS = 15000;
+const SOS_TOUCH_MS = 60000;
 SOS_STATE = {
-  pollTimer:null, polling:false, tickTimer:null, offset:0,
+  pollTimer:null, pollVisBound:false, polling:false, pollAgain:false, pollAgainOpts:null, pollPromise:null,
+  lastTouchAt:0, tickTimer:null, offset:0,
   online:[], onlineCount:0, onlineSig:"", onCall:true,
   session:null, incoming:null, dismissedIncoming:null,
   overlayOpen:false, phase:"", role:"", renderKey:"", error:"",
@@ -3377,16 +4725,23 @@ SOS_STATE = {
 };
 
 let sosAudioCtx = null;
+let sosToneActive = [];
 function sosNow(){ return Date.now() + (SOS_STATE.offset || 0); }
-function sosAudio(){
-  if(DB && DB.sound === false) return null;
+function sosSoundAllowed(){ return !(typeof DB !== "undefined" && DB && DB.sound === false); }
+function sosRawAudioCtx(){
   try{
     const AC = window.AudioContext || window.webkitAudioContext;
     if(!AC) return null;
     if(!sosAudioCtx) sosAudioCtx = new AC();
-    if(sosAudioCtx.state === "suspended") sosAudioCtx.resume().catch(function(){});
     return sosAudioCtx;
   }catch(e){ return null; }
+}
+function sosAudio(){
+  if(!sosSoundAllowed()) return null;
+  const ctx = sosRawAudioCtx();
+  if(!ctx) return null;
+  if(ctx.state === "suspended"){ try{ const p = ctx.resume(); if(p && p.catch) p.catch(function(){}); }catch(e){} }
+  return ctx;
 }
 function sosTone(notes, type){
   const ctx = sosAudio(); if(!ctx) return;
@@ -3402,17 +4757,725 @@ function sosTone(notes, type){
       g.gain.exponentialRampToValueAtTime(vol, base + n[1] + .035);
       g.gain.exponentialRampToValueAtTime(.0001, base + n[1] + n[2]);
       o.connect(g); g.connect(ctx.destination);
+      const rec = { o:o, g:g };
+      sosToneActive.push(rec);
+      o.onended = function(){
+        sosToneActive = sosToneActive.filter(function(x){ return x !== rec; });
+        try{ o.disconnect(); g.disconnect(); }catch(e){}
+      };
       o.start(base + n[1]); o.stop(base + n[1] + n[2] + .05);
     });
   }catch(e){}
 }
+function sosToneStopAll(){
+  const arr = sosToneActive; sosToneActive = [];
+  arr.forEach(function(rec){
+    try{ rec.g.gain.cancelScheduledValues(0); rec.g.gain.value = 0; }catch(e){}
+    try{ rec.o.stop(0); }catch(e){}
+    try{ rec.o.disconnect(); rec.g.disconnect(); }catch(e){}
+  });
+}
+function sosAudioFade(el, target, ms, done){
+  if(!el) return;
+  if(el._sosFadeTimer){ clearInterval(el._sosFadeTimer); el._sosFadeTimer = null; }
+  const from = Number(el.volume) || 0;
+  if(!ms || ms <= 0){ el.volume = Math.max(0, Math.min(1, target)); if(done) done(); return; }
+  const t0 = Date.now();
+  el._sosFadeTimer = setInterval(function(){
+    const p = Math.min(1, (Date.now() - t0) / ms);
+    el.volume = Math.max(0, Math.min(1, from + (target - from) * p));
+    if(p >= 1){ clearInterval(el._sosFadeTimer); el._sosFadeTimer = null; if(done) done(); }
+  }, 40);
+}
+function sosMusicHardStop(el){
+  if(!el) return;
+  if(el._sosFadeTimer){ clearInterval(el._sosFadeTimer); el._sosFadeTimer = null; }
+  try{ el.pause(); el.currentTime = 0; }catch(e){}
+  el.volume = 0; el._sosPlayBlocked = false;
+}
+/* 首页打卡/吹灭音效（与 SOS 音频隔离，但进入呼救前统一立即切断，避免残余音） */
+function sosPageSfxStop(){
+  ["sfxGood","sfxBad","sfxBlow"].forEach(function(id){
+    const el = document.getElementById(id); if(!el) return;
+    if(el._sosFadeTimer){ clearInterval(el._sosFadeTimer); el._sosFadeTimer = null; }
+    try{ el.pause(); el.currentTime = 0; el.muted = false; }catch(e){}
+  });
+}
+function sosStopAllHtmlSos(){
+  ["sosWaitMusic","sosCalmMusic","sfxSosPull","sfxSosPull2","sfxSosPull3","sfxSosKnock","sfxSosBreath","sosClipPlayer"].forEach(function(id){
+    const el = document.getElementById(id); if(!el) return;
+    sosMusicHardStop(el);
+  });
+}
+function sosStopOneShotHtml(){
+  ["sfxSosPull","sfxSosPull2","sfxSosPull3","sfxSosKnock","sfxSosBreath"].forEach(function(id){
+    const el = document.getElementById(id); if(!el) return;
+    sosMusicHardStop(el);
+  });
+}
+function sosDecodeAudioData(ctx, ab){
+  return new Promise(function(resolve, reject){
+    try{
+      const p = ctx.decodeAudioData(ab, resolve, reject);
+      if(p && p.then) p.then(resolve).catch(reject);
+    }catch(e){ reject(e); }
+  });
+}
+/* 发起者等待页 & 接听方 incoming 统一音乐：手势内解锁 AudioContext + 预加载解码 are_you_lost.mp3，进入 waiting/incoming 后由 WebAudio 循环淡入；
+   解码未完成/被挂起/被拦截时由 audio 元素兜底并持续重试，不再静默失败。 */
+let sosWaitBuffer = null, sosWaitLoading = null, sosWaitLoadRetryAt = 0;
+let sosWaitSrc = null, sosWaitGain = null, sosWaitStartCtx = 0;
+let sosWaitHtmlGraceAt = 0, sosWaitHtmlLastTry = 0;
+function loadSosWaitBuffer(){
+  if(!sosSoundAllowed()) return Promise.resolve(null);
+  if(sosWaitBuffer) return Promise.resolve(sosWaitBuffer);
+  if(sosWaitLoading) return sosWaitLoading;
+  const ctx = sosRawAudioCtx(); if(!ctx) return Promise.resolve(null);
+  sosWaitLoading = fetch("assets/sos/are_you_lost.mp3?v=16").then(function(r){
+    if(!r.ok) throw new Error("wait");
+    return r.arrayBuffer();
+  }).then(function(ab){
+    return sosDecodeAudioData(ctx, ab);
+  }).then(function(buf){
+    sosWaitBuffer = buf; sosWaitLoading = null;
+    sosWaitWakeFromBuffer();
+    return buf;
+  }).catch(function(){
+    sosWaitLoading = null; sosWaitLoadRetryAt = Date.now() + 5000;
+    sosWaitHtmlTry(false);
+    return null;
+  });
+  return sosWaitLoading;
+}
+function sosWaitPhaseActive(){
+  return !!(SOS_STATE && SOS_STATE.overlayOpen && (SOS_STATE.phase === "waiting" || SOS_STATE.phase === "calling" || SOS_STATE.phase === "incoming"));
+}
+function sosWaitHtmlStop(immediate){
+  const el = document.getElementById("sosWaitMusic"); if(!el) return;
+  if(el._sosFadeTimer){ clearInterval(el._sosFadeTimer); el._sosFadeTimer = null; }
+  if(!el.paused){
+    if(immediate){ try{ el.pause(); el.currentTime = 0; }catch(e){} el.volume = 0; }
+    else { sosAudioFade(el, 0, 140, function(){ try{ el.pause(); el.currentTime = 0; }catch(e){} el.volume = 0; }); }
+  }else{ el.volume = 0; }
+  el._sosPlayBlocked = false;
+}
+function sosWaitHtmlTry(force){
+  if(!sosSoundAllowed() || !sosWaitPhaseActive() || sosWaitSrc) return;
+  const el = document.getElementById("sosWaitMusic"); if(!el) return;
+  if(!el.paused) return;
+  const now = Date.now();
+  if(!force && now - (sosWaitHtmlLastTry || 0) < 900) return;
+  sosWaitHtmlLastTry = now;
+  try{
+    el.loop = true; el.volume = 0;
+    const p = el.play();
+    if(p && p.then){
+      p.then(function(){
+        if(!sosWaitPhaseActive() || sosWaitSrc){ sosWaitHtmlStop(true); return; }
+        sosAudioFade(el, 0.55, 450);
+      }).catch(function(){ el._sosPlayBlocked = true; });
+    }else{
+      sosAudioFade(el, 0.55, 450);
+    }
+  }catch(e){ el._sosPlayBlocked = true; }
+}
+function sosWaitWebAudioStart(){
+  if(!sosWaitBuffer || !sosSoundAllowed()) return false;
+  if(sosWaitSrc) return true;
+  const ctx = sosAudio(); if(!ctx) return false;
+  if(ctx.state === "suspended"){ try{ const p = ctx.resume(); if(p && p.catch) p.catch(function(){}); }catch(e){} }
+  try{
+    /* 若 HTML 兜底已在播同一首，从相同播放位置接力并短交叉淡化，避免两首错位叠出回声 */
+    const el = document.getElementById("sosWaitMusic");
+    const htmlPlaying = !!(el && !el.paused);
+    let offset = 0;
+    if(htmlPlaying && sosWaitBuffer.duration > 0){ offset = (el.currentTime || 0) % sosWaitBuffer.duration; }
+    const src = ctx.createBufferSource();
+    src.buffer = sosWaitBuffer; src.loop = true;
+    const g = ctx.createGain();
+    const t = ctx.currentTime;
+    g.gain.setValueAtTime(0.0001, t);
+    g.gain.linearRampToValueAtTime(0.55, t + (htmlPlaying ? 0.3 : 0.75));
+    src.connect(g); g.connect(ctx.destination);
+    src.start(0, offset);
+    sosWaitSrc = src; sosWaitGain = g; sosWaitStartCtx = t - offset;
+    src.onended = function(){ if(sosWaitSrc === src){ sosWaitSrc = null; sosWaitGain = null; } };
+    if(htmlPlaying){
+      sosAudioFade(el, 0, 90, function(){ try{ if(sosWaitSrc){ el.pause(); el.currentTime = 0; el.volume = 0; } }catch(e){} });
+    }else if(el){ el._sosPlayBlocked = false; }
+    return true;
+  }catch(e){ return false; }
+}
+function sosWaitWakeFromBuffer(){
+  if(!sosWaitBuffer) return;
+  if(!sosWaitPhaseActive() || !sosSoundAllowed()) return;
+  if(sosWaitSrc) return;
+  if(sosWaitWebAudioStart()) return;
+  sosWaitHtmlTry(false);
+}
+function sosWaitAudioStop(fadeMs){
+  sosWaitHtmlGraceAt = 0;
+  const src = sosWaitSrc, g = sosWaitGain, ctx = sosAudioCtx;
+  sosWaitSrc = null; sosWaitGain = null;
+  if(src){
+    try{
+      if(ctx && g && fadeMs > 0){
+        const t = ctx.currentTime;
+        try{ g.gain.cancelScheduledValues(t); }catch(e){}
+        try{ g.gain.setValueAtTime(Math.max(0.0001, g.gain.value), t); }catch(e){}
+        g.gain.linearRampToValueAtTime(0.0001, t + fadeMs / 1000);
+        src.stop(t + fadeMs / 1000 + 0.04);
+      }else{ src.stop(0); }
+    }catch(e){}
+  }
+  sosWaitHtmlStop(fadeMs <= 0);
+}
+function sosWaitEnsure(forceHtml){
+  if(!sosWaitPhaseActive() || !sosSoundAllowed()) return;
+  const ctx = sosRawAudioCtx();
+  if(ctx && ctx.state === "suspended"){ try{ const p = ctx.resume(); if(p && p.catch) p.catch(function(){}); }catch(e){} }
+  if(sosWaitSrc){
+    try{
+      if(ctx && ctx.state === "running" && sosWaitGain && sosWaitGain.gain.value < 0.3){
+        const t = ctx.currentTime;
+        sosWaitGain.gain.cancelScheduledValues(t);
+        sosWaitGain.gain.setValueAtTime(Math.max(0.2, sosWaitGain.gain.value), t);
+        sosWaitGain.gain.linearRampToValueAtTime(0.55, t + 0.45);
+      }
+    }catch(e){}
+    return;
+  }
+  if(sosWaitBuffer){
+    if(sosWaitWebAudioStart()) return;
+  }else if(!sosWaitLoading && Date.now() >= (sosWaitLoadRetryAt || 0)){
+    loadSosWaitBuffer();
+  }
+  const now = Date.now();
+  if(!sosWaitHtmlGraceAt) sosWaitHtmlGraceAt = now + 260;
+  if(!sosWaitLoading || forceHtml || now >= sosWaitHtmlGraceAt){
+    sosWaitHtmlTry(!!forceHtml);
+  }
+}
+/* 陪伴页音乐：手势内预加载解码 calm.mp3（已重制无缝循环），connected 阶段由 WebAudio 循环淡入；
+   发起者由轮询进入 connected 也能稳定起播；解码未完成/失败用 <audio> 兜底并可重试。 */
+let sosCalmBuffer = null, sosCalmLoading = null, sosCalmLoadRetryAt = 0;
+let sosCalmSrc = null, sosCalmGain = null, sosCalmStartCtx = 0;
+let sosCalmHtmlGraceAt = 0, sosCalmHtmlLastTry = 0;
+let sosCalmReadyAt = 0, sosCalmStartTimer = null;
+const SOS_CALM_VOL = 0.40;
+const SOS_CALM_DUCK_VOL = 0.09;
+let sosCalmDucking = false;
+function sosCalmDuck(on){
+  on = !!on;
+  if(on === sosCalmDucking) return;
+  sosCalmDucking = on;
+  const target = on ? SOS_CALM_DUCK_VOL : SOS_CALM_VOL;
+  const ctx = sosAudioCtx;
+  if(ctx && sosCalmSrc && sosCalmGain){
+    try{
+      const t = ctx.currentTime;
+      sosCalmGain.gain.cancelScheduledValues(t);
+      sosCalmGain.gain.setValueAtTime(Math.max(0.01, sosCalmGain.gain.value), t);
+      sosCalmGain.gain.linearRampToValueAtTime(target, t + 0.28);
+    }catch(e){}
+  }
+  const el = document.getElementById("sosCalmMusic");
+  if(el && !el.paused){ try{ el.volume = target; }catch(e){} }
+}
+function sosClearCalmStartTimer(){
+  if(sosCalmStartTimer){ clearTimeout(sosCalmStartTimer); sosCalmStartTimer = null; }
+}
+function sosCalmPhaseActive(){
+  return !!(SOS_STATE && SOS_STATE.overlayOpen && SOS_STATE.phase === "connected");
+}
+function loadSosCalmBuffer(){
+  if(!sosSoundAllowed()) return Promise.resolve(null);
+  if(sosCalmBuffer) return Promise.resolve(sosCalmBuffer);
+  if(sosCalmLoading) return sosCalmLoading;
+  const ctx = sosRawAudioCtx(); if(!ctx) return Promise.resolve(null);
+  sosCalmLoading = fetch("assets/sos/calm.mp3?v=17").then(function(r){
+    if(!r.ok) throw new Error("calm");
+    return r.arrayBuffer();
+  }).then(function(ab){
+    return sosDecodeAudioData(ctx, ab);
+  }).then(function(buf){
+    sosCalmBuffer = buf; sosCalmLoading = null;
+    sosCalmWakeFromBuffer();
+    return buf;
+  }).catch(function(){
+    sosCalmLoading = null; sosCalmLoadRetryAt = Date.now() + 5000;
+    sosCalmHtmlTry(false);
+    return null;
+  });
+  return sosCalmLoading;
+}
+function sosCalmHtmlStop(immediate){
+  const el = document.getElementById("sosCalmMusic"); if(!el) return;
+  if(el._sosFadeTimer){ clearInterval(el._sosFadeTimer); el._sosFadeTimer = null; }
+  if(!el.paused){
+    if(immediate){ try{ el.pause(); el.currentTime = 0; }catch(e){} el.volume = 0; }
+    else { sosAudioFade(el, 0, 160, function(){ try{ el.pause(); el.currentTime = 0; }catch(e){} el.volume = 0; }); }
+  }else{ el.volume = 0; }
+  el._sosPlayBlocked = false;
+}
+function sosCalmHtmlTry(force){
+  if(!sosSoundAllowed() || !sosCalmPhaseActive() || sosCalmSrc) return;
+  if(Date.now() < (sosCalmReadyAt || 0)) return;
+  const el = document.getElementById("sosCalmMusic"); if(!el) return;
+  if(!el.paused) return;
+  const now = Date.now();
+  if(!force && now - (sosCalmHtmlLastTry || 0) < 900) return;
+  sosCalmHtmlLastTry = now;
+  try{
+    el.loop = true; el.volume = 0;
+    const p = el.play();
+    if(p && p.then){
+      p.then(function(){
+        if(!sosCalmPhaseActive() || sosCalmSrc || Date.now() < (sosCalmReadyAt || 0)){ sosCalmHtmlStop(true); return; }
+        sosAudioFade(el, sosCalmDucking ? SOS_CALM_DUCK_VOL : SOS_CALM_VOL, 500);
+      }).catch(function(){ el._sosPlayBlocked = true; });
+    }else{
+      sosAudioFade(el, sosCalmDucking ? SOS_CALM_DUCK_VOL : SOS_CALM_VOL, 500);
+    }
+  }catch(e){ el._sosPlayBlocked = true; }
+}
+function sosCalmWebAudioStart(){
+  if(!sosCalmBuffer || !sosSoundAllowed()) return false;
+  if(sosCalmSrc) return true;
+  if(Date.now() < (sosCalmReadyAt || 0)) return false;
+  const ctx = sosAudio(); if(!ctx) return false;
+  if(ctx.state === "suspended"){ try{ const p = ctx.resume(); if(p && p.catch) p.catch(function(){}); }catch(e){} }
+  try{
+    /* 若 HTML 兜底已在播同一首，从相同位置接力并短交叉淡化，避免错位叠音 */
+    const el = document.getElementById("sosCalmMusic");
+    const htmlPlaying = !!(el && !el.paused);
+    let offset = 0;
+    if(htmlPlaying && sosCalmBuffer.duration > 0){ offset = (el.currentTime || 0) % sosCalmBuffer.duration; }
+    const src = ctx.createBufferSource();
+    src.buffer = sosCalmBuffer; src.loop = true;
+    const g = ctx.createGain();
+    const t = ctx.currentTime;
+    g.gain.setValueAtTime(0.0001, t);
+    g.gain.linearRampToValueAtTime(sosCalmDucking ? SOS_CALM_DUCK_VOL : SOS_CALM_VOL, t + (htmlPlaying ? 0.32 : 0.75));
+    src.connect(g); g.connect(ctx.destination);
+    src.start(0, offset);
+    sosCalmSrc = src; sosCalmGain = g; sosCalmStartCtx = t - offset;
+    src.onended = function(){ if(sosCalmSrc === src){ sosCalmSrc = null; sosCalmGain = null; } };
+    if(htmlPlaying){
+      sosAudioFade(el, 0, 90, function(){ try{ if(sosCalmSrc){ el.pause(); el.currentTime = 0; el.volume = 0; } }catch(e){} });
+    }else if(el){ el._sosPlayBlocked = false; }
+    return true;
+  }catch(e){ return false; }
+}
+function sosCalmWakeFromBuffer(){
+  if(!sosCalmBuffer) return;
+  if(!sosCalmPhaseActive() || !sosSoundAllowed()) return;
+  if(Date.now() < (sosCalmReadyAt || 0)) return;
+  if(sosCalmSrc) return;
+  if(sosCalmWebAudioStart()) return;
+  sosCalmHtmlTry(false);
+}
+function sosCalmAudioStop(fadeMs){
+  sosCalmHtmlGraceAt = 0;
+  sosCalmDucking = false;
+  sosClearCalmStartTimer();
+  sosCalmReadyAt = 0;
+  const src = sosCalmSrc, g = sosCalmGain, ctx = sosAudioCtx;
+  sosCalmSrc = null; sosCalmGain = null;
+  if(src){
+    try{
+      if(ctx && g && fadeMs > 0){
+        const t = ctx.currentTime;
+        try{ g.gain.cancelScheduledValues(t); }catch(e){}
+        try{ g.gain.setValueAtTime(Math.max(0.0001, g.gain.value), t); }catch(e){}
+        g.gain.linearRampToValueAtTime(0.0001, t + fadeMs / 1000);
+        src.stop(t + fadeMs / 1000 + 0.04);
+      }else{ src.stop(0); }
+    }catch(e){}
+  }
+  sosCalmHtmlStop(fadeMs <= 0);
+}
+function sosCalmEnsure(forceHtml){
+  if(!sosCalmPhaseActive() || !sosSoundAllowed()) return;
+  if(Date.now() < (sosCalmReadyAt || 0)) return;
+  const ctx = sosRawAudioCtx();
+  if(ctx && ctx.state === "suspended"){ try{ const p = ctx.resume(); if(p && p.catch) p.catch(function(){}); }catch(e){} }
+  if(sosCalmSrc){
+    try{
+      if(ctx && ctx.state === "running" && !sosCalmDucking && sosCalmGain && sosCalmGain.gain.value < 0.22 && ctx.currentTime - sosCalmStartCtx > 1.0){
+        const t = ctx.currentTime;
+        sosCalmGain.gain.cancelScheduledValues(t);
+        sosCalmGain.gain.setValueAtTime(Math.max(0.12, sosCalmGain.gain.value), t);
+        sosCalmGain.gain.linearRampToValueAtTime(SOS_CALM_VOL, t + 0.45);
+      }
+    }catch(e){}
+    return;
+  }
+  if(sosCalmBuffer){
+    if(sosCalmWebAudioStart()) return;
+  }else if(!sosCalmLoading && Date.now() >= (sosCalmLoadRetryAt || 0)){
+    loadSosCalmBuffer();
+  }
+  const now = Date.now();
+  if(!sosCalmHtmlGraceAt) sosCalmHtmlGraceAt = now + 240;
+  if(!sosCalmLoading || forceHtml || now >= sosCalmHtmlGraceAt){
+    sosCalmHtmlTry(!!forceHtml);
+  }
+}
+function unlockSosAudioOnGesture(){
+  if(!sosSoundAllowed()) return;
+  const ctx = sosRawAudioCtx();
+  if(ctx && ctx.state === "suspended"){ try{ const p = ctx.resume(); if(p && p.catch) p.catch(function(){}); }catch(e){} }
+  try{ if(!sosWaitBuffer && !sosWaitLoading) loadSosWaitBuffer(); }catch(e){}
+  try{ if(!sosCalmBuffer && !sosCalmLoading) loadSosCalmBuffer(); }catch(e){}
+  try{ loadSosSfxBuffers(); loadSosBreathBuffer(); }catch(e){}
+}
+function sosStopEverything(){
+  sosPageSfxStop();
+  sosToneStopAll();
+  sosStopAllHtmlSos();
+  sosWaitAudioStop(0);
+  sosCalmAudioStop(0);
+  try{ sosBreathAudioStop(true); }catch(e){}
+  try{ stopSosPullVoices(); }catch(e){}
+  try{ sosClipStop(); }catch(e){}
+  if(SOS_STATE) SOS_STATE.audioPhase = "";
+}
+function sosMusicSync(){
+  if(!SOS_STATE) return;
+  if(!SOS_STATE.overlayOpen || !sosSoundAllowed()){
+    sosStopEverything(); return;
+  }
+  const phase = SOS_STATE.phase;
+  /* 发起者 calling/waiting 与接听方 incoming 统一为同一等待音乐阶段：都只播 Park Bird《Are You Lost》，阶段内不重启 */
+  const audioPhase = (phase === "calling" || phase === "waiting" || phase === "incoming") ? "waiting" : phase;
+  const changed = SOS_STATE.audioPhase !== audioPhase;
+  if(changed){
+    sosToneStopAll();
+    try{ sosBreathAudioStop(true); }catch(e){}
+    try{ stopSosPullVoices(); }catch(e){}
+    try{ sosClipStop(); }catch(e){}
+    if(audioPhase === "connected"){
+      /* 接起：先淡出上一首（等待/接听统一曲），约 220ms 后再淡入陪伴曲；不叠音、不硬切 */
+      sosCalmAudioStop(0);
+      sosStopOneShotHtml();
+      sosWaitAudioStop(190);
+      sosCalmReadyAt = Date.now() + 220;
+      sosClearCalmStartTimer();
+      sosCalmStartTimer = setTimeout(function(){
+        sosCalmStartTimer = null;
+        if(SOS_STATE && SOS_STATE.overlayOpen && SOS_STATE.phase === "connected" && sosSoundAllowed()) sosCalmEnsure(false);
+      }, 220);
+    }else{
+      sosStopAllHtmlSos();
+      sosWaitAudioStop(0);
+      sosCalmAudioStop(0);
+    }
+    SOS_STATE.audioPhase = audioPhase;
+  }
+  const waitOn = phase === "calling" || phase === "waiting" || phase === "incoming";
+  const calmOn = phase === "connected";
+  if(waitOn) sosWaitEnsure(false);
+  if(calmOn){
+    if(Date.now() >= (sosCalmReadyAt || 0)) sosCalmEnsure(false);
+  }
+  if(!calmOn){ sosBreathAudioStop(true); stopSosPullVoices(); }
+}
+function sosAudioWake(){
+  if(!SOS_STATE || !SOS_STATE.overlayOpen || !sosSoundAllowed()) return;
+  const ctx = sosRawAudioCtx();
+  if(ctx && ctx.state === "suspended"){ try{ const p = ctx.resume(); if(p && p.catch) p.catch(function(){}); }catch(e){} }
+  if(SOS_STATE.phase === "waiting" || SOS_STATE.phase === "calling" || SOS_STATE.phase === "incoming"){ sosWaitEnsure(true); return; }
+  if(SOS_STATE.phase === "connected"){
+    sosCalmEnsure(true);
+  }
+}
+function sosVisibilityWake(){
+  if(document.visibilityState !== "visible" || !SOS_STATE || !SOS_STATE.overlayOpen || !sosSoundAllowed()) return;
+  if(SOS_STATE.phase === "waiting" || SOS_STATE.phase === "calling" || SOS_STATE.phase === "incoming"){ sosWaitEnsure(true); return; }
+  if(SOS_STATE.phase === "connected"){
+    sosCalmEnsure(true);
+  }
+}
+document.addEventListener("pointerdown", sosAudioWake, {passive:true, capture:true});
+document.addEventListener("keydown", sosAudioWake, {capture:true});
+document.addEventListener("visibilitychange", sosVisibilityWake);
+window.addEventListener("pageshow", sosVisibilityWake);
+let sosBreathBuffer = null, sosBreathLoading = null, sosBreathSrc = null, sosBreathGain = null, sosBreathStartCtx = 0, sosBreathStartOffset = 0;
+function sosDecodeAudioData(ctx, ab){
+  return new Promise(function(resolve, reject){
+    try{
+      const p = ctx.decodeAudioData(ab, resolve, reject);
+      if(p && p.then) p.then(resolve).catch(reject);
+    }catch(e){ reject(e); }
+  });
+}
+function loadSosBreathBuffer(){
+  if(sosBreathBuffer) return Promise.resolve(sosBreathBuffer);
+  if(sosBreathLoading) return sosBreathLoading;
+  const ctx = sosAudio(); if(!ctx) return Promise.resolve(null);
+  sosBreathLoading = fetch("assets/sos/breath.mp3?v=20").then(function(r){
+    if(!r.ok) throw new Error("breath");
+    return r.arrayBuffer();
+  }).then(function(ab){
+    return sosDecodeAudioData(ctx, ab);
+  }).then(function(buf){ sosBreathBuffer = buf; return buf; }).catch(function(){ sosBreathLoading = null; return null; });
+  return sosBreathLoading;
+}
+function sosBreathAudioStop(immediate){
+  /* 停止 WebAudio 60 秒呼吸引导（从任意时间加入都对齐到当前 60 秒时间轴） */
+  if(sosBreathSrc){
+    const ctx = sosAudioCtx, src = sosBreathSrc, g = sosBreathGain;
+    sosBreathSrc = null; sosBreathGain = null;
+    try{
+      if(g && ctx){
+        const t = ctx.currentTime;
+        try{ g.gain.cancelScheduledValues(t); }catch(e){}
+        try{ g.gain.setValueAtTime(Math.max(0.0001, g.gain.value), t); }catch(e){}
+        g.gain.linearRampToValueAtTime(0.0001, t + (immediate ? 0.06 : 0.25));
+        src.stop(t + (immediate ? 0.08 : 0.3));
+      }else{ src.stop(); }
+    }catch(e){}
+  }
+  const el = document.getElementById("sfxSosBreath");
+  if(el && !el.paused){ try{ el.pause(); el.currentTime = 0; }catch(e){} }
+}
+function syncSosBreathAudio(active, elapsed){
+  if(!active || !sosSoundAllowed() || !SOS_STATE.overlayOpen){ sosBreathAudioStop(false); return; }
+  const ctx = sosAudio();
+  const dur = (sosBreathBuffer && Number(sosBreathBuffer.duration)) ? Number(sosBreathBuffer.duration) : 60.03;
+  const target = Math.max(0, Math.min(dur - 0.08, (Number(elapsed) || 0) / 1000));
+  if(!ctx){
+    /* 极老环境兜底：没有 WebAudio 时用 audio 元素按当前秒数对齐起播 */
+    const el = document.getElementById("sfxSosBreath"); if(!el) return;
+    if(el.paused){
+      try{ el.currentTime = target; }catch(e){}
+      el.volume = 0;
+      try{ const p = el.play(); if(p && p.catch) p.catch(function(){}); }catch(e){}
+      sosAudioFade(el, 0.46, 320);
+    }else if(Math.abs((Number(el.currentTime) || 0) - target) > 0.9){
+      try{ el.currentTime = target; }catch(e){}
+    }
+    return;
+  }
+  if(sosBreathSrc){
+    const expected = sosBreathStartOffset + (ctx.currentTime - sosBreathStartCtx);
+    if(expected < dur - 0.15 && Math.abs(expected - target) <= 0.45) return;
+    sosBreathAudioStop(false); /* 漂移太大或已到结尾：立刻按当前秒数重新起播 */
+  }
+  if(!sosBreathBuffer){ loadSosBreathBuffer(); return; }
+  try{
+    const src = ctx.createBufferSource();
+    src.buffer = sosBreathBuffer;
+    src.loop = false;
+    const g = ctx.createGain();
+    g.gain.setValueAtTime(0.0001, ctx.currentTime);
+    g.gain.linearRampToValueAtTime(0.46, ctx.currentTime + 0.3);
+    src.connect(g); g.connect(ctx.destination);
+    src.start(0, target);
+    sosBreathSrc = src; sosBreathGain = g; sosBreathStartCtx = ctx.currentTime; sosBreathStartOffset = target;
+  }catch(e){}
+}
+const SOS_PULL_AUDIO = ["sfxSosPull", "sfxSosPull2", "sfxSosPull3"];
+let sosPullLastIdx = -1;
+let sosSfxBuffers = { pull: [], knock: null }, sosSfxLoading = null, sosActiveSfxNodes = [];
+function loadSosSfxBuffers(){
+  const ctx = sosAudio(); if(!ctx) return Promise.resolve(false);
+  if(sosSfxBuffers.pull.length === 3 && sosSfxBuffers.knock) return Promise.resolve(true);
+  if(sosSfxLoading) return sosSfxLoading;
+  const urls = ["assets/sos/pull1.mp3?v=20", "assets/sos/pull2.mp3?v=20", "assets/sos/pull3.mp3?v=20", "assets/sos/knock.mp3"];
+  sosSfxLoading = Promise.all(urls.map(function(u){
+    return fetch(u).then(function(r){ if(!r.ok) throw new Error(u); return r.arrayBuffer(); }).then(function(ab){ return sosDecodeAudioData(ctx, ab); });
+  })).then(function(arr){
+    sosSfxBuffers.pull = arr.slice(0, 3);
+    sosSfxBuffers.knock = arr[3] || null;
+    return true;
+  }).catch(function(){ sosSfxLoading = null; return false; });
+  return sosSfxLoading;
+}
+/* v4.12-dev20：点歌卡片配稍长鼓励文案；醒一醒改成沉稳真诚朋友口吻，全部男声 */
+const SOS_CLIPS = {
+  "song:zhuimeng_flowers": { kind:"song", title:"追梦赤子心", tag:"GALA · 充满鲜花的世界", quote:"充满鲜花的世界到底在哪里", sub:"如果它真的存在，那么我一定会去", encourage:"别急着否定自己。你现在熬过的每一分钟，都在把你往有光的地方推。再往前走一步——那个鲜花盛开的世界，你值得走到。", src:"assets/sos/song_zhuimeng_flowers.mp3?v=19", dur:24 },
+  "song:zhuimeng_run": { kind:"song", title:"追梦赤子心", tag:"GALA · 向前跑", quote:"向前跑 迎着冷眼和嘲笑", sub:"生命的广阔不历经磨难怎能感到", encourage:"累是真的，难也是真的，但你没有停在这里，就已经很了不起了。把眼泪擦干，继续往前跑——等你回头看，这些坎都会变成你的底气。", src:"assets/sos/song_zhuimeng_run.mp3?v=19", dur:26 },
+  "wake:1": { kind:"wake", title:"醒一醒", text:"还在弄吗？你看看自己都成什么样了。先停下来，好不好？", short:"先停下来", src:"assets/sos/wake1.mp3?v=20", dur:3.9 },
+  "wake:2": { kind:"wake", title:"醒一醒", text:"我知道你现在很难受，但别被这一下骗了。把手机放下，先站起来，离开那儿。", short:"先离开那儿", src:"assets/sos/wake2.mp3?v=20", dur:5.1 },
+  "wake:3": { kind:"wake", title:"醒一醒", text:"你可以难受，但别在这几分钟里把自己搭进去。听我一句，现在停下来。", short:"现在停下来", src:"assets/sos/wake3.mp3?v=20", dur:5.0 },
+  "wake:4": { kind:"wake", title:"醒一醒", text:"别一个人硬扛。把手拿开，去洗把脸，我在这儿等你回来。", short:"我在这儿等你", src:"assets/sos/wake4.mp3?v=20", dur:3.7 }
+};
+let sosClipBuffers = {}, sosClipLoading = {}, sosClipSrc = null, sosClipGain = null, sosClipEndTimer = null, sosClipHideTimer = null, sosClipToken = 0;
+function loadSosClipBuffer(key){
+  const item = SOS_CLIPS[key]; if(!item) return Promise.resolve(null);
+  if(sosClipBuffers[key]) return Promise.resolve(sosClipBuffers[key]);
+  if(sosClipLoading[key]) return sosClipLoading[key];
+  const ctx = sosAudio(); if(!ctx) return Promise.resolve(null);
+  sosClipLoading[key] = fetch(item.src).then(function(r){
+    if(!r.ok) throw new Error(item.src);
+    return r.arrayBuffer();
+  }).then(function(ab){
+    return sosDecodeAudioData(ctx, ab);
+  }).then(function(buf){
+    sosClipBuffers[key] = buf;
+    delete sosClipLoading[key];
+    return buf;
+  }).catch(function(){
+    delete sosClipLoading[key];
+    return null;
+  });
+  return sosClipLoading[key];
+}
+function preloadSosClips(){
+  if(!sosSoundAllowed()) return;
+  Object.keys(SOS_CLIPS).forEach(function(k){
+    if(!sosClipBuffers[k] && !sosClipLoading[k]) loadSosClipBuffer(k);
+  });
+}
+function sosClipStop(keepDuck){
+  sosClipToken++;
+  if(sosClipEndTimer){ clearTimeout(sosClipEndTimer); sosClipEndTimer = null; }
+  if(sosClipHideTimer){ clearTimeout(sosClipHideTimer); sosClipHideTimer = null; }
+  if(sosClipSrc){
+    const src = sosClipSrc; sosClipSrc = null; sosClipGain = null;
+    try{ src.onended = null; src.stop(); }catch(e){}
+  }
+  const el = document.getElementById("sosClipPlayer");
+  if(el){ try{ el.onended = null; el.pause(); el.currentTime = 0; }catch(e){} }
+  if(!keepDuck) sosCalmDuck(false);
+  const layer = document.getElementById("sosClipLayer");
+  if(layer){ layer.classList.remove("show","fading"); layer.innerHTML = ""; }
+}
+function buildSosClipCard(item){
+  if(item.kind === "wake"){
+    return `<div class="sos-clip-stack wake"><div class="sos-clip-card wake"><div class="sos-clip-kicker">他喊了你一声 · 醒一醒</div>
+      <div class="sos-clip-bars"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+      <div class="sos-clip-wake-text">${esc(item.text)}</div></div></div>`;
+  }
+  return `<div class="sos-clip-stack song"><div class="sos-clip-card song"><div class="sos-clip-kicker">他给你点了一首</div>
+    <div class="sos-clip-song-title"><em>${esc(item.tag)}</em>《${esc(item.title)}》</div>
+    <div class="sos-clip-bars"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+    <div class="sos-clip-lyric">${esc(item.quote)}</div>
+    <div class="sos-clip-lyric-sub">${esc(item.sub)}</div></div>
+    ${item.encourage ? `<div class="sos-clip-encourage">${esc(item.encourage)}</div>` : ""}</div>`;
+}
+function playSosClip(key){
+  const item = SOS_CLIPS[key]; if(!item) return false;
+  if(!sosSoundAllowed()) return false;
+  const layer = document.getElementById("sosClipLayer"); if(!layer) return false;
+  sosClipStop(true);
+  const token = ++sosClipToken;
+  let finished = false;
+  layer.innerHTML = buildSosClipCard(item);
+  layer.classList.remove("fading");
+  void layer.offsetWidth;
+  layer.classList.add("show");
+  sosCalmDuck(true);
+  const dur = Number(item.dur) || 6;
+  const finish = function(){
+    if(finished || token !== sosClipToken) return;
+    finished = true;
+    if(sosClipEndTimer){ clearTimeout(sosClipEndTimer); sosClipEndTimer = null; }
+    layer.classList.add("fading");
+    sosClipHideTimer = setTimeout(function(){
+      if(token === sosClipToken){ layer.classList.remove("show","fading"); layer.innerHTML = ""; }
+      sosClipHideTimer = null;
+    }, 380);
+    sosCalmDuck(false);
+  };
+  sosClipEndTimer = setTimeout(finish, Math.round((dur + 0.5) * 1000));
+  const ctx = sosAudio();
+  const startCtx = function(buf){
+    if(!buf || token !== sosClipToken || finished) return false;
+    try{
+      if(ctx.state === "suspended"){ try{ const p = ctx.resume(); if(p && p.catch) p.catch(function(){}); }catch(e){} }
+      const src = ctx.createBufferSource(); src.buffer = buf;
+      const g = ctx.createGain(); g.gain.value = 0.95;
+      src.connect(g); g.connect(ctx.destination);
+      sosClipSrc = src; sosClipGain = g;
+      src.onended = function(){ if(token === sosClipToken && sosClipSrc === src){ sosClipSrc = null; sosClipGain = null; finish(); } };
+      src.start(0);
+      return true;
+    }catch(e){ return false; }
+  };
+  const htmlStart = function(){
+    const el = document.getElementById("sosClipPlayer"); if(!el) return false;
+    try{
+      el.pause(); el.src = item.src; el.currentTime = 0; el.volume = 0.95;
+      const p = el.play(); if(p && p.catch) p.catch(function(){});
+      return true;
+    }catch(e){ return false; }
+  };
+  if(ctx){
+    if(sosClipBuffers[key] && startCtx(sosClipBuffers[key])) return true;
+    loadSosClipBuffer(key).then(function(buf){
+      if(buf){ startCtx(buf); }
+      else if(token === sosClipToken && !finished && !sosClipSrc){ htmlStart(); }
+    });
+    return true;
+  }
+  htmlStart();
+  return true;
+}
+function preloadSosAudio(){
+  if(!sosSoundAllowed()) return;
+  try{ loadSosSfxBuffers(); loadSosBreathBuffer(); loadSosWaitBuffer(); loadSosCalmBuffer(); if(SOS_STATE && SOS_STATE.phase === "connected") preloadSosClips(); }catch(e){}
+}
+function stopSosPullVoices(){
+  SOS_PULL_AUDIO.forEach(function(id){
+    const a = document.getElementById(id);
+    if(a && !a.paused){ try{ a.pause(); a.currentTime = 0; }catch(e){} }
+  });
+  if(sosActiveSfxNodes && sosActiveSfxNodes.length){
+    sosActiveSfxNodes.forEach(function(n){ try{ n.stop(); }catch(e){} });
+    sosActiveSfxNodes = [];
+  }
+}
+function logSosSfx(kind, mode){
+  if(!SOS_STATE) return;
+  if(!Array.isArray(SOS_STATE.sfxLog)) SOS_STATE.sfxLog = [];
+  SOS_STATE.sfxLog.push({ kind: kind, mode: mode, at: Date.now() });
+  if(SOS_STATE.sfxLog.length > 20) SOS_STATE.sfxLog.shift();
+}
+function playSosSfxBuffer(kind, idx){
+  const ctx = sosAudio(); if(!ctx) return false;
+  const buf = kind === "pull" ? (sosSfxBuffers.pull[idx] || null) : sosSfxBuffers.knock;
+  if(!buf){ loadSosSfxBuffers(); return false; }
+  try{
+    if(ctx.state === "suspended"){ try{ ctx.resume(); }catch(e){} }
+    const src = ctx.createBufferSource();
+    src.buffer = buf;
+    const g = ctx.createGain();
+    g.gain.value = kind === "pull" ? 0.95 : 0.9;
+    src.connect(g); g.connect(ctx.destination);
+    sosActiveSfxNodes.push(src);
+    src.onended = function(){ sosActiveSfxNodes = sosActiveSfxNodes.filter(function(n){ return n !== src; }); };
+    src.start(0);
+    return true;
+  }catch(e){ return false; }
+}
+function playSosSfx(kind){
+  if(!sosSoundAllowed()) return;
+  if(kind === "pull"){
+    stopSosPullVoices();
+    let idx = Math.floor(Math.random() * SOS_PULL_AUDIO.length);
+    if(idx === sosPullLastIdx) idx = (idx + 1) % SOS_PULL_AUDIO.length;
+    sosPullLastIdx = idx;
+    /* 优先 WebAudio 解码缓冲：发起人按下呼救时已解锁，轮询收到动作也能稳定播出真人语音 */
+    if(playSosSfxBuffer("pull", idx)){ logSosSfx("pull", "webaudio"); return; }
+    const el = document.getElementById(SOS_PULL_AUDIO[idx]); if(!el) return;
+    try{ el.currentTime = 0; el.volume = 0.95; const p = el.play(); if(p && p.catch) p.catch(function(){}); logSosSfx("pull", "audio"); }catch(e){}
+    return;
+  }
+  if(kind !== "knock") return;
+  if(playSosSfxBuffer("knock")){ logSosSfx("knock", "webaudio"); return; }
+  const el = document.getElementById("sfxSosKnock"); if(!el) return;
+  try{ el.currentTime = 0; el.volume = 0.88; const p = el.play(); if(p && p.catch) p.catch(function(){}); logSosSfx("knock", "audio"); }catch(e){}
+}
 function playSosTone(kind){
   if(kind === "start") sosTone([[220,0,.38],[330.3,.13,.5]], "sine");
-  else if(kind === "incoming") sosTone([[392,0,.26],[523.25,.16,.3],[659.25,.34,.5],[523.25,.52,.45]], "sine");
+  else if(kind === "incoming") sosTone([[392,0,.24,"triangle",0,.14],[523.25,.15,.27,"triangle",0,.15],[659.25,.32,.42,"triangle",0,.16],[523.25,.49,.38,"triangle",0,.15]], "triangle");
   else if(kind === "catch") sosTone([[261.6,0,.4],[392,.08,.5],[523.25,.18,.75]], "sine");
-  else if(kind === "pull") sosTone([[261.6,0,.36,0,523.25]], "sine");
-  else if(kind === "breathe") sosTone([[329.6,0,.5,0,220]], "sine");
-  else if(kind === "knock") sosTone([[180,0,.09],[180,.16,.11]], "triangle");
+  else if(kind === "pull") playSosSfx("pull");
+  else if(kind === "breathe"){ /* 60 秒呼吸节律由 updateSosBreath 驱动 assets/sos/breath.mp3（吸气 4 秒 / 呼气 6 秒 + 轻声口令）循环，与光圈同频 */ }
+  else if(kind === "knock") playSosSfx("knock");
   else if(kind === "soft") sosTone([[329.6,0,.32],[261.6,.14,.45]], "sine");
   else if(kind === "good") sosTone([[392,0,.26],[523.25,.14,.42]], "sine");
   else sosTone([[220,0,.14]], "sine");
@@ -3426,31 +5489,44 @@ function sosAvatarImg(av, fallbackMascot){
 function sosBeaconAvatarsHTML(){
   const list = (SOS_STATE.online || []).slice(0,3);
   return list.map(function(f, i){
-    return `<span class="sos-beacon-ava a${i+1}">${friendAvatarHTML({avatar:f.avatar})}</span>`;
+    return `<span class="sos-beacon-ava a${i+1}">${friendAvatarHTML({avatar:resolvePeerAvatar(f)})}</span>`;
   }).join("");
 }
 function sosStageTop(rightHtml){
   return `<div class="sos-stage-top"><span class="sos-stage-brand">熄<em>QUENCH</em></span>${rightHtml||""}</div>`;
 }
+/* 接听方 incoming：冷暖对照双人救援场景——接听方小小熄从暖光里跨步上前，主动伸手拉住冷蓝一侧求助的小小熄 */
+function sosHelpBgHtml(){
+  return `<div class="sos-bg sos-help-bg" aria-hidden="true">
+      <div class="sos-help-cam"><img class="sos-help-shot" src="assets/xiaoxiaoxi/scene-sos-help.webp?v=19" alt=""></div>
+      <div class="sos-help-glow"></div>
+      <div class="sos-help-motes"><i></i><i></i><i></i><i></i><i></i><i></i></div>
+    </div>`;
+}
+function sosUrgentBgHtml(){
+  return `<div class="sos-bg sos-urgent-bg" aria-hidden="true">
+      <div class="sos-urgent-cam"><img class="sos-urgent-shot" src="assets/xiaoxiaoxi/scene-sos-urgent.webp?v=19" alt=""></div>
+    </div>`;
+}
 function sosWaitingHtml(){
   return sosStageTop(`<button type="button" class="sos-top-btn" onclick="sosCancelWaiting()">先不呼救</button>`) + `
-    <div class="sos-bg" aria-hidden="true"><img src="assets/xiaoxiaoxi/scene-sos-full.webp" alt=""></div>
+    ${sosUrgentBgHtml()}
     <div class="sos-center">
-      <h1 class="sos-stage-title" id="sosWaitTitle">正在叫你的同行</h1>
-      <p class="sos-stage-sub" id="sosWaitSub">别急，先跟着光圈慢慢呼吸</p>
+      <h1 class="sos-stage-title" id="sosWaitTitle">快来人，拉我一把</h1>
+      <p class="sos-stage-sub" id="sosWaitSub">信号正在发出去，先别松手，撑住这一分钟</p>
       <div class="sos-scene-avas" id="sosBeaconAvas" aria-label="在线同行"></div>
-      <div class="sos-countdown"><span class="sos-countdown-dot"></span><span id="sosWaitCount">正在发出信号…</span></div>
-      <div class="sos-breath-hint" id="sosWaitBreath">吸气…</div>
+      <div class="sos-countdown"><span class="sos-countdown-dot"></span><span id="sosWaitCount">正在求救 · 快来人…</span></div>
+      <div class="sos-breath-hint" id="sosWaitBreath">正在叫人，撑住，千万别破！</div>
     </div>
-    <div class="sos-stage-foot"><span style="font-size:.66rem;color:rgba(255,228,220,.84);line-height:1.65;text-align:center;text-shadow:0 2px 8px rgba(0,0,0,.65)">在线同行会立刻收到 · 没人接时我会陪你撑过这一分钟</span></div>`;
+    <div class="sos-stage-foot"><span style="font-size:.66rem;color:rgba(255,235,208,.86);line-height:1.65;text-align:center;text-shadow:0 2px 9px rgba(4,8,18,.68)">在线同行会立刻收到 · 先别做决定，撑住这一分钟</span></div>`;
 }
 function sosConnectedHtml(){
   const s = SOS_STATE.session; if(!s) return "";
   const isHelper = SOS_STATE.role === "helper";
   const helperName = (s.helper && s.helper.name) || "同行";
   const reqName = (s.requester && s.requester.name) || "同行";
-  const reqAva = (s.requester && s.requester.avatar) || DB.avatar || null;
-  const helperAva = (s.helper && s.helper.avatar) || null;
+  const reqAva = resolvePeerAvatar(s.requester) || DB.avatar || null;
+  const helperAva = resolvePeerAvatar(s.helper) || null;
   const selfAva = DB.avatar || null;
   const leftAva = isHelper ? reqAva : selfAva;
   const rightAva = isHelper ? selfAva : helperAva;
@@ -3468,6 +5544,36 @@ function sosConnectedHtml(){
         <div class="sos-quick-head"><span>点一句直接发给他</span><button type="button" class="sos-quick-close" onclick="closeSosQuick()">收起</button></div>
         <div class="sos-chips">${chips.map(t=>`<button type="button" class="sos-chip" onclick="sosSendMessage('${t}')">${t}</button>`).join("")}</div>
       </div>
+      <div class="sos-inspire-panel" id="sosInspirePanel" aria-hidden="true">
+        <div class="sos-inspire-head">
+          <div><b>给他一点力量</b><small>点一首燃歌，或喊他一声，立刻同步到他手机上</small></div>
+          <button type="button" class="sos-quick-close" onclick="closeSosInspire()">收起</button>
+        </div>
+        <div class="sos-inspire-sec">
+          <div class="sos-inspire-sec-title"><i>♪</i>燃起来 · 点一首</div>
+          <div class="sos-song-list">
+            <button type="button" class="sos-song-btn" onclick="sosDoAction('song:zhuimeng_flowers')">
+              <span class="sos-song-ico">♪</span>
+              <span class="sos-song-txt"><b>《追梦赤子心》· 充满鲜花的世界</b><span>充满鲜花的世界到底在哪里，如果它真的存在那么我一定会去</span></span>
+              <span class="sos-song-go">点给他</span>
+            </button>
+            <button type="button" class="sos-song-btn" onclick="sosDoAction('song:zhuimeng_run')">
+              <span class="sos-song-ico">♪</span>
+              <span class="sos-song-txt"><b>《追梦赤子心》· 向前跑</b><span>向前跑，迎着冷眼和嘲笑；生命的广阔不历经磨难怎能感到</span></span>
+              <span class="sos-song-go">点给他</span>
+            </button>
+          </div>
+        </div>
+        <div class="sos-inspire-sec">
+          <div class="sos-inspire-sec-title"><i>!</i>醒一醒 · 喊他一声</div>
+          <div class="sos-wake-list">
+            <button type="button" class="sos-wake-btn" onclick="sosDoAction('wake:1')">还在弄吗？你看看自己都成什么样了。先停下来，好不好？<small>直接喊给他听</small></button>
+            <button type="button" class="sos-wake-btn" onclick="sosDoAction('wake:2')">我知道你现在很难受，但别被这一下骗了。把手机放下，先站起来，离开那儿。<small>直接喊给他听</small></button>
+            <button type="button" class="sos-wake-btn" onclick="sosDoAction('wake:3')">你可以难受，但别在这几分钟里把自己搭进去。听我一句，现在停下来。<small>直接喊给他听</small></button>
+            <button type="button" class="sos-wake-btn" onclick="sosDoAction('wake:4')">别一个人硬扛。把手拿开，去洗把脸，我在这儿等你回来。<small>直接喊给他听</small></button>
+          </div>
+        </div>
+      </div>
       <div class="sos-helper-actions">
         <button type="button" class="sos-act-btn primary" id="sosPullBtn" onclick="sosDoAction('pull')" ${pullUsed?"disabled":""}>
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 13.2V6.5a1.4 1.4 0 0 1 2.8 0v4.6"/><path d="M9.8 11V5.4a1.4 1.4 0 0 1 2.8 0v5.2"/><path d="M12.6 10.6V6.6a1.4 1.4 0 0 1 2.8 0v4.6"/><path d="M15.4 11.2V8.6a1.4 1.4 0 0 1 2.8 0v4.6c0 4.3-2.6 7-6.5 7-2.9 0-4.5-1.4-6.1-3.8l-2-3.2a1.5 1.5 0 0 1 2.4-1.7l1.9 1.7"/></svg>
@@ -3475,6 +5581,7 @@ function sosConnectedHtml(){
         </button>
         <button type="button" class="sos-act-btn" id="sosKnockBtn" onclick="sosDoAction('knock')">敲敲门<small>我在</small></button>
         <button type="button" class="sos-act-btn" id="sosBreatheBtn" onclick="sosDoAction('breathe')">一起呼吸<small>60 秒同步</small></button>
+        <button type="button" class="sos-act-btn" id="sosInspireBtn" aria-expanded="false" aria-controls="sosInspirePanel" onclick="toggleSosInspire()">点一首<small>燃 · 喊醒</small></button>
       </div>
       <div class="sos-input-row">
         <button type="button" class="sos-quick-toggle" id="sosQuickToggle" aria-expanded="false" aria-controls="sosQuickPanel" onclick="toggleSosQuick()">短语</button>
@@ -3513,36 +5620,38 @@ function sosConnectedHtml(){
       <div class="sos-breath" id="sosBreath">
         <span class="sos-breath-ring a"></span><span class="sos-breath-ring b"></span>
         <div class="sos-breath-halo" id="sosBreathHalo"></div>
-        <div class="sos-breath-core">${sosOrbSvg()}</div>
+        <div class="sos-breath-core" aria-hidden="true"></div>
       </div>
       <div class="sos-breath-label" id="sosBreathLabel">${isHelper?"先安静陪着":"跟着光圈，慢慢呼吸"}</div>
       <div class="sos-breath-time" id="sosBreathTime"></div>
     </div>
     <div class="sos-feed" id="sosFeed"></div>
     ${compose}
+    <div class="sos-action-wave" id="sosActionWave"></div>
     <div class="sos-action-flash" id="sosActionFlash"></div>
-    <div class="sos-catch-flash" id="sosCatchFlash"><b>接住了</b><span>${isHelper?"你拉住了 "+esc(reqName):"他正在陪着你"}</span></div>`;
+    <div class="sos-catch-flash" id="sosCatchFlash"><b>接住了</b><span>${isHelper?"你拉住了 "+esc(reqName):"他正在陪着你"}</span></div>
+    <div class="sos-clip-layer" id="sosClipLayer" aria-live="polite"></div>`;
 }
 function sosIncomingHtml(){
   const inc = SOS_STATE.incoming; if(!inc) return "";
   const name = (inc.requester && inc.requester.name) || "一位同行";
-  return sosStageTop(`<span style="font-size:.64rem;font-weight:700;letter-spacing:.14em;color:rgba(255,225,216,.82);text-shadow:0 2px 8px rgba(0,0,0,.5)">同行呼救</span>`) + `
-    <div class="sos-bg" aria-hidden="true"><img src="assets/xiaoxiaoxi/scene-sos-full.webp" alt=""></div>
+  return sosStageTop(`<span style="font-size:.64rem;font-weight:700;letter-spacing:.14em;color:rgba(255,235,208,.88);text-shadow:0 2px 9px rgba(4,8,18,.68)">同行在等你</span>`) + `
+    ${sosHelpBgHtml()}
     <div class="sos-center">
-      <h1 class="sos-stage-title">${esc(name)} 快撑不住了</h1>
-      <p class="sos-stage-sub">他按下了「请帮帮我」。<br>不用打字，接住后一个动作就能让他感觉到你在。</p>
+      <h1 class="sos-stage-title">${esc(name)} 正等着你拉他一把</h1>
+      <p class="sos-stage-sub">他按下了「请帮帮我」。<br>别让他一个人硬扛，主动伸手接住他。</p>
       <div class="sos-countdown"><span class="sos-countdown-dot"></span><span id="sosIncomingCount">还有 60 秒</span></div>
     </div>
     <div class="sos-incoming-actions">
-      <button type="button" class="sos-primary-btn" onclick="sosClaim()">我来拉他一把</button>
+      <button type="button" class="sos-primary-btn" onclick="sosClaim()">我来了，拉你一把</button>
       <button type="button" class="sos-soft-btn" onclick="sosDismissIncoming()">这次接不了</button>
-      <div class="sos-incoming-note">接住后只要陪着他，不需要会安慰人。</div>
+      <div class="sos-incoming-note">接住后只要安静陪着，不需要会安慰人。</div>
     </div>`;
 }
 function sosFallbackHtml(){
   return sosStageTop(`<button type="button" class="sos-top-btn" onclick="closeSosOverlay()">先缓缓</button>`) + `
     <div class="sos-center">
-      <div class="sos-fallback-mark">${sosOrbSvg()}</div>
+      <div class="sos-fallback-mark" aria-hidden="true"><img src="assets/xiaoxiaoxi/sos-beg.webp?v=22" alt=""></div>
       <h1 class="sos-stage-title">这一分钟，先一起撑过去</h1>
       <p class="sos-stage-sub">暂时没有同行接起，不用一个人扛。<br>先跟着下面做一件事。</p>
       <div class="sos-steps">
@@ -3561,10 +5670,31 @@ function sosFallbackHtml(){
       </div>
     </div>`;
 }
+function sosHelperThanksHtml(){
+  const kind = SOS_STATE.endedKind || "resolved";
+  const isManual = kind === "helper_end";
+  const badge = isManual ? "陪伴过的一段" : "谢谢你伸出的手";
+  const title = isManual ? "这次陪伴先到这里" : "谢谢你伸出的这双手";
+  const sub = isManual
+    ? "谢谢你愿意陪他走这一段。<br>你的出现，已经让他没那么孤单。"
+    : "他缓过来了。<br>你刚刚的陪伴，就是他最需要的那束光。";
+  return `<div class="sos-thanks-bg" aria-hidden="true"><i class="th-halo"></i><i class="th-ring r1"></i><i class="th-ring r2"></i><i class="th-ring r3"></i><i class="th-mote"></i><i class="th-mote"></i><i class="th-mote"></i><i class="th-mote"></i><i class="th-mote"></i><i class="th-mote"></i></div>
+    <div class="sos-center sos-thanks-center">
+      <div class="sos-thanks-art"><img src="assets/xiaoxiaoxi/mascot-rescued.webp?v=19" alt="小小熄安心地笑了"></div>
+      <div class="sos-thanks-badge">${badge}</div>
+      <h1 class="sos-stage-title sos-thanks-title">${esc(title)}</h1>
+      <p class="sos-stage-sub sos-thanks-sub">${sub}</p>
+      <div class="sos-thanks-actions">
+        <button type="button" class="sos-primary-btn" onclick="closeSosOverlay()">我也缓缓</button>
+        <button type="button" class="sos-soft-btn" onclick="closeSosOverlay()">回到首页</button>
+      </div>
+    </div>`;
+}
 function sosEndedHtml(){
+  if(SOS_STATE.role === "helper") return sosHelperThanksHtml();
   return sosStageTop(`<button type="button" class="sos-top-btn" onclick="closeSosOverlay()">收起</button>`) + `
     <div class="sos-center">
-      <img class="sos-ended-art" src="assets/xiaoxiaoxi/mascot-rescued.webp" alt="小小熄慢慢缓过来">
+      <img class="sos-ended-art" src="assets/xiaoxiaoxi/mascot-rescued.webp?v=19" alt="小小熄慢慢缓过来">
       <h1 class="sos-stage-title">${esc(SOS_STATE.endedTitle || "这次陪伴先到这里")}</h1>
       <p class="sos-stage-sub">${esc(SOS_STATE.endedSub || "如果你还需要，随时可以再按一次「请帮帮我」。")}</p>
       <button type="button" class="sos-primary-btn" onclick="sosRetryFromFallback()">再叫一次</button>
@@ -3574,7 +5704,7 @@ function sosEndedHtml(){
 function sosErrorHtml(){
   return sosStageTop(`<button type="button" class="sos-top-btn" onclick="closeSosOverlay()">收起</button>`) + `
     <div class="sos-center">
-      <div class="sos-fallback-mark">${sosOrbSvg()}</div>
+      <div class="sos-fallback-mark" aria-hidden="true"><img src="assets/xiaoxiaoxi/sos-beg.webp?v=22" alt=""></div>
       <h1 class="sos-stage-title">信号没发出去</h1>
       <p class="sos-stage-sub">${esc(SOS_STATE.error || "网络没有接上，先别急。")}<br>先慢慢呼一口气，再试一次。</p>
       <button type="button" class="sos-primary-btn" style="margin-top:16px" onclick="sosRetryFromFallback()">再试一次</button>
@@ -3592,15 +5722,19 @@ function renderSos(force){
   else if(SOS_STATE.phase === "connected"){ cls += " sos-connected"; html = sosConnectedHtml(); }
   else if(SOS_STATE.phase === "incoming"){ cls += " sos-incoming sos-scene"; html = sosIncomingHtml(); }
   else if(SOS_STATE.phase === "fallback"){ cls += " sos-fallback"; html = sosFallbackHtml(); }
-  else if(SOS_STATE.phase === "ended"){ cls += " sos-ended"; html = sosEndedHtml(); }
+  else if(SOS_STATE.phase === "ended"){ cls += " sos-ended" + (SOS_STATE.role === "helper" ? " sos-thanks" : ""); html = sosEndedHtml(); }
   else { cls += " sos-ended"; html = sosErrorHtml(); }
   stage.className = cls;
   stage.innerHTML = html;
+  /* 先做阶段音频切换（设置好 220ms 衔接窗口），再刷新界面，避免 connected 首帧提前起播 calm 又立刻被停 */
+  sosMusicSync();
   updateSosLive(); updateSosFeed(); updateSosControls();
+  preloadSosAudio();
 }
 function openSosOverlay(phase){
   if(phase) SOS_STATE.phase = phase;
   SOS_STATE.overlayOpen = true;
+  try{ sosStopEverything(); }catch(e){}
   const ov = document.getElementById("sosOverlay");
   if(ov){ ov.classList.add("show"); ov.setAttribute("aria-hidden","false"); }
   document.body.classList.add("sos-open");
@@ -3610,6 +5744,7 @@ function openSosOverlay(phase){
 function closeSosOverlay(){
   SOS_STATE.overlayOpen = false;
   SOS_STATE.phase = ""; SOS_STATE.renderKey = ""; SOS_STATE.error = "";
+  try{ sosStopEverything(); }catch(e){}
   const ov = document.getElementById("sosOverlay");
   if(ov){ ov.classList.remove("show"); ov.setAttribute("aria-hidden","true"); }
   const stage = document.getElementById("sosStage"); if(stage) stage.innerHTML = "";
@@ -3618,6 +5753,7 @@ function closeSosOverlay(){
   clearSosIncomingTimer();
   SOS_STATE.role = "";
   SOS_STATE.incomingExpiryPolled = false;
+  if(typeof scheduleSosPolling === "function") scheduleSosPolling(0);
 }
 function clearSosIncomingTimer(){
   if(SOS_STATE.incomingVibeTimer){ clearInterval(SOS_STATE.incomingVibeTimer); SOS_STATE.incomingVibeTimer = null; }
@@ -3625,6 +5761,14 @@ function clearSosIncomingTimer(){
 function updateSosHero(){
   const el = document.getElementById("sosOnline");
   if(el) el.innerHTML = sosOnlineInnerHTML();
+  const peers = document.getElementById("sosPeersBody");
+  if(peers) peers.innerHTML = sosPeersBodyHtml();
+  const chip = document.getElementById("sosPageChip");
+  if(chip){
+    const n = ((SOS_STATE && SOS_STATE.online) || []).length;
+    chip.className = "sos-page-chip " + (n ? "is-on" : "is-idle");
+    chip.textContent = n ? ("同行在线 " + n + " 位") : "先撑住，我陪着你";
+  }
 }
 function syncOnlineUI(){
   const sig = (SOS_STATE.online || []).map(function(x){ return x.uid; }).join(",");
@@ -3650,23 +5794,28 @@ function updateSosLive(){
     const title = document.getElementById("sosWaitTitle"), sub = document.getElementById("sosWaitSub");
     const count = document.getElementById("sosWaitCount"), breath = document.getElementById("sosWaitBreath");
     const n = Number(SOS_STATE.onlineCount) || 0;
-    if(title) title.textContent = (SOS_STATE.session && n === 0) ? "我先陪你撑住" : "正在叫你的同行";
-    if(sub) sub.textContent = !SOS_STATE.session ? "别急，先跟着光圈慢慢呼吸" : (n > 0 ? "已经有 "+n+" 位同行在线，先跟着光圈慢慢呼吸" : "现在没有同行在线，信号还在继续发出去");
+    if(title) title.textContent = !SOS_STATE.session ? "正在叫人，先撑住" : "快来人，拉我一把";
+    if(sub) sub.textContent = !SOS_STATE.session ? "信号正在发出去，先别松手，撑住这一分钟" : (n > 0 ? "已经有 "+n+" 位同行在线，正在赶来，撑住这一分钟" : "现在暂时没有同行在线，信号还在发，先撑住别做决定");
     if(count){
-      if(!SOS_STATE.session) count.textContent = "正在发出信号…";
+      if(!SOS_STATE.session) count.textContent = "正在求救 · 快来人…";
       else {
         const rem = Math.max(0, Number(SOS_STATE.session.expiresAt) - now);
-        count.textContent = rem > 0 ? "还有 "+Math.ceil(rem/1000)+" 秒" : "正在确认…";
+        count.textContent = rem > 0 ? "只剩 "+Math.ceil(rem/1000)+" 秒" : "正在确认…";
         if(rem <= 0 && !SOS_STATE.expiryPolled){ SOS_STATE.expiryPolled = true; sosPollNow(); }
       }
     }
     if(breath){
-      const cyc = (Date.now() - (SOS_STATE.waitStart || Date.now())) % 10000;
-      breath.textContent = cyc < 4000 ? "吸气…" : "呼气…";
+      const elapsed = Date.now() - (SOS_STATE.waitStart || Date.now());
+      const flip = Math.floor(elapsed / 2400) % 2 === 0;
+      if(!SOS_STATE.session) breath.textContent = "正在叫人，撑住，千万别破！";
+      else if(n > 0) breath.textContent = flip ? "撑住，千万别破！我们正在赶来" : "别一个人扛，马上有人拉你一把";
+      else breath.textContent = flip ? "先撑住，千万别做任何决定" : "我们在叫人，你别一个人硬扛";
     }
+    if(typeof sosWaitEnsure === "function") sosWaitEnsure();
   } else if(SOS_STATE.phase === "connected"){
     updateSosBreath(now);
     updateSosControls();
+    if(typeof sosCalmEnsure === "function") sosCalmEnsure();
   } else if(SOS_STATE.phase === "incoming"){
     const el = document.getElementById("sosIncomingCount");
     if(el && SOS_STATE.incoming){
@@ -3674,6 +5823,7 @@ function updateSosLive(){
       el.textContent = rem > 0 ? "还有 "+Math.ceil(rem/1000)+" 秒" : "正在确认…";
       if(rem <= 0 && !SOS_STATE.incomingExpiryPolled){ SOS_STATE.incomingExpiryPolled = true; sosPollNow(); }
     }
+    if(typeof sosWaitEnsure === "function") sosWaitEnsure();
   }
 }
 function updateSosBreath(now){
@@ -3685,12 +5835,14 @@ function updateSosBreath(now){
   if(!wrap) return;
   const active = !!(s.breatheUntil && Number(s.breatheUntil) > now);
   wrap.classList.toggle("active", active);
+  const elapsed0 = active ? Math.max(0, 60000 - Math.max(0, Number(s.breatheUntil) - now)) : 0;
+  syncSosBreathAudio(active, elapsed0);
   if(active){
     const rem = Math.max(0, Number(s.breatheUntil) - now);
-    const elapsed = 60000 - rem;
+    const elapsed = elapsed0;
     const cyc = elapsed % 10000;
     if(halo) halo.style.animationDelay = (-cyc) + "ms";
-    if(label) label.textContent = cyc < 4000 ? "吸气…" : "呼气…";
+    if(label) label.textContent = cyc < 4000 ? "慢慢吸气…" : "慢慢呼气…";
     if(time) time.textContent = "一起呼吸 · 还剩 "+Math.ceil(rem/1000)+" 秒";
   }else{
     if(halo) halo.style.animationDelay = "";
@@ -3771,12 +5923,21 @@ function noteSosIncomingMessages(session, notify){
   });
   if(got && notify) notifySosIncomingMessage();
 }
+function triggerSosActionWave(){
+  const el = document.getElementById("sosActionWave"); if(!el) return;
+  el.classList.remove("play"); void el.offsetWidth; el.classList.add("play");
+  setTimeout(function(){ el.classList.remove("play"); }, 1350);
+}
 function triggerPullAnimation(){
   const el = document.getElementById("sosLinkHead"); if(!el) return;
-  el.classList.remove("pull-now");
-  void el.offsetWidth;
-  el.classList.add("pull-now");
+  el.classList.remove("pull-now"); void el.offsetWidth; el.classList.add("pull-now");
+  triggerSosActionWave();
   setTimeout(function(){ el.classList.remove("pull-now"); }, 1250);
+}
+function triggerKnockAnimation(){
+  const el = document.getElementById("sosLinkHead"); if(!el) return;
+  el.classList.remove("knock-now"); void el.offsetWidth; el.classList.add("knock-now");
+  setTimeout(function(){ el.classList.remove("knock-now"); }, 1400);
 }
 function playCatchFlash(){
   const cf = document.getElementById("sosCatchFlash"); if(!cf) return;
@@ -3787,35 +5948,81 @@ function playCatchFlash(){
 }
 function handleRequesterAction(action){
   if(action === "pull"){
-    addSosEvent("他拉了你一把", true);
+    addSosEvent("他拉了拉你：别去弄，我就在这儿陪你", true);
     triggerPullAnimation();
-    flashSosAction("他拉了你一把");
+    flashSosAction("别去弄，我在呢");
     playSosTone("pull"); vibrate([40,45,170]);
   }else if(action === "knock"){
     addSosEvent("他敲了敲门：我在", true);
+    triggerKnockAnimation();
     flashSosAction("他敲了敲门：我在");
     playSosTone("knock"); vibrate([60,85,60]);
   }else if(action === "breathe"){
     addSosEvent("他邀请你一起呼吸", true);
-    flashSosAction("跟着他，一起呼吸");
+    flashSosAction("跟着他，慢慢呼吸");
     playSosTone("breathe"); vibrate([30]);
+  }else if(action && (action.indexOf("song:") === 0 || action.indexOf("wake:") === 0)){
+    const item = SOS_CLIPS[action]; if(!item) return;
+    if(item.kind === "song"){
+      addSosEvent("他给你点了一首《"+item.title+"》："+item.quote, true);
+    }else{
+      addSosEvent("他喊了你一声："+item.text, true);
+    }
+    playSosClip(action);
+    vibrate([45,55,130]);
   }
+}
+function processRequesterActions(list, opts){
+  if(!Array.isArray(list) || !list.length) return false;
+  const s = SOS_STATE.session; if(!s) return false;
+  const sid = s.id;
+  let delayIndex = 0, handled = false;
+  list.forEach(function(ev){
+    const seq = Number(ev && ev.seq) || 0;
+    const action = ev && ev.action;
+    if(seq > (Number(SOS_STATE.seenSeq) || 0) && action){
+      SOS_STATE.seenSeq = seq;
+      const run = function(){
+        if(SOS_STATE.phase === "connected" && SOS_STATE.session && SOS_STATE.session.id === sid) handleRequesterAction(action);
+      };
+      if(opts && opts.delay) setTimeout(run, opts.delay + delayIndex * 560);
+      else run();
+      delayIndex++; handled = true;
+    }
+  });
+  return handled;
+}
+function handleConnectedPollActions(session, role, delay){
+  const seq = Number(session.actionSeq) || 0;
+  const acts = SOS_STATE._pendingActions;
+  SOS_STATE._pendingActions = null;
+  if(role === "requester"){
+    let list = null;
+    if(Array.isArray(acts) && acts.length) list = acts;
+    else if(seq > (Number(SOS_STATE.seenSeq) || 0) && session.lastAction) list = [{ seq: seq, action: session.lastAction }];
+    if(list && list.length){
+      processRequesterActions(list, delay ? { delay: delay } : null);
+      return;
+    }
+  }
+  SOS_STATE.seenSeq = Math.max(Number(SOS_STATE.seenSeq) || 0, seq);
 }
 function applySosSession(session){
   const prev = SOS_STATE.session;
   const prevId = prev ? prev.id : "";
   const prevStatus = prev ? prev.status : "";
-  const prevSeq = prev ? (Number(prev.actionSeq) || 0) : 0;
+  const sameSession = prevId === session.id;
   SOS_STATE.session = session;
   const role = session.role || ((session.requester && curUser() && session.requester.uid === curUser().uid) ? "requester" : "helper");
   if(session.status === "active"){
-    const newConnected = SOS_STATE.phase !== "connected" || prevId !== session.id;
+    const newConnected = SOS_STATE.phase !== "connected" || !sameSession;
     if(newConnected){
-      const pendingAction = (role === "requester" && prevStatus === "waiting" && (Number(session.actionSeq) || 0) > 0) ? session.lastAction : null;
+      const oldSeen = (sameSession && role === "requester") ? (Number(SOS_STATE.seenSeq) || 0) : 0;
       SOS_STATE.role = role;
       SOS_STATE.phase = "connected";
       SOS_STATE.incoming = null;
-      SOS_STATE.seenSeq = Number(session.actionSeq) || 0;
+      /* 发起人的动作进度以服务端逐条动作事件为准，不能直接跳到 actionSeq，否则会漏掉接起瞬间的动作 */
+      SOS_STATE.seenSeq = oldSeen;
       SOS_STATE.seenBreathe = Number(session.breatheUntil) || 0;
       SOS_STATE.seenMsgIds = new Set();
       SOS_STATE.events = (SOS_STATE.events || []).filter(function(e){ return e.sessionId === session.id; });
@@ -3828,13 +6035,9 @@ function applySosSession(session){
         playSosTone("catch");
         vibrate(role === "requester" ? [55,50,110,60,200] : [40,50,130]);
       }
-      if(pendingAction) setTimeout(function(){ if(SOS_STATE.phase === "connected" && SOS_STATE.session && SOS_STATE.session.id === session.id) handleRequesterAction(pendingAction); }, 420);
+      handleConnectedPollActions(session, role, 560);
     }else{
-      const seq = Number(session.actionSeq) || 0;
-      if(seq > SOS_STATE.seenSeq && role === "requester"){
-        handleRequesterAction(session.lastAction);
-      }
-      SOS_STATE.seenSeq = Math.max(SOS_STATE.seenSeq, seq);
+      handleConnectedPollActions(session, role, 0);
       SOS_STATE.seenBreathe = Math.max(SOS_STATE.seenBreathe, Number(session.breatheUntil) || 0);
       noteSosIncomingMessages(session, true);
       renderSos(false);
@@ -3889,12 +6092,17 @@ function handleSosPoll(data){
   if(!SOS_STATE) return;
   SOS_STATE.offset = (Number(data.now) || Date.now()) - Date.now();
   SOS_STATE.onCall = data.onCall !== false;
-  SOS_STATE.online = Array.isArray(data.onlineFriends) ? data.onlineFriends : [];
-  SOS_STATE.onlineCount = Number(data.onlineCount) || SOS_STATE.online.length;
-  syncOnlineUI();
+  if(Array.isArray(data.onlineFriends)){
+    rememberPeerAvatars(data.onlineFriends);
+    SOS_STATE.online = data.onlineFriends;
+    SOS_STATE.onlineCount = Number(data.onlineCount) || SOS_STATE.online.length;
+    syncOnlineUI();
+    ensurePeerAvatarsForOnline();
+  }
 
   const session = data.session || null;
   const incoming = data.incoming || null;
+  SOS_STATE._pendingActions = (session && Array.isArray(data.actions)) ? data.actions : null;
 
   if(SOS_STATE.session){
     const curId = SOS_STATE.session.id;
@@ -3908,6 +6116,7 @@ function handleSosPoll(data){
   }else if(SOS_STATE.phase === "waiting" && SOS_STATE.overlayOpen){
     handleWaitingExpired();
   }
+  SOS_STATE._pendingActions = null;
 
   if(SOS_STATE.phase === "incoming" && SOS_STATE.overlayOpen){
     const curInc = SOS_STATE.incoming;
@@ -3941,9 +6150,15 @@ function handleRemoteEnd(){
   SOS_STATE.events = [];
   SOS_STATE.feedSig = "";
   if(role === "helper"){
-    closeSosOverlay();
+    /* v4.12-dev19：接听方不再只弹 toast，而是进入带呼吸光晕动效的感谢结束界面 */
+    SOS_STATE.role = "helper";
+    SOS_STATE.phase = "ended";
+    SOS_STATE.endedKind = "resolved";
+    SOS_STATE.endedTitle = "谢谢你伸出的这双手";
+    SOS_STATE.endedSub = "他缓过来了。你刚刚的陪伴，就是他最需要的那束光。";
+    try{ sosStopEverything(); }catch(e){}
+    if(SOS_STATE.overlayOpen) renderSos(true); else openSosOverlay("ended");
     playSosTone("good"); vibrate([30,50,80]);
-    showToast("他缓过来了，谢谢你接住了他");
     sosPollNow();
   }else{
     SOS_STATE.role = "requester";
@@ -3954,35 +6169,95 @@ function handleRemoteEnd(){
     if(SOS_STATE.overlayOpen) renderSos(true); else openSosOverlay("ended");
   }
 }
-function sosPollNow(){
-  if(!curUser() || !AUTH.token || SOS_STATE.polling) return Promise.resolve();
+function sosFastPollNeeded(){
+  if(!SOS_STATE || !SOS_STATE.overlayOpen) return false;
+  const ph = SOS_STATE.phase;
+  return ph === "calling" || ph === "waiting" || ph === "connected" || ph === "incoming";
+}
+function sosScreenWantsOnline(){
+  const f=document.getElementById("view-friends"), so=document.getElementById("view-sos");
+  return !!((f && f.classList.contains("active")) || (so && so.classList.contains("active")));
+}
+function clearSosPollTimer(){
+  if(SOS_STATE && SOS_STATE.pollTimer){ clearTimeout(SOS_STATE.pollTimer); SOS_STATE.pollTimer = null; }
+}
+function scheduleSosPolling(delay){
+  if(!SOS_STATE) return;
+  clearSosPollTimer();
+  if(!curUser() || !AUTH.token || document.visibilityState !== "visible") return;
+  const ms = (delay === undefined) ? (sosFastPollNeeded() ? SOS_POLL_ACTIVE_MS : SOS_POLL_STANDBY_MS) : Math.max(0, delay);
+  SOS_STATE.pollTimer = setTimeout(function(){
+    SOS_STATE.pollTimer = null;
+    if(curUser() && AUTH.token && document.visibilityState === "visible") sosPollNow();
+  }, ms);
+}
+function sosPollNow(opts){
+  if(!curUser() || !AUTH.token) return Promise.resolve();
+  if(document.visibilityState !== "visible") return Promise.resolve();
+  if(SOS_STATE.polling){
+    SOS_STATE.pollAgain = true;
+    SOS_STATE.pollAgainOpts = Object.assign({}, SOS_STATE.pollAgainOpts || {}, opts || {});
+    return SOS_STATE.pollPromise || Promise.resolve();
+  }
+  clearSosPollTimer();
+  const fast = sosFastPollNeeded();
+  const forceOnline = !!(opts && opts.forceOnline);
+  const needOnline = fast ? forceOnline : (forceOnline || sosScreenWantsOnline());
   SOS_STATE.polling = true;
-  const pollPayload = {token:AUTH.token};
-  if(SOS_STATE.phase === "incoming" && SOS_STATE.incoming) pollPayload.watchSessionId = SOS_STATE.incoming.id;
-  return api("sos.poll", pollPayload).then(function(d){
+  let request;
+  if(fast){
+    const nowTs = Date.now();
+    let touch = 0;
+    if(nowTs - (Number(SOS_STATE.lastTouchAt) || 0) >= SOS_TOUCH_MS){ touch = 1; SOS_STATE.lastTouchAt = nowTs; }
+    const payload = { token:AUTH.token, v:2, afterSeq: Number(SOS_STATE.seenSeq) || 0, needOnline: needOnline ? 1 : 0, touch: touch };
+    if(SOS_STATE.phase === "incoming" && SOS_STATE.incoming) payload.watchSessionId = SOS_STATE.incoming.id;
+    request = api("sos.poll", payload);
+  }else{
+    request = api("sos.standby", { token:AUTH.token, v:2, needOnline: needOnline ? 1 : 0 });
+  }
+  const p = request.then(function(d){
     handleSosPoll(d);
   }).catch(function(e){
     if(e && e.code === "UNAUTHORIZED"){ stopSosPolling(); handleSessionExpired(); }
-  }).finally(function(){ SOS_STATE.polling = false; });
+  }).finally(function(){
+    SOS_STATE.polling = false;
+    SOS_STATE.pollPromise = null;
+    if(SOS_STATE.pollAgain && document.visibilityState === "visible" && curUser() && AUTH.token){
+      const againOpts = SOS_STATE.pollAgainOpts || {};
+      SOS_STATE.pollAgain = false; SOS_STATE.pollAgainOpts = null;
+      return sosPollNow(againOpts);
+    }
+    SOS_STATE.pollAgain = false; SOS_STATE.pollAgainOpts = null;
+    scheduleSosPolling();
+  });
+  SOS_STATE.pollPromise = p;
+  return p;
 }
 function startSosPolling(){
-  if(SOS_STATE.pollTimer) return;
-  SOS_STATE.pollTimer = setInterval(function(){
-    if(curUser() && AUTH.token && document.visibilityState === "visible") sosPollNow();
-  }, 3000);
-  document.addEventListener("visibilitychange", function(){
-    if(document.visibilityState === "visible" && curUser() && AUTH.token) sosPollNow();
-  });
-  if(curUser() && AUTH.token) sosPollNow();
+  if(!SOS_STATE.pollVisBound){
+    SOS_STATE.pollVisBound = true;
+    document.addEventListener("visibilitychange", function(){
+      if(document.visibilityState === "visible"){
+        if(curUser() && AUTH.token) sosPollNow();
+        else stopSosPolling();
+      }else{
+        stopSosPolling();
+      }
+    });
+  }
+  if(curUser() && AUTH.token && document.visibilityState === "visible") sosPollNow();
 }
 function stopSosPolling(){
-  if(SOS_STATE.pollTimer){ clearInterval(SOS_STATE.pollTimer); SOS_STATE.pollTimer = null; }
+  clearSosPollTimer();
+  if(SOS_STATE){ SOS_STATE.pollAgain = false; SOS_STATE.pollAgainOpts = null; }
 }
 
 async function startSos(){
   if(!curUser()){ openAuth("login"); return; }
   if(SOS_STATE.starting) return;
   if(SOS_STATE.session && SOS_STATE.phase === "connected") return;
+  /* 必须在用户点击的同步手势里解锁并预载，iOS/WebView 才允许后续 waiting 自动播放 */
+  try{ unlockSosAudioOnGesture(); }catch(e){}
   SOS_STATE.starting = true;
   SOS_STATE.role = "requester";
   SOS_STATE.phase = "calling";
@@ -3990,7 +6265,7 @@ async function startSos(){
   SOS_STATE.events = []; SOS_STATE.seenSeq = 0; SOS_STATE.seenBreathe = 0; SOS_STATE.seenMsgIds = new Set(); SOS_STATE.feedSig = "";
   SOS_STATE.expiryPolled = false; SOS_STATE.waitStart = Date.now();
   openSosOverlay("calling");
-  playSosTone("start"); vibrate([90,70,150]);
+  vibrate([90,70,150]);
   try{
     const d = await api("sos.start", {token:AUTH.token});
     SOS_STATE.offset = (Number(d.now) || Date.now()) - Date.now();
@@ -4026,6 +6301,7 @@ async function sosClaim(){
   const inc = SOS_STATE.incoming;
   if(!inc || SOS_STATE.claiming) return;
   SOS_STATE.claiming = true;
+  try{ unlockSosAudioOnGesture(); }catch(e){}
   vibrate([28]); playSosTone("tap");
   try{
     const d = await api("sos.claim", {token:AUTH.token, sessionId:inc.id});
@@ -4039,7 +6315,7 @@ async function sosClaim(){
     SOS_STATE.seenMsgIds = new Set();
     SOS_STATE.events = []; SOS_STATE.feedSig = "";
     clearSosIncomingTimer();
-    openSosOverlay("connected");
+    if(SOS_STATE.overlayOpen) renderSos(true); else openSosOverlay("connected");
     noteSosIncomingMessages(d.session, false);
     playCatchFlash();
     playSosTone("catch"); vibrate([40,50,130]);
@@ -4068,9 +6344,15 @@ function sosDismissIncoming(){
 async function sosDoAction(type){
   const s = SOS_STATE.session;
   if(!s || SOS_STATE.role !== "helper" || SOS_STATE.acting || s.status !== "active") return;
+  const isSong = type.indexOf("song:") === 0, isWake = type.indexOf("wake:") === 0, isClip = isSong || isWake;
+  if(isClip && !SOS_CLIPS[type]) return;
   if(type === "pull" && s.pullUsedAt){ showToast("这一把已经拉过了，换成敲敲门或一起呼吸"); return; }
   if(type === "knock" && Date.now() - (SOS_STATE.lastKnockAt || 0) < 900) return;
   if(type === "knock") SOS_STATE.lastKnockAt = Date.now();
+  /* 声音和震动先于网络请求立即给到，操作反馈不等待云端往返 */
+  if(type === "pull"){ vibrate([30,40,90]); playSosTone("pull"); }
+  else if(type === "knock"){ vibrate([24]); playSosTone("knock"); }
+  else if(isClip){ vibrate([22,30,22]); }
   SOS_STATE.acting = true;
   try{
     const d = await api("sos.action", {token:AUTH.token, sessionId:s.id, type:type});
@@ -4078,9 +6360,15 @@ async function sosDoAction(type){
       SOS_STATE.session = d.session;
       SOS_STATE.seenSeq = Math.max(SOS_STATE.seenSeq, Number(d.session.actionSeq) || 0);
       SOS_STATE.seenBreathe = Math.max(SOS_STATE.seenBreathe, Number(d.session.breatheUntil) || 0);
-      if(type === "pull"){ addSosEvent("你拉了他一把", true); triggerPullAnimation(); flashSosAction("你拉了他一把"); vibrate([30,40,90]); playSosTone("pull"); }
-      else if(type === "knock"){ addSosEvent("你敲了敲门：我在", false); flashSosAction("你敲了敲门：我在"); vibrate([24]); playSosTone("knock"); }
-      else { addSosEvent("你发起了 60 秒同频呼吸", true); flashSosAction("你邀请他一起呼吸"); vibrate([24]); playSosTone("breathe"); }
+      if(type === "pull"){ addSosEvent("你拉了拉他：别去弄，我就在这儿陪你", true); triggerPullAnimation(); flashSosAction("别去弄，我在呢"); }
+      else if(type === "knock"){ addSosEvent("你敲了敲门：我在", false); triggerKnockAnimation(); flashSosAction("你敲了敲门：我在"); }
+      else if(isClip){
+        const item = SOS_CLIPS[type];
+        if(isSong){ addSosEvent("你给他点了一首《"+item.title+"》："+item.quote, true); flashSosAction("点歌已送达："+item.quote); }
+        else { addSosEvent("你喊了他一声："+item.text, true); flashSosAction("「醒一醒」已喊到他那里"); }
+        closeSosInspire();
+      }
+      else { addSosEvent("你发起了 60 秒同频呼吸", true); flashSosAction("跟着你，一起呼吸"); vibrate([24]); playSosTone("breathe"); }
       updateSosControls(); updateSosLive(); updateSosFeed();
     }
   }catch(e){
@@ -4102,6 +6390,7 @@ function toggleSosQuick(){
   p.setAttribute("aria-hidden", open ? "false" : "true");
   const b = document.getElementById("sosQuickToggle");
   if(b){ b.classList.toggle("on", open); b.setAttribute("aria-expanded", open ? "true" : "false"); }
+  if(open) closeSosInspire();
 }
 function closeSosQuick(){
   const p = document.getElementById("sosQuickPanel");
@@ -4111,11 +6400,30 @@ function closeSosQuick(){
   const b = document.getElementById("sosQuickToggle");
   if(b){ b.classList.remove("on"); b.setAttribute("aria-expanded", "false"); }
 }
+function toggleSosInspire(){
+  const p = document.getElementById("sosInspirePanel");
+  if(!p) return;
+  const open = !p.classList.contains("show");
+  p.classList.toggle("show", open);
+  p.setAttribute("aria-hidden", open ? "false" : "true");
+  const b = document.getElementById("sosInspireBtn");
+  if(b){ b.classList.toggle("active", open); b.setAttribute("aria-expanded", open ? "true" : "false"); }
+  if(open){ closeSosQuick(); preloadSosClips(); }
+}
+function closeSosInspire(){
+  const p = document.getElementById("sosInspirePanel");
+  if(!p) return;
+  p.classList.remove("show");
+  p.setAttribute("aria-hidden", "true");
+  const b = document.getElementById("sosInspireBtn");
+  if(b){ b.classList.remove("active"); b.setAttribute("aria-expanded", "false"); }
+}
 document.addEventListener("click", function(e){
-  const p = document.getElementById("sosQuickPanel");
-  if(!p || !p.classList.contains("show")) return;
+  const qp = document.getElementById("sosQuickPanel");
+  const ip = document.getElementById("sosInspirePanel");
   if(e.target && e.target.closest && e.target.closest(".sos-compose")) return;
-  closeSosQuick();
+  if(qp && qp.classList.contains("show")) closeSosQuick();
+  if(ip && ip.classList.contains("show")) closeSosInspire();
 });
 async function sosSendMessage(quick){
   const s = SOS_STATE.session;
@@ -4147,10 +6455,23 @@ async function sosSendMessage(quick){
 function sosEndSession(reason){
   const s = SOS_STATE.session;
   const sid = s ? s.id : "";
+  const wasHelper = SOS_STATE.role === "helper";
   SOS_STATE.session = null; SOS_STATE.incoming = null; SOS_STATE.seenMsgIds = new Set(); SOS_STATE.events = []; SOS_STATE.feedSig = "";
-  closeSosOverlay();
-  if(reason === "resolved"){ playSosTone("good"); vibrate([25,40,25]); showToast("缓过来了就好"); }
-  else { playSosTone("soft"); vibrate([28]); showToast("已结束陪伴"); }
+  if(reason === "helper_end" && wasHelper){
+    /* 接听方主动结束：同样进入感谢结束界面，而不是只弹一条 toast */
+    SOS_STATE.role = "helper";
+    SOS_STATE.phase = "ended";
+    SOS_STATE.endedKind = "helper_end";
+    SOS_STATE.endedTitle = "这次陪伴先到这里";
+    SOS_STATE.endedSub = "谢谢你愿意陪他走这一段。你的出现，已经让他没那么孤单。";
+    try{ sosStopEverything(); }catch(e){}
+    if(SOS_STATE.overlayOpen) renderSos(true); else openSosOverlay("ended");
+    playSosTone("soft"); vibrate([28]);
+  }else{
+    closeSosOverlay();
+    if(reason === "resolved"){ playSosTone("good"); vibrate([25,40,25]); showToast("缓过来了就好"); }
+    else { playSosTone("soft"); vibrate([28]); showToast("已结束陪伴"); }
+  }
   if(sid) api("sos.end", {token:AUTH.token, sessionId:sid, reason:reason}).catch(function(e){ if(e && e.code === "UNAUTHORIZED") handleSessionExpired(); });
 }
 function sosRetryFromFallback(){
@@ -4235,7 +6556,7 @@ function startFriendBadgePolling(){
   if(friendBadgeTimer) return;
   friendBadgeTimer=setInterval(function(){
     if(curUser() && document.visibilityState==="visible") refreshFriendNotifications(true);
-  }, 30000);
+  }, FRIEND_NOTIF_POLL_MS);
   document.addEventListener("visibilitychange",function(){
     if(document.visibilityState==="visible" && curUser()) refreshFriendNotifications(true);
   });
@@ -4257,6 +6578,9 @@ document.addEventListener("wheel",dismissBubbleOnMove,{passive:true,capture:true
 async function boot(){
   startFriendBadgePolling();
   startSosPolling();
+  syncNativeSession();
+  startNotifyPolling();
+  setTimeout(consumeNativeRoute, 300);
   renderHome(); renderMe();
   if(AUTH.token && AUTH.profile){
     try{

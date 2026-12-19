@@ -19,7 +19,7 @@ const { AsyncLocalStorage } = require('async_hooks');
  * 通过 AsyncLocalStorage 按请求绑定命名空间，避免云函数并发处理正式/测试请求时串库。 */
 const DATA_ALS = new AsyncLocalStorage();
 const DEV_TABLE_PREFIX = 'dev_';
-const TABLE_IDENT_RE = /\b(sos_sessions|sos_messages|friend_requests|friend_cheers|friendships|app_meta|checkins|sessions|users|idx_users_invite|idx_sessions_uid|idx_fr_to|idx_fr_from|idx_checkins_uid|idx_cheers_to|idx_cheers_pair|idx_sos_status|idx_sos_requester|idx_sos_helper|idx_sos_msg|uniq_sos_open_requester|uniq_open_one_per_requester)\b/g;
+const TABLE_IDENT_RE = /\b(sos_sessions|sos_messages|sos_actions|friend_requests|friend_cheers|friendships|app_meta|checkins|sessions|users|idx_users_invite|idx_sessions_uid|idx_fr_to|idx_fr_from|idx_checkins_uid|idx_cheers_to|idx_cheers_pair|idx_sos_status|idx_sos_requester|idx_sos_helper|idx_sos_msg|idx_sos_actions_session|uniq_sos_open_requester|uniq_open_one_per_requester|notification_events|idx_notif_to)\b/g;
 function isDevStore(){
   const st = DATA_ALS.getStore();
   return !!(st && st.prefix);
@@ -125,10 +125,27 @@ const SCHEMA_SQL = [
     content TEXT NOT NULL,
     created_at BIGINT NOT NULL
   )`,
+  `CREATE TABLE IF NOT EXISTS sos_actions (
+    id TEXT PRIMARY KEY,
+    session_id TEXT NOT NULL,
+    seq INTEGER NOT NULL,
+    action TEXT NOT NULL,
+    created_at BIGINT NOT NULL
+  )`,
   `CREATE TABLE IF NOT EXISTS app_meta (
     key TEXT PRIMARY KEY,
     value TEXT NOT NULL,
     updated_at BIGINT NOT NULL
+  )`,
+  `CREATE TABLE IF NOT EXISTS notification_events (
+    id TEXT PRIMARY KEY,
+    to_uid TEXT NOT NULL,
+    kind TEXT NOT NULL,
+    title TEXT NOT NULL,
+    body TEXT NOT NULL,
+    data JSONB,
+    created_at BIGINT NOT NULL,
+    read_at BIGINT
   )`,
   `ALTER TABLE users ADD COLUMN IF NOT EXISTS show_history BOOLEAN NOT NULL DEFAULT TRUE`,
   `ALTER TABLE users ALTER COLUMN on_call SET DEFAULT TRUE`,
@@ -143,7 +160,9 @@ const SCHEMA_SQL = [
   `CREATE INDEX IF NOT EXISTS idx_sos_requester ON sos_sessions(requester_uid, created_at)`,
   `CREATE INDEX IF NOT EXISTS idx_sos_helper ON sos_sessions(helper_uid, status)`,
   `CREATE INDEX IF NOT EXISTS idx_sos_msg ON sos_messages(session_id, created_at)`,
-  `CREATE UNIQUE INDEX IF NOT EXISTS uniq_sos_open_requester ON sos_sessions(requester_uid) WHERE status IN ('waiting','active')`
+  `CREATE INDEX IF NOT EXISTS idx_sos_actions_session ON sos_actions(session_id, seq)`,
+  `CREATE UNIQUE INDEX IF NOT EXISTS uniq_sos_open_requester ON sos_sessions(requester_uid) WHERE status IN ('waiting','active')`,
+  `CREATE INDEX IF NOT EXISTS idx_notif_to ON notification_events(to_uid, read_at, created_at)`
 ];
 
 /* ---------------- 基础工具 ---------------- */
@@ -263,10 +282,13 @@ async function createSession(uid) {
   return token;
 }
 
-async function authUser(token) {
+async function authUser(token, opts) {
   if (!token || typeof token !== 'string' || token.length < 32 || token.length > 128) return null;
+  const cols = (opts && opts.light)
+    ? 'u.uid, u.username, u.nickname, u.invite_code, u.show_status, u.show_streak, u.show_history, u.allow_add, u.on_call, u.streak, u.last_checkin_date, u.fail_count, u.lock_until, u.created_at, u.last_seen_at, s.expires_at AS s_expires_at'
+    : 'u.*, s.expires_at AS s_expires_at';
   const r = await q(
-    `SELECT u.*, s.expires_at AS s_expires_at FROM sessions s JOIN users u ON u.uid = s.uid WHERE s.token = $1`,
+    'SELECT ' + cols + ' FROM sessions s JOIN users u ON u.uid = s.uid WHERE s.token = $1',
     [token]
   );
   if (!r.rows.length) return null;
@@ -604,6 +626,21 @@ async function handleFriendList(u) {
   return ok({ friends: friends, incoming: incoming, outgoing: outgoing });
 }
 
+/* ---------------- 互动通知事件（v4.12-dev12：轮询 + 本地通知） ---------------- */
+async function pushNotification(toUid, kind, title, body, data) {
+  if (!toUid) return;
+  try {
+    const id = 'ntf_' + now().toString(36) + '_' + randHex(5);
+    await q(
+      'INSERT INTO notification_events (id, to_uid, kind, title, body, data, created_at, read_at) VALUES ($1,$2,$3,$4,$5,$6::jsonb,$7,NULL)',
+      [id, toUid, kind, title, body, JSON.stringify(data || {}), now()]
+    );
+  } catch (e) {
+    console.error('pushNotification failed:', kind, e && e.message);
+  }
+}
+function displayNameOf(u) { return (u && (u.nickname || u.username)) || '一位同行'; }
+
 async function handleFriendSend(u, p) {
   const code = String(p.inviteCode || '').trim().toUpperCase();
   if (!/^[A-Z0-9]{6}$/.test(code)) return fail('INVALID_CODE', '好友码是 6 位字母数字');
@@ -627,6 +664,7 @@ async function handleFriendSend(u, p) {
   const id = 'req_' + now().toString(36) + '_' + randHex(4);
   await q(`INSERT INTO friend_requests (id, from_uid, to_uid, status, created_at) VALUES ($1,$2,$3,'pending',$4)`,
     [id, u.uid, target.uid, now()]);
+  await pushNotification(target.uid, 'friend_request', '有人加你好友', displayNameOf(u) + ' 想加你为好友，去「同行」看看', { requestId: id, fromUid: u.uid });
   return ok({ requestId: id, to: { uid: target.uid, name: target.nickname || target.username, inviteCode: target.inviteCode } });
 }
 
@@ -653,6 +691,7 @@ async function handleFriendRespond(u, p, accept) {
        WHERE from_uid = $2 AND to_uid = $3 AND status = 'pending'`,
       [t, u.uid, req.from_uid]
     ).catch(function () {});
+    await pushNotification(req.from_uid, 'friend_accept', '好友申请通过了', displayNameOf(u) + ' 通过了你的好友申请，现在可以互相守护了', { friendUid: u.uid, requestId: id });
   }
   return ok({ status: status });
 }
@@ -701,6 +740,7 @@ async function handleFriendCheer(u, p) {
     'INSERT INTO friend_cheers (id, from_uid, to_uid, message, created_at, read_at) VALUES ($1,$2,$3,$4,$5,NULL)',
     [id, u.uid, friendUid, message, t]
   );
+  await pushNotification(friendUid, 'friend_cheer', displayNameOf(u) + ' 给你打气了', message, { friendUid: u.uid, cheerId: id });
   return ok({ cheer: { id: id, fromUid: u.uid, toUid: friendUid, message: message, createdAt: t }, cheerLimit: CHEER_LIMIT, cheeredToday: count + 1 });
 }
 
@@ -809,8 +849,15 @@ async function getSosJoined(id) {
 }
 
 async function expireStaleSos(t) {
-  await q("UPDATE sos_sessions SET status = 'expired', ended_at = $1 WHERE status = 'waiting' AND expires_at <= $1", [t]);
-  await q("UPDATE sos_sessions SET status = 'ended', ended_at = $1, end_reason = COALESCE(end_reason, 'timeout') WHERE status = 'active' AND claimed_at < $2", [t, t - SOS_ACTIVE_MAX_MS]);
+  await q(
+    `UPDATE sos_sessions
+     SET status = CASE WHEN status = 'waiting' THEN 'expired' ELSE 'ended' END,
+         ended_at = $1,
+         end_reason = CASE WHEN status = 'active' THEN COALESCE(end_reason, 'timeout') ELSE end_reason END
+     WHERE (status = 'waiting' AND expires_at <= $1)
+        OR (status = 'active' AND claimed_at < $2)`,
+    [t, t - SOS_ACTIVE_MAX_MS]
+  );
 }
 
 function sosPerson(uid, nickname, username, avatar) {
@@ -857,9 +904,109 @@ async function getOnlineFriends(meUid, t) {
   });
 }
 
-async function handleSosPoll(u, p) {
+/* v4.12-dev24：v2 轮询瘦身——大字段头像不回传（客户端用本地缓存按 uid 补齐），带 hasAvatar 标记 */
+function compactPerson(x) {
+  if (!x || typeof x !== 'object') return x;
+  const av = x.avatar;
+  if (av && av.type === 'image' && av.data) {
+    return Object.assign({}, x, { avatar: null, hasAvatar: true });
+  }
+  return x;
+}
+function compactSosView(session) {
+  if (!session) return session;
+  const out = Object.assign({}, session);
+  if (out.requester) out.requester = compactPerson(out.requester);
+  if (out.helper) out.helper = compactPerson(out.helper);
+  return out;
+}
+function compactIncoming(incoming) {
+  if (!incoming) return incoming;
+  const out = Object.assign({}, incoming);
+  if (out.requester) out.requester = compactPerson(out.requester);
+  return out;
+}
+function compactOnlineFriend(x) {
+  if (!x) return x;
+  const av = x.avatar;
+  if (av && av.type === 'image' && av.data) {
+    return { uid: x.uid, name: x.name, avatar: null, hasAvatar: true };
+  }
+  return x;
+}
+
+/* v4.12-dev24：空闲待命单次 SQL（auth+按需 touch+自己会话/incoming 探测），无会话时仅 1 次 DB RPC */
+async function handleSosStandby(token, p) {
+  if (!token || typeof token !== 'string' || token.length < 32 || token.length > 128) return fail('UNAUTHORIZED', '登录已过期，请重新登录');
   const t = now();
-  await q('UPDATE users SET last_seen_at = $1 WHERE uid = $2', [t, u.uid]);
+  const activeCutoff = t - SOS_ACTIVE_MAX_MS;
+  // 注意：zichi_exec 把 SELECT/WITH 包在子查询里，不能带数据修改 CTE；这里只做单条只读探测，
+  // last_seen_at 过期时再补一条 UPDATE（最多每 60 秒一次），空闲待命通常仅 1 次 DB RPC。
+  const r = await q(
+    `SELECT u.uid, u.on_call, u.last_seen_at,
+       (SELECT s.id FROM sos_sessions s
+        WHERE (s.requester_uid = u.uid OR s.helper_uid = u.uid)
+          AND ((s.status = 'waiting' AND s.expires_at > $2)
+            OR (s.status = 'active' AND s.claimed_at >= $3))
+        ORDER BY s.created_at DESC LIMIT 1) AS own_id,
+       (SELECT s.id FROM sos_sessions s
+        WHERE s.status = 'waiting' AND s.expires_at > $2
+          AND s.requester_uid <> u.uid
+          AND COALESCE(u.on_call, TRUE) = TRUE
+          AND s.requester_uid IN (SELECT friend_uid FROM friendships WHERE uid = u.uid)
+        ORDER BY s.created_at ASC LIMIT 1) AS inc_id
+     FROM sessions s JOIN users u ON u.uid = s.uid
+     WHERE s.token = $1 AND s.expires_at > $2`,
+    [token, t, activeCutoff]
+  );
+  const row = r.rows[0];
+  if (!row) return fail('UNAUTHORIZED', '登录已过期，请重新登录');
+  if (t - (Number(row.last_seen_at) || 0) >= 60000) {
+    await q('UPDATE users SET last_seen_at = $1 WHERE uid = $2', [t, row.uid]);
+  }
+  const me = { uid: row.uid, onCall: row.on_call !== false };
+  let session = null, incoming = null;
+  if (row.own_id) {
+    const jr = await getSosJoined(row.own_id);
+    if (jr) session = await buildSosView(jr, me.uid);
+  }
+  if (!session && row.inc_id && me.onCall) {
+    const jr = await getSosJoined(row.inc_id);
+    if (jr && jr.status === 'waiting' && Number(jr.expires_at) > t) {
+      incoming = {
+        id: jr.id,
+        requester: sosPerson(jr.requester_uid, jr.req_name, jr.req_username, jr.req_avatar),
+        createdAt: Number(jr.created_at) || 0,
+        expiresAt: Number(jr.expires_at) || 0
+      };
+    }
+  }
+  const out = {
+    now: t,
+    onCall: me.onCall,
+    session: session ? compactSosView(session) : null,
+    incoming: incoming ? compactIncoming(incoming) : null,
+    watch: null,
+    actions: [],
+    standby: true
+  };
+  if (p && Number(p.needOnline)) {
+    const online = await getOnlineFriends(me.uid, t);
+    if (session) {
+      // 有自家会话时不会走到 incoming；这里仅返回在线列表
+    }
+    out.onlineCount = online.length;
+    out.onlineFriends = online.map(compactOnlineFriend);
+  }
+  return ok(out);
+}
+
+async function handleSosPoll(u, p) {
+  const v2 = !!(p && Number(p.v) === 2);
+  const t = now();
+  if (!v2 || (p && p.touch)) {
+    await q('UPDATE users SET last_seen_at = $1 WHERE uid = $2', [t, u.uid]);
+  }
   await expireStaleSos(t);
 
   const own = await q(
@@ -914,16 +1061,37 @@ async function handleSosPoll(u, p) {
     }
   }
 
-  const online = await getOnlineFriends(u.uid, t);
-  return ok({
+  const needOnline = !v2 || !(p && (p.needOnline === 0 || p.needOnline === false || p.needOnline === '0'));
+  let online = [];
+  if (needOnline) online = await getOnlineFriends(u.uid, t);
+  // 支援者的动作按 seq 逐条回传给发起人，避免两次轮询之间多个动作只保留最后一个
+  let actions = [];
+  const afterSeqRaw = p && p.afterSeq;
+  if (session && session.role === 'requester' && afterSeqRaw !== undefined && afterSeqRaw !== null && afterSeqRaw !== '') {
+    const afterSeq = Number(afterSeqRaw);
+    if (Number.isFinite(afterSeq) && afterSeq >= 0) {
+      const ar = await q(
+        'SELECT seq, action, created_at FROM sos_actions WHERE session_id = $1 AND seq > $2 ORDER BY seq ASC LIMIT 30',
+        [session.id, afterSeq]
+      );
+      actions = ar.rows.map(function (a) {
+        return { seq: Number(a.seq) || 0, action: a.action || '', at: Number(a.created_at) || 0 };
+      });
+    }
+  }
+  const out = {
     now: t,
     onCall: u.onCall !== false,
-    onlineCount: online.length,
-    onlineFriends: online,
-    session: session,
-    incoming: incoming,
-    watch: watch
-  });
+    session: v2 && session ? compactSosView(session) : session,
+    incoming: v2 && incoming ? compactIncoming(incoming) : incoming,
+    watch: watch,
+    actions: actions
+  };
+  if (needOnline) {
+    out.onlineCount = online.length;
+    out.onlineFriends = v2 ? online.map(compactOnlineFriend) : online;
+  }
+  return ok(out);
 }
 
 async function handleSosStart(u) {
@@ -942,14 +1110,17 @@ async function handleSosStart(u) {
   const helping = await q(`SELECT 1 FROM sos_sessions WHERE helper_uid = $1 AND status = 'active' LIMIT 1`, [u.uid]);
   if (helping.rows.length) return fail('BUSY', '你正在陪一位同行，先陪他缓过来');
 
-  const last = await q(`SELECT created_at FROM sos_sessions WHERE requester_uid = $1 ORDER BY created_at DESC LIMIT 1`, [u.uid]);
-  if (last.rows.length && t - Number(last.rows[0].created_at) < SOS_COOLDOWN_MS) {
-    return fail('COOLDOWN', '先缓一缓，稍等几秒再发起');
+  /* 测试环境（请求带 env:'dev'）放开发起频率限制，方便反复联调；正式环境保留 15 秒冷却与每日 20 次上限 */
+  if (!isDevStore()) {
+    const last = await q(`SELECT created_at FROM sos_sessions WHERE requester_uid = $1 ORDER BY created_at DESC LIMIT 1`, [u.uid]);
+    if (last.rows.length && t - Number(last.rows[0].created_at) < SOS_COOLDOWN_MS) {
+      return fail('COOLDOWN', '先缓一缓，稍等几秒再发起');
+    }
+    const dayStart = Date.parse(todayCN() + 'T00:00:00+08:00');
+    const cntRes = await q(`SELECT COUNT(*) AS c FROM sos_sessions WHERE requester_uid = $1 AND created_at >= $2`, [u.uid, dayStart]);
+    const count = Number((cntRes.rows[0] && cntRes.rows[0].c) || 0);
+    if (count >= SOS_DAILY_LIMIT) return fail('LIMIT', '今天发起次数已用完，先按自救卡做一做');
   }
-  const dayStart = Date.parse(todayCN() + 'T00:00:00+08:00');
-  const cntRes = await q(`SELECT COUNT(*) AS c FROM sos_sessions WHERE requester_uid = $1 AND created_at >= $2`, [u.uid, dayStart]);
-  const count = Number((cntRes.rows[0] && cntRes.rows[0].c) || 0);
-  if (count >= SOS_DAILY_LIMIT) return fail('LIMIT', '今天发起次数已用完，先按自救卡做一做');
 
   const id = 'sos_' + now().toString(36) + '_' + randHex(4);
   try {
@@ -973,6 +1144,20 @@ async function handleSosStart(u) {
     throw e;
   }
   const row = await getSosJoined(id);
+  // 通知所有开启「接收同行呼救」的好友；通知失败不影响呼救本身
+  try {
+    const fr = await q(
+      `SELECT f.friend_uid FROM friendships f JOIN users u ON u.uid = f.friend_uid
+       WHERE f.uid = $1 AND COALESCE(u.on_call, TRUE) = TRUE LIMIT 60`,
+      [u.uid]
+    );
+    const nm = displayNameOf(u);
+    for (const r of fr.rows) {
+      await pushNotification(r.friend_uid, 'sos', '同行呼救', nm + ' 按下了「请帮帮我」，正在等一位同行', { sessionId: id, fromUid: u.uid });
+    }
+  } catch (e) {
+    console.error('sos notify failed:', e && e.message);
+  }
   return ok({ session: await buildSosView(row, u.uid), reused: false });
 }
 
@@ -1003,35 +1188,62 @@ async function handleSosClaim(u, p) {
 async function handleSosAction(u, p) {
   const id = String(p.sessionId || '');
   const type = String(p.type || '');
-  if (!id || ['pull', 'knock', 'breathe'].indexOf(type) < 0) return fail('INVALID', '无效的支援动作');
+  const isClipAction = /^(song|wake):[a-z0-9_]{1,24}$/.test(type);
+  if (!id || (['pull', 'knock', 'breathe'].indexOf(type) < 0 && !isClipAction)) return fail('INVALID', '无效的支援动作');
   const t = now();
   await expireStaleSos(t);
-  const pre = await q('SELECT status, helper_uid, pull_used_at FROM sos_sessions WHERE id = $1', [id]);
+  const pre = await q('SELECT status, helper_uid, pull_used_at, last_action_at FROM sos_sessions WHERE id = $1', [id]);
   if (!pre.rows.length || pre.rows[0].status !== 'active' || pre.rows[0].helper_uid !== u.uid) {
     return fail('NOT_FOUND', '这次陪伴已结束');
   }
+  let seq = 0;
+  // 同一毫秒内连续动作也要有可区分的时间戳（用于 RETURNING 替代校验与动作表排序）
+  const stamp = Math.max(t, (Number(pre.rows[0].last_action_at) || 0) + 1);
   if (type === 'pull') {
     if (pre.rows[0].pull_used_at) return fail('PULL_USED', '这一把已经拉过了，换成敲敲门或陪他呼吸');
+    // 单条条件 UPDATE 保证并发只有一个人成功；数据库网关不支持 UPDATE RETURNING，用时间戳回查确认归属
     await q(
       `UPDATE sos_sessions SET pull_used_at = $1, last_action = 'pull', last_action_at = $1, action_seq = action_seq + 1
        WHERE id = $2 AND helper_uid = $3 AND status = 'active' AND pull_used_at IS NULL`,
-      [t, id, u.uid]
+      [stamp, id, u.uid]
     );
-    const chk = await q('SELECT pull_used_at FROM sos_sessions WHERE id = $1 AND helper_uid = $2 AND status = $3', [id, u.uid, 'active']);
-    if (!chk.rows.length || Number(chk.rows[0].pull_used_at) !== t) {
-      return fail('PULL_USED', '这一把已经拉过了，换成敲敲门或陪他呼吸');
-    }
+    const chk = await q('SELECT action_seq, pull_used_at FROM sos_sessions WHERE id = $1 AND helper_uid = $2 AND status = $3', [id, u.uid, 'active']);
+    if (!chk.rows.length || Number(chk.rows[0].pull_used_at) !== stamp) return fail('PULL_USED', '这一把已经拉过了，换成敲敲门或陪他呼吸');
+    seq = Number(chk.rows[0].action_seq) || 0;
   } else if (type === 'knock') {
     await q(
       `UPDATE sos_sessions SET last_action = 'knock', last_action_at = $1, action_seq = action_seq + 1
        WHERE id = $2 AND helper_uid = $3 AND status = 'active'`,
-      [t, id, u.uid]
+      [stamp, id, u.uid]
     );
+    const chk = await q('SELECT action_seq FROM sos_sessions WHERE id = $1 AND helper_uid = $2 AND status = $3', [id, u.uid, 'active']);
+    if (!chk.rows.length) return fail('NOT_FOUND', '这次陪伴已结束');
+    seq = Number(chk.rows[0].action_seq) || 0;
+  } else if (isClipAction) {
+    // 接听方点歌 song:* / 「醒一醒」喊话 wake:*：仅本场接听方可发，不限次数，由发起方轮询后在本机播放
+    await q(
+      `UPDATE sos_sessions SET last_action = $1, last_action_at = $2, action_seq = action_seq + 1
+       WHERE id = $3 AND helper_uid = $4 AND status = 'active'`,
+      [type, stamp, id, u.uid]
+    );
+    const chk = await q('SELECT action_seq FROM sos_sessions WHERE id = $1 AND helper_uid = $2 AND status = $3', [id, u.uid, 'active']);
+    if (!chk.rows.length) return fail('NOT_FOUND', '这次陪伴已结束');
+    seq = Number(chk.rows[0].action_seq) || 0;
   } else {
     await q(
-      `UPDATE sos_sessions SET breathe_until = $1, last_action = 'breathe', last_action_at = $1, action_seq = action_seq + 1
-       WHERE id = $2 AND helper_uid = $3 AND status = 'active'`,
-      [t + 60000, id, u.uid]
+      `UPDATE sos_sessions SET breathe_until = $1, last_action = 'breathe', last_action_at = $2, action_seq = action_seq + 1
+       WHERE id = $3 AND helper_uid = $4 AND status = 'active'`,
+      [stamp + 60000, stamp, id, u.uid]
+    );
+    const chk = await q('SELECT action_seq FROM sos_sessions WHERE id = $1 AND helper_uid = $2 AND status = $3', [id, u.uid, 'active']);
+    if (!chk.rows.length) return fail('NOT_FOUND', '这次陪伴已结束');
+    seq = Number(chk.rows[0].action_seq) || 0;
+  }
+  if (seq > 0) {
+    const aid = 'sosa_' + now().toString(36) + '_' + randHex(4);
+    await q(
+      'INSERT INTO sos_actions (id, session_id, seq, action, created_at) VALUES ($1,$2,$3,$4,$5)',
+      [aid, id, seq, type, stamp]
     );
   }
 
@@ -1039,7 +1251,7 @@ async function handleSosAction(u, p) {
   if (!row || row.status !== 'active' || row.helper_uid !== u.uid) {
     return fail('NOT_FOUND', '这次陪伴已结束');
   }
-  return ok({ session: await buildSosView(row, u.uid), now: t });
+  return ok({ session: await buildSosView(row, u.uid), now: now() });
 }
 
 async function handleSosMessage(u, p) {
@@ -1081,14 +1293,42 @@ async function handleSosEnd(u, p) {
   return ok({ ended: true, status: status, now: t });
 }
 
+/* ---------------- 互动通知轮询 / 确认已读 ---------------- */
+async function handleNotifyPoll(u) {
+  const r = await q(
+    `SELECT id, kind, title, body, data, created_at FROM notification_events
+     WHERE to_uid = $1 AND read_at IS NULL ORDER BY created_at ASC LIMIT 20`,
+    [u.uid]
+  );
+  const events = r.rows.map(function (row) {
+    let data = {};
+    try { data = typeof row.data === 'string' ? JSON.parse(row.data) : (row.data || {}); } catch (e) { data = {}; }
+    return { id: row.id, kind: row.kind, title: row.title, body: row.body, data: data, createdAt: Number(row.created_at) || 0 };
+  });
+  return ok({ events: events });
+}
+
+async function handleNotifyAck(u, p) {
+  const ids = Array.isArray(p.ids) ? p.ids.map(String).filter(function (x) { return x && x.length < 80; }).slice(0, 50) : [];
+  if (!ids.length) return ok({ acked: 0 });
+  const placeholders = ids.map(function (_, i) { return '$' + (i + 3); }).join(',');
+  const res = await q(
+    'UPDATE notification_events SET read_at = $1 WHERE to_uid = $2 AND id IN (' + placeholders + ') AND read_at IS NULL',
+    [now(), u.uid].concat(ids)
+  );
+  return ok({ acked: Number(res && res.rowCount) || 0 });
+}
+
 /* ---------------- 测试环境专用：只清空当前测试账号数据 ---------------- */
 async function handleDevReset(u) {
   if (!isDevStore()) return fail('FORBIDDEN', '仅测试环境可用');
+  await q('DELETE FROM sos_actions WHERE session_id IN (SELECT id FROM sos_sessions WHERE requester_uid = $1 OR helper_uid = $1)', [u.uid]);
   await q('DELETE FROM sos_messages WHERE session_id IN (SELECT id FROM sos_sessions WHERE requester_uid = $1 OR helper_uid = $1)', [u.uid]);
   await q('DELETE FROM sos_sessions WHERE requester_uid = $1 OR helper_uid = $1', [u.uid]);
   await q('DELETE FROM checkins WHERE uid = $1', [u.uid]);
   await q('DELETE FROM friend_cheers WHERE from_uid = $1 OR to_uid = $1', [u.uid]);
   await q('DELETE FROM friend_requests WHERE from_uid = $1 OR to_uid = $1', [u.uid]);
+  await q('DELETE FROM notification_events WHERE to_uid = $1', [u.uid]);
   await q('DELETE FROM friendships WHERE uid = $1 OR friend_uid = $1', [u.uid]);
   await q("UPDATE users SET streak = 0, last_checkin_date = '' WHERE uid = $1", [u.uid]);
   return ok({ cleared: true });
@@ -1106,10 +1346,13 @@ async function dispatch(body) {
 
   const PROTECTED = ['auth.me', 'user.update', 'checkin.sync', 'checkin.clear', 'friend.list', 'friend.send',
     'friend.accept', 'friend.reject', 'friend.remove', 'friend.cheer', 'friend.notifications', 'friend.markRead',
-    'sos.poll', 'sos.start', 'sos.claim', 'sos.action', 'sos.message', 'sos.end', 'dev.reset'];
+    'sos.poll', 'sos.standby', 'sos.start', 'sos.claim', 'sos.action', 'sos.message', 'sos.end', 'notify.poll', 'notify.ack', 'dev.reset'];
   if (PROTECTED.indexOf(action) < 0) return fail('UNKNOWN_ACTION', '未知操作');
 
-  const u = await authUser(token);
+  if (action === 'sos.standby') return handleSosStandby(token, body);
+
+  const isSosPollV2 = action === 'sos.poll' && !!(body && Number(body.v) === 2);
+  const u = await authUser(token, isSosPollV2 ? { light: true } : null);
   if (!u) return fail('UNAUTHORIZED', '登录已过期，请重新登录');
 
   if (action === 'auth.me') return ok({ profile: publicProfile(u) });
@@ -1130,6 +1373,8 @@ async function dispatch(body) {
   if (action === 'sos.action') return handleSosAction(u, body);
   if (action === 'sos.message') return handleSosMessage(u, body);
   if (action === 'sos.end') return handleSosEnd(u, body);
+  if (action === 'notify.poll') return handleNotifyPoll(u);
+  if (action === 'notify.ack') return handleNotifyAck(u, body);
   if (action === 'dev.reset') return handleDevReset(u);
   return fail('UNKNOWN_ACTION', '未知操作');
 }

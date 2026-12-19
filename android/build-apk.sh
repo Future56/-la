@@ -18,7 +18,7 @@ echo "Building 熄 QUENCH Android v$VERSION_NAME ($VERSION_CODE)"
 # 1) 同步网页资源到 APK assets
 WWW="$ANDROID_DIR/assets/www"
 rm -rf "$WWW"
-mkdir -p "$WWW/assets/xiaoxiaoxi"
+mkdir -p "$WWW/assets/xiaoxiaoxi" "$WWW/assets/sos"
 cp "$ROOT/index.html" "$WWW/index.html"
 cp "$ROOT/index.html" "$ROOT/dist/index.html"
 for f in sfx-good-nature.wav sfx-bad-loud.wav sfx-blow.wav xiquench-icon.png; do
@@ -26,6 +26,8 @@ for f in sfx-good-nature.wav sfx-bad-loud.wav sfx-blow.wav xiquench-icon.png; do
 done
 # v4.12 起页面使用 3D 小小熄 webp 素材（含子目录），需完整带入 APK 本地资源
 cp "$ROOT/assets/xiaoxiaoxi/"*.webp "$WWW/assets/xiaoxiaoxi/"
+# v4.12-dev12 起呼救链路使用本地音乐与音效（等待/陪伴音乐、拉你一把、敲敲门、呼吸引导）
+cp "$ROOT/assets/sos/"*.mp3 "$WWW/assets/sos/"
 
 # 2) 编译资源
 DIST="$ANDROID_DIR/build"
@@ -79,7 +81,8 @@ OUT_APK="$OUT_DIR/$APK_NAME"
 HOST="https://zichi-d6g4hl1uo44213fbe-1325799323.tcloudbaseapp.com"
 mkdir -p "$ROOT/dist/downloads"
 cp "$OUT_APK" "$ROOT/dist/downloads/quench-v$VERSION_NAME.apk"
-NOTES="${RELEASE_NOTES:-修复全面屏显示：内容铺满状态栏、导航栏与刘海区域，底部手势条与顶部状态栏不再出现独立色块。}"
+DEFAULT_NOTES=$'• 新增手机互动通知：收到同行呼救、好友申请、申请通过或同行打气时，手机会提醒你，点通知直达对应页面；App 在后台也会定时检查。\n• 新增陪伴「点一首 / 醒一醒」：陪伴时，接听方可以为对方点播燃歌片段或发送醒一醒语音；对方会收到大字歌词/喊醒卡，播放时陪伴音乐自动压低、播完恢复。\n• 调整底栏与「请帮帮我」：底栏新增独立「请帮帮我」（QUENCH）入口，呼救从「好友」页拆出；好友页只保留同行关系，请帮帮我页可查看此刻在线的同行。'
+NOTES="${RELEASE_NOTES:-$DEFAULT_NOTES}"
 python3 - "$ROOT/dist/app-update.json" "$VERSION_CODE" "$VERSION_NAME" "$HOST" "$NOTES" <<'PY'
 import json,sys
 out,code,name,host,notes=sys.argv[1],int(sys.argv[2]),sys.argv[3],sys.argv[4],sys.argv[5]

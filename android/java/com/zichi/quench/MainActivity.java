@@ -47,8 +47,8 @@ import java.nio.charset.StandardCharsets;
 import java.util.Locale;
 
 public class MainActivity extends Activity {
-    static final int VERSION_CODE = 14;
-    static final String VERSION_NAME = "4.12.5";
+    static final int VERSION_CODE = 15;
+    static final String VERSION_NAME = "4.13.0";
 
     private static final String APP_HOST = "appassets.androidplatform.net";
     private static final String START_URL = "https://" + APP_HOST + "/index.html";
@@ -67,6 +67,7 @@ public class MainActivity extends Activity {
             case 12: return "4.12.3";
             case 13: return "4.12.4";
             case 14: return "4.12.5";
+            case 15: return "4.13.0";
             default: return "";
         }
     }
@@ -87,10 +88,20 @@ public class MainActivity extends Activity {
                 return "• 「本次更新内容」只保留功能新增与调整，不再展示界面 / 视觉优化类说明。";
             case 14:
                 return "• 修复：安装新版本后启动闪退、打不开的问题。";
+            case 15:
+                return "• 新增手机互动通知：收到同行呼救、好友申请、申请通过或同行打气时，手机会提醒你，点通知直达对应页面；App 在后台也会定时检查。\n" +
+                        "• 新增陪伴「点一首 / 醒一醒」：陪伴时，接听方可以为对方点播燃歌片段或发送醒一醒语音；对方会收到大字歌词/喊醒卡，播放时陪伴音乐自动压低、播完恢复。\n" +
+                        "• 调整底栏与「请帮帮我」：底栏新增独立「请帮帮我」（QUENCH）入口，呼救从「好友」页拆出；好友页只保留同行关系，请帮帮我页可查看此刻在线的同行。";
             default:
                 return "";
         }
     }
+
+    private static volatile boolean appForeground = false;
+    private final Object routeLock = new Object();
+    private String pendingNotifyRoute = null;
+
+    public static boolean isAppForeground() { return appForeground; }
 
     private WebView webView;
     private ValueCallback<Uri[]> filePathCallback;
@@ -115,8 +126,10 @@ public class MainActivity extends Activity {
         try {
             NotificationHelper.ensureChannel(this);
             NotificationHelper.scheduleDailyReminder(this);
+            NotificationHelper.scheduleInteractionPoll(this);
         } catch (Exception ignored) {
         }
+        handleNotificationIntent(getIntent());
         if (Build.VERSION.SDK_INT >= 33) {
             try {
                 if (checkSelfPermission("android.permission.POST_NOTIFICATIONS")
@@ -350,6 +363,36 @@ public class MainActivity extends Activity {
                     NotificationHelper.showNotification(MainActivity.this, title, message);
                 }
             });
+        }
+
+        @JavascriptInterface
+        public void setAuthSession(final String token, final boolean devMode) {
+            try {
+                NotificationHelper.saveAuthSession(MainActivity.this, token == null ? "" : token, devMode);
+            } catch (Exception ignored) {
+            }
+        }
+
+        @JavascriptInterface
+        public void showInteractionNotification(final String title, final String message, final String route) {
+            runOnUiThread(new Runnable() {
+                @Override
+                public void run() {
+                    try {
+                        NotificationHelper.showInteractionNotification(MainActivity.this, title, message, route);
+                    } catch (Exception ignored) {
+                    }
+                }
+            });
+        }
+
+        @JavascriptInterface
+        public String consumeRoute() {
+            synchronized (routeLock) {
+                String r = pendingNotifyRoute == null ? "" : pendingNotifyRoute;
+                pendingNotifyRoute = null;
+                return r;
+            }
         }
 
         @JavascriptInterface
@@ -601,6 +644,7 @@ public class MainActivity extends Activity {
     @Override
     protected void onResume() {
         super.onResume();
+        appForeground = true;
         if (waitingInstallPermission) {
             waitingInstallPermission = false;
             if (pendingApkUrl != null) {
@@ -794,6 +838,44 @@ public class MainActivity extends Activity {
     protected void onSaveInstanceState(Bundle outState) {
         super.onSaveInstanceState(outState);
         if (webView != null) webView.saveState(outState);
+    }
+
+    @Override
+    protected void onPause() {
+        appForeground = false;
+        super.onPause();
+    }
+
+    @Override
+    protected void onNewIntent(Intent intent) {
+        super.onNewIntent(intent);
+        setIntent(intent);
+        handleNotificationIntent(intent);
+        if (webView != null) {
+            webView.postDelayed(new Runnable() {
+                @Override
+                public void run() {
+                    if (webView == null) return;
+                    webView.evaluateJavascript(
+                            "(function(){try{if(window.consumeNativeRoute){window.consumeNativeRoute();}}catch(e){}})();",
+                            null);
+                }
+            }, 350);
+        }
+    }
+
+    private void handleNotificationIntent(Intent intent) {
+        if (intent == null) return;
+        try {
+            String r = intent.getStringExtra(NotificationHelper.ROUTE_EXTRA);
+            if (r != null && !r.isEmpty()) {
+                synchronized (routeLock) {
+                    pendingNotifyRoute = r;
+                }
+                intent.removeExtra(NotificationHelper.ROUTE_EXTRA);
+            }
+        } catch (Exception ignored) {
+        }
     }
 
     @Override
