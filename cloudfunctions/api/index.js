@@ -1254,11 +1254,18 @@ async function handleSosAction(u, p) {
   return ok({ session: await buildSosView(row, u.uid), now: now() });
 }
 
+const SOS_FEEDBACK_KINDS = {
+  'feedback:holding': '我还在撑',
+  'feedback:better': '好一点了',
+  'feedback:much_better': '已经好多了'
+};
+
 async function handleSosMessage(u, p) {
   const id = String(p.sessionId || '');
+  const rawKind = String(p.kind || 'text');
   let content = String(p.content || '').replace(/[\u0000-\u001f\u007f]/g, ' ').trim().slice(0, 160);
   if (!id) return fail('INVALID', '缺少会话编号');
-  if (!content) return fail('EMPTY', '写点什么再发');
+  if (!content && !SOS_FEEDBACK_KINDS[rawKind]) return fail('EMPTY', '写点什么再发');
   const t = now();
   const r = await q('SELECT id, requester_uid, helper_uid, status FROM sos_sessions WHERE id = $1', [id]);
   if (!r.rows.length) return fail('NOT_FOUND', '这次陪伴已结束');
@@ -1266,10 +1273,14 @@ async function handleSosMessage(u, p) {
   if (row.status !== 'active') return fail('NOT_FOUND', '这次陪伴已结束');
   if (row.requester_uid !== u.uid && row.helper_uid !== u.uid) return fail('NOT_FOUND', '这次陪伴已结束');
 
+  /* 状态反馈只允许求助端发送，文案由服务端按白名单固定，避免伪造或空文案；旧客户端仍按普通文字展示 content */
+  const kind = (SOS_FEEDBACK_KINDS[rawKind] && row.requester_uid === u.uid) ? rawKind : 'text';
+  if (SOS_FEEDBACK_KINDS[kind]) content = SOS_FEEDBACK_KINDS[kind];
+
   const mid = 'sosm_' + now().toString(36) + '_' + randHex(4);
   await q('INSERT INTO sos_messages (id, session_id, sender_uid, kind, content, created_at) VALUES ($1,$2,$3,$4,$5,$6)',
-    [mid, id, u.uid, 'text', content, t]);
-  return ok({ message: { id: mid, fromMe: true, sender: u.nickname || u.username, kind: 'text', content: content, createdAt: t }, now: t });
+    [mid, id, u.uid, kind, content, t]);
+  return ok({ message: { id: mid, fromMe: true, sender: u.nickname || u.username, kind: kind, content: content, createdAt: t }, now: t });
 }
 
 async function handleSosEnd(u, p) {

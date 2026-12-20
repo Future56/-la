@@ -4,6 +4,7 @@ import android.annotation.TargetApi;
 import android.app.Activity;
 import android.app.AlertDialog;
 import android.content.ClipData;
+import android.content.Context;
 import android.content.Intent;
 import android.content.SharedPreferences;
 import android.content.pm.PackageInfo;
@@ -12,6 +13,9 @@ import android.graphics.Color;
 import android.graphics.Insets;
 import android.net.Uri;
 import android.os.Build;
+import android.os.VibrationEffect;
+import android.os.Vibrator;
+import android.os.VibratorManager;
 import android.os.Bundle;
 import android.provider.Settings;
 import android.view.Gravity;
@@ -47,8 +51,8 @@ import java.nio.charset.StandardCharsets;
 import java.util.Locale;
 
 public class MainActivity extends Activity {
-    static final int VERSION_CODE = 15;
-    static final String VERSION_NAME = "4.13.0";
+    static final int VERSION_CODE = 16;
+    static final String VERSION_NAME = "4.14.0";
 
     private static final String APP_HOST = "appassets.androidplatform.net";
     private static final String START_URL = "https://" + APP_HOST + "/index.html";
@@ -68,6 +72,7 @@ public class MainActivity extends Activity {
             case 13: return "4.12.4";
             case 14: return "4.12.5";
             case 15: return "4.13.0";
+            case 16: return "4.14.0";
             default: return "";
         }
     }
@@ -92,6 +97,12 @@ public class MainActivity extends Activity {
                 return "• 新增手机互动通知：收到同行呼救、好友申请、申请通过或同行打气时，手机会提醒你，点通知直达对应页面；App 在后台也会定时检查。\n" +
                         "• 新增陪伴「点一首 / 醒一醒」：陪伴时，接听方可以为对方点播燃歌片段或发送醒一醒语音；对方会收到大字歌词/喊醒卡，播放时陪伴音乐自动压低、播完恢复。\n" +
                         "• 调整底栏与「请帮帮我」：底栏新增独立「请帮帮我」（QUENCH）入口，呼救从「好友」页拆出；好友页只保留同行关系，请帮帮我页可查看此刻在线的同行。";
+            case 16:
+                return "• 探索全新改版为《深夜的房间》：走完布置房间、遇见访客、按住光点冲浪、岔路口手势选择和第二天早上五个环节，不同选择会遇见不同访客、走向 5 种结局，并生成睡眠 / 精力 / 情绪 / 自我信任四项状态、模式发现与「如果—那么」便签；新增 4 只访客图鉴、约 2 分钟的「冲动剖面舱」三维画像（可重测对比）与「夜航手账」。\n" +
+                        "• 「请帮帮我」页改为「找好友 / 缓口气 / 心理热线」三入口：新增「缓口气」15 秒全屏陪伴，跟着微光与语音鼓励缓一缓，可提前结束；15 秒后仍未缓过来会给出请帮帮我、找好友、心理热线 12356 和先回首页的兜底选择；心理热线可一键拨打 12356。\n" +
+                        "• 陪伴新增三档状态反馈：「我还在撑 / 好一点了 / 已经好多了」，求助端一键告诉对方自己的状态，协助端同步收到反馈提示；协助端点的歌和「醒一醒」按发送顺序排队播放，不互相打断，点歌卡片 5 秒后自动收成小唱片，点小唱片可重新展开且不打断播放。\n" +
+                        "• 调整陪伴结束与安卓震动：求助端改为按住中央微光 3 秒结束陪伴（带圆弧进度和震动反馈，松手可取消）；安卓手机在陪伴按住 / 松手、冲浪与岔路口等操作中恢复震动提示。\n" +
+                        "• 调整称呼与记录页：全站「同行」统一称为「好友」；「我的」页新增「诱因分析」入口，按次数展示全部诱因与占比，无记录时显示温和的空状态。";
             default:
                 return "";
         }
@@ -392,6 +403,46 @@ public class MainActivity extends Activity {
                 String r = pendingNotifyRoute == null ? "" : pendingNotifyRoute;
                 pendingNotifyRoute = null;
                 return r;
+            }
+        }
+
+        @JavascriptInterface
+        public void vibrate(final String pattern) {
+            try {
+                final Vibrator v;
+                if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.S) {
+                    VibratorManager vm = (VibratorManager) getSystemService(Context.VIBRATOR_MANAGER_SERVICE);
+                    v = vm != null ? vm.getDefaultVibrator() : null;
+                } else {
+                    v = (Vibrator) getSystemService(Context.VIBRATOR_SERVICE);
+                }
+                if (v == null || !v.hasVibrator()) return;
+                if (pattern == null || pattern.trim().isEmpty() || "0".equals(pattern.trim())) {
+                    v.cancel();
+                    return;
+                }
+                final long[] raw = new long[64];
+                int n = 0;
+                for (String part : pattern.split(",")) {
+                    if (n >= raw.length) break;
+                    try {
+                        long d = Long.parseLong(part.trim());
+                        if (d >= 0) raw[n++] = d;
+                    } catch (Exception ignored) {
+                    }
+                }
+                if (n == 0) {
+                    v.cancel();
+                    return;
+                }
+                long[] timings = new long[n + 1];
+                System.arraycopy(raw, 0, timings, 1, n);
+                if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.O) {
+                    v.vibrate(VibrationEffect.createWaveform(timings, -1));
+                } else {
+                    v.vibrate(timings, -1);
+                }
+            } catch (Exception ignored) {
             }
         }
 
