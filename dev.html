@@ -2415,33 +2415,139 @@ body.calm15-open{overflow:hidden}
 .calm15-time{margin-top:6px;font-size:.68rem;font-weight:600;letter-spacing:.08em;color:rgba(255,229,199,.5);font-variant-numeric:tabular-nums}
 .calm15-actions{margin-top:16px;display:flex;justify-content:center}
 .calm15-actions[hidden]{display:none}
-.calm15-done-btn{padding:11px 25px;border-radius:999px;background:rgba(255,246,232,.08);border:1px solid rgba(255,220,180,.36);color:#ffe7c8;font-family:var(--serif);font-size:.78rem;font-weight:800;letter-spacing:.045em;backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);box-shadow:inset 0 1px 0 rgba(255,255,255,.1),0 8px 20px rgba(0,0,0,.2);transition:transform .13s ease,background .2s ease}
-.calm15-done-btn:active{transform:scale(.96);background:rgba(255,246,232,.14)}
-.calm15-result{margin-top:13px;width:100%;display:flex;flex-direction:column;align-items:center;gap:9px}
-.calm15-result[hidden]{display:none!important}
-.calm15-stage.is-early .calm15-progress,.calm15-stage.is-early .calm15-time,.calm15-stage.is-timeout .calm15-progress,.calm15-stage.is-timeout .calm15-time{display:none}
-.calm15-result-badge{font-size:.64rem;font-weight:700;letter-spacing:.04em;color:rgba(255,224,190,.78);line-height:1.5;padding:0 6px}
-.calm15-primary{width:100%;max-width:252px;padding:13px 20px;border-radius:999px;background:linear-gradient(135deg,#f0b673,#d28649);color:#21140a;font-family:var(--serif);font-size:.92rem;font-weight:900;letter-spacing:.05em;box-shadow:0 12px 26px rgba(0,0,0,.34),inset 0 1px 0 rgba(255,255,255,.32);transition:transform .13s ease}
-.calm15-primary:active{transform:scale(.97)}
-.calm15-sub-actions{width:100%;max-width:292px;display:flex;gap:8px}
-.calm15-sub-actions button{flex:1;min-width:0;padding:10px 6px;border-radius:14px;background:rgba(255,246,232,.07);border:1px solid rgba(255,220,180,.2);color:#f5e4ce;font-size:.7rem;font-weight:700;letter-spacing:.02em;line-height:1.3}
-.calm15-sub-actions button:active{transform:scale(.97);background:rgba(255,246,232,.12)}
-.calm15-ghost{padding:3px 10px;background:none;border:0;color:rgba(241,225,205,.56);font-size:.66rem;font-weight:600;text-decoration:underline;text-underline-offset:3px}
-.calm15-stage.is-early .calm15-art img{filter:drop-shadow(0 10px 20px rgba(0,0,0,.4)) drop-shadow(0 0 24px rgba(255,198,122,.38))}
-.calm15-stage.is-timeout .calm15-art img{filter:drop-shadow(0 10px 20px rgba(0,0,0,.42)) brightness(.92)}
+.calm15-done-btn{min-width:168px;padding:12px 24px;border-radius:999px;background:linear-gradient(135deg,#f0b673,#d28649);border:1px solid rgba(255,226,190,.3);color:#21140a;font-family:var(--serif);font-size:.82rem;font-weight:900;letter-spacing:.045em;box-shadow:0 10px 24px rgba(0,0,0,.3),inset 0 1px 0 rgba(255,255,255,.32);transition:transform .13s ease,filter .2s ease}
+.calm15-done-btn:active{transform:scale(.96);filter:brightness(1.04)}
+.calm15-stage.is-timeout .calm15-progress,.calm15-stage.is-timeout .calm15-time{display:none}
+.calm15-stage.is-timeout .calm15-actions{margin-top:18px}
 @media (max-height:660px){
   .calm15-art{width:82px;margin:8px auto 3px}
   .calm15-copy{font-size:1.06rem;min-height:2.8em}
   .calm15-progress{margin-top:10px}
-  .calm15-actions{margin-top:10px}
-  .calm15-result{margin-top:9px;gap:7px}
-  .calm15-primary{padding:11px 18px;font-size:.86rem}
-  .calm15-sub-actions button{padding:8px 6px}
+  .calm15-actions{margin-top:12px}
+  .calm15-done-btn{padding:11px 20px;font-size:.78rem}
 }
 @media (max-width:340px){
   .calm15-art{width:92px}
   .calm15-copy{font-size:1.06rem}
   .calm15-kicker{letter-spacing:.16em}
+}
+
+/* ================= v4.12-dev40：骂醒我（长按 1.5 秒 · 余烬红高亮 · 五段语音同步短句） ================= */
+.sos-calm-card .sos-calm-item.sos-wake-item{position:relative;overflow:visible;isolation:isolate;background:linear-gradient(155deg,#6b1d22 0%,#401019 58%,#2a0b12 100%);border:1px solid rgba(255,129,73,.82);box-shadow:0 8px 18px rgba(113,25,29,.30),inset 0 1px 0 rgba(255,208,165,.24);color:#fff4e7;touch-action:none;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none}
+.sos-calm-card .sos-calm-item.sos-wake-item::before{content:"";position:absolute;inset:0;z-index:-1;border-radius:inherit;pointer-events:none;background:radial-gradient(80% 70% at 50% 0%,rgba(255,142,72,.30) 0%,rgba(255,112,60,0) 70%)}
+.sos-calm-card .sos-calm-item.sos-wake-item .sos-calm-ico{position:relative;color:#ffb16d;margin-bottom:2px}
+.sos-calm-card .sos-calm-item.sos-wake-item b{color:#fff6ea;font-weight:900;letter-spacing:.04em}
+.sos-calm-card .sos-calm-item.sos-wake-item small{color:#ffc495}
+.sos-calm-card .sos-calm-item.sos-wake-item:active{background:linear-gradient(155deg,#742127 0%,#48121c 100%)}
+.sos-wake-border{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;opacity:0;z-index:2;transition:opacity .15s ease}
+.sos-wake-item.holding .sos-wake-border,.sos-wake-item.done .sos-wake-border{opacity:1}
+.sos-wake-border .track{fill:none;stroke:rgba(255,205,160,.18);stroke-width:1.6}
+.sos-wake-item.holding .sos-wake-ico>svg:first-child{opacity:.72}
+.sos-wake-border .fill{fill:none;stroke:#ffd694;stroke-width:2.6;stroke-linecap:round;stroke-dasharray:100;stroke-dashoffset:100;filter:drop-shadow(0 0 4px rgba(255,170,80,.95));transition:stroke-dashoffset .06s linear}
+.sos-wake-item.holding{transform:scale(.96);border-color:#ffd39a;box-shadow:0 0 0 2px rgba(255,123,64,.24),0 8px 20px rgba(113,25,29,.36)}
+body.sos-wake-open{overflow:hidden}
+.wake-overlay{position:fixed;inset:0;z-index:140;display:none;overflow-y:auto;overflow-x:hidden;overscroll-behavior:contain;background:radial-gradient(96% 58% at 50% 12%,#5d191c 0%,#330d12 40%,#190609 72%,#0a0305 100%);color:#fff0df;-webkit-overflow-scrolling:touch}
+.wake-overlay.show{display:block;animation:wakeIn .3s ease both}
+@keyframes wakeIn{from{opacity:0}to{opacity:1}}
+.wake-overlay::before{content:"";position:fixed;inset:0;z-index:0;pointer-events:none;background:radial-gradient(58% 38% at 50% 17%,rgba(255,108,52,.26),rgba(255,86,40,.08) 48%,transparent 76%);animation:wakeHeat 6.4s ease-in-out infinite}
+@keyframes wakeHeat{0%,100%{opacity:.72;transform:scale(.98)}50%{opacity:1;transform:scale(1.03)}}
+.wake-overlay::after{content:"";position:fixed;inset:0;z-index:1;pointer-events:none;background:radial-gradient(112% 82% at 50% 40%,transparent 48%,rgba(5,1,3,.62) 100%);box-shadow:inset 0 0 120px 24px rgba(4,1,3,.55)}
+.wake-ambient{position:fixed;inset:0;z-index:0;pointer-events:none;overflow:hidden}
+.wake-bloom{position:absolute;left:50%;top:38%;width:min(108vw,430px);height:min(108vw,430px);transform:translate(-50%,-50%);border-radius:50%;background:radial-gradient(circle,rgba(255,108,52,.20) 0%,rgba(255,82,38,.08) 40%,transparent 68%);filter:blur(18px);animation:wakeBloom 7s ease-in-out infinite}
+@keyframes wakeBloom{0%,100%{opacity:.68;transform:translate(-50%,-50%) scale(.96)}50%{opacity:1;transform:translate(-50%,-50%) scale(1.06)}}
+.wake-ember{position:absolute;bottom:5%;left:var(--x,50%);width:var(--s,3px);height:var(--s,3px);border-radius:50%;background:radial-gradient(circle,#ffe0ad 0%,#ff9b55 55%,rgba(255,110,50,0) 100%);box-shadow:0 0 8px 2px rgba(255,112,48,.55);opacity:0;animation:wakeEmber var(--d,8s) linear infinite;animation-delay:var(--dl,0s)}
+@keyframes wakeEmber{0%{transform:translate3d(0,0,0) scale(.6);opacity:0}14%{opacity:var(--o,.5)}75%{opacity:.2}100%{transform:translate3d(var(--dx,8px),-62vh,0) scale(.45);opacity:0}}
+.wake-stage{position:relative;z-index:2;width:100%;max-width:368px;margin:0 auto;min-height:100%;display:flex;flex-direction:column;justify-content:center;padding:calc(26px + env(safe-area-inset-top,0px)) 20px calc(24px + env(safe-area-inset-bottom,0px));box-sizing:border-box}
+.wake-close{position:fixed;right:14px;top:calc(14px + env(safe-area-inset-top,0px));z-index:6;width:40px;height:40px;border-radius:50%;background:rgba(28,8,10,.72);border:1px solid rgba(255,170,120,.3);color:rgba(255,238,220,.86);font-size:1.18rem;line-height:1;display:flex;align-items:center;justify-content:center;cursor:pointer;box-shadow:0 6px 18px rgba(0,0,0,.32),inset 0 1px 0 rgba(255,210,170,.12);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);transition:transform .16s ease,background .16s ease}
+.wake-close:active{transform:scale(.93);background:rgba(255,238,220,.14)}
+@keyframes wakeRise{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:translateY(0)}}
+@keyframes wakeFade{from{opacity:0}to{opacity:1}}
+.wake-kicker{display:flex;align-items:center;gap:8px;font-size:.62rem;font-weight:800;letter-spacing:.22em;color:#ffb17b;text-align:left;opacity:.92;animation:wakeFade .5s .02s backwards}
+.wake-kicker::before{content:"";width:5px;height:5px;border-radius:50%;background:#ffb06b;box-shadow:0 0 9px 2px rgba(255,120,55,.75);flex:none;animation:wakeDot 2.6s ease-in-out infinite}
+@keyframes wakeDot{0%,100%{opacity:.65;transform:scale(.88)}50%{opacity:1;transform:scale(1.15)}}
+.wake-title{margin:8px 0 0;font-family:var(--serif);font-size:3.08rem;font-weight:900;line-height:1.04;letter-spacing:.07em;color:#ffe3c0;background:linear-gradient(180deg,#fff8ec 4%,#ffd7a6 46%,#ff7a38 108%);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;filter:drop-shadow(0 0 24px rgba(255,94,42,.42));animation:wakeTitleStrike .62s cubic-bezier(.22,.8,.26,1) both}
+@keyframes wakeTitleStrike{0%{opacity:0;transform:translateY(8px) scale(1.08)}24%{opacity:1;transform:translate(-4px,5px) scale(1.02)}44%{transform:translate(4px,2px) scale(1.01)}62%{transform:translate(-2px,1px) scale(1)}80%{transform:translate(1px,0) scale(1)}100%{opacity:1;transform:none}}
+.wake-title-rule{position:relative;width:74px;height:3px;border-radius:999px;background:linear-gradient(90deg,rgba(255,123,57,0),#ff7b39 18%,#ffd8a2 50%,#ff7b39 82%,rgba(255,123,57,0));margin:12px 0 12px;box-shadow:0 0 14px rgba(255,116,50,.65);animation:wakeRuleIn .6s .12s both}
+.wake-title-rule::after{content:"";position:absolute;right:12px;top:-1px;width:14px;height:5px;border-radius:50%;background:#ffd29b;filter:blur(2.5px);opacity:.85}
+@keyframes wakeRuleIn{from{opacity:0;transform:scaleX(.35);transform-origin:left center}to{opacity:1;transform:scaleX(1);transform-origin:left center}}
+.wake-voice-pill{display:flex;flex-direction:column;align-items:stretch;gap:8px;width:100%;padding:2px 0;border:0;background:none;cursor:pointer;text-align:left;color:#ffd2a8;font-family:var(--sans);animation:wakeRise .5s cubic-bezier(.22,.8,.26,1) .06s backwards}
+.wake-voice-pill:active{opacity:.78}
+.wake-voice-row{display:flex;align-items:center;gap:8px;min-width:0}
+.wake-voice-pill i{font-style:normal;font-size:.62rem;font-weight:800;line-height:1;flex:none;width:12px;text-align:center;color:#ffb47a}
+.wake-voice-main{flex:1;min-width:0}
+.wake-voice-main b{display:block;font-size:.68rem;font-weight:700;letter-spacing:.025em;color:#f6c8a2;line-height:1.4;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.wake-voice-track{width:100%;height:2px;border-radius:999px;background:rgba(255,220,190,.14);overflow:hidden}
+.wake-voice-track span{display:block;height:100%;width:0%;border-radius:inherit;background:linear-gradient(90deg,#ff8b49,#ffd08d);transition:width .18s linear}
+.wake-lines{position:relative;height:190px;margin-top:10px;--wake-slot:62px;overflow:hidden;isolation:isolate;animation:wakeFade .55s .1s backwards}
+.wake-lines::before{content:"";position:absolute;left:50%;top:50%;width:340px;height:170px;transform:translate(-50%,-50%);border-radius:50%;background:radial-gradient(ellipse at center,rgba(255,108,52,.30) 0%,rgba(255,86,42,.11) 42%,transparent 72%);filter:blur(12px);pointer-events:none;z-index:0;animation:wakeBreath 4.8s ease-in-out infinite}
+@keyframes wakeBreath{0%,100%{opacity:.66;transform:translate(-50%,-50%) scale(.95)}50%{opacity:1;transform:translate(-50%,-50%) scale(1.06)}}
+.wake-lines::after{content:"";position:absolute;left:50%;top:50%;width:310px;height:150px;transform:translate(-50%,-50%);border-radius:50%;background:radial-gradient(ellipse at center,rgba(255,160,90,.42) 0%,rgba(255,110,55,.14) 45%,transparent 72%);opacity:0;pointer-events:none;z-index:0}
+.wake-lines.is-beat::after{animation:wakeBeat .7s ease-out}
+@keyframes wakeBeat{0%{opacity:0;transform:translate(-50%,-50%) scale(.72)}22%{opacity:1}100%{opacity:0;transform:translate(-50%,-50%) scale(1.18)}}
+.wake-line{position:absolute;left:50%;top:50%;width:100%;margin:0;padding:0 4px;box-sizing:border-box;text-align:center;font-family:var(--serif);font-size:.86rem;font-weight:700;line-height:1.55;letter-spacing:.012em;color:#e7b797;opacity:0;pointer-events:none;transform:translate(-50%,-50%) scale(.9);filter:blur(1.4px);transition:transform .5s cubic-bezier(.16,.82,.24,1),opacity .4s ease,font-size .46s cubic-bezier(.16,.82,.24,1),color .36s ease,text-shadow .36s ease,filter .4s ease;will-change:transform,opacity;z-index:1}
+.wake-line.is-prev{opacity:.3;filter:blur(.5px);transform:translate(-50%,calc(-50% - var(--wake-slot))) scale(.92)}
+.wake-line.is-next{opacity:.3;filter:blur(.5px);transform:translate(-50%,calc(-50% + var(--wake-slot))) scale(.92)}
+.wake-line.on{font-size:1.72rem;font-weight:900;line-height:1.4;letter-spacing:.03em;color:#fff0dc;opacity:1;filter:none;transform:translate(-50%,-50%) scale(1);text-shadow:0 0 28px rgba(255,102,46,.46),0 0 8px rgba(255,150,90,.24);z-index:2;animation:wakeLineIn .58s cubic-bezier(.16,.82,.24,1) both}
+@keyframes wakeLineIn{0%{opacity:0;transform:translate(-50%,calc(-50% + 24px)) scale(.95);filter:blur(5px)}55%{opacity:1}100%{opacity:1;transform:translate(-50%,-50%) scale(1);filter:blur(0)}}
+.wake-line em,.wake-order em{font-style:normal;color:#ffc07f}
+.wake-line.on em{color:#ffb368;background:linear-gradient(180deg,transparent 68%,rgba(255,112,52,.24) 68%,rgba(255,112,52,.24) 94%,transparent 94%);text-shadow:0 0 18px rgba(255,120,55,.52)}
+.wake-lines.all-done .wake-line.on{color:#ffe9ce}
+.wake-card{position:relative;margin-top:12px;padding:14px 16px 15px;border-radius:20px;overflow:hidden;background:linear-gradient(155deg,rgba(92,24,27,.72) 0%,rgba(43,12,16,.82) 58%,rgba(28,8,11,.86) 100%);border:1px solid rgba(255,146,92,.24);box-shadow:inset 0 1px 0 rgba(255,208,164,.11),0 16px 36px rgba(8,2,3,.32);animation:wakeRise .58s cubic-bezier(.22,.8,.26,1) .14s backwards}
+.wake-card::before{content:"";position:absolute;left:18px;right:18px;top:0;height:1px;background:linear-gradient(90deg,transparent,rgba(255,194,138,.64) 50%,transparent);pointer-events:none}
+.wake-card::after{content:"";position:absolute;right:-54px;bottom:-72px;width:170px;height:170px;border-radius:50%;background:radial-gradient(circle,rgba(255,100,50,.18) 0%,transparent 68%);pointer-events:none}
+.wake-harm{position:relative;z-index:1;margin:0;padding:0;border:0;background:none;font-size:.70rem;font-weight:600;line-height:1.66;letter-spacing:.01em;color:rgba(244,199,163,.74)}
+.wake-harm b{color:#ffd29c;font-weight:800}
+.wake-harm b:first-child{color:#ffb074;letter-spacing:.07em}
+.wake-order{position:relative;z-index:1;margin:10px 0 0;padding:10px 0 0;border:0;border-top:1px solid rgba(255,148,92,.16);background:none;font-family:var(--serif);font-size:1.12rem;font-weight:900;line-height:1.55;letter-spacing:.02em;color:#fff1df;text-shadow:0 1px 12px rgba(255,116,55,.14)}
+.wake-order em{color:#ffbf78;background:linear-gradient(180deg,transparent 70%,rgba(255,116,54,.24) 70%);padding:0 2px;border-radius:3px;text-shadow:0 0 14px rgba(255,118,54,.42)}
+.wake-actions{display:flex;flex-direction:column;align-items:center;gap:9px;margin-top:16px;animation:wakeRise .58s cubic-bezier(.22,.8,.26,1) .2s backwards}
+.wake-btn-primary{position:relative;isolation:isolate;overflow:hidden;width:100%;max-width:304px;min-height:52px;border:0;border-radius:999px;padding:13px 22px;font-family:var(--serif);font-size:.98rem;font-weight:900;letter-spacing:.06em;color:#291007;background:linear-gradient(135deg,#ffc276 0%,#ff914d 40%,#ff6236 100%);box-shadow:0 14px 32px rgba(172,48,24,.46),inset 0 1px 0 rgba(255,240,215,.62);cursor:pointer;animation:wakeBtnBreath 3.4s ease-in-out infinite;transition:transform .15s cubic-bezier(.2,.8,.2,1),box-shadow .2s ease}
+.wake-btn-primary::before{content:"";position:absolute;inset:1px;z-index:-1;border-radius:inherit;background:linear-gradient(180deg,rgba(255,255,255,.30) 0%,rgba(255,255,255,.06) 42%,rgba(255,255,255,0) 64%);pointer-events:none}
+.wake-btn-primary:active{transform:scale(.965);box-shadow:0 6px 16px rgba(160,44,22,.44),inset 0 2px 6px rgba(116,30,8,.26);animation:none}
+@keyframes wakeBtnBreath{0%,100%{box-shadow:0 12px 28px rgba(172,48,24,.40),0 0 0 rgba(255,110,55,0),inset 0 1px 0 rgba(255,240,215,.62)}50%{box-shadow:0 14px 34px rgba(190,58,28,.52),0 0 24px rgba(255,110,55,.26),inset 0 1px 0 rgba(255,240,215,.66)}}
+.wake-util-row{display:flex;align-items:center;justify-content:center;flex-wrap:wrap;gap:4px 12px;padding:3px 2px 0}
+.wake-util-btn{padding:5px 2px;border:0;background:none;color:rgba(255,214,180,.70);font-family:var(--sans);font-size:.69rem;font-weight:600;letter-spacing:.025em;line-height:1.3;cursor:pointer;transition:color .16s ease}
+.wake-util-btn:active{color:#ffe4c4}
+.wake-util-sep{color:rgba(255,190,150,.30);font-size:.62rem;line-height:1}
+.wake-full{margin:10px 2px 0;padding:10px 12px;border-radius:12px;background:rgba(255,238,220,.045);border:1px solid rgba(255,150,96,.12);font-size:.68rem;line-height:1.76;color:rgba(240,198,165,.78)}
+.wake-full[hidden]{display:none}
+.wake-full p{margin:0}
+@media (max-width:350px){
+  .wake-stage{padding-left:16px;padding-right:16px}
+  .wake-title{font-size:2.68rem}
+  .wake-title-rule{margin:10px 0 10px;width:60px}
+  .wake-lines{height:164px;--wake-slot:52px;margin-top:8px}
+  .wake-line{font-size:.76rem;line-height:1.5}
+  .wake-line.on{font-size:1.46rem;line-height:1.4;letter-spacing:.02em}
+  .wake-card{margin-top:10px;padding:12px 13px 13px;border-radius:18px}
+  .wake-harm{font-size:.67rem;line-height:1.62}
+  .wake-order{margin-top:8px;padding-top:8px;font-size:1rem;line-height:1.52}
+  .wake-actions{margin-top:13px;gap:7px}
+  .wake-btn-primary{min-height:48px;padding:11px 18px;font-size:.92rem}
+  .wake-util-row{gap:3px 9px}
+  .wake-util-btn{font-size:.65rem}
+  .wake-full{font-size:.65rem;padding:9px 10px}
+}
+@media (max-height:680px){
+  .wake-stage{padding-top:calc(16px + env(safe-area-inset-top,0px));padding-bottom:calc(16px + env(safe-area-inset-bottom,0px))}
+  .wake-title{font-size:2.34rem}
+  .wake-title-rule{margin:8px 0 8px}
+  .wake-voice-pill{gap:6px}
+  .wake-lines{height:146px;--wake-slot:44px;margin-top:6px}
+  .wake-line{font-size:.78rem;line-height:1.5}
+  .wake-line.on{font-size:1.38rem;line-height:1.36;letter-spacing:.02em}
+  .wake-card{margin-top:8px;padding:10px 12px 11px;border-radius:16px}
+  .wake-harm{font-size:.64rem;line-height:1.55}
+  .wake-order{margin-top:7px;padding-top:7px;font-size:.94rem;line-height:1.5}
+  .wake-actions{margin-top:11px;gap:6px}
+  .wake-btn-primary{min-height:44px;padding:9px 18px;font-size:.88rem}
+  .wake-util-row{gap:2px 9px}
+  .wake-util-btn{font-size:.64rem;padding:4px 2px}
+  .wake-full{margin-top:7px;padding:8px 10px;font-size:.64rem;line-height:1.65}
+}
+@media (prefers-reduced-motion:reduce){
+  .wake-overlay.show,.wake-title,.wake-kicker,.wake-title-rule,.wake-voice-pill,.wake-lines,.wake-line.on,.wake-card,.wake-actions,.wake-btn-primary,.wake-lines::before,.wake-lines.is-beat::after,.wake-bloom,.wake-ember,.wake-overlay::before,.wake-kicker::before{animation:none!important}
+  .wake-line{transition:none}
 }
 
 /* ================= 陪伴页：同一间小屋（dev33：完整房间、两人一灯、低饱和暖光） ================= */
@@ -3516,6 +3622,187 @@ body.calm15-open{overflow:hidden}
 .xq-mini-profile .xq-btn{flex:none}
 .xq-lab-cell.miss{background:#fbe9e4;border-color:#ecc0b4}
 
+
+/* ================= v4.12-dev40：守夜人 · 七夜（卡牌守夜小游戏 + 长夜手册） ================= */
+.gk-hero{position:relative;display:flex;gap:12px;align-items:stretch;width:100%;padding:14px 13px;border-radius:25px;border:1px solid rgba(255,222,180,.2);background:radial-gradient(80% 90% at 86% 6%,rgba(255,190,116,.27),transparent 52%),linear-gradient(145deg,#09162c 0%,#132948 54%,#263d63 100%);color:#fdf3e3;box-shadow:0 16px 32px rgba(12,26,52,.28),inset 0 1px 0 rgba(255,255,255,.08);text-align:left;overflow:hidden;cursor:pointer}
+.gk-hero:active{transform:scale(.988)}
+.gk-hero::after{content:"";position:absolute;right:-26px;top:-34px;width:130px;height:130px;border-radius:50%;background:radial-gradient(circle,rgba(255,198,130,.2),transparent 68%);pointer-events:none}
+.gk-hero-art{position:relative;flex:none;width:86px;min-height:140px;border-radius:19px;overflow:hidden;background:radial-gradient(circle at 50% 30%,rgba(255,213,152,.26),transparent 46%),linear-gradient(180deg,#071326,#12294a 62%,#1c3558);border:1px solid rgba(255,222,184,.16);display:flex;align-items:flex-end;justify-content:center;isolation:isolate}
+.gk-hero-art::before{content:"";position:absolute;left:0;right:0;bottom:0;height:30%;background:linear-gradient(180deg,#0d1f3a,#081324);border-top:1px solid rgba(180,208,248,.14);z-index:-1}
+.gk-hero-art img{position:relative;width:60px;height:auto;margin-bottom:9px;object-fit:contain;filter:drop-shadow(0 6px 9px rgba(0,0,0,.35))}
+.gk-hero-moon{position:absolute;right:10px;top:10px;width:14px;height:14px;border-radius:50%;background:#ffe4b8;box-shadow:0 0 14px rgba(255,216,166,.7);opacity:.9}
+.gk-hero-lamp{position:absolute;left:50%;top:37%;width:22px;height:22px;margin-left:-11px;border-radius:50%;background:radial-gradient(circle at 45% 38%,#fff7dc,#ffd492 50%,rgba(255,176,92,.25) 76%,transparent);box-shadow:0 0 22px rgba(255,183,104,.7);z-index:-1;animation:gkHeroGlow 2.8s ease-in-out infinite}
+@keyframes gkHeroGlow{0%,100%{opacity:.78;transform:scale(.94)}50%{opacity:1;transform:scale(1.06)}}
+.gk-hero-body{flex:1;min-width:0;display:flex;flex-direction:column;justify-content:center;position:relative;z-index:1}
+.gk-hero-kicker{font-size:.54rem;font-weight:800;letter-spacing:.13em;color:#ffd09a;opacity:.92}
+.gk-hero-title{font-family:var(--serif);font-size:1.38rem;font-weight:900;line-height:1.2;letter-spacing:.04em;margin-top:3px;color:#fff2dd;text-shadow:0 0 20px rgba(255,168,92,.25)}
+.gk-hero-desc{margin-top:5px;font-size:.64rem;line-height:1.64;color:rgba(249,235,215,.82)}
+.gk-hero-meta{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-top:8px;font-size:.58rem;font-weight:700;color:#ffd6a5}
+.gk-hero-cta{display:inline-flex;align-items:center;justify-content:center;gap:4px;flex:none;padding:5px 10px;border-radius:999px;background:linear-gradient(135deg,#f0b477,#d69359);color:#2d1a0e;font-size:.6rem;font-weight:900;box-shadow:0 5px 12px rgba(176,108,58,.28)}
+.gk-shell{display:flex;flex-direction:column;gap:9px;padding-bottom:8px}
+.gk-top{display:flex;align-items:center;justify-content:space-between;gap:9px;padding:2px 3px 0}
+.gk-top b{display:block;font-family:var(--serif);font-size:1.04rem;font-weight:900;color:#13233c;line-height:1.3}
+.gk-top span{display:block;font-size:.58rem;font-weight:700;color:#7d7164;margin-top:2px}
+.gk-turn-pill{flex:none;padding:6px 10px;border-radius:999px;background:#132c4b;color:#ffe1b5;font-size:.64rem;font-weight:800;letter-spacing:.02em;box-shadow:0 4px 10px rgba(17,36,64,.2)}
+.gk-rule{display:flex;align-items:flex-start;gap:6px;padding:8px 11px;border-radius:14px;background:rgba(44,87,140,.08);border:1px solid rgba(44,87,140,.14);font-size:.62rem;font-weight:700;line-height:1.55;color:#40556f}
+.gk-rule span{flex:none;padding:1px 6px;border-radius:999px;background:#24466f;color:#ffe0b2;font-size:.52rem;font-weight:800;letter-spacing:.05em;margin-top:1px}
+.gk-stage{position:relative;height:148px;border-radius:22px;overflow:hidden;border:1px solid rgba(163,192,236,.2);background:radial-gradient(80% 80% at 31% 48%,rgba(255,192,116,.25),transparent 47%),linear-gradient(155deg,#08142a 0%,#112645 54%,#1c3152 100%);box-shadow:0 12px 26px rgba(11,23,46,.22);isolation:isolate;display:flex;align-items:center;justify-content:space-between;padding:12px 14px;box-sizing:border-box;--lp:.7;--ip:.4}
+.gk-stage::before{content:"";position:absolute;inset:0;background:radial-gradient(1.5px 1.5px at 15% 22%,rgba(255,241,214,.85),transparent),radial-gradient(1.4px 1.4px at 72% 18%,rgba(255,241,214,.65),transparent),radial-gradient(1.2px 1.2px at 88% 42%,rgba(255,241,214,.55),transparent),radial-gradient(1.2px 1.2px at 42% 12%,rgba(255,241,214,.5),transparent);opacity:.6;pointer-events:none}
+.gk-stage::after{content:"";position:absolute;left:0;right:0;bottom:0;height:28px;background:linear-gradient(180deg,rgba(5,12,24,0),rgba(4,10,20,.65));pointer-events:none;z-index:0}
+.gk-tone-n2{background:radial-gradient(80% 80% at 31% 48%,rgba(255,164,108,.28),transparent 48%),linear-gradient(155deg,#150e1e 0%,#281b2f 55%,#3a2737 100%)}
+.gk-tone-n3{background:radial-gradient(80% 80% at 31% 48%,rgba(134,198,242,.23),transparent 48%),linear-gradient(155deg,#081528 0%,#112a4a 55%,#18355b 100%)}
+.gk-tone-n4{background:radial-gradient(80% 80% at 31% 48%,rgba(190,178,246,.24),transparent 48%),linear-gradient(155deg,#0e0e25 0%,#1d2045 55%,#30325e 100%)}
+.gk-tone-n5{background:radial-gradient(80% 80% at 31% 48%,rgba(255,174,105,.24),transparent 48%),linear-gradient(155deg,#07111f 0%,#101f38 55%,#1b2f4f 100%)}
+.gk-tone-n6{background:radial-gradient(80% 80% at 31% 48%,rgba(255,145,105,.26),transparent 48%),linear-gradient(155deg,#150b16 0%,#29172a 55%,#3b2333 100%)}
+.gk-tone-n7{background:radial-gradient(80% 80% at 31% 48%,rgba(255,188,112,.25),transparent 46%),linear-gradient(155deg,#060a1a 0%,#111631 52%,#22254c 100%)}
+.gk-lamp{position:relative;z-index:2;display:flex;flex-direction:column;align-items:center;gap:5px;min-width:88px}
+.gk-lamp-orb{position:relative;width:58px;height:58px;border-radius:50%;background:radial-gradient(circle at 42% 36%,rgba(255,249,226,calc(.6 + var(--lp)*.4)) 0%,rgba(255,206,138,.98) 27%,rgba(255,158,88,calc(.58 + var(--lp)*.35)) 58%,rgba(255,122,64,.12) 82%,transparent 100%);box-shadow:0 0 calc(14px + var(--lp)*22px) rgba(255,177,95,calc(.32 + var(--lp)*.38)),0 0 calc(30px + var(--lp)*24px) rgba(255,139,74,calc(.12 + var(--lp)*.18));opacity:calc(.42 + var(--lp)*.58);transition:box-shadow .35s ease,opacity .35s ease}
+.gk-lamp-orb::after{content:"";position:absolute;left:50%;top:50%;width:14px;height:19px;margin:-10px 0 0 -7px;border-radius:50% 50% 46% 46%;background:radial-gradient(circle at 45% 35%,#fffdf0,#ffd79b 58%,rgba(255,174,95,.25));filter:blur(.3px);opacity:calc(.58 + var(--lp)*.42)}
+.gk-lamp-orb.hot{background:radial-gradient(circle at 42% 36%,rgba(255,248,226,.94) 0%,rgba(255,210,150,.95) 27%,rgba(255,120,88,calc(.52 + var(--lp)*.35)) 60%,rgba(206,52,58,.22) 84%,transparent 100%);box-shadow:0 0 26px rgba(255,150,94,.6),0 0 46px rgba(217,66,66,.24)}
+.gk-lamp-val{font-size:.6rem;font-weight:900;color:#ffe2b8;text-shadow:0 1px 4px rgba(0,0,0,.4);letter-spacing:.02em}
+.gk-lamp-track{width:74px;height:4px;border-radius:999px;background:rgba(255,228,196,.16);overflow:hidden}
+.gk-lamp-track i{display:block;height:100%;border-radius:inherit;background:linear-gradient(90deg,#ffb36d,#ffe0a6);transition:width .3s ease}
+.gk-mon{position:relative;z-index:2;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;min-width:96px;max-width:118px;text-align:center}
+.gk-mon-art{width:76px;height:76px;filter:drop-shadow(0 7px 10px rgba(0,0,0,.3));animation:gkMonFloat 3.8s ease-in-out infinite}
+.gk-mon-art svg{width:100%;height:100%;display:block;overflow:visible}
+@keyframes gkMonFloat{0%,100%{transform:translateY(0)}50%{transform:translateY(-4px)}}
+.gk-mon b{font-family:var(--serif);font-size:.78rem;font-weight:900;color:#fff1dd;line-height:1.3}
+.gk-mon small{font-size:.53rem;font-weight:700;color:rgba(236,214,188,.68);line-height:1.4}
+.gk-meters{display:grid;grid-template-columns:1fr;gap:7px}
+.gk-meter{background:linear-gradient(165deg,#fffaf2,#f6efe3);border:1px solid #e4d8c7;border-radius:18px;padding:9px 11px;box-shadow:0 6px 14px rgba(74,53,28,.06)}
+.gk-meter-top{display:flex;align-items:center;justify-content:space-between;gap:8px;font-size:.62rem;font-weight:800;color:#5c5145}
+.gk-meter-top b{font-family:var(--serif);font-size:.86rem;color:#243a58}
+.gk-bar{height:7px;border-radius:999px;background:#e9e0d3;overflow:hidden;margin-top:5px}
+.gk-bar i{display:block;height:100%;border-radius:inherit;background:linear-gradient(90deg,#5a8cc4,#7ea8d6);transition:width .32s ease}
+.gk-meter.warm .gk-bar i{background:linear-gradient(90deg,#e0a165,#edc08c)}
+.gk-meter.hot .gk-bar i{background:linear-gradient(90deg,#d8654c,#e78a5f)}
+.gk-meter.hot .gk-meter-top b{color:#a83f33}
+.gk-meter small{display:block;margin-top:5px;font-size:.58rem;line-height:1.5;color:#847564;font-weight:600}
+.gk-previews{display:grid;grid-template-columns:repeat(3,1fr);gap:6px}
+.gk-pv{padding:7px 4px;border-radius:14px;background:#fffaf2;border:1px solid #e6dac9;text-align:center}
+.gk-pv span{display:block;font-size:.54rem;font-weight:700;color:#8e7c69}
+.gk-pv b{display:block;font-family:var(--serif);font-size:.92rem;font-weight:900;color:#203651;margin-top:1px}
+.gk-pv.net{background:#fff3e2;border-color:#e6c4a0}
+.gk-pv.net b{color:#ae4c2d}
+.gk-hand-head{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:0 3px}
+.gk-hand-head span{font-size:.68rem;font-weight:900;color:#253a55}
+.gk-hand-head em{font-style:normal;color:#b4763f;font-weight:800;margin-left:4px}
+.gk-hand-head small{font-size:.58rem;font-weight:700;color:#8e7b67;text-align:right;line-height:1.4;min-height:1em}
+.gk-hand{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:7px}
+.gk-hand-empty{grid-column:1/-1;padding:15px 10px;border-radius:16px;border:1px dashed #d9cab7;background:#fffaf1;text-align:center;font-size:.62rem;color:#8d7a68;font-weight:700}
+.gk-card{position:relative;display:flex;flex-direction:column;align-items:flex-start;text-align:left;gap:2px;min-height:86px;padding:9px 9px 8px 10px;border-radius:16px;border:1px solid #e1d4c2;background:linear-gradient(170deg,#fffdf8,#f8f0e4);box-shadow:0 5px 11px rgba(74,53,28,.07);cursor:pointer;overflow:hidden;transition:transform .12s ease,box-shadow .15s ease,opacity .15s ease}
+.gk-card:active{transform:scale(.97)}
+.gk-card.short{opacity:.58;filter:saturate(.72)}
+.gk-card.up{border-color:#e0b27e;background:linear-gradient(170deg,#fffaf0,#fdf0db)}
+.gk-card-tag{position:absolute;right:7px;top:7px;font-size:.49rem;font-weight:900;letter-spacing:.04em;padding:1px 5px;border-radius:999px;background:#edf3fa;color:#3f6797}
+.gk-card-t-agil .gk-card-tag{background:#fff0e4;color:#a45a2e}
+.gk-card-t-link .gk-card-tag{background:#f3eefb;color:#6a549b}
+.gk-card-t-clear .gk-card-tag{background:#eef6f0;color:#3f7257}
+.gk-card-cost{position:absolute;left:8px;top:8px;width:23px;height:23px;border-radius:50%;background:#173657;color:#ffe2b8;font-size:.68rem;font-weight:900;display:flex;align-items:center;justify-content:center;box-shadow:0 3px 6px rgba(21,49,83,.3);z-index:1}
+.gk-card-ico{margin-left:28px;font-size:.86rem;line-height:1.1}
+.gk-card-name{margin-top:3px;font-family:var(--serif);font-size:.82rem;font-weight:900;color:#1e334f;line-height:1.3}
+.gk-card-name i{font-style:normal;color:#c07a35;margin-left:2px}
+.gk-card-desc{margin-top:2px;font-size:.57rem;line-height:1.5;color:#6f6253;font-weight:600}
+.gk-card-discount{font-size:.5rem;color:#b16f36;font-weight:800;margin-top:1px}
+.gk-endbtn{width:100%;min-height:48px;border:0;border-radius:17px;padding:10px 14px;background:linear-gradient(135deg,#18375b,#244a75);color:#ffebd0;font-family:var(--serif);font-size:.9rem;font-weight:900;letter-spacing:.03em;box-shadow:0 9px 18px rgba(19,43,75,.24);display:flex;align-items:center;justify-content:center;gap:8px;cursor:pointer}
+.gk-endbtn small{font-family:var(--sans);font-size:.58rem;font-weight:700;opacity:.82;letter-spacing:0}
+.gk-endbtn:active{transform:translateY(1px)}
+.gk-tip{padding:0 3px;font-size:.56rem;line-height:1.55;color:#938170;font-weight:600}
+.gk-intro-hero{position:relative;border-radius:24px;padding:16px 15px;color:#fff2df;overflow:hidden;border:1px solid rgba(255,222,180,.18);background:radial-gradient(80% 70% at 76% 12%,rgba(255,192,122,.26),transparent 52%),linear-gradient(150deg,#0a1830,#152c4d 58%,#263e62);box-shadow:0 12px 26px rgba(12,26,50,.22)}
+.gk-intro-kicker{font-size:.56rem;font-weight:800;letter-spacing:.16em;color:#ffc68d}
+.gk-intro-hero h2{margin:5px 0 0;font-family:var(--serif);font-size:1.56rem;font-weight:900;letter-spacing:.05em;line-height:1.25}
+.gk-intro-hero p{margin:6px 0 0;font-size:.68rem;line-height:1.68;color:rgba(249,235,216,.82);max-width:78%}
+.gk-intro-mon{position:absolute;right:10px;bottom:10px;display:flex;flex-direction:column;align-items:center;width:88px;text-align:center}
+.gk-intro-mon .gk-mon-art{width:72px;height:72px}
+.gk-intro-mon b{font-family:var(--serif);font-size:.68rem;color:#ffe4c0}
+.gk-intro-mon small{font-size:.5rem;color:rgba(236,214,188,.62);font-weight:700}
+.gk-rule-card{background:linear-gradient(165deg,#fffaf2,#f5ecdf);border:1px solid #e5d8c6;border-radius:18px;padding:11px 13px}
+.gk-rule-card span{display:block;font-size:.54rem;font-weight:800;letter-spacing:.08em;color:#a2764d;margin-bottom:3px}
+.gk-rule-card b{display:block;font-family:var(--serif);font-size:.84rem;font-weight:900;color:#20354f;line-height:1.55}
+.gk-intro-stats{display:grid;grid-template-columns:repeat(4,1fr);gap:6px}
+.gk-istat{padding:8px 4px;border-radius:15px;background:#fffaf2;border:1px solid #e6d9c7;text-align:center}
+.gk-istat b{display:block;font-family:var(--serif);font-size:.9rem;font-weight:900;color:#213955;line-height:1.25}
+.gk-istat span{display:block;font-size:.53rem;font-weight:700;color:#8e7b68;margin-top:2px}
+.gk-btn{width:100%;min-height:47px;border:0;border-radius:16px;padding:10px 14px;background:linear-gradient(135deg,#17375b,#274c76);color:#ffe6c7;font-family:var(--serif);font-size:.9rem;font-weight:900;letter-spacing:.04em;box-shadow:0 9px 18px rgba(19,43,75,.22);cursor:pointer}
+.gk-btn:active{transform:translateY(1px)}
+.gk-btn.gold{background:linear-gradient(135deg,#efb274,#ce8d56);color:#2d1b0f;box-shadow:0 9px 18px rgba(173,110,59,.25)}
+.gk-btn.ghost{background:rgba(255,255,255,.54);border:1px solid #ddcfbc;color:#625243;box-shadow:none;font-family:var(--sans);font-size:.72rem;font-weight:800;min-height:42px}
+.gk-btn:disabled{opacity:.55;pointer-events:none}
+.gk-dawn-top{text-align:center;padding:9px 8px 4px}
+.gk-badge{display:inline-flex;align-items:center;padding:4px 11px;border-radius:999px;background:#fff1d8;border:1px solid #e4c79e;color:#8b562d;font-size:.58rem;font-weight:900;letter-spacing:.1em}
+.gk-dawn-top h2{margin:8px 0 0;font-family:var(--serif);font-size:1.42rem;font-weight:900;color:#172a44;line-height:1.3}
+.gk-dawn-top p{margin:6px 0 0;font-size:.68rem;line-height:1.68;color:#77695a}
+.gk-dawn-stats{display:flex;justify-content:center;gap:8px;margin-top:9px;flex-wrap:wrap}
+.gk-dawn-stats span{font-size:.58rem;font-weight:800;color:#5b6b7f;background:rgba(35,63,96,.07);border-radius:999px;padding:4px 9px}
+.gk-note{border-radius:18px;padding:12px 14px;background:linear-gradient(160deg,#fff5e6,#f8ead4);border:1px solid #e7d0ad;box-shadow:0 7px 16px rgba(128,84,41,.08)}
+.gk-note small{display:block;font-size:.53rem;font-weight:900;letter-spacing:.1em;color:#a8733d}
+.gk-note b{display:block;font-family:var(--serif);font-size:.92rem;font-weight:900;color:#35271b;margin-top:4px}
+.gk-note p{margin:5px 0 0;font-size:.66rem;line-height:1.72;color:#5c4a3a}
+.gk-note span{display:block;margin-top:7px;font-size:.6rem;line-height:1.62;color:#8a643c;font-weight:700}
+.gk-reward-head{display:flex;align-items:baseline;justify-content:space-between;gap:8px;padding:2px 2px 0}
+.gk-reward-head b{font-family:var(--serif);font-size:.94rem;font-weight:900;color:#1a2e49}
+.gk-reward-head span{font-size:.55rem;font-weight:700;color:#8e7c69}
+.gk-rewards{display:flex;flex-direction:column;gap:7px}
+.gk-reward{display:flex;align-items:center;gap:10px;width:100%;text-align:left;padding:10px 11px;border-radius:17px;border:1px solid #e2d5c3;background:linear-gradient(165deg,#fffdf8,#f7efe3);box-shadow:0 6px 14px rgba(74,53,28,.07);cursor:pointer}
+.gk-reward:active{transform:scale(.988)}
+.gk-reward-ico{flex:none;width:38px;height:38px;border-radius:13px;background:#f5e9d7;display:flex;align-items:center;justify-content:center;font-size:1.02rem}
+.gk-reward-body{flex:1;min-width:0}
+.gk-reward-body small{display:block;font-size:.51rem;font-weight:900;letter-spacing:.07em;color:#aa7a49}
+.gk-reward-body b{display:block;font-family:var(--serif);font-size:.82rem;font-weight:900;color:#1f334e;line-height:1.35;margin-top:1px}
+.gk-reward-body span{display:block;font-size:.58rem;line-height:1.52;color:#726353;margin-top:2px;font-weight:600}
+.gk-reward-go{flex:none;font-size:.58rem;font-weight:900;color:#b3793f}
+.gk-fail-card{border-radius:22px;padding:18px 15px;background:radial-gradient(90% 70% at 50% 0%,rgba(255,196,130,.16),transparent 60%),linear-gradient(155deg,#13233f,#1e3456);color:#f7ead8;border:1px solid rgba(177,201,236,.18);box-shadow:0 12px 26px rgba(11,24,46,.22);text-align:center}
+.gk-fail-card .gk-badge{background:rgba(255,223,187,.12);border-color:rgba(255,208,160,.26);color:#ffd09a}
+.gk-fail-card h2{margin:10px 0 0;font-family:var(--serif);font-size:1.36rem;font-weight:900;line-height:1.36;color:#fff0dc}
+.gk-fail-card p{margin:7px 0 0;font-size:.67rem;line-height:1.72;color:rgba(242,224,202,.8)}
+.gk-fail-reason{display:inline-flex;margin-top:10px;padding:5px 10px;border-radius:999px;background:rgba(255,137,96,.14);border:1px solid rgba(255,148,108,.25);color:#ffbe93;font-size:.58rem;font-weight:800}
+.gk-complete-hero{position:relative;overflow:hidden;border-radius:24px;padding:20px 16px 17px;text-align:center;background:radial-gradient(90% 80% at 50% 0%,rgba(255,209,148,.45),transparent 56%),linear-gradient(160deg,#fff7e8 0%,#f7e7cc 52%,#efd8b8 100%);border:1px solid #e8cda7;box-shadow:0 12px 26px rgba(130,86,42,.12)}
+.gk-complete-hero .gk-badge{background:rgba(255,255,255,.55);border-color:#dbb886;color:#85542b}
+.gk-complete-hero h2{margin:9px 0 0;font-family:var(--serif);font-size:1.5rem;font-weight:900;color:#2f2116;line-height:1.35}
+.gk-complete-hero p{margin:7px 0 0;font-size:.68rem;line-height:1.7;color:#6e5945}
+.gk-complete-art{display:flex;justify-content:center;align-items:flex-end;gap:8px;margin-bottom:6px}
+.gk-complete-art img{width:72px;height:auto;object-fit:contain;filter:drop-shadow(0 8px 12px rgba(103,69,34,.18))}
+.gk-complete-stats{display:grid;grid-template-columns:repeat(3,1fr);gap:7px;margin-top:10px}
+.gk-complete-stats .gk-istat{background:rgba(255,255,255,.45);border-color:#e1c6a2}
+.gk-manual-intro{font-size:.66rem;line-height:1.7;color:#756657;padding:0 3px}
+.gk-manual-list{display:flex;flex-direction:column;gap:7px}
+.gk-mnote{border-radius:18px;padding:11px 13px;background:linear-gradient(165deg,#fffdf8,#f7efe3);border:1px solid #e2d5c3}
+.gk-mnote.locked{background:rgba(255,250,242,.58);border-style:dashed;opacity:.8}
+.gk-mnote-head{display:flex;align-items:center;justify-content:space-between;gap:8px}
+.gk-mnote-head b{font-family:var(--serif);font-size:.82rem;font-weight:900;color:#1d324e}
+.gk-mnote-head span{font-size:.53rem;font-weight:800;color:#a6794b;white-space:nowrap}
+.gk-mnote.locked .gk-mnote-head b{color:#69717c}
+.gk-mnote.locked .gk-mnote-head span{color:#9b8c7a}
+.gk-mnote p{margin:5px 0 0;font-size:.64rem;line-height:1.72;color:#5f5041}
+.gk-mnote small{display:block;margin-top:6px;font-size:.58rem;line-height:1.6;color:#8a633b;font-weight:700}
+.gk-mnote-lock{margin:5px 0 0;font-size:.62rem;line-height:1.6;color:#8d7d6b}
+@media (max-width:350px){
+  .gk-hero{padding:12px 11px;gap:10px;border-radius:22px}
+  .gk-hero-art{width:74px;min-height:132px}
+  .gk-hero-art img{width:52px}
+  .gk-hero-title{font-size:1.22rem}
+  .gk-hero-desc{font-size:.6rem}
+  .gk-top b{font-size:.96rem}
+  .gk-stage{height:136px;padding:10px 11px}
+  .gk-lamp{min-width:80px}
+  .gk-lamp-orb{width:52px;height:52px}
+  .gk-mon{min-width:84px}
+  .gk-mon-art{width:66px;height:66px}
+  .gk-hand{gap:6px}
+  .gk-card{padding:8px 8px 7px 9px;min-height:84px}
+  .gk-card-name{font-size:.78rem}
+  .gk-card-desc{font-size:.55rem}
+  .gk-reward{padding:9px 9px}
+  .gk-reward-ico{width:34px;height:34px;font-size:.92rem}
+}
+@media (max-height:680px){
+  .gk-stage{height:128px}
+  .gk-mon-art{width:62px;height:62px}
+  .gk-lamp-orb{width:48px;height:48px}
+  .gk-card{min-height:78px;padding:7px 8px}
+  .gk-endbtn{min-height:44px;padding:9px 12px;font-size:.84rem}
+}
+
 </style>
 </head>
 <body data-mood="light">
@@ -3982,25 +4269,35 @@ const MASCOT_WORDS = {
     "我知道你现在很难受。但今晚别做任何决定，先去睡一觉。",
     "摔都摔了，自责没用。想想这次是被什么勾住的，明天我们躲开它。",
     "清零的是数字，不是你这个人。洗把脸，从下一次选择重新计数。",
-    "你不是懦夫，你只是又一次没忍住。但你还愿意回来打卡，这就没输。"
+    "你不是懦夫，你只是又一次没忍住。但你还愿意回来打卡，这就没输。",
+    "破戒后的空虚不是你的真面目。喝口水，离开屏幕，让身体先缓下来。",
+    "偶尔失手不等于前功尽弃。真正伤人的，是破罐子破摔地继续透支自己。"
   ],
   tired:[
     "累了就早点睡，深夜是最危险的时候。",
     "不用赢一整天，先赢下接下来这 10 分钟。",
     "那股劲上来的时候别硬扛：喝水、洗脸、出门走一圈，等它过去。",
-    "手别伸。你只是无聊了，不是真的想要。"
+    "手别伸。你只是无聊了，不是真的想要。",
+    "长期熬夜加刺激，会把精力和专注一起掏空。今晚早点关灯。",
+    "你现在的累，可能不是缺刺激，是缺一觉好睡眠。",
+    "反复透支身体，激素节律和恢复都会受影响。今晚先把手机放远。"
   ],
   normal:[
     "今天也稳住了，继续。",
     "欲望会来，也会走，你只要不回应它。",
     "把注意力放回手头的事，忙起来就赢了。",
-    "每一次忍住，都是在给未来的自己攒底气。"
+    "每一次忍住，都是在给未来的自己攒底气。",
+    "守住的不只是今天，还有你的睡眠、精力和对自己的信任。",
+    "别等身体报警才停。起身走走，喝口水，就是给大脑换条路。",
+    "你越能延迟那几秒的满足，就越能拿回生活的主动权。"
   ],
   energy:[
     "看到你越来越有劲儿，我也燃起来了！",
     "这股气势保持住，你正在脱胎换骨。",
     "今天的你，比昨天更自由。",
-    "记住现在的感觉，这就是赢的滋味。"
+    "记住现在的感觉，这就是赢的滋味。",
+    "精力回来了，眼神也会变亮。继续把这份底气攒下去。",
+    "你正在把被冲动抢走的专注力和自信，一点点拿回来。"
   ]
 };
 let mascotKey="normal", bubbleTimer=null;
@@ -4030,26 +4327,46 @@ const MASCOT_IDLE_LINES = {
     "没关系，先抱抱自己。",
     "今天翻篇，明天重新开始。",
     "别怕，我陪着你。",
-    "先缓一缓，什么都不用想。"
+    "先缓一缓，什么都不用想。",
+    "喝口水，离开屏幕一会儿吧。",
+    "一次失手，不代表你之前的努力都白费了。",
+    "今晚先睡好，明天再把节奏找回来。",
+    "别用下一次刺激，去盖住这一次的难受。",
+    "你愿意回来，就已经在往回走了。"
   ],
   tired:[
     "累了就靠一会儿，我在。",
     "先歇五分钟，不着急。",
     "慢慢来，我陪你缓一缓。",
-    "喝口水，我等你回来。"
+    "喝口水，我等你回来。",
+    "深夜最容易透支精力，早点关灯吧。",
+    "起身走两步，比继续硬刷有用。",
+    "你不是不够自律，你只是太累了。",
+    "手机放远一点，眼睛也歇一会儿。",
+    "把今晚睡好，就是最实在的自律。"
   ],
   normal:[
     "今天也稳稳的，我在呢。",
     "喝口水，伸个懒腰吧。",
     "别急，一步一步来。",
     "我一直在这儿陪着你。",
-    "今天的你，很稳。"
+    "今天的你，很稳。",
+    "长期纵欲伤精力，别拿身体换那几秒。",
+    "专注力回来了，做事都会顺一点。",
+    "每忍住一次，你对自己的信任就多一分。",
+    "别久坐，站起来活动一下肩颈。",
+    "把手机扣下，去做一件小事吧。",
+    "你的睡眠、精力和底气，都值得被守住。"
   ],
   energy:[
     "今天的你闪闪发光！",
     "燃起来啦，继续保持！",
     "看你这么有劲儿，我也想蹦一下！",
-    "这份好状态，值得记住。"
+    "这份好状态，值得记住。",
+    "精力充足的感觉，比那几秒爽多了吧。",
+    "继续守住睡眠和专注，你会越来越稳。",
+    "把这份底气带去今天要做的事里吧。",
+    "你正在把身体的状态一点点养回来。"
   ]
 };
 const MASCOT_ALL_ACTS = ["act-breathe","act-hop","act-sway","act-peek","act-stretch","act-bounce","act-wave","act-cheer","act-palm","arm-wave","arm-cheer","is-regret"];
@@ -4172,12 +4489,28 @@ const DAILY_QUOTES = [
   "真正的自由，不是想做什么就做什么，是不想做什么就能不做。",
   "深夜里做的决定，白天要加倍偿还。",
   "每一次忍住，意志的肌肉记忆就强一分。",
-  "别看不起一天的坚持，万丈高楼，都是一天一天盖的。"
+  "别看不起一天的坚持，万丈高楼，都是一天一天盖的。",
+  "长期被欲望牵着走，先被透支的往往是睡眠、精力和专注力。",
+  "反复破戒最伤的不是那几秒，而是你对自己的信任。",
+  "守住今晚的睡眠，就是守住明天的清醒和底气。",
+  "那几秒的快感很短，身体的恢复却要很久。别拿长期换一时。",
+  "高频刺激会把大脑的快乐门槛越抬越高，让你对日常越来越没耐心。",
+  "真正的恢复不是憋着，而是把精力还给睡眠、运动和真实的生活。",
+  "你不是缺那点刺激，你是缺一次好好休息、重新掌控自己的感觉。",
+  "别在空虚的时候做决定，也别在疲惫的时候考验意志。",
+  "把手机放远一点，把手边的事做起来，冲动就少了一半。",
+  "偶尔失手别急着骂自己，先停下来，别再继续透支身体。",
+  "你对身体的每一次善待，都会在明天的状态里还给你。",
+  "专注力、睡眠和稳定的情绪，都是戒出来的底气。",
+  "别让短暂的多巴胺，替你决定接下来几天的精神状态。",
+  "能停下来的人，不是没有欲望，是不再把欲望当命令。",
+  "今晚少刷十分钟，明天就多一点精神和耐心。",
+  "长期纵欲、熬夜和高压，可能打乱激素节律和身体恢复；别等身体报警才开始收手。"
 ];
 const TRIGGERS = ["深夜独处","压力大","无聊","刷到刺激内容","情绪低落","其他"];
 /* 当前网页版本：每次发布同步更新这里与 dist/version.json 的 versionCode/versionName */
-const WEB_VERSION_CODE = 56;
-const WEB_VERSION_NAME = "4.12-dev38";
+const WEB_VERSION_CODE = 61;
+const WEB_VERSION_NAME = "4.12-dev43";
 
 /* ================= 账号层（v4.0 云端账号：token + 云端资料；游客仍可用本机数据） ================= */
 const DEV_MODE = /(^|\/)dev\.html$/.test(location.pathname) || /[?&]dev=1(&|$)/.test(location.search);
@@ -5122,6 +5455,8 @@ window.appBack=function(){
   try{
     const auth=document.getElementById("authScreen");
     if(auth && auth.classList.contains("show")) return true;
+    const wakeOv=document.getElementById("sosWakeOverlay");
+    if(wakeOv && wakeOv.classList.contains("show")){ closeSosWake(); return true; }
     const sosOv=document.getElementById("sosOverlay");
     if(sosOv && sosOv.classList.contains("show")){
       if(SOS_STATE){
@@ -5631,6 +5966,7 @@ function drawSosPage(){
   const body=document.getElementById("sosPageBody");
   if(!body) return;
   if(typeof closeSosCalm15==="function") closeSosCalm15();
+  if(typeof closeSosWake==="function") closeSosWake();
   const u=curUser();
   if(!u){
     body.innerHTML=`<div class="peer-login glass"><div class="peer-login-orb"><img src="assets/xiaoxiaoxi/sos-beg.webp?v=22" alt="小小熄"></div>
@@ -5657,38 +5993,83 @@ function drawSosPage(){
     </div>
     <div class="sos-warm-note">不用想好怎么开口，按下去，会有人愿意陪你撑过这一阵。</div>
     <div class="sos-calm-card">
-      <div class="sos-calm-head"><b>先稳住一下</b><small>选一件最不费力的小事</small></div>
+      <div class="sos-calm-head"><b>先稳住一下</b><small>选一个能拉住你的</small></div>
       <div class="sos-calm-grid">
-        <button type="button" class="sos-calm-item" onclick="showView('view-friends')">
-          <span class="sos-calm-ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="8.4" r="3"/><path d="M3.5 19c.6-3 2.4-4.6 5.5-4.6s4.9 1.6 5.5 4.6"/><path d="M15.5 6.2a2.7 2.7 0 0 1 0 5.2"/><path d="M16.9 14.4c2 .5 3.1 1.8 3.5 4.3"/></svg></span>
-          <b>找好友</b><small>去好友页</small>
-        </button>
         <button type="button" class="sos-calm-item" onclick="openSosCalm15()">
           <span class="sos-calm-ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M5.2 10.2c1.9-2.4 4.5-2.6 6.8-.2 2.3-2.4 4.9-2.2 6.8.2"/><path d="M4 14.2c2.2-2.2 4.6-2.2 6.8 0 2.2-2.2 4.6-2.2 6.8 0"/><path d="M6.3 18c1.4-1.3 3-1.3 4.4 0 1.4-1.3 3-1.3 4.4 0"/></svg></span>
           <b>缓口气</b><small>小小熄陪你待会儿</small>
         </button>
+        <button type="button" class="sos-calm-item sos-wake-item" id="sosWakeBtn" onpointerdown="sosWakeHoldStart(event)" onpointerup="sosWakeHoldCancel(event)" onpointercancel="sosWakeHoldCancel(event)" onpointerleave="sosWakeHoldCancel(event)" onkeydown="sosWakeKeyDown(event)" onkeyup="sosWakeKeyUp(event)" oncontextmenu="return false" aria-label="骂醒我，长按 1.5 秒">
+          <span class="sos-calm-ico sos-wake-ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M13 2 5.5 13.2H11l-1 8.8 8-12.2h-5.4L13 2Z"/></svg></span>
+          <b>骂醒我</b><small id="sosWakeHint">长按 1.5 秒</small>
+          <svg class="sos-wake-border" aria-hidden="true" viewBox="0 0 100 68" preserveAspectRatio="none"><rect class="track" x="1.5" y="1.5" width="97" height="65" rx="12.5" pathLength="100" vector-effect="non-scaling-stroke"/><rect class="fill" id="sosWakeRingFill" x="1.5" y="1.5" width="97" height="65" rx="12.5" pathLength="100" vector-effect="non-scaling-stroke"/></svg>
+        </button>
         <button type="button" class="sos-calm-item" onclick="openSosHotlineSheet()">
-          <span class="sos-calm-ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M6.6 4.6 8.3 4c.5-.2 1 .1 1.2.6l1.3 3c.2.5 0 1.1-.4 1.4l-1.3 1a11.3 11.3 0 0 0 4.9 4.9l1-1.3c.4-.5.9-.6 1.4-.4l3 1.3c.5.2.8.8.6 1.3l-.6 1.7c-.2.6-.8 1-1.4.9C10.4 20 4 13.6 3.7 5.9c0-.6.3-1.1.9-1.3Z"/><path d="M15.6 4.6c1.8.4 3 1.6 3.4 3.4"/></svg></span>
+          <span class="sos-calm-ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M6.6 4.6 8.3 4c.5-.2 1 .1 1.2.6l1.3 3c.2.5 0 1.1-.4 1.4l-1.3 1a11.3 11.3 0 0 0 5.9 5.9l1-1.3c.3-.4.9-.6 1.4-.4l3 1.3c.5.2.8.7.6 1.2l-.6 1.7c-.2.6-.8 1-1.4 1C10.3 17.4 6.6 13.7 5.6 5.6c0-.6.4-1.2 1-1z"/></svg></span>
           <b>心理热线</b><small>12356</small>
         </button>
       </div>
     </div>`;
 }
 /* ================= v4.12-dev31：缓口气 15 秒（微光 + 沉重呼吸 + 鼓励人声） ================= */
-let SOS_CALM15_TIMER = null, SOS_CALM15_END = 0, SOS_CALM15_FINISHED = false, SOS_CALM15_AUDIO = null, SOS_CALM15_DONE = false;
+let SOS_CALM15_TIMER = null, SOS_CALM15_END = 0, SOS_CALM15_FINISHED = false, SOS_CALM15_AUDIO = null, SOS_CALM15_DONE = false, SOS_CALM15_SET = null, SOS_CALM15_LAST = -1, SOS_CALM15_AUDIO_ENDED = false, SOS_CALM15_HOLD_SINCE = 0;
 const SOS_CALM15_MS = 15000;
-const SOS_CALM15_LINES = [
-  { t:0,    text:"先不用做什么，把手机放下一会儿。" },
-  { t:1.50, text:"你可以的。" },
-  { t:2.80, text:"你一定可以的。" },
-  { t:4.30, text:"相信你自己。" },
-  { t:5.79, text:"相信你自己。" },
-  { t:7.28, text:"加油，你可以的。" },
-  { t:9.40, text:"你已经在撑了，慢一点也没关系。" }
+const SOS_CALM15_LAST_KEY = DEV_MODE ? "zichi_dev_calm15_last_v1" : "zichi_calm15_last_v1";
+const SOS_CALM15_SETS = [
+  { id:1, src:"assets/sos/calm1.mp3?v=41", lines:[
+    { t:0,     text:"先不用急着好起来。" },
+    { t:2.59,  text:"我在这儿，陪你坐一会儿。" },
+    { t:5.67,  text:"来，慢慢吸一口气……" },
+    { t:8.93,  text:"再慢慢呼出来。" },
+    { t:11.52, text:"这一阵会过去的，我陪着你。" }
+  ]},
+  { id:2, src:"assets/sos/calm2.mp3?v=41", lines:[
+    { t:0,     text:"停一下，先把肩膀放松。" },
+    { t:2.49,  text:"现在，不用逼自己马上好。" },
+    { t:5.07,  text:"跟着我，慢慢吸一口气……" },
+    { t:8.54,  text:"好，再慢慢把它呼出来。" },
+    { t:11.10, text:"你已经在撑了，我陪着你。" }
+  ]},
+  { id:3, src:"assets/sos/calm3.mp3?v=41", lines:[
+    { t:0,     text:"先把手机放低一点。" },
+    { t:1.87,  text:"让眼睛，离开屏幕一会儿。" },
+    { t:4.86,  text:"慢慢吸气，数到四……" },
+    { t:8.10,  text:"再缓缓呼气，数到六。" },
+    { t:11.19, text:"这几秒，只用来照顾你自己。" }
+  ]},
+  { id:4, src:"assets/sos/calm4.mp3?v=41", lines:[
+    { t:0,     text:"你现在的难受，不是你的错。" },
+    { t:3.17,  text:"先坐下来，让脚踩稳地面。" },
+    { t:6.15,  text:"吸一口气，不用很用力……" },
+    { t:8.98,  text:"呼出来，把力气还给自己。" },
+    { t:11.74, text:"这一阵会慢慢退下去的。" }
+  ]},
+  { id:5, src:"assets/sos/calm5.mp3?v=41", lines:[
+    { t:0,     text:"别急，我们先只过这一分钟。" },
+    { t:2.57,  text:"听我的声音，慢慢把气吸满。" },
+    { t:5.66,  text:"停一下，再轻轻呼出来……" },
+    { t:8.76,  text:"感觉到了吗，身体正在慢下来。" },
+    { t:11.93, text:"你不用一个人扛，我在。" }
+  ]}
 ];
+function calm15PickSet(){
+  let last=-1;
+  if(SOS_CALM15_LAST>=0) last=SOS_CALM15_LAST;
+  else { try{ last=Number(localStorage.getItem(SOS_CALM15_LAST_KEY)); }catch(e){} }
+  if(!(last>=0 && last<SOS_CALM15_SETS.length)) last=-1;
+  const pool=[];
+  for(let i=0;i<SOS_CALM15_SETS.length;i++){ if(i!==last) pool.push(i); }
+  const idx=pool[Math.floor(Math.random()*pool.length)];
+  SOS_CALM15_LAST=idx;
+  try{ localStorage.setItem(SOS_CALM15_LAST_KEY,String(idx)); }catch(e){}
+  return SOS_CALM15_SETS[idx];
+}
 function openSosCalm15(){
   closeSosCalm15(true);
-  SOS_CALM15_DONE=false; SOS_CALM15_FINISHED=false;
+  try{ if(typeof closeSosWake==="function") closeSosWake(); }catch(e){}
+  SOS_CALM15_DONE=false; SOS_CALM15_FINISHED=false; SOS_CALM15_AUDIO_ENDED=false; SOS_CALM15_HOLD_SINCE=0;
+  const set=calm15PickSet();
+  SOS_CALM15_SET=set;
   let ov=document.getElementById("calm15Overlay");
   if(!ov){
     ov=document.createElement("div");
@@ -5700,74 +6081,75 @@ function openSosCalm15(){
     </div>
     <button type="button" class="calm15-close" aria-label="关闭缓口气" onclick="closeSosCalm15()">×</button>
     <div class="calm15-stage" id="calm15Stage">
-      <div class="calm15-kicker">先缓缓，不着急</div>
+      <div class="calm15-kicker">我在这儿，慢慢来</div>
       <div class="calm15-art"><img src="assets/xiaoxiaoxi/mascot-rescued.webp?v=31" alt="小小熄陪着你"></div>
-      <div class="calm15-copy" id="calm15Copy" aria-live="polite">先不用做什么，把手机放下一会儿。</div>
+      <div class="calm15-copy" id="calm15Copy" aria-live="polite">${set.lines[0].text}</div>
       <div class="calm15-progress" aria-hidden="true"><i id="calm15Bar"></i></div>
       <div class="calm15-time" id="calm15Time">15</div>
       <div class="calm15-actions" id="calm15Actions">
-        <button type="button" class="calm15-done-btn" id="calm15DoneBtn" onclick="finishSosCalm15Early()">我缓过来了</button>
+        <button type="button" class="calm15-done-btn" id="calm15DoneBtn" onclick="closeSosCalm15()">我缓过来了</button>
       </div>
-      <div class="calm15-result" id="calm15Result" hidden></div>
     </div>
-    <audio id="calm15Audio" preload="auto" src="assets/sos/breathe15.mp3?v=31"></audio>`;
+    <audio id="calm15Audio" preload="auto" src="${set.src}"></audio>`;
   ov.classList.add("show"); ov.setAttribute("aria-hidden","false");
   document.body.classList.add("calm15-open");
   SOS_CALM15_AUDIO=document.getElementById("calm15Audio");
   if(SOS_CALM15_AUDIO){
-    try{ SOS_CALM15_AUDIO.currentTime=0; SOS_CALM15_AUDIO.volume=1; const pr=SOS_CALM15_AUDIO.play(); if(pr&&pr.catch) pr.catch(function(){}); }catch(e){}
+    SOS_CALM15_AUDIO.onended=function(){
+      SOS_CALM15_AUDIO_ENDED=true;
+      if(SOS_CALM15_DONE) return;
+      const elapsed=performance.now()-(SOS_CALM15_END-SOS_CALM15_MS);
+      if(elapsed>=SOS_CALM15_MS){ SOS_CALM15_FINISHED=true; finishSosCalm15Timeout(); }
+    };
+    SOS_CALM15_AUDIO.onerror=function(){ SOS_CALM15_AUDIO_ENDED=true; };
+    try{
+      SOS_CALM15_AUDIO.currentTime=0; SOS_CALM15_AUDIO.volume=1;
+      const pr=SOS_CALM15_AUDIO.play();
+      if(pr&&pr.catch) pr.catch(function(){ SOS_CALM15_AUDIO_ENDED=true; });
+    }catch(e){ SOS_CALM15_AUDIO_ENDED=true; }
   }
   SOS_CALM15_END=performance.now()+SOS_CALM15_MS;
   updateSosCalm15(0);
   if(SOS_CALM15_TIMER) clearInterval(SOS_CALM15_TIMER);
   SOS_CALM15_TIMER=setInterval(function(){
     if(!document.getElementById("calm15Overlay") || SOS_CALM15_DONE) return;
-    const elapsed=Math.min(15000, performance.now()-(SOS_CALM15_END-15000));
+    const elapsed=Math.min(SOS_CALM15_MS, performance.now()-(SOS_CALM15_END-SOS_CALM15_MS));
     updateSosCalm15(elapsed);
-    if(elapsed>=15000){ SOS_CALM15_FINISHED=true; finishSosCalm15Timeout(); }
+    if(elapsed>=SOS_CALM15_MS){
+      SOS_CALM15_FINISHED=true;
+      const a=SOS_CALM15_AUDIO;
+      const stillPlaying=!!(a && !SOS_CALM15_AUDIO_ENDED && !a.ended && !a.paused && !a.error);
+      if(stillPlaying){
+        const now=performance.now();
+        if(!SOS_CALM15_HOLD_SINCE) SOS_CALM15_HOLD_SINCE=now;
+        if(now-SOS_CALM15_HOLD_SINCE>=1800){ finishSosCalm15Timeout(); }
+        return;
+      }
+      finishSosCalm15Timeout();
+    }
   }, 100);
 }
 function updateSosCalm15(elapsed){
   const sec=elapsed/1000;
-  let copy=SOS_CALM15_LINES[0].text;
-  for(let i=0;i<SOS_CALM15_LINES.length;i++){ if(sec>=SOS_CALM15_LINES[i].t) copy=SOS_CALM15_LINES[i].text; }
+  const lines=(SOS_CALM15_SET && SOS_CALM15_SET.lines) ? SOS_CALM15_SET.lines : [];
+  let copy=lines.length?lines[0].text:"先不用急着好起来。";
+  for(let i=0;i<lines.length;i++){ if(sec>=lines[i].t) copy=lines[i].text; }
   const c=document.getElementById("calm15Copy"); if(c) c.textContent=copy;
   const bar=document.getElementById("calm15Bar"); if(bar) bar.style.transform="scaleX("+Math.max(0,Math.min(1,elapsed/15000))+")";
   const tm=document.getElementById("calm15Time"); if(tm) tm.textContent=String(Math.max(0,Math.ceil((15000-elapsed)/1000)));
 }
-function stopSosCalm15Audio(){ if(SOS_CALM15_AUDIO){ try{SOS_CALM15_AUDIO.pause(); SOS_CALM15_AUDIO.currentTime=0;}catch(e){} } }
-function finishSosCalm15Early(){
-  if(SOS_CALM15_DONE) return;
-  SOS_CALM15_DONE=true; if(SOS_CALM15_TIMER){ clearInterval(SOS_CALM15_TIMER); SOS_CALM15_TIMER=null; }
-  stopSosCalm15Audio();
-  const st=document.getElementById("calm15Stage"); if(st) st.classList.add("is-early");
-  const c=document.getElementById("calm15Copy"); if(c) c.textContent="这一次，是你自己缓过来的。";
-  const act=document.getElementById("calm15Actions"); if(act) act.hidden=true;
-  const res=document.getElementById("calm15Result");
-  if(res){ res.hidden=false; res.innerHTML=`<div class="calm15-result-badge">你靠自己缓过来了</div><button type="button" class="calm15-primary" onclick="closeSosCalm15();showView('view-home')">收好这一刻，回到今天</button>`; }
-  vibrate([24,40,24]);
+function stopSosCalm15Audio(){
+  if(SOS_CALM15_AUDIO){
+    try{ SOS_CALM15_AUDIO.onended=null; SOS_CALM15_AUDIO.onerror=null; SOS_CALM15_AUDIO.pause(); SOS_CALM15_AUDIO.currentTime=0; }catch(e){}
+  }
 }
 function finishSosCalm15Timeout(){
   if(SOS_CALM15_DONE) return;
   SOS_CALM15_DONE=true; if(SOS_CALM15_TIMER){ clearInterval(SOS_CALM15_TIMER); SOS_CALM15_TIMER=null; }
   stopSosCalm15Audio();
   const st=document.getElementById("calm15Stage"); if(st) st.classList.add("is-timeout");
-  const k=document.querySelector(".calm15-kicker"); if(k) k.textContent="缓不过来也没关系";
-  const c=document.getElementById("calm15Copy"); if(c) c.textContent="不用硬扛，我们换一种方式帮你。";
-  const act=document.getElementById("calm15Actions"); if(act) act.hidden=true;
-  const res=document.getElementById("calm15Result");
-  if(res){
-    res.hidden=false;
-    res.innerHTML=`<div class="calm15-result-badge">不是你不够好，是这一下太重了</div>
-      <button type="button" class="calm15-primary" onclick="calm15AskForHelp()">请帮帮我</button>
-      <div class="calm15-sub-actions"><button type="button" onclick="closeSosCalm15();showView('view-friends')">找好友</button><button type="button" onclick="closeSosCalm15();openSosHotlineSheet()">心理热线 12356</button></div>
-      <button type="button" class="calm15-ghost" onclick="closeSosCalm15();showView('view-home')">先回首页</button>`;
-  }
-}
-function calm15AskForHelp(){
-  closeSosCalm15();
-  showView("view-sos");
-  if(curUser()) startSos(); else openAuth("login");
+  const btn=document.getElementById("calm15DoneBtn"); if(btn) btn.textContent="我缓过来了，返回";
+  const act=document.getElementById("calm15Actions"); if(act) act.hidden=false;
 }
 function closeSosCalm15(silent){
   if(SOS_CALM15_TIMER){ clearInterval(SOS_CALM15_TIMER); SOS_CALM15_TIMER=null; }
@@ -5775,7 +6157,7 @@ function closeSosCalm15(silent){
   const ov=document.getElementById("calm15Overlay");
   if(ov){ ov.classList.remove("show"); ov.setAttribute("aria-hidden","true"); }
   document.body.classList.remove("calm15-open");
-  SOS_CALM15_DONE=false; SOS_CALM15_FINISHED=false;
+  SOS_CALM15_DONE=false; SOS_CALM15_FINISHED=false; SOS_CALM15_SET=null; SOS_CALM15_AUDIO_ENDED=false; SOS_CALM15_HOLD_SINCE=0;
 }
 function openSosHotlineSheet(){
   openSheet(`<h3>心理热线</h3>
@@ -5786,6 +6168,392 @@ function openSosHotlineSheet(){
     <div class="sheet-btns"><button type="button" class="b-cancel" onclick="closeSheet()">先不拨打</button></div>`);
 }
 
+/* ================= v4.12-dev40：骂醒我（长按 1.5 秒 · 五段语音同步短句 + 震动） ================= */
+const SOS_WAKE_HOLD_MS = 1500;
+const SOS_WAKE_RING_C = 100;
+const SOS_WAKE_SCRIPTS = [
+  { line:"你是个<em>懦夫</em>。", big:true, src:"assets/sos/scold1.mp3?v=40", dur:1.18 },
+  { line:"手一滑，又把答应自己的话<em>全扔了</em>？", src:"assets/sos/scold2.mp3?v=40", dur:8.93 },
+  { line:"不是戒不掉，你是每次都选了<em>逃</em>。", src:"assets/sos/scold3.mp3?v=40", dur:11.42 },
+  { line:"躺着、躲着、刷着，你<em>甘心</em>一辈子这样？", src:"assets/sos/scold4.mp3?v=40", dur:12.28 },
+  { line:"手机扣下，站起来。离开这儿。", src:"assets/sos/scold5.mp3?v=40", dur:10.74 }
+];
+const SOS_WAKE_FULL_TEXT = "你是个懦夫。嘴上说要改，手一滑，又向那几秒钟的快感投降。你竟然为了这点刺激，把答应过自己的话全扔了？你的决心就这么廉价？别骗自己了。你不是戒不掉，你是每次都选了逃。明知道结束后只剩空虚和懊悔，你还是一次次点开。这不是享受，是被冲动牵着走。看看现在的你：躺着、躲着、刷着，连站起来走两步都不肯。你甘心一辈子这样？长期纵欲、反复破戒，耗掉的是你的精力、睡眠、专注和底气。现在，把手机扣下。站起来，离开这儿，去洗把脸，做二十个深蹲。没人能替你硬气起来。撑过这一阵，别再当那个只会事后后悔的懦夫。";
+let sosWakeHoldActive=false, sosWakeHoldStartAt=0, sosWakeHoldRaf=0, sosWakeHoldPointer=-1, sosWakeHintTimer=null, sosWakePulseTimers=[];
+let SOS_WAKE_AUDIO=null, sosWakeVoiceIdx=-1, sosWakeVoiceToken=0, sosWakeVoiceTimer=null, sosWakeVoiceRaf=0, sosWakeVoicePaused=false, sosWakeVoiceBlocked=false, sosWakeGestureBound=false, sosWakePrimeSeq=0;
+function sosWakeSetHint(t){
+  const h=document.getElementById("sosWakeHint"); if(h && h.textContent!==t) h.textContent=t;
+}
+function sosWakeClearPulses(){
+  if(sosWakePulseTimers && sosWakePulseTimers.length){
+    sosWakePulseTimers.forEach(function(id){ clearTimeout(id); });
+    sosWakePulseTimers=[];
+  }
+}
+function sosWakeGetAudio(){
+  if(!SOS_WAKE_AUDIO){
+    try{
+      SOS_WAKE_AUDIO=new Audio();
+      SOS_WAKE_AUDIO.preload="auto";
+      SOS_WAKE_AUDIO.setAttribute("playsinline","");
+      SOS_WAKE_AUDIO.setAttribute("webkit-playsinline","");
+    }catch(e){ SOS_WAKE_AUDIO=null; }
+  }
+  return SOS_WAKE_AUDIO;
+}
+function sosWakePrimeAudio(){
+  try{
+    const a=sosWakeGetAudio(); if(!a) return;
+    const seq=++sosWakePrimeSeq;
+    a.muted=true; a.src=SOS_WAKE_SCRIPTS[0].src;
+    const p=a.play();
+    if(p && p.then) p.then(function(){
+      if(seq!==sosWakePrimeSeq) return;
+      a.pause(); try{ a.currentTime=0; }catch(e){} a.muted=false;
+    }).catch(function(){ if(seq===sosWakePrimeSeq) a.muted=false; });
+    else { if(seq===sosWakePrimeSeq){ a.pause(); } a.muted=false; }
+  }catch(e){}
+}
+function sosWakeHoldStart(e){
+  if(e && e.type==="pointerdown" && e.pointerType==="mouse" && typeof e.button==="number" && e.button!==0) return;
+  if(e && e.preventDefault) e.preventDefault();
+  if(sosWakeHoldActive) return;
+  const btn=document.getElementById("sosWakeBtn"); if(!btn) return;
+  const openOv=document.getElementById("sosWakeOverlay");
+  if(openOv && openOv.classList.contains("show")) return;
+  sosWakeHoldActive=true;
+  sosWakeHoldPointer=(e && typeof e.pointerId==="number")?e.pointerId:-1;
+  sosWakeHoldStartAt=performance.now();
+  if(sosWakeHintTimer){ clearTimeout(sosWakeHintTimer); sosWakeHintTimer=null; }
+  btn.classList.add("holding"); btn.classList.remove("done");
+  sosWakeSetHint("别松手…");
+  const fill=document.getElementById("sosWakeRingFill"); if(fill) fill.style.strokeDashoffset=String(SOS_WAKE_RING_C);
+  try{ sosWakePrimeAudio(); }catch(err){}
+  try{ vibrate([28]); }catch(err){}
+  const tick=function(now){
+    if(!sosWakeHoldActive) return;
+    const p=Math.max(0,Math.min(1,(now-sosWakeHoldStartAt)/SOS_WAKE_HOLD_MS));
+    if(fill) fill.style.strokeDashoffset=String(SOS_WAKE_RING_C*(1-p));
+    if(p>=1){ sosWakeHoldComplete(); return; }
+    sosWakeHoldRaf=requestAnimationFrame(tick);
+  };
+  sosWakeHoldRaf=requestAnimationFrame(tick);
+}
+function sosWakeHoldCancel(e){
+  if(!sosWakeHoldActive) return;
+  const held=performance.now()-sosWakeHoldStartAt;
+  sosWakeHoldActive=false;
+  if(sosWakeHoldRaf){ cancelAnimationFrame(sosWakeHoldRaf); sosWakeHoldRaf=0; }
+  const btn=document.getElementById("sosWakeBtn"); if(btn) btn.classList.remove("holding");
+  const fill=document.getElementById("sosWakeRingFill"); if(fill) fill.style.strokeDashoffset=String(SOS_WAKE_RING_C);
+  sosWakeHoldPointer=-1;
+  try{ vibrate(0); }catch(err){}
+  if(held>=180){
+    sosWakeSetHint("再按久一点");
+    if(sosWakeHintTimer) clearTimeout(sosWakeHintTimer);
+    sosWakeHintTimer=setTimeout(function(){ if(!sosWakeHoldActive) sosWakeSetHint("长按 1.5 秒"); },1200);
+  }else sosWakeSetHint("长按 1.5 秒");
+}
+function sosWakeHoldComplete(){
+  if(!sosWakeHoldActive) return;
+  sosWakeHoldActive=false;
+  if(sosWakeHoldRaf){ cancelAnimationFrame(sosWakeHoldRaf); sosWakeHoldRaf=0; }
+  const btn=document.getElementById("sosWakeBtn"); if(btn){ btn.classList.remove("holding"); btn.classList.add("done"); }
+  const fill=document.getElementById("sosWakeRingFill"); if(fill) fill.style.strokeDashoffset="0";
+  sosWakeHoldPointer=-1;
+  try{ vibrate([90,50,160]); }catch(err){}
+  sosWakeSetHint("长按 1.5 秒");
+  openSosWake();
+  setTimeout(function(){ const b=document.getElementById("sosWakeBtn"); if(b) b.classList.remove("done"); },600);
+}
+function sosWakeKeyDown(e){
+  if(e.key!==" " && e.key!=="Enter") return;
+  if(e.repeat) return;
+  e.preventDefault(); sosWakeHoldStart(e);
+}
+function sosWakeKeyUp(e){
+  if(e.key!==" " && e.key!=="Enter") return;
+  e.preventDefault(); sosWakeHoldCancel(e);
+}
+function sosWakeSchedulePulses(){
+  sosWakeClearPulses();
+  [0,340,680,1020].forEach(function(ms,i){
+    sosWakePulseTimers.push(setTimeout(function(){
+      const ov=document.getElementById("sosWakeOverlay");
+      if(ov && ov.classList.contains("show")){ try{ vibrate(i===0?[34]:[18]); }catch(e){} }
+    },ms));
+  });
+}
+function sosWakeSetVoiceUI(mode){
+  const pill=document.getElementById("sosWakeVoicePill"), label=document.getElementById("sosWakeVoiceLabel"), icon=document.getElementById("sosWakeVoiceIcon");
+  if(!pill) return;
+  if(mode==="playing"){
+    pill.disabled=false;
+    if(label) label.textContent="语音骂醒中 · 点一下暂停";
+    if(icon) icon.textContent="❚❚";
+  }else if(mode==="paused"){
+    if(label) label.textContent="已暂停 · 点一下继续";
+    if(icon) icon.textContent="▶";
+  }else if(mode==="blocked"){
+    if(label) label.textContent="点一下播放骂醒语音";
+    if(icon) icon.textContent="▶";
+  }else if(mode==="done"){
+    if(label) label.textContent="语音听完了 · 点一下再听一遍";
+    if(icon) icon.textContent="↻";
+  }else{
+    if(label) label.textContent="语音骂醒 · 共 5 段";
+    if(icon) icon.textContent="▶";
+  }
+}
+function sosWakeHighlight(idx, allDone){
+  const wrap=document.querySelector(".wake-lines"); if(!wrap) return;
+  wrap.classList.toggle("all-done",!!allDone);
+  const active=idx>=0?idx:0;
+  const prevRaw=wrap.dataset.wakeIdx;
+  const prevIdx=prevRaw===undefined?-1:Number(prevRaw);
+  if(prevIdx!==active){
+    wrap.dataset.wakeIdx=String(active);
+    wrap.classList.remove("is-beat");
+    void wrap.offsetWidth;
+    wrap.classList.add("is-beat");
+  }
+  const els=wrap.querySelectorAll(".wake-line");
+  els.forEach(function(el,i){
+    const d=i-active;
+    el.classList.toggle("on",d===0);
+    el.classList.toggle("is-prev",d===-1);
+    el.classList.toggle("is-next",d===1);
+    el.setAttribute("aria-current",d===0?"true":"false");
+    el.setAttribute("aria-hidden",Math.abs(d)>1?"true":"false");
+  });
+  const bar=document.getElementById("sosWakeVoiceBar");
+  if(bar && (idx<0 && !allDone)) bar.style.width="0%";
+}
+function sosWakeVoiceBarLoop(){
+  if(sosWakeVoiceRaf){ cancelAnimationFrame(sosWakeVoiceRaf); sosWakeVoiceRaf=0; }
+  const step=function(){
+    sosWakeVoiceRaf=0;
+    const ov=document.getElementById("sosWakeOverlay");
+    if(!ov || !ov.classList.contains("show")) return;
+    const a=SOS_WAKE_AUDIO;
+    if(sosWakeVoiceIdx>=0 && sosWakeVoiceIdx<SOS_WAKE_SCRIPTS.length && a && !sosWakeVoicePaused && !sosWakeVoiceBlocked){
+      let total=0, before=0;
+      SOS_WAKE_SCRIPTS.forEach(function(x,i){ total+=x.dur; if(i<sosWakeVoiceIdx) before+=x.dur; });
+      const cur=Math.max(0,Math.min(SOS_WAKE_SCRIPTS[sosWakeVoiceIdx].dur,Number(a.currentTime)||0));
+      const bar=document.getElementById("sosWakeVoiceBar");
+      if(bar) bar.style.width=Math.min(100,((before+cur)/total)*100).toFixed(1)+"%";
+      sosWakeVoiceRaf=requestAnimationFrame(step);
+    }
+  };
+  sosWakeVoiceRaf=requestAnimationFrame(step);
+}
+function sosWakeVoiceStop(){
+  sosWakeVoiceToken++;
+  sosWakePrimeSeq++;
+  if(sosWakeVoiceTimer){ clearTimeout(sosWakeVoiceTimer); sosWakeVoiceTimer=null; }
+  if(sosWakeVoiceRaf){ cancelAnimationFrame(sosWakeVoiceRaf); sosWakeVoiceRaf=0; }
+  const a=SOS_WAKE_AUDIO;
+  if(a){ try{ a.onended=null; a.onerror=null; a.pause(); a.currentTime=0; }catch(e){} }
+  sosWakeVoiceIdx=-1; sosWakeVoicePaused=false; sosWakeVoiceBlocked=false;
+}
+function sosWakeVoicePlaySegment(idx){
+  const token=++sosWakeVoiceToken;
+  sosWakePrimeSeq++;
+  const ov=document.getElementById("sosWakeOverlay");
+  if(!ov || !ov.classList.contains("show")) return;
+  if(sosWakeVoiceTimer){ clearTimeout(sosWakeVoiceTimer); sosWakeVoiceTimer=null; }
+  if(idx>=SOS_WAKE_SCRIPTS.length){
+    sosWakeVoiceIdx=SOS_WAKE_SCRIPTS.length;
+    sosWakeVoicePaused=false; sosWakeVoiceBlocked=false;
+    sosWakeHighlight(SOS_WAKE_SCRIPTS.length-1,true);
+    sosWakeSetVoiceUI("done");
+    const bar=document.getElementById("sosWakeVoiceBar"); if(bar) bar.style.width="100%";
+    try{ vibrate([26,40,30]); }catch(e){}
+    return;
+  }
+  sosWakeVoiceIdx=idx; sosWakeVoicePaused=false; sosWakeVoiceBlocked=false;
+  sosWakeHighlight(idx,false);
+  sosWakeSetVoiceUI("playing");
+  const seg=SOS_WAKE_SCRIPTS[idx];
+  const a=sosWakeGetAudio();
+  if(!a){ sosWakeVoiceBlocked=true; sosWakeSetVoiceUI("blocked"); return; }
+  a.muted=false; a.volume=1;
+  try{ a.src=seg.src; a.currentTime=0; }catch(e){}
+  a.onended=function(){
+    if(token!==sosWakeVoiceToken) return;
+    a.onended=null;
+    sosWakeVoiceTimer=setTimeout(function(){
+      sosWakeVoiceTimer=null;
+      if(token===sosWakeVoiceToken) sosWakeVoicePlaySegment(idx+1);
+    },240);
+  };
+  a.onerror=function(){
+    if(token!==sosWakeVoiceToken) return;
+    sosWakeVoiceBlocked=true; sosWakeSetVoiceUI("blocked");
+  };
+  try{
+    const p=a.play();
+    if(p && p.then){
+      p.then(function(){
+        if(token!==sosWakeVoiceToken) return;
+        sosWakeVoiceBlocked=false;
+        if(sosWakeVoicePaused){ try{ a.pause(); }catch(e){} sosWakeSetVoiceUI("paused"); return; }
+        sosWakeSetVoiceUI("playing");
+        try{ vibrate([14]); }catch(e){}
+        sosWakeVoiceBarLoop();
+      }).catch(function(){
+        if(token!==sosWakeVoiceToken) return;
+        if(sosWakeVoicePaused){ sosWakeVoiceBlocked=false; sosWakeSetVoiceUI("paused"); return; }
+        sosWakeVoiceBlocked=true; sosWakeVoicePaused=false;
+        sosWakeSetVoiceUI("blocked");
+      });
+    }else{
+      sosWakeVoiceBarLoop();
+    }
+  }catch(e){ sosWakeVoiceBlocked=true; sosWakeSetVoiceUI("blocked"); }
+}
+function sosWakeVoiceStart(){
+  sosWakeVoiceStop();
+  sosWakeVoicePlaySegment(0);
+}
+function sosWakeVoiceTap(){
+  const ov=document.getElementById("sosWakeOverlay");
+  if(!ov || !ov.classList.contains("show")) return;
+  if(sosWakeVoiceBlocked || sosWakeVoiceIdx<0 || sosWakeVoiceIdx>=SOS_WAKE_SCRIPTS.length){
+    if(sosWakeVoiceIdx>=SOS_WAKE_SCRIPTS.length){ sosWakeVoiceStart(); }
+    else { sosWakeVoicePlaySegment(Math.max(0,sosWakeVoiceIdx)); }
+    return;
+  }
+  const a=SOS_WAKE_AUDIO; if(!a) return;
+  if(sosWakeVoicePaused){
+    if(a.ended){
+      const nextIdx=Math.min(SOS_WAKE_SCRIPTS.length, sosWakeVoiceIdx+1);
+      sosWakeVoicePaused=false;
+      sosWakeVoicePlaySegment(nextIdx);
+      return;
+    }
+    sosWakeVoicePaused=false;
+    a.play().then(function(){
+      if(sosWakeVoiceIdx<0 || sosWakeVoiceIdx>=SOS_WAKE_SCRIPTS.length) return;
+      sosWakeVoiceBlocked=false;
+      if(sosWakeVoicePaused){ try{ a.pause(); }catch(e){} sosWakeSetVoiceUI("paused"); return; }
+      sosWakeSetVoiceUI("playing"); sosWakeVoiceBarLoop();
+    }).catch(function(){
+      if(sosWakeVoicePaused){ sosWakeVoiceBlocked=false; sosWakeSetVoiceUI("paused"); return; }
+      sosWakeVoiceBlocked=true; sosWakeSetVoiceUI("blocked");
+    });
+  }else{
+    if(sosWakeVoiceTimer){ clearTimeout(sosWakeVoiceTimer); sosWakeVoiceTimer=null; }
+    try{ a.pause(); }catch(e){}
+    sosWakeVoicePaused=true; sosWakeSetVoiceUI("paused");
+    if(sosWakeVoiceRaf){ cancelAnimationFrame(sosWakeVoiceRaf); sosWakeVoiceRaf=0; }
+  }
+}
+function sosWakeGestureResume(){
+  const ov=document.getElementById("sosWakeOverlay");
+  if(!ov || !ov.classList.contains("show")) return;
+  if(sosWakeVoiceBlocked && !sosWakeVoicePaused){ sosWakeVoicePlaySegment(Math.max(0,sosWakeVoiceIdx)); }
+}
+function sosWakeToggleFull(btn){
+  const p=document.getElementById("sosWakeFullPanel"); if(!p) return;
+  const show=p.hidden;
+  p.hidden=!show;
+  if(btn){ btn.setAttribute("aria-expanded",show?"true":"false"); btn.textContent=show?"收起全文":"看语音全文"; }
+}
+function renderSosWake(){
+  const ov=document.getElementById("sosWakeOverlay"); if(!ov) return;
+  const embers=`<span class="wake-bloom"></span>
+    <span class="wake-ember" style="--x:8%;--d:9.4s;--s:2px;--dl:-2.6s;--dx:16px;--o:.42"></span>
+    <span class="wake-ember" style="--x:16%;--d:7.8s;--s:3px;--dl:-5.2s;--dx:-14px;--o:.5"></span>
+    <span class="wake-ember" style="--x:24%;--d:10.8s;--s:2px;--dl:-1.1s;--dx:18px;--o:.36"></span>
+    <span class="wake-ember" style="--x:34%;--d:8.6s;--s:3px;--dl:-6.3s;--dx:-10px;--o:.48"></span>
+    <span class="wake-ember" style="--x:44%;--d:11.6s;--s:2px;--dl:-3.8s;--dx:12px;--o:.34"></span>
+    <span class="wake-ember" style="--x:55%;--d:9.8s;--s:3px;--dl:-7.4s;--dx:-16px;--o:.46"></span>
+    <span class="wake-ember" style="--x:64%;--d:7.4s;--s:2px;--dl:-.8s;--dx:14px;--o:.4"></span>
+    <span class="wake-ember" style="--x:73%;--d:10.2s;--s:3px;--dl:-4.5s;--dx:-12px;--o:.52"></span>
+    <span class="wake-ember" style="--x:83%;--d:8.9s;--s:2px;--dl:-2.2s;--dx:15px;--o:.38"></span>
+    <span class="wake-ember" style="--x:91%;--d:11.2s;--s:3px;--dl:-6.8s;--dx:-18px;--o:.45"></span>`;
+  const lines=SOS_WAKE_SCRIPTS.map(function(x,i){ return `<p class="wake-line${i===0?" on":(i===1?" is-next":"")}" data-wake-line="${i}">${x.line}</p>`; }).join("");
+  ov.innerHTML=`<div class="wake-ambient" aria-hidden="true">${embers}</div>
+    <button type="button" class="wake-close" aria-label="关掉骂醒我" onclick="closeSosWake()">×</button>
+    <div class="wake-stage">
+      <div class="wake-kicker">骂醒我 · 语音同步</div>
+      <h2 class="wake-title">醒醒。</h2>
+      <div class="wake-title-rule" aria-hidden="true"></div>
+      <button type="button" class="wake-voice-pill" id="sosWakeVoicePill" onclick="sosWakeVoiceTap()" aria-label="播放或暂停骂醒语音">
+        <span class="wake-voice-row"><i id="sosWakeVoiceIcon" aria-hidden="true">▶</i><span class="wake-voice-main"><b id="sosWakeVoiceLabel">语音骂醒 · 共 5 段</b></span></span>
+        <span class="wake-voice-track" aria-hidden="true"><span id="sosWakeVoiceBar"></span></span>
+      </button>
+      <div class="wake-lines" aria-live="polite">${lines}</div>
+      <div class="wake-card">
+        <p class="wake-harm"><b>身体提醒：</b>长期纵欲、反复破戒，透支的不只是意志，还有你的<b>精力、睡眠、专注和底气</b>。</p>
+        <div class="wake-order">现在，把手机<em>扣下</em>。站起来，离开这儿——<em>去洗把脸，做 20 个深蹲</em>。</div>
+      </div>
+      <div class="wake-actions">
+        <button type="button" class="wake-btn-primary" onclick="closeSosWake();showToast('现在就去。别想了，动起来。')">我醒了，去动一下</button>
+        <div class="wake-util-row">
+          <button type="button" class="wake-util-btn" onclick="replaySosWake()">再骂一遍</button>
+          <span class="wake-util-sep" aria-hidden="true">·</span>
+          <button type="button" class="wake-util-btn" id="sosWakeFullBtn" aria-expanded="false" aria-controls="sosWakeFullPanel" onclick="sosWakeToggleFull(this)">看语音全文</button>
+          <span class="wake-util-sep" aria-hidden="true">·</span>
+          <button type="button" class="wake-util-btn" onclick="closeSosWake();openSosHotlineSheet()">心理热线 12356</button>
+        </div>
+      </div>
+      <div class="wake-full" id="sosWakeFullPanel" hidden><p>${SOS_WAKE_FULL_TEXT}</p></div>
+    </div>`;
+  ov.scrollTop=0;
+  sosWakeHighlight(0,false);
+}
+function openSosWake(){
+  try{ if(typeof closeSosCalm15==="function") closeSosCalm15(true); }catch(e){}
+  let ov=document.getElementById("sosWakeOverlay");
+  if(!ov){
+    ov=document.createElement("div");
+    ov.id="sosWakeOverlay"; ov.className="wake-overlay";
+    ov.setAttribute("role","dialog"); ov.setAttribute("aria-modal","true"); ov.setAttribute("aria-label","骂醒我");
+    document.body.appendChild(ov);
+  }
+  renderSosWake();
+  ov.classList.add("show");
+  document.body.classList.add("sos-wake-open");
+  sosWakeSetVoiceUI("idle");
+  sosWakeSchedulePulses();
+  try{ vibrate([110,60,140]); }catch(e){}
+  try{
+    if(!sosWakeGestureBound){
+      sosWakeGestureBound=true;
+      document.addEventListener("pointerup",sosWakeGestureResume,true);
+    }
+  }catch(e){}
+  sosWakeVoiceTimer=setTimeout(function(){
+    sosWakeVoiceTimer=null;
+    const o=document.getElementById("sosWakeOverlay");
+    if(o && o.classList.contains("show")) sosWakeVoicePlaySegment(0);
+  },90);
+}
+function replaySosWake(){
+  const ov=document.getElementById("sosWakeOverlay"); if(!ov || !ov.classList.contains("show")) return;
+  sosWakeVoiceStop();
+  renderSosWake();
+  sosWakeSetVoiceUI("idle");
+  sosWakeSchedulePulses();
+  try{ vibrate([48,40,80]); }catch(e){}
+  sosWakeVoiceTimer=setTimeout(function(){ sosWakeVoiceTimer=null; sosWakeVoicePlaySegment(0); },100);
+}
+function closeSosWake(){
+  sosWakeClearPulses();
+  sosWakeVoiceStop();
+  const ov=document.getElementById("sosWakeOverlay");
+  if(ov){ ov.classList.remove("show"); ov.innerHTML=""; }
+  document.body.classList.remove("sos-wake-open");
+  const btn=document.getElementById("sosWakeBtn"); if(btn) btn.classList.remove("holding","done");
+  const fill=document.getElementById("sosWakeRingFill"); if(fill) fill.style.strokeDashoffset=String(SOS_WAKE_RING_C);
+  sosWakeHoldActive=false;
+  if(sosWakeHoldRaf){ cancelAnimationFrame(sosWakeHoldRaf); sosWakeHoldRaf=0; }
+  if(sosWakeHintTimer){ clearTimeout(sosWakeHintTimer); sosWakeHintTimer=null; }
+  sosWakeSetHint("长按 1.5 秒");
+}
+
 /* ================= 探索 · 深夜的房间（v4.12-dev37 深度重做：主线四幕 + 访客图鉴 + 冲动剖面舱 + 夜航手账） ================= */
 let EXQ = null, EXQ_KEY = "", EXQ_TIMER = null, EXQ_RAF = 0, EXQ_RESET_ARMED = false, EXQ_RESET_TIMER = null;
 let EXQ_HOLD = null;
@@ -5793,7 +6561,7 @@ let EX_MODE = "home", EX_UI = {};
 
 function exStorePrefix(){ return DEV_MODE ? "zichi_dev_explore_v1_" : "zichi_explore_v1_"; }
 function exLabStoreKey(){ const u=curUser(); return exStorePrefix()+"lab_"+(u?encodeURIComponent(String(u.uid)):"guest"); }
-function xqDefault(){ return {v:3,runs:[],endings:{},monsters:{},notes:[],lab:null,labRuns:[]}; }
+function xqDefault(){ return {v:3,runs:[],endings:{},monsters:{},notes:[],lab:null,labRuns:[],guard:gkDefaultGuard()}; }
 function xqNormalize(raw){
   const d=xqDefault();
   if(!raw || typeof raw!=="object" || raw.v!==3) return d;
@@ -5812,6 +6580,7 @@ function xqNormalize(raw){
   }
   d.lab=(raw.lab && typeof raw.lab==="object" && raw.lab.scores)?raw.lab:null;
   d.labRuns=d.labRuns.filter(function(r){ return r && typeof r==="object" && r.scores; });
+  d.guard=gkNormalizeGuard(raw.guard);
   return d;
 }
 function xqEnsure(){
@@ -5835,6 +6604,9 @@ function xqStopAll(){
   EXQ_RESET_ARMED=false;
   if(EX_UI.lab && EX_UI.lab.wait){ EX_UI.lab.wait.pending=false; }
   if(EX_UI.room){ EX_UI.room.waveHolding=false; EX_UI.room.waveLast=0; }
+  if(EX_UI.guard && EX_UI.guard.flashTimer){ clearTimeout(EX_UI.guard.flashTimer); EX_UI.guard.flashTimer=null; }
+  if(GK_RESET_TIMER){ clearTimeout(GK_RESET_TIMER); GK_RESET_TIMER=null; }
+  GK_RESET_ARMED=false;
 }
 function exOnLeave(){
   xqStopAll();
@@ -5890,6 +6662,21 @@ function xqMonSvg(id){
       <path d="M52 80 Q60 75 68 80" fill="none" stroke="#5e1c1a" stroke-width="2.4" stroke-linecap="round"/>
       <path d="M54 86 Q60 90 66 86" fill="none" stroke="#ffcf9e" stroke-width="2" stroke-linecap="round" opacity=".75"/>
       <path d="M56 42 Q60 46 64 42" fill="none" stroke="#ffd5a8" stroke-width="2" stroke-linecap="round" opacity=".6"/>
+    </svg>`;
+  }
+  if(id==="long"){
+    return `<svg viewBox="0 0 120 120" aria-hidden="true"><defs><radialGradient id="gklA" cx="42%" cy="30%" r="80%"><stop offset="0" stop-color="#6570d8"/><stop offset=".48" stop-color="#30357e"/><stop offset="1" stop-color="#141637"/></radialGradient><linearGradient id="gklW" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#4c58b8"/><stop offset="1" stop-color="#171b49"/></linearGradient></defs>
+      <ellipse cx="60" cy="107" rx="36" ry="5" fill="rgba(8,10,36,.3)"/>
+      <path d="M15 76 Q28 62 40 74 T64 74 T88 74 T105 76 L108 98 Q92 86 78 97 T50 97 T22 97 Z" fill="url(#gklW)" opacity=".82"/>
+      <path d="M22 86 Q34 76 46 86 T70 86 T94 86 L96 103 Q82 94 68 103 T42 103 T26 103 Z" fill="#171b49" opacity=".94"/>
+      <path d="M35 49 L27 22 Q26 16 33 19 L52 37 Z" fill="#30357e"/><path d="M85 49 L93 22 Q94 16 87 19 L68 37 Z" fill="#30357e"/>
+      <circle cx="60" cy="63" r="34" fill="url(#gklA)"/>
+      <path d="M38 60 Q47 54 56 60" fill="none" stroke="#ffd28d" stroke-width="3.4" stroke-linecap="round"/>
+      <path d="M64 60 Q73 54 82 60" fill="none" stroke="#ffd28d" stroke-width="3.4" stroke-linecap="round"/>
+      <circle cx="47" cy="65" r="3.1" fill="#ffdc9e"/><circle cx="73" cy="65" r="3.1" fill="#ffdc9e"/>
+      <path d="M52 80 Q60 73 68 80" fill="none" stroke="#ffbc7c" stroke-width="2.5" stroke-linecap="round"/>
+      <path d="M24 62 A16 16 0 0 1 24 86" fill="none" stroke="#98a4f4" stroke-width="2.4" stroke-linecap="round" opacity=".48"/>
+      <path d="M16 56 A25 25 0 0 1 16 93" fill="none" stroke="#98a4f4" stroke-width="2.1" stroke-linecap="round" opacity=".28"/>
     </svg>`;
   }
   if(id==="jelly"){
@@ -6014,35 +6801,57 @@ function xqHubHtml(){
   let forms=0;
   Object.keys(s.monsters).forEach(function(k){ const m=s.monsters[k]; if(m && m.forms) forms+=Object.keys(m.forms).length; });
   const lab=s.lab;
+  const gd=s.guard||gkDefaultGuard(); const meta=gd.meta||{}; const grun=gd.run;
+  const notesCount=(meta.notes||[]).length;
+  let heroMeta="还没开始 · 七夜卡牌守灯";
+  let heroCta="开始守夜 ›";
+  if(grun){
+    if(grun.stage==="complete"){ heroMeta=`七夜已完成 · 灯芯 ${grun.lamp}/${grun.maxLamp} · 可再开一轮`; heroCta="再守一轮 ›"; }
+    else if(grun.stage==="fail"){ heroMeta=`第 ${grun.night}/7 夜失守 · 可复盘再守`; heroCta="复盘这一夜 ›"; }
+    else if(grun.stage==="reward"){ heroMeta=`第 ${grun.night} 夜天亮 · 选补给进下一夜`; heroCta="选补给 ›"; }
+    else if(grun.stage==="play"){ heroMeta=`进行中 · 第 ${grun.night}/7 夜 · 回合 ${grun.live?grun.live.turn:1} · 灯芯 ${grun.lamp}/${grun.maxLamp}`; heroCta="继续守夜 ›"; }
+    else { heroMeta=`第 ${grun.night}/7 夜待入夜 · 灯芯 ${grun.lamp}/${grun.maxLamp}`; heroCta="进入第 "+grun.night+" 夜 ›"; }
+  }else if(meta.bestNight || notesCount){
+    heroMeta=`最高守到第 ${meta.bestNight||0}/7 夜 · 手册 ${notesCount}/7 · 可开新七夜`;
+  }
   return `<div class="xp-hub">
     <div class="xp-hub-head">
-      <span class="xp-hub-tag">熄灯之后 · 深夜的房间</span>
-      <div class="xp-hub-title">一个晚上，<br>往深处走一遍</div>
-      <div class="xp-hub-sub">布置房间、遇见访客、按住光点冲浪、在岔路口做选择——天亮了，看看昨晚留下了什么。</div>
+      <span class="xp-hub-tag">熄灯之后 · 探索</span>
+      <div class="xp-hub-title">七夜很长，<br>把灯守住，也把自己养回来</div>
+      <div class="xp-hub-sub">主打《守夜人 · 七夜》卡牌守夜：七夜、行动牌组、夜规、遗物与补给，一个场景往深里玩；也可以走进深夜的房间、翻访客图鉴或做一次冲动剖面舱。</div>
     </div>
+    <button type="button" class="gk-hero" onclick="${grun&&grun.stage==='complete'?'gkStartNewRun()':'gkOpen()'}" aria-label="进入守夜人七夜">
+      <span class="gk-hero-art" aria-hidden="true"><i class="gk-hero-moon"></i><i class="gk-hero-lamp"></i><img src="assets/xiaoxiaoxi/mascot-daily.webp?v=33" alt=""></span>
+      <span class="gk-hero-body">
+        <span class="gk-hero-kicker">01 · 深玩主线 · 卡牌守夜</span>
+        <span class="gk-hero-title">守夜人 · 七夜</span>
+        <span class="gk-hero-desc">七个夜晚、七种访客与夜规。抽行动牌、攒护盾、稳住心灯，天亮升级牌组和遗物——冲动不是一次按死，是一波波守住。</span>
+        <span class="gk-hero-meta"><span>${xqEsc(heroMeta)}</span><span class="gk-hero-cta">${heroCta}</span></span>
+      </span>
+    </button>
     <div class="xp-cards">
       <button type="button" class="xp-card xp-card-night" onclick="exOpenMode('room')">
         <span class="xp-card-art xp-art-night" aria-hidden="true"><i class="art-moon"></i><i class="art-s1"></i><i class="art-s2"></i><i class="art-s3"></i><img src="assets/xiaoxiaoxi/mascot-daily.webp?v=33" alt=""><i class="art-sea"></i></span>
         <span class="xp-card-body">
-          <span class="xp-card-kicker">01 · 主线故事</span>
+          <span class="xp-card-kicker">02 · 剧情模式</span>
           <span class="xp-card-title">深夜的房间</span>
           <span class="xp-card-desc">约 6 分钟，四幕走完一个夜晚：布置房间、遇见访客、按住光冲浪、在岔路口做选择，天亮收下结果。</span>
-          <span class="xp-card-foot"><span>${runs?`已走过 ${runs} 晚 · 结局 ${endCount}/5`:"还没走过 · 今晚的房间空着"} · 一个场景往深里走</span><span class="xp-card-go">走进今晚 ›</span></span>
+          <span class="xp-card-foot"><span>${runs?`已走过 ${runs} 晚 · 结局 ${endCount}/5`:"还没走过 · 今晚的房间空着"} · 适合想安静走一遍</span><span class="xp-card-go">走进今晚 ›</span></span>
         </span>
       </button>
       <button type="button" class="xp-card xp-card-mon" onclick="exOpenMode('monsters')">
         <span class="xp-card-art xp-art-mon" aria-hidden="true">${xqMonSvg("night")}</span>
         <span class="xp-card-body">
-          <span class="xp-card-kicker">02 · 访客图鉴</span>
+          <span class="xp-card-kicker">03 · 访客图鉴</span>
           <span class="xp-card-title">四种深夜访客</span>
-          <span class="xp-card-desc">累、烦、空、孤单，会引来不同的访客。在主线里遇见它，看它何时来、为何变大、怎样退一点。</span>
+          <span class="xp-card-desc">累、烦、空、孤单，会引来不同的访客。在主线或守夜里遇见它，看它何时来、为何变大、怎样退一点。</span>
           <span class="xp-card-foot"><span>${unlocked?`已收集 ${unlocked}/4 只 · 结局变体 ${forms} 种`:"还没遇见访客 · 主线里会碰面"}</span><span class="xp-card-go">翻开图鉴 ›</span></span>
         </span>
       </button>
       <button type="button" class="xp-card xp-card-lab" onclick="exOpenMode('lab')">
         <span class="xp-card-art xp-art-lab" aria-hidden="true"><i class="art-dot d1"></i><i class="art-dot d2"></i><i class="art-dot d3"></i><span class="art-q">?</span></span>
         <span class="xp-card-body">
-          <span class="xp-card-kicker">03 · 2 分钟剖面舱</span>
+          <span class="xp-card-kicker">04 · 2 分钟剖面舱</span>
           <span class="xp-card-title">冲动剖面舱</span>
           <span class="xp-card-desc">三站连做：注意力隧道、未来折扣滑轨、等灯亮。看看你的冲动长什么样——不是考试，没有好坏。</span>
           <span class="xp-card-foot"><span>${lab?`上次：${lab.title} · 可重测`:"还没测过 · 约 2 分钟"}</span><span class="xp-card-go">开始测量 ›</span></span>
@@ -6050,15 +6859,15 @@ function xqHubHtml(){
       </button>
     </div>
     <div class="xp-foot">
-      <span>夜晚、访客和实验画像只存在这台设备，不上传、不排名，也不会催你每天来。</span>
+      <span>守夜进度、夜晚、访客和实验画像只存在这台设备，不上传、不排名，也不会催你每天来。</span>
       <div class="xv-foot-actions">
+        <button type="button" class="xv-album-link" onclick="gkOpenManual()">长夜手册 ${notesCount}/7</button>
         <button type="button" class="xv-album-link" onclick="exOpenMode('album')">夜航手账</button>
         <button type="button" class="xp-reset-btn${EXQ_RESET_ARMED?" armed":""}" onclick="exResetTap(event)">${EXQ_RESET_ARMED?"再点一次确认清空":"清空探索记录"}</button>
       </div>
     </div>
   </div>`;
 }
-
 function xqRoomSceneHtml(o){
   o=o||{};
   const setup=o.setup||{loc:"bed",light:"off",curtain:"open",state:"tired"};
@@ -7157,6 +7966,595 @@ function xqAfterRender(){
     }
   }
 }
+/* ================= v4.12-dev40：守夜人 · 七夜（深度卡牌守夜小游戏） ================= */
+const GK_STARTER_DECK=["breathe","breathe","breathe","breathe","move","move","wash","wash","phone","talk"];
+const GK_CARDS={
+  breathe:{name:"深呼吸",cost:1,tag:"安抚",icon:"🌬️",calm:10,up:{calm:15},desc:"冲动 -10",upDesc:"冲动 -15"},
+  move:{name:"起身走走",cost:1,tag:"行动",icon:"🚶",calm:6,shield:5,up:{calm:8,shield:6},desc:"冲动 -6 · 护盾 +5",upDesc:"冲动 -8 · 护盾 +6"},
+  wash:{name:"洗把脸",cost:1,tag:"行动",icon:"💧",calm:8,draw:1,up:{calm:11,draw:1},desc:"冲动 -8 · 抽 1 张",upDesc:"冲动 -11 · 抽 1 张"},
+  phone:{name:"扣下手机",cost:2,tag:"行动",icon:"📵",calm:20,shield:6,up:{cost:1,calm:22,shield:6},desc:"冲动 -20 · 护盾 +6",upDesc:"费用 1 · 冲动 -22 · 护盾 +6"},
+  talk:{name:"找个人说句话",cost:1,tag:"联结",icon:"💬",shield:8,draw:1,up:{shield:11,heal:2},desc:"护盾 +8 · 抽 1 张",upDesc:"护盾 +11 · 抽 1 张 · 灯芯 +2"},
+  squat:{name:"深蹲二十个",cost:2,tag:"行动",icon:"🏋️",calm:24,shield:4,up:{calm:32,shield:6},desc:"冲动 -24 · 护盾 +4",upDesc:"冲动 -32 · 护盾 +6"},
+  drink:{name:"喝口水",cost:0,tag:"行动",icon:"🥤",shield:2,draw:1,up:{shield:4,calm:3,draw:1},desc:"护盾 +2 · 抽 1 张",upDesc:"冲动 -3 · 护盾 +4 · 抽 1 张"},
+  write:{name:"写下理由",cost:1,tag:"清醒",icon:"📝",calm:6,comboN:2,comboCalm:8,up:{calm:8,comboCalm:12},desc:"冲动 -6；本回合已出 2 张牌时再 -8",upDesc:"冲动 -8；本回合已出 2 张牌时再 -12"},
+  call:{name:"喊一声小小熄",cost:1,tag:"联结",icon:"✨",calm:6,heal:4,up:{calm:9,heal:6},desc:"冲动 -6 · 灯芯 +4",upDesc:"冲动 -9 · 灯芯 +6"},
+  breath4:{name:"四拍慢呼吸",cost:2,tag:"安抚",icon:"🌀",calm:16,draw:2,up:{calm:22,draw:2},desc:"冲动 -16 · 抽 2 张",upDesc:"冲动 -22 · 抽 2 张"},
+  plan:{name:"如果—那么",cost:2,tag:"清醒",icon:"🧭",calm:14,shield:12,up:{calm:18,shield:16},desc:"冲动 -14 · 护盾 +12",upDesc:"冲动 -18 · 护盾 +16"},
+  leave:{name:"离开房间",cost:1,tag:"行动",icon:"🚪",calm:10,highN:55,highCalm:10,up:{calm:12,highCalm:14},desc:"冲动 -10；若冲动≥55 再 -10",upDesc:"冲动 -12；若冲动≥55 再 -14"}
+};
+const GK_REWARD_CARDS=["squat","drink","write","call","breath4","plan","leave"];
+const GK_RELICS={
+  lamp:{name:"小小熄的小夜灯",icon:"🏮",desc:"每回合第一张「安抚」牌额外 -4 冲动"},
+  heat:{name:"暖手宝",icon:"♨️",desc:"每回合开始获得 3 点护盾"},
+  shoes:{name:"运动鞋",icon:"👟",desc:"每回合第一张「行动」牌额外 -4 冲动"},
+  notes:{name:"空白便签",icon:"🗒️",desc:"每回合第一张「清醒」牌额外抽 1 张牌"},
+  thermos:{name:"保温杯",icon:"🥤",desc:"每夜第一回合额外获得 1 点能量"},
+  plush:{name:"小小熄的抱枕",icon:"🧸",desc:"灯芯上限 +10，并立刻回复 10 点灯芯"}
+};
+const GK_NOTES=[
+  {n:1,title:"睡眠与精力",sub:"被偷走的第一样东西",body:"频繁熬夜看刺激内容，会把入睡时间越拖越晚，深度睡眠变浅。第二天醒来像没充电：注意力散、脾气急、做事没劲。不是你不自律，是身体一直在欠债。把睡眠还回来，精力才有力气帮你守住冲动。",tip:"今晚试着提前 30 分钟关屏，把手机放到伸手够不到的地方。"},
+  {n:2,title:"注意力与耐心",sub:"为什么越来越坐不住",body:"高强度的快感刺激会不断抬高大脑对「有意思」的门槛。久而久之，读几页书、做完一件事都变得难熬，耐心越来越短。恢复不是靠狠忍，而是给大脑留出低刺激的空档：散步、发呆、运动、专心吃一顿饭。",tip:"冲动来时先做一件离线的小事 5 分钟：喝水、叠衣服、下楼走一圈。"},
+  {n:3,title:"情绪与压力",sub:"越自责越想逃",body:"破戒后的懊悔、羞耻和焦虑，会让人更想用同样的方式把自己麻醉一下，形成「压力大—刷刺激—更自责—更想刷」的循环。打断它的第一步不是骂自己，而是先停下来照顾当下的情绪，再做一个别的动作。",tip:"难受时先给情绪起个名字：「我现在是烦，不是想要」，然后离开屏幕两分钟。"},
+  {n:4,title:"关系与自我信任",sub:"答应自己的事算不算数",body:"把亲密简化成屏幕里的瞬时刺激，会让人对真实相处越来越没耐心；而一次次答应自己又失约，最先磨损的是「我说到做到」的底气。修复靠的不是发誓，而是积累一次次小的守信：说关灯就关灯，说放下就放下。",tip:"今天只承诺一件能做到的小事并完成它，比如按点放下手机。"},
+  {n:5,title:"身体与激素节律",sub:"别忽视身体发出的信号",body:"长期纵欲、反复熬夜和持续高压，可能影响睡眠质量、精力恢复、情绪稳定，也可能影响性功能表现和激素节律，个体差异很大。如果已经持续困扰，别自己吓自己，也别硬扛，挂泌尿外科、男科或心理门诊咨询专业医生。",tip:"如果已经出现持续疲劳、失眠或性功能困扰，记录症状并寻求正规医疗建议。"},
+  {n:6,title:"大脑可塑性",sub:"你在练哪一条回路",body:"大脑会反复加强你练得最多的那条回路。每次冲动来时立刻滑向刺激，这条回路就更顺手；每次先停几秒、换个动作，另一条回路就多一层刻痕。偶尔复发不是前功尽弃，重要的是你多快回到新的路上。",tip:"下次冲动来时先做 3 次慢呼吸，再决定下一步。哪怕只晚 10 秒也算赢。"},
+  {n:7,title:"自由与长期",sub:"不是憋着，是把选择权拿回来",body:"戒色不是把自己憋成苦行僧，而是不再让一时的冲动替你安排睡眠、精力和一整天的心情。偶尔失手不可怕，可怕的是拿它当放弃的理由。守住七夜，只是为了让你更清楚地看见：你完全可以把自己带回来。",tip:"把这七夜记住：冲动会来，也会走；你不需要每次都赢，只要每次都能回来。"}
+];
+const GK_NIGHTS=[
+  {n:1,title:"疲惫的潮",mon:"night",sub:"这一夜，累得像被抽空。手机成了最容易伸手的「休息」。",ruleShort:"每回合第一张「安抚」牌额外 -3 冲动",surge:9,atk:5,turns:4,start:38,hand:4,special:"firstCalm",dawn:"天亮了。你没有被「就放松一下」拖进更深的夜里。"},
+  {n:2,title:"烦躁的火",mon:"prick",sub:"白天憋着的火没散，今晚一点小事就想炸。",ruleShort:"「行动」牌每张额外 -2；「安抚」牌每张效果 -1（最低 -1）",surge:10,atk:6,turns:4,start:42,hand:4,special:"moveBonus",dawn:"火气没有被你越点越旺，它开始自己小下去。"},
+  {n:3,title:"空房间",mon:"jelly",sub:"没什么想干的，心空落落的，屏幕一遍遍自己亮起来。",ruleShort:"每回合多抽 1 张牌；每回合开始冲动额外 +2",surge:10,atk:6,turns:4,start:40,hand:5,special:"emptyRoom",surgeBonus:2,dawn:"空的时间被你用行动填了一点，而不是交给屏幕。"},
+  {n:4,title:"回声",mon:"echo",sub:"房间太安静，连呼吸都像有回声。越空越想刷。",ruleShort:"每回合第一张「联结」牌额外 -6 冲动，并抽 1 张牌",surge:10,atk:7,turns:4,start:44,hand:4,special:"firstTalk",dawn:"你没有一个人硬扛。开口，让回声变成了回应。"},
+  {n:5,title:"凌晨一点",mon:"night",sub:"最危险的时间到了。手机在床头，脑子却停不下来。",ruleShort:"第 2、4 回合开始，冲动额外 +6",surge:11,atk:7,turns:4,start:46,hand:4,special:"spike",spikeTurns:[2,4],spike:6,dawn:"凌晨一点过去了。你留在了灯这边。"},
+  {n:6,title:"手比脑子快",mon:"prick",sub:"还没想清楚，手已经点开了。今晚要练的是慢半拍。",ruleShort:"每回合第一张牌费用 -1；冲动 ≥70 时，反扑额外 +4",surge:11,atk:8,turns:5,start:46,hand:4,special:"fastHand",dawn:"你让手慢了半拍。半拍，就够把方向掰回来。"},
+  {n:7,title:"长夜",mon:"long",sub:"最后一夜，浪潮会两次冲到最高。不是要赢过欲望，是把它熬退。",ruleShort:"第 3、5 回合是浪潮峰值：冲动额外 +8；撑到天亮",surge:12,atk:9,turns:5,start:48,hand:4,special:"spike",spikeTurns:[3,5],spike:8,dawn:"天亮了。七夜很长，但你把自己带回来了。"}
+];
+let GK_RESET_ARMED=false, GK_RESET_TIMER=null;
+function gkDefaultGuard(){ return {run:null,meta:{wins:0,bestNight:0,totalNights:0,notes:[],history:[]}}; }
+function gkCardDef(fullId){
+  if(typeof fullId!=="string") return null;
+  const up=fullId.slice(-1)==="+";
+  const baseId=up?fullId.slice(0,-1):fullId;
+  const base=GK_CARDS[baseId]; if(!base) return null;
+  const d=Object.assign({},base);
+  if(up && base.up) Object.assign(d,base.up);
+  d.baseId=baseId; d.up=up; d.fullId=baseId+(up?"+":""); d.tagLabel=base.tag; d.descText=up&&base.upDesc?base.upDesc:base.desc;
+  return d;
+}
+function gkShuffle(arr){ const a=arr.slice(); for(let i=a.length-1;i>0;i--){ const j=Math.floor(Math.random()*(i+1)); const t=a[i]; a[i]=a[j]; a[j]=t; } return a; }
+function gkNormalizeLive(raw, nightNo){
+  const night=GK_NIGHTS[nightNo-1]||GK_NIGHTS[0];
+  const clean=function(a,cap){ return Array.isArray(a)?a.filter(function(id){return gkCardDef(id);}).slice(0,cap):[]; };
+  return {
+    turn:Math.max(1,Math.min(night.turns,Number(raw.turn)||1)),
+    impulse:Math.max(0,Math.min(99,Number(raw.impulse)||0)),
+    shield:Math.max(0,Number(raw.shield)||0),
+    energy:Math.max(0,Math.min(9,Number(raw.energy)||0)),
+    hand:clean(raw.hand,8),
+    draw:clean(raw.draw,30),
+    discard:clean(raw.discard,30),
+    played:Math.max(0,Number(raw.played)||0),
+    firstCardUsed:!!raw.firstCardUsed,
+    firstCalm:!!raw.firstCalm,
+    firstMove:!!raw.firstMove,
+    firstTalk:!!raw.firstTalk,
+    firstClear:!!raw.firstClear,
+    relicCalm:!!raw.relicCalm,
+    relicMove:!!raw.relicMove,
+    relicClear:!!raw.relicClear,
+    lastHit:raw.lastHit||null,
+    lastSurge:Number(raw.lastSurge)||0
+  };
+}
+function gkNormalizeGuard(raw){
+  const d=gkDefaultGuard(); if(!raw || typeof raw!=="object") return d;
+  const m=(raw.meta && typeof raw.meta==="object")?raw.meta:{};
+  d.meta.wins=Math.max(0,Number(m.wins)||0);
+  d.meta.bestNight=Math.max(0,Math.min(7,Number(m.bestNight)||0));
+  d.meta.totalNights=Math.max(0,Number(m.totalNights)||0);
+  d.meta.notes=Array.isArray(m.notes)?m.notes.map(Number).filter(function(n){return n>=1&&n<=7;}).filter(function(n,i,a){return a.indexOf(n)===i;}).sort():[];
+  d.meta.history=Array.isArray(m.history)?m.history.slice(0,12).filter(function(x){return x&&typeof x==="object";}):[];
+  const r=raw.run;
+  if(r && typeof r==="object"){
+    const night=Math.max(1,Math.min(7,Number(r.night)||1));
+    const maxLamp=Math.max(50,Math.min(160,Number(r.maxLamp)||70));
+    const lamp=Math.max(0,Math.min(maxLamp,Number(r.lamp)||0));
+    let deck=Array.isArray(r.deck)?r.deck.filter(function(id){return gkCardDef(id);}).slice(0,30):[];
+    if(!deck.length) deck=GK_STARTER_DECK.slice();
+    const relics=Array.isArray(r.relics)?r.relics.filter(function(id,i,a){return GK_RELICS[id]&&a.indexOf(id)===i;}).slice(0,10):[];
+    let stage=["intro","play","reward","fail","complete"].indexOf(r.stage)>=0?r.stage:"intro";
+    if(stage==="play" && (!r.live || typeof r.live!=="object")) stage="intro";
+    const run={night:night,lamp:lamp,maxLamp:maxLamp,deck:deck,relics:relics,stage:stage,live:null,nightStartLamp:Math.max(0,Math.min(maxLamp,Number(r.nightStartLamp)||lamp)),rewards:null,lastResult:r.lastResult||null,failReason:typeof r.failReason==="string"?r.failReason:"",completedAt:Number(r.completedAt)||0};
+    if(stage==="play") run.live=gkNormalizeLive(r.live, night);
+    if(stage==="reward"){
+      const rw=Array.isArray(r.rewards)?r.rewards.filter(function(o){return o&&typeof o==="object"&&o.type;}).slice(0,3):[];
+      if(rw.length) run.rewards=rw; else { stage="intro"; run.stage="intro"; }
+    }
+    if(stage==="complete" && night<7) run.stage="intro";
+    d.run=run;
+  }
+  return d;
+}
+function gkEnsure(){ const s=xqEnsure(); if(!s.guard) s.guard=gkDefaultGuard(); return s.guard; }
+function gkSave(){ try{ xqSave(); }catch(e){} }
+function gkNewRun(){ return {night:1,lamp:70,maxLamp:70,deck:GK_STARTER_DECK.slice(),relics:[],stage:"intro",live:null,nightStartLamp:70,rewards:null,lastResult:null,failReason:"",completedAt:0}; }
+function gkMonInfo(id){
+  if(id==="long") return {name:"长夜之潮",short:"第七夜的浪潮"};
+  const m=EXQ_MONSTERS[id];
+  return m?{name:m.name,short:m.short}:{name:"夜里的访客",short:""};
+}
+function gkEffectiveCost(fullId, live, night){
+  const def=gkCardDef(fullId); if(!def) return 0;
+  let cost=def.cost||0;
+  if(night && night.special==="fastHand" && live && !live.firstCardUsed) cost=Math.max(0,cost-1);
+  return cost;
+}
+function gkEnemyDamage(live, night){
+  let dmg=(night.atk||5)+Math.floor((live.impulse||0)/7);
+  if(night.special==="fastHand" && live.impulse>=70) dmg+=4;
+  return Math.max(0,dmg);
+}
+function gkDrawCards(live, count){
+  for(let i=0;i<count;i++){
+    if(live.draw.length===0){
+      if(!live.discard.length) break;
+      live.draw=gkShuffle(live.discard); live.discard=[];
+    }
+    if(live.hand.length>=7) break;
+    const c=live.draw.pop(); if(c) live.hand.push(c);
+  }
+}
+function gkInitLive(run, night){
+  const live={turn:1,impulse:night.start,shield:0,energy:3,hand:[],draw:gkShuffle(run.deck.slice()),discard:[],played:0,firstCardUsed:false,firstCalm:false,firstMove:false,firstTalk:false,firstClear:false,relicCalm:false,relicMove:false,relicClear:false,lastHit:null,lastSurge:0};
+  if(run.relics.indexOf("heat")>=0) live.shield=3;
+  if(run.relics.indexOf("thermos")>=0) live.energy=4;
+  gkDrawCards(live, night.hand||4);
+  return live;
+}
+function gkOpen(){ xqStopAll(); EX_MODE="guard"; EX_UI={guard:{}}; gkEnsure(); renderExplore(); exScrollTop(); }
+function gkOpenManual(){ xqStopAll(); EX_MODE="guard"; EX_UI={guard:{manual:true}}; gkEnsure(); renderExplore(); exScrollTop(); }
+function gkExitToHome(){ xqStopAll(); EX_MODE="home"; EX_UI={}; renderExplore(); exScrollTop(); }
+function gkStartNewRun(){
+  const g=gkEnsure(); g.run=gkNewRun(); gkSave(); EX_MODE="guard"; EX_UI={guard:{}};
+  GK_RESET_ARMED=false; if(GK_RESET_TIMER){ clearTimeout(GK_RESET_TIMER); GK_RESET_TIMER=null; }
+  try{ vibrate([14,26,18]); }catch(e){}
+  renderExplore(); exScrollTop();
+}
+function gkAskRestart(){
+  if(!GK_RESET_ARMED){
+    GK_RESET_ARMED=true;
+    if(GK_RESET_TIMER) clearTimeout(GK_RESET_TIMER);
+    GK_RESET_TIMER=setTimeout(function(){ GK_RESET_ARMED=false; GK_RESET_TIMER=null; if(ACTIVE_VIEW_ID==="view-explore" && EX_MODE==="guard") renderExplore(); },2600);
+    renderExplore();
+    return;
+  }
+  if(GK_RESET_TIMER){ clearTimeout(GK_RESET_TIMER); GK_RESET_TIMER=null; }
+  GK_RESET_ARMED=false;
+  gkStartNewRun();
+}
+function gkBeginNight(){
+  const g=gkEnsure(); const run=g.run; if(!run) return;
+  const night=GK_NIGHTS[run.night-1]; if(!night) return;
+  run.nightStartLamp=run.lamp;
+  run.live=gkInitLive(run, night);
+  run.stage="play"; run.rewards=null; run.lastResult=null; run.failReason="";
+  gkSave(); try{ vibrate([14,26,16]); }catch(e){}
+  renderExplore(); exScrollTop();
+}
+function gkTagClass(tag){ if(tag==="行动") return "gk-card-t-agil"; if(tag==="联结") return "gk-card-t-link"; if(tag==="清醒") return "gk-card-t-clear"; return ""; }
+function gkFlash(msg){
+  EX_UI.guard=EX_UI.guard||{};
+  EX_UI.guard.flash=msg||"";
+  if(EX_UI.guard.flashTimer){ clearTimeout(EX_UI.guard.flashTimer); EX_UI.guard.flashTimer=null; }
+  if(msg){
+    EX_UI.guard.flashTimer=setTimeout(function(){
+      if(EX_UI && EX_UI.guard){ EX_UI.guard.flash=""; EX_UI.guard.flashTimer=null; }
+      if(ACTIVE_VIEW_ID==="view-explore" && EX_MODE==="guard" && EX_UI.guard && !EX_UI.guard.manual) renderExplore();
+    },1600);
+  }
+}
+function gkPlayCard(handIdx){
+  const g=gkEnsure(); const run=g.run;
+  if(!run || run.stage!=="play" || !run.live) return;
+  const live=run.live, night=GK_NIGHTS[run.night-1];
+  const fullId=live.hand[handIdx]; if(!fullId) return;
+  const def=gkCardDef(fullId); if(!def) return;
+  const cost=gkEffectiveCost(fullId, live, night);
+  if(live.energy<cost){ gkFlash("能量不够了，先结束这一回合"); renderExplore(); return; }
+  live.energy-=cost;
+  live.hand.splice(handIdx,1);
+  let calm=def.calm||0, shield=def.shield||0, draw=def.draw||0, heal=def.heal||0;
+  const tag=def.tag, parts=[];
+  if(night.special==="moveBonus"){
+    if(tag==="行动"){ calm+=2; parts.push("烦躁之火+2"); }
+    else if(tag==="安抚"){ calm=Math.max(1,calm-1); parts.push("烦躁之火-1"); }
+  }
+  if(night.special==="firstCalm" && tag==="安抚" && !live.firstCalm){ calm+=3; live.firstCalm=true; parts.push("夜规+3"); }
+  if(night.special==="firstTalk" && tag==="联结" && !live.firstTalk){ calm+=6; draw+=1; live.firstTalk=true; parts.push("回声+6·抽1"); }
+  if(run.relics.indexOf("lamp")>=0 && tag==="安抚" && !live.relicCalm){ calm+=4; live.relicCalm=true; parts.push("小夜灯+4"); }
+  if(run.relics.indexOf("shoes")>=0 && tag==="行动" && !live.relicMove){ calm+=4; live.relicMove=true; parts.push("运动鞋+4"); }
+  if(run.relics.indexOf("notes")>=0 && tag==="清醒" && !live.relicClear){ draw+=1; live.relicClear=true; parts.push("便签抽1"); }
+  if(def.comboCalm && live.played>=def.comboN){ calm+=def.comboCalm; parts.push("连招+"+def.comboCalm); }
+  if(def.highCalm && live.impulse>=def.highN){ calm+=def.highCalm; parts.push("高冲动+"+def.highCalm); }
+  calm=Math.max(0,calm);
+  const before=live.impulse;
+  live.impulse=Math.max(0,Math.min(100,live.impulse-calm));
+  const actualCalm=before-live.impulse;
+  if(shield>0) live.shield+=shield;
+  if(heal>0){ const bl=run.lamp; run.lamp=Math.min(run.maxLamp,run.lamp+heal); heal=run.lamp-bl; }
+  live.played+=1; live.firstCardUsed=true;
+  if(draw>0) gkDrawCards(live,draw);
+  live.discard.push(fullId);
+  const bits=[];
+  if(actualCalm>0) bits.push("冲动 -"+actualCalm);
+  if(shield>0) bits.push("护盾 +"+shield);
+  if(draw>0) bits.push("抽 "+draw+" 张");
+  if(heal>0) bits.push("灯芯 +"+heal);
+  if(parts.length) bits.push(parts.join(" · "));
+  gkFlash(def.name+(def.up?"＋":"")+" · "+(bits.length?bits.join(" · "):"已打出"));
+  try{ vibrate([8]); }catch(e){}
+  gkSave(); renderExplore();
+}
+function gkFailRun(run, g, reason){
+  const live=run.live||{};
+  const night=GK_NIGHTS[run.night-1]||GK_NIGHTS[0];
+  run.lastResult={night:run.night,turn:live.turn||night.turns,impulse:live.impulse||0,lamp:run.lamp||0,maxLamp:run.maxLamp||70,win:false};
+  run.failReason=reason||"灯芯耗尽";
+  run.stage="fail"; run.live=null; run.rewards=null;
+  const meta=g.meta;
+  meta.bestNight=Math.max(meta.bestNight||0, run.night-1);
+  meta.history=Array.isArray(meta.history)?meta.history:[];
+  meta.history.unshift({night:run.night,win:false,lamp:run.lamp||0,reason:run.failReason,at:Date.now()});
+  meta.history=meta.history.slice(0,12);
+  gkSave(); try{ vibrate([30,40,30]); }catch(e){}
+  renderExplore(); exScrollTop();
+}
+function gkEndTurn(){
+  const g=gkEnsure(); const run=g.run;
+  if(!run || run.stage!=="play" || !run.live) return;
+  const live=run.live, night=GK_NIGHTS[run.night-1];
+  const raw=gkEnemyDamage(live, night);
+  const absorbed=Math.min(live.shield, raw);
+  const net=Math.max(0, raw-absorbed);
+  live.lastHit={raw:raw,absorbed:absorbed,net:net,shieldBefore:live.shield};
+  run.lamp=Math.max(0, run.lamp-net);
+  live.lamp=run.lamp;
+  if(run.lamp<=0){ gkFailRun(run,g,"灯芯耗尽"); return; }
+  if(live.turn>=night.turns){ gkVictory(); return; }
+  live.turn+=1;
+  live.shield=run.relics.indexOf("heat")>=0?3:0;
+  live.energy=3;
+  live.played=0;
+  live.firstCardUsed=false; live.firstCalm=false; live.firstMove=false; live.firstTalk=false; live.firstClear=false;
+  live.relicCalm=false; live.relicMove=false; live.relicClear=false;
+  live.discard=live.discard.concat(live.hand); live.hand=[];
+  let inc=(night.surge||0)+(night.surgeBonus||0);
+  const spike=(night.special==="spike" && Array.isArray(night.spikeTurns) && night.spikeTurns.indexOf(live.turn)>=0);
+  if(spike) inc+=(night.spike||0);
+  live.lastSurge=inc;
+  live.impulse=Math.min(100, live.impulse+inc);
+  if(live.impulse>=100){ gkFailRun(run,g,"被冲动冲破"); return; }
+  gkDrawCards(live, night.hand||4);
+  gkSave(); gkFlash(spike?"浪潮峰值：冲动 +"+inc:"新回合：冲动 +"+inc);
+  try{ vibrate([14]); }catch(e){}
+  renderExplore();
+}
+function gkVictory(){
+  const g=gkEnsure(); const run=g.run, live=run.live, night=GK_NIGHTS[run.night-1];
+  run.lamp=live.lamp;
+  run.lastResult={night:run.night,turns:night.turns,lamp:run.lamp,maxLamp:run.maxLamp,impulse:live.impulse,deckSize:run.deck.length,relics:run.relics.slice(),win:true};
+  run.live=null; run.rewards=null;
+  const meta=g.meta;
+  if(meta.notes.indexOf(run.night)<0){ meta.notes.push(run.night); meta.notes.sort(function(a,b){return a-b;}); }
+  meta.totalNights=(meta.totalNights||0)+1;
+  meta.bestNight=Math.max(meta.bestNight||0, run.night);
+  meta.history=Array.isArray(meta.history)?meta.history:[];
+  meta.history.unshift({night:run.night,win:true,lamp:run.lamp,at:Date.now()});
+  meta.history=meta.history.slice(0,12);
+  if(run.night>=7){
+    run.stage="complete"; run.completedAt=Date.now();
+    meta.wins=(meta.wins||0)+1;
+  }else{
+    run.stage="reward";
+    run.rewards=gkMakeRewards(run);
+  }
+  gkSave(); try{ vibrate([20,40,26]); }catch(e){}
+  renderExplore(); exScrollTop();
+}
+function gkMakeRewards(run){
+  const opts=[];
+  const bases=[];
+  run.deck.forEach(function(id){ if(id.indexOf("+")<0 && GK_CARDS[id] && GK_CARDS[id].up && bases.indexOf(id)<0) bases.push(id); });
+  const upPool=gkShuffle(bases);
+  if(upPool.length){
+    const cid=upPool[0], d=gkCardDef(cid), u=gkCardDef(cid+"+");
+    opts.push({type:"upgrade",cardId:cid,icon:"⬆️",kicker:"升级一张牌",title:"《"+d.name+"》＋",desc:d.descText+"  →  "+u.descText});
+  }
+  const newPool=gkShuffle(GK_REWARD_CARDS.filter(function(id){ return run.deck.indexOf(id)<0 && run.deck.indexOf(id+"+")<0; }));
+  if(newPool.length){
+    const cid=newPool[0], d=gkCardDef(cid);
+    opts.push({type:"new",cardId:cid,icon:d.icon,kicker:"新行动牌",title:"《"+d.name+"》",desc:d.desc});
+  }
+  const relicPool=gkShuffle(Object.keys(GK_RELICS).filter(function(id){ return run.relics.indexOf(id)<0; }));
+  if(relicPool.length){
+    const rid=relicPool[0], r=GK_RELICS[rid];
+    opts.push({type:"relic",relicId:rid,icon:r.icon,kicker:"守夜遗物",title:r.name,desc:r.desc});
+  }
+  const fills=[
+    {type:"heal",icon:"🍲",kicker:"休整补给",title:"热汤一碗",desc:"灯芯上限 +5，并回复 10 点灯芯",detail:"补一口，稳稳去下一夜。"},
+    {type:"heal",icon:"🛏️",kicker:"休整补给",title:"多睡十分钟",desc:"灯芯上限 +5，并回复 10 点灯芯",detail:"恢复也是守夜的一部分。"}
+  ];
+  let fi=0;
+  while(opts.length<3){ opts.push(fills[fi%fills.length]); fi++; }
+  return opts.slice(0,3);
+}
+function gkRewardPick(idx){
+  const g=gkEnsure(); const run=g.run;
+  if(!run || run.stage!=="reward" || !run.rewards) return;
+  const opt=run.rewards[idx]; if(!opt) return;
+  if(opt.type==="upgrade"){
+    const i=run.deck.indexOf(opt.cardId);
+    if(i>=0) run.deck[i]=opt.cardId+"+";
+  }else if(opt.type==="new"){
+    if(run.deck.length<28) run.deck.push(opt.cardId);
+  }else if(opt.type==="relic"){
+    if(run.relics.indexOf(opt.relicId)<0){
+      run.relics.push(opt.relicId);
+      if(opt.relicId==="plush"){ run.maxLamp+=10; run.lamp=Math.min(run.maxLamp, run.lamp+10); }
+    }
+  }else if(opt.type==="heal"){
+    run.maxLamp+=5; run.lamp=Math.min(run.maxLamp, run.lamp+10);
+  }
+  run.lamp=Math.min(run.maxLamp, run.lamp+12);
+  if(run.night>=7){
+    run.stage="complete"; run.live=null; run.rewards=null; run.completedAt=Date.now();
+    g.meta.wins=(g.meta.wins||0)+1;
+  }else{
+    run.night+=1; run.stage="intro"; run.live=null; run.rewards=null; run.nightStartLamp=run.lamp; run.lastResult=null; run.failReason="";
+  }
+  gkSave(); try{ vibrate([14,26,18]); }catch(e){}
+  renderExplore(); exScrollTop();
+}
+function gkRetryNight(){
+  const g=gkEnsure(); const run=g.run; if(!run) return;
+  run.lamp=Math.max(0,Math.min(run.maxLamp, Number(run.nightStartLamp)||Math.min(run.maxLamp,70)));
+  run.stage="intro"; run.live=null; run.rewards=null; run.failReason="";
+  gkSave(); renderExplore(); exScrollTop();
+}
+function gkStartHtml(g){
+  const meta=g.meta||{};
+  const unlocked=(meta.notes||[]).length;
+  return `<div class="gk-shell">
+    ${xqBar("返回探索","exGoHome()","守夜人 · 七夜")}
+    <div class="gk-intro-hero gk-tone-n7">
+      <span class="gk-intro-kicker">熄灯之后 · 深度卡牌小游戏</span>
+      <h2>守夜人 · 七夜</h2>
+      <p>陪小小熄守住心里的灯，熬过七个不同的夜晚。冲动不是敌人，是一波波会涨也会退的潮。</p>
+      <div class="gk-intro-mon"><div class="gk-mon-art">${xqMonSvg("long")}</div><b>长夜之潮</b><small>第七夜的访客</small></div>
+    </div>
+    <div class="gk-rule-card">
+      <span>怎么玩</span>
+      <b>每夜 4–5 回合，每回合 3 点能量</b>
+      <p class="gk-manual-intro" style="margin:6px 0 0">抽行动牌，花能量打出：降「冲动」、加「护盾」、抽牌或回灯芯。结束回合时，访客按当前冲动反扑；撑到天亮就守住这一夜，灯芯归零或冲动冲破 100 就会失守。</p>
+    </div>
+    <div class="gk-rule-card">
+      <span>七夜会越来越深</span>
+      <p class="gk-manual-intro" style="margin:0">每夜都有不同访客和「夜规」；天亮后灯芯回复、三选一补给：升级牌、拿新牌或选一件整轮生效的遗物。七夜通关，长夜手册里的身体提醒会全部点亮。</p>
+    </div>
+    <div class="gk-intro-stats">
+      <div class="gk-istat"><b>${meta.bestNight||0}/7</b><span>最高守到</span></div>
+      <div class="gk-istat"><b>${unlocked}/7</b><span>长夜手册</span></div>
+      <div class="gk-istat"><b>${meta.wins||0}</b><span>通关轮数</span></div>
+      <div class="gk-istat"><b>${meta.totalNights||0}</b><span>累计守夜</span></div>
+    </div>
+    <button type="button" class="gk-btn gold" onclick="gkStartNewRun()">开始第一夜 →</button>
+    <button type="button" class="gk-btn ghost" onclick="gkOpenManual()">先翻翻长夜手册</button>
+  </div>`;
+}
+function gkIntroHtml(g, run){
+  const night=GK_NIGHTS[run.night-1]; const mon=gkMonInfo(night.mon);
+  return `<div class="gk-shell">
+    ${xqBar("返回探索","exGoHome()","守夜人 · 第 "+run.night+"/7 夜")}
+    <div class="gk-intro-hero gk-tone-n${night.n}">
+      <span class="gk-intro-kicker">第 ${run.night} 夜 / 7</span>
+      <h2>${xqEsc(night.title)}</h2>
+      <p>${xqEsc(night.sub)}</p>
+      <div class="gk-intro-mon"><div class="gk-mon-art">${xqMonSvg(night.mon)}</div><b>${xqEsc(mon.name)}</b><small>今晚访客</small></div>
+    </div>
+    <div class="gk-rule-card"><span>今晚夜规</span><b>${xqEsc(night.ruleShort)}</b></div>
+    <div class="gk-intro-stats">
+      <div class="gk-istat"><b>${run.lamp}/${run.maxLamp}</b><span>灯芯</span></div>
+      <div class="gk-istat"><b>${run.deck.length}</b><span>牌组</span></div>
+      <div class="gk-istat"><b>${run.relics.length}</b><span>遗物</span></div>
+      <div class="gk-istat"><b>${night.turns}</b><span>回合</span></div>
+    </div>
+    <button type="button" class="gk-btn gold" onclick="gkBeginNight()">熄灯，开始守夜 →</button>
+    <button type="button" class="gk-btn ghost" onclick="gkAskRestart()">${GK_RESET_ARMED?"再点一次，清空本轮重来":"重新开始七夜"}</button>
+  </div>`;
+}
+function gkCardHtml(fullId, idx, live, night){
+  const def=gkCardDef(fullId); if(!def) return "";
+  const cost=gkEffectiveCost(fullId, live, night);
+  const short=cost>live.energy;
+  const discount=(night.special==="fastHand" && !live.firstCardUsed && (def.cost||0)>(cost||0));
+  return `<button type="button" class="gk-card ${gkTagClass(def.tag)}${def.up?" up":""}${short?" short":""}" onclick="gkPlayCard(${idx})" aria-label="${xqEsc(def.name)}，费用 ${cost}，${xqEsc(def.descText)}">
+    <span class="gk-card-cost">${cost}</span>
+    <span class="gk-card-tag">${def.tag}</span>
+    <span class="gk-card-ico">${def.icon}</span>
+    <span class="gk-card-name">${xqEsc(def.name)}${def.up?'<i>＋</i>':""}</span>
+    <span class="gk-card-desc">${xqEsc(def.descText)}</span>
+    ${discount?'<span class="gk-card-discount">本回合首张 -1 能量</span>':""}
+  </button>`;
+}
+function gkPlayHtml(g, run, live){
+  const night=GK_NIGHTS[run.night-1]; const mon=gkMonInfo(night.mon);
+  const lr=Math.max(0,Math.min(1,run.lamp/run.maxLamp));
+  const raw=gkEnemyDamage(live, night);
+  const absorbed=Math.min(live.shield, raw);
+  const net=Math.max(0, raw-absorbed);
+  const imp=Math.max(0,Math.min(100,live.impulse));
+  const impClass=imp>=70?"hot":(imp>=45?"warm":"");
+  const cards=live.hand.length?live.hand.map(function(id,i){ return gkCardHtml(id,i,live,night); }).join(""):`<div class="gk-hand-empty">这一回合的牌打完了。点下面结束回合，让访客的反扑落下来。</div>`;
+  const flash=(EX_UI.guard && EX_UI.guard.flash)||"";
+  const nextInc=(night.surge||0)+(night.surgeBonus||0)+(night.special==="spike" && Array.isArray(night.spikeTurns) && night.spikeTurns.indexOf(live.turn+1)>=0?(night.spike||0):0);
+  const previewTip=live.turn<night.turns?`下一回合开始冲动约 +${nextInc}`:"撑过这一回合，天就亮了";
+  const hotNote=night.special==="fastHand" && live.impulse>=70?" · 冲动≥70，反扑额外 +4":"";
+  return `<div class="gk-shell">
+    ${xqBar("返回探索","exGoHome()","守夜人 · 第 "+run.night+"/7 夜")}
+    <div class="gk-top">
+      <div><b>第 ${night.n} 夜 · ${xqEsc(night.title)}</b><span>回合 ${live.turn}/${night.turns} · 把灯守到天亮</span></div>
+      <div class="gk-turn-pill">⚡ ${live.energy} 能量</div>
+    </div>
+    <div class="gk-rule"><span>夜规</span><div>${xqEsc(night.ruleShort)}</div></div>
+    <div class="gk-stage gk-tone-n${night.n}" style="--lp:${lr.toFixed(2)};--ip:${(imp/100).toFixed(2)}">
+      <div class="gk-lamp">
+        <div class="gk-lamp-orb${imp>=72?" hot":""}"></div>
+        <div class="gk-lamp-val">灯芯 ${run.lamp}/${run.maxLamp}</div>
+        <div class="gk-lamp-track"><i style="width:${Math.round(lr*100)}%"></i></div>
+      </div>
+      <div class="gk-mon">
+        <div class="gk-mon-art">${xqMonSvg(night.mon)}</div>
+        <b>${xqEsc(mon.name)}</b>
+        <small>“${xqEsc(mon.short.length>18?mon.short.slice(0,18)+"…":mon.short)}”</small>
+      </div>
+    </div>
+    <div class="gk-meter ${impClass}">
+      <div class="gk-meter-top"><span>冲动值</span><b>${imp}/100</b></div>
+      <div class="gk-bar"><i style="width:${imp}%"></i></div>
+      <small>冲动越高，访客反扑越重；到 100 会被冲破。${live.lastSurge?"本回合开始 +"+live.lastSurge+"。":""}${previewTip}。</small>
+    </div>
+    <div class="gk-previews">
+      <div class="gk-pv"><span>本回合反扑</span><b>${raw}</b></div>
+      <div class="gk-pv"><span>护盾抵消</span><b>${absorbed}</b></div>
+      <div class="gk-pv net"><span>预计扣灯芯</span><b>-${net}</b></div>
+    </div>
+    <div class="gk-hand-head"><span>行动牌 <em>能量 ${live.energy}</em></span><small>${flash?xqEsc(flash):"点一张牌打出，或结束回合"}</small></div>
+    <div class="gk-hand">${cards}</div>
+    <button type="button" class="gk-endbtn" onclick="gkEndTurn()">结束这一回合 → <small>预计灯芯 -${net}</small></button>
+    <p class="gk-tip">${xqEsc(hotNote?("手比脑子快：本回合第一张牌费用 -1"+hotNote):"每张牌左下角是能量费用；能量在每个回合开始时回满。")}</p>
+  </div>`;
+}
+function gkRewardHtml(g, run){
+  const night=GK_NIGHTS[run.night-1]; const res=run.lastResult||{}; const note=GK_NOTES[run.night-1];
+  const opts=run.rewards||[];
+  const rewards=opts.map(function(o,i){
+    return `<button type="button" class="gk-reward" onclick="gkRewardPick(${i})">
+      <span class="gk-reward-ico">${o.icon||"🎁"}</span>
+      <span class="gk-reward-body"><small>${xqEsc(o.kicker||"补给")}</small><b>${xqEsc(o.title||"")}</b><span>${xqEsc(o.desc||"")}${o.detail?" · "+xqEsc(o.detail):""}</span></span>
+      <span class="gk-reward-go">选它 ›</span>
+    </button>`;
+  }).join("");
+  return `<div class="gk-shell">
+    ${xqBar("返回探索","exGoHome()","守夜人 · 第 "+run.night+" 夜 天亮")}
+    <div class="gk-dawn-top">
+      <span class="gk-badge">第 ${run.night} 夜 · 天亮了</span>
+      <h2>这一夜，守住了。</h2>
+      <p>${xqEsc(night.dawn)}</p>
+      <div class="gk-dawn-stats">
+        <span>灯芯 ${run.lamp}/${run.maxLamp}</span>
+        <span>剩余冲动 ${res.impulse!=null?res.impulse:0}</span>
+        <span>牌组 ${run.deck.length} 张</span>
+      </div>
+    </div>
+    <div class="gk-note">
+      <small>守夜札记 · ${xqEsc(note.sub)}</small>
+      <b>${xqEsc(note.title)}</b>
+      <p>${xqEsc(note.body)}</p>
+      <span>小行动：${xqEsc(note.tip)}</span>
+    </div>
+    <div class="gk-reward-head"><b>深夜补给 · 三选一</b><span>选好后灯芯回复 12，进入第 ${run.night+1} 夜</span></div>
+    <div class="gk-rewards">${rewards}</div>
+    <p class="gk-tip">每过一夜，牌组和遗物会更丰富，夜规也会更难。慢慢选，选你下一夜最用得上的。</p>
+  </div>`;
+}
+function gkFailHtml(g, run){
+  const night=GK_NIGHTS[run.night-1]; const res=run.lastResult||{}; const note=GK_NOTES[run.night-1];
+  const reason=run.failReason||"灯芯耗尽";
+  return `<div class="gk-shell">
+    ${xqBar("返回探索","exGoHome()","守夜人 · 第 "+run.night+" 夜")}
+    <div class="gk-fail-card">
+      <span class="gk-badge">今晚先到这里</span>
+      <h2>没守住这一夜，<br>也没关系。</h2>
+      <p>失手不是前功尽弃。你已经看见了是哪一步把灯吹暗：${reason==="被冲动冲破"?"冲动堆到 100，浪潮把灯盖住了":"灯芯被反扑一点点磨光了"}。下一次，我们会更早处理它。</p>
+      <span class="gk-fail-reason">${xqEsc(night.n)} · ${xqEsc(night.title)} · ${xqEsc(reason)}</span>
+      <div class="gk-dawn-stats">
+        <span>回合 ${res.turn||1}/${night.turns}</span>
+        <span>灯芯 ${run.lamp}/${run.maxLamp}</span>
+        <span>牌组 ${run.deck.length} 张</span>
+      </div>
+    </div>
+    <div class="gk-note">
+      <small>守夜札记 · ${xqEsc(note.sub)}</small>
+      <b>${xqEsc(note.title)}</b>
+      <p>${xqEsc(note.body)}</p>
+      <span>守住这一夜后，这条提醒会收进长夜手册。</span>
+    </div>
+    <button type="button" class="gk-btn gold" onclick="gkRetryNight()">复盘这一夜，再守一次 →</button>
+    <button type="button" class="gk-btn ghost" onclick="exGoHome()">先回探索，改天再来</button>
+  </div>`;
+}
+function gkCompleteHtml(g, run){
+  const meta=g.meta||{}; const res=run.lastResult||{};
+  return `<div class="gk-shell">
+    ${xqBar("返回探索","exGoHome()","守夜人 · 七夜完成")}
+    <div class="gk-complete-hero">
+      <div class="gk-complete-art"><img src="assets/xiaoxiaoxi/mascot-daily.webp?v=33" alt="小小熄"><span class="gk-badge">七夜守住了</span></div>
+      <h2>七夜，你把自己带回来了。</h2>
+      <p>冲动来过很多次，你也有过想放弃的回合。但你还是一次次点下「再走一步」。这不是通关那么简单，是你亲手练出来的东西。</p>
+    </div>
+    <div class="gk-complete-stats">
+      <div class="gk-istat"><b>${res.lamp||run.lamp}/${run.maxLamp}</b><span>守住灯芯</span></div>
+      <div class="gk-istat"><b>${run.deck.length}</b><span>最终牌组</span></div>
+      <div class="gk-istat"><b>${run.relics.length}</b><span>守夜遗物</span></div>
+    </div>
+    <div class="gk-note">
+      <small>守夜札记 · 把选择权拿回来</small>
+      <b>${xqEsc(GK_NOTES[6].title)}</b>
+      <p>${xqEsc(GK_NOTES[6].body)}</p>
+      <span>${xqEsc(GK_NOTES[6].tip)}</span>
+    </div>
+    <button type="button" class="gk-btn gold" onclick="gkStartNewRun()">再守一轮七夜</button>
+    <button type="button" class="gk-btn ghost" onclick="gkOpenManual()">翻看长夜手册（${(meta.notes||[]).length}/7）</button>
+    <button type="button" class="gk-btn ghost" onclick="exGoHome()">回到探索</button>
+  </div>`;
+}
+function gkManualHtml(g){
+  const meta=g.meta||{}; const notes=meta.notes||[];
+  const cards=GK_NOTES.map(function(x){
+    const on=notes.indexOf(x.n)>=0;
+    if(on){
+      return `<div class="gk-mnote"><div class="gk-mnote-head"><b>${x.n} · ${xqEsc(x.title)}</b><span>${xqEsc(x.sub)}</span></div><p>${xqEsc(x.body)}</p><small>小行动：${xqEsc(x.tip)}</small></div>`;
+    }
+    return `<div class="gk-mnote locked"><div class="gk-mnote-head"><b>${x.n} · ${xqEsc(x.title)}</b><span>未解锁</span></div><p class="gk-mnote-lock">守住第 ${x.n} 夜后解锁这条身体提醒。</p></div>`;
+  }).join("");
+  const hasRun=!!g.run;
+  return `<div class="gk-shell">
+    ${xqBar("返回探索","exGoHome()","守夜人 · 长夜手册")}
+    <div class="gk-head">
+      <span class="xq-kicker">熄灯之后 · 守夜人七夜</span>
+      <h2 class="xq-title">长夜手册</h2>
+      <p class="xq-sub">七夜各留一条提醒：长期被色欲牵着走、反复破戒，透支的不只是意志，还有睡眠、精力、专注、情绪和对自己的信任。</p>
+    </div>
+    <div class="gk-intro-stats">
+      <div class="gk-istat"><b>${meta.bestNight||0}/7</b><span>最高守到</span></div>
+      <div class="gk-istat"><b>${notes.length}/7</b><span>手册点亮</span></div>
+      <div class="gk-istat"><b>${meta.wins||0}</b><span>通关轮数</span></div>
+      <div class="gk-istat"><b>${meta.totalNights||0}</b><span>累计守夜</span></div>
+    </div>
+    <div class="gk-manual-list">${cards}</div>
+    <button type="button" class="gk-btn gold" onclick="${hasRun?"gkOpen()":"gkStartNewRun()"}">${hasRun?"继续我的守夜":"开始守夜人七夜 →"}</button>
+  </div>`;
+}
+function gkRender(){
+  const g=gkEnsure(); const run=g.run;
+  if(!run) return gkStartHtml(g);
+  if(run.stage==="play" && run.live) return gkPlayHtml(g, run, run.live);
+  if(run.stage==="reward" && run.rewards) return gkRewardHtml(g, run);
+  if(run.stage==="fail") return gkFailHtml(g, run);
+  if(run.stage==="complete") return gkCompleteHtml(g, run);
+  return gkIntroHtml(g, run);
+}
+
 function renderExplore(){
   xqEnsure();
   const body=document.getElementById("exploreBody"); if(!body) return;
@@ -7166,6 +8564,7 @@ function renderExplore(){
   else if(EX_MODE==="monster") html=xqMonsterDetailHtml();
   else if(EX_MODE==="lab") html=xqLabHtml();
   else if(EX_MODE==="album") html=xqAlbumHtml();
+  else if(EX_MODE==="guard") html=(EX_UI.guard && EX_UI.guard.manual) ? gkManualHtml(gkEnsure()) : gkRender();
   else { EX_MODE="home"; html=xqHubHtml(); }
   body.innerHTML=html;
   xqAfterRender();

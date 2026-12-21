@@ -51,8 +51,8 @@ import java.nio.charset.StandardCharsets;
 import java.util.Locale;
 
 public class MainActivity extends Activity {
-    static final int VERSION_CODE = 16;
-    static final String VERSION_NAME = "4.14.0";
+    static final int VERSION_CODE = 17;
+    static final String VERSION_NAME = "4.15.0";
 
     private static final String APP_HOST = "appassets.androidplatform.net";
     private static final String START_URL = "https://" + APP_HOST + "/index.html";
@@ -73,6 +73,7 @@ public class MainActivity extends Activity {
             case 14: return "4.12.5";
             case 15: return "4.13.0";
             case 16: return "4.14.0";
+            case 17: return "4.15.0";
             default: return "";
         }
     }
@@ -103,6 +104,11 @@ public class MainActivity extends Activity {
                         "• 陪伴新增三档状态反馈：「我还在撑 / 好一点了 / 已经好多了」，求助端一键告诉对方自己的状态，协助端同步收到反馈提示；协助端点的歌和「醒一醒」按发送顺序排队播放，不互相打断，点歌卡片 5 秒后自动收成小唱片，点小唱片可重新展开且不打断播放。\n" +
                         "• 调整陪伴结束与安卓震动：求助端改为按住中央微光 3 秒结束陪伴（带圆弧进度和震动反馈，松手可取消）；安卓手机在陪伴按住 / 松手、冲浪与岔路口等操作中恢复震动提示。\n" +
                         "• 调整称呼与记录页：全站「同行」统一称为「好友」；「我的」页新增「诱因分析」入口，按次数展示全部诱因与占比，无记录时显示温和的空状态。";
+            case 17:
+                return "• 「请帮帮我」入口调整为「缓口气 / 骂醒我 / 心理热线 12356」，移除「找好友」入口；长按「骂醒我」1.5 秒进入全屏警示，五段语音逐句同步歌词式大字，并展示长期纵欲与反复破戒的身体提醒和可立即执行的行动指令；支持暂停/继续、再骂一遍、展开语音全文与拨打心理热线。\n" +
+                        "• 「缓口气」改为 5 套完整语音随机播放，每套 5 句字幕并尽量不连续重复；15 秒后仍可点击「我缓过来了，返回」直接回到「请帮帮我」页，不再出现找好友或兜底救援页。\n" +
+                        "• 探索页新增《守夜人 · 七夜》卡牌守夜：七夜进度、每夜行动牌与夜规、冲动/护盾/灯芯机制、三选一补给与遗物，天亮回复灯芯并解锁守夜札记；自动存档可继续，失守可复盘重试。原有《深夜的房间》、访客图鉴、冲动剖面舱与夜航手账保留。\n" +
+                        "• 扩充每日金句与小小熄陪伴文案，补充长期纵欲与反复破戒对睡眠、精力、专注和情绪的影响提醒，以及可立即执行的小行动。";
             default:
                 return "";
         }
