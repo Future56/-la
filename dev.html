@@ -3803,6 +3803,90 @@ body.sos-wake-open{overflow:hidden}
   .gk-endbtn{min-height:44px;padding:9px 12px;font-size:.84rem}
 }
 
+
+/* ================= dev44：请帮帮我页整页留白重构 + 先稳住小小熄3D头像入口 ================= */
+#view-sos #sosPageBody{padding-top:50px}
+#view-sos #sosPageBody>.sos-page-hero{margin-top:auto;padding:19px 18px 27px;border-radius:30px}
+#view-sos .sos-orb-wrap{margin:18px 0 9px}
+#view-sos .sos-orb-face{width:176px;height:176px;box-shadow:0 18px 38px rgba(31,74,158,.28),0 0 0 8px rgba(169,199,248,.24),0 0 0 18px rgba(169,199,248,.10)}
+#view-sos .sos-orb-label{margin-top:-12px;padding:7px 19px 8px;font-size:.97rem;letter-spacing:.075em}
+#view-sos .sos-sub{margin-top:1px;font-size:.74rem}
+#view-sos .sos-warm-note{margin-top:22px;max-width:334px;padding-top:12px;font-size:.80rem;line-height:1.8}
+#view-sos #sosPageBody>.sos-calm-icons{width:100%;margin:24px 0 auto;padding:0 2px}
+.sos-calm-icons .sos-icons-label{padding:0 4px;margin-bottom:7px;font-family:var(--sans);font-size:.66rem;font-weight:600;letter-spacing:.10em;color:#9c8d90;text-align:left}
+.sos-calm-icons .sos-icons-row{display:grid;grid-template-columns:repeat(3,1fr);align-items:stretch}
+.sos-calm-icons .sos-ico-item{appearance:none;position:relative;border:0;border-radius:14px;background:none;color:inherit;padding:4px 4px 8px;margin:0;display:flex;flex-direction:column;align-items:center;justify-content:flex-start;font-family:var(--sans);cursor:pointer;text-align:center;-webkit-tap-highlight-color:transparent}
+.sos-calm-icons .sos-ico-item:focus-visible{outline:2px solid rgba(52,111,207,.55);outline-offset:2px}
+.sos-calm-icons .sos-ico-item+.sos-ico-item::before{content:"";position:absolute;left:0;top:15px;bottom:15px;width:1px;background:rgba(83,66,72,.10)}
+.sos-calm-icons .sos-ico-item:active .sos-ico-svg{transform:translateY(1px) scale(.94)}
+.sos-calm-icons .sos-ico-svg{display:flex;align-items:center;justify-content:center;width:60px;height:60px;margin-bottom:3px;transition:transform .12s ease}
+.sos-calm-icons .sos-ico-svg img{width:60px;height:60px;display:block;object-fit:contain;pointer-events:none;user-select:none;-webkit-user-drag:none}
+.sos-calm-icons .sos-ico-item b{font-size:.86rem;font-weight:700;line-height:1.35;letter-spacing:.025em;color:#41394a;white-space:nowrap}
+.sos-calm-icons .sos-ico-item small{font-size:.58rem;font-weight:500;line-height:1.4;margin-top:2px;color:#978b92;white-space:nowrap;letter-spacing:.01em}
+.sos-calm-icons .sos-ico-item.wake b{color:#83302b}
+.sos-calm-icons .sos-ico-item.wake small{color:#a66a57;font-weight:600}
+.sos-calm-icons .sos-ico-item.hotline small{color:#655a7d;font-weight:700;letter-spacing:.035em;font-variant-numeric:tabular-nums}
+.sos-calm-icons .sos-ico-item.sos-wake-item{touch-action:none;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none}
+.sos-calm-icons .sos-wake-border{position:absolute;top:auto;left:16px;right:16px;bottom:0;width:auto;height:4px;pointer-events:none;opacity:0;z-index:2;transition:opacity .15s ease}
+.sos-calm-icons .sos-wake-item.holding .sos-wake-border,.sos-calm-icons .sos-wake-item.done .sos-wake-border{opacity:1}
+.sos-calm-icons .sos-wake-border .track{fill:none;stroke:rgba(206,108,63,.14);stroke-width:2;stroke-linecap:round}
+.sos-calm-icons .sos-wake-border .fill{fill:none;stroke:#dc7243;stroke-width:2;stroke-linecap:round;stroke-dasharray:100;stroke-dashoffset:100;filter:none;transition:stroke-dashoffset .06s linear}
+@media (max-width:350px){
+  .sos-calm-icons .sos-ico-svg,.sos-calm-icons .sos-ico-svg img{width:54px;height:54px}
+  .sos-calm-icons .sos-ico-item b{font-size:.80rem}
+  .sos-calm-icons .sos-ico-item small{font-size:.54rem}
+}
+/* dev45：中矮屏/矮屏补齐断点——按可视高度逐级收紧留白与圆环尺寸，避免底部「先稳住」被悬浮底栏压住 */
+@media (max-height:830px){
+  #view-sos #sosPageBody{padding-top:6px}
+  #view-sos .sos-warm-note{margin-top:12px}
+  #view-sos #sosPageBody>.sos-calm-icons{margin-top:12px}
+}
+@media (max-height:760px){
+  #view-sos #sosPageBody{padding-top:0}
+  #view-sos #sosPageBody>.sos-page-hero{padding:16px 18px 20px}
+  #view-sos .sos-orb-wrap{margin:12px 0 6px}
+  #view-sos .sos-orb-face{width:164px;height:164px}
+  #view-sos .sos-warm-note{margin-top:10px}
+  #view-sos #sosPageBody>.sos-calm-icons{margin-top:8px}
+  .sos-calm-icons .sos-ico-svg,.sos-calm-icons .sos-ico-svg img{width:52px;height:52px}
+  .sos-calm-icons .sos-ico-item b{font-size:.80rem}
+  .sos-calm-icons .sos-ico-item small{font-size:.55rem}
+}
+@media (max-height:700px){
+  #view-sos #sosPageBody>.sos-page-hero{padding:14px 16px 18px}
+  #view-sos .sos-orb-wrap{margin:10px 0 5px}
+  #view-sos .sos-orb-face{width:136px;height:136px}
+  #view-sos .sos-warm-note{margin-top:10px}
+  #view-sos #sosPageBody>.sos-calm-icons{margin-top:6px}
+  .sos-calm-icons .sos-ico-svg,.sos-calm-icons .sos-ico-svg img{width:48px;height:48px}
+  .sos-calm-icons .sos-ico-item b{font-size:.78rem}
+  .sos-calm-icons .sos-ico-item small{font-size:.54rem}
+}
+@media (max-height:660px){
+  #view-sos #sosPageBody{padding-top:0}
+  #view-sos #sosPageBody>.sos-page-hero{padding:12px 15px 15px;border-radius:24px}
+  #view-sos .peer-kicker{font-size:.58rem}
+  #view-sos .sos-title{font-size:1.1rem;line-height:1.45;margin-top:8px}
+  #view-sos .sos-orb-wrap{margin:10px 0 6px}
+  #view-sos .sos-orb-face{width:112px;height:112px}
+  #view-sos .sos-orb-label{margin-top:-10px;padding:5px 15px 6px;font-size:.86rem}
+  #view-sos .sos-sub{font-size:.66rem}
+  #view-sos .sos-warm-note{margin-top:10px;padding-top:8px;font-size:.70rem;line-height:1.62}
+  #view-sos #sosPageBody>.sos-calm-icons{margin-top:12px;margin-bottom:auto}
+  .sos-calm-icons .sos-icons-label{margin-bottom:5px;font-size:.60rem}
+  .sos-calm-icons .sos-ico-item{padding:2px 4px 6px}
+  .sos-calm-icons .sos-ico-svg,.sos-calm-icons .sos-ico-svg img{width:44px;height:44px}
+  .sos-calm-icons .sos-ico-svg{margin-bottom:2px}
+  .sos-calm-icons .sos-ico-item b{font-size:.74rem}
+  .sos-calm-icons .sos-ico-item small{font-size:.52rem}
+}
+/* 窄且矮的屏幕：320 宽下提示语会折成三行，进一步压缩上下留白保证不贴底栏 */
+@media (max-width:350px) and (max-height:660px){
+  #view-sos #sosPageBody>.sos-page-hero{padding-bottom:10px}
+  #view-sos .sos-warm-note{margin-top:8px;padding-top:6px;line-height:1.5}
+  #view-sos #sosPageBody>.sos-calm-icons{margin-top:8px}
+}
 </style>
 </head>
 <body data-mood="light">
@@ -4509,8 +4593,8 @@ const DAILY_QUOTES = [
 ];
 const TRIGGERS = ["深夜独处","压力大","无聊","刷到刺激内容","情绪低落","其他"];
 /* 当前网页版本：每次发布同步更新这里与 dist/version.json 的 versionCode/versionName */
-const WEB_VERSION_CODE = 61;
-const WEB_VERSION_NAME = "4.12-dev43";
+const WEB_VERSION_CODE = 63;
+const WEB_VERSION_NAME = "4.12-dev45";
 
 /* ================= 账号层（v4.0 云端账号：token + 云端资料；游客仍可用本机数据） ================= */
 const DEV_MODE = /(^|\/)dev\.html$/.test(location.pathname) || /[?&]dev=1(&|$)/.test(location.search);
@@ -5992,21 +6076,24 @@ function drawSosPage(){
       <div class="sos-sub">按下后，在线好友会立刻收到</div>
     </div>
     <div class="sos-warm-note">不用想好怎么开口，按下去，会有人愿意陪你撑过这一阵。</div>
-    <div class="sos-calm-card">
-      <div class="sos-calm-head"><b>先稳住一下</b><small>选一个能拉住你的</small></div>
-      <div class="sos-calm-grid">
-        <button type="button" class="sos-calm-item" onclick="openSosCalm15()">
-          <span class="sos-calm-ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M5.2 10.2c1.9-2.4 4.5-2.6 6.8-.2 2.3-2.4 4.9-2.2 6.8.2"/><path d="M4 14.2c2.2-2.2 4.6-2.2 6.8 0 2.2-2.2 4.6-2.2 6.8 0"/><path d="M6.3 18c1.4-1.3 3-1.3 4.4 0 1.4-1.3 3-1.3 4.4 0"/></svg></span>
-          <b>缓口气</b><small>小小熄陪你待会儿</small>
+    <div class="sos-calm-icons">
+      <div class="sos-icons-label">先稳住</div>
+      <div class="sos-icons-row">
+        <button type="button" class="sos-ico-item calm" onclick="openSosCalm15()">
+          <span class="sos-ico-svg" aria-hidden="true"><img src="assets/xiaoxiaoxi/sos-icon-calm.webp?v=44" alt=""></span>
+          <b>缓口气</b>
+          <small>小小熄陪你待会儿</small>
         </button>
-        <button type="button" class="sos-calm-item sos-wake-item" id="sosWakeBtn" onpointerdown="sosWakeHoldStart(event)" onpointerup="sosWakeHoldCancel(event)" onpointercancel="sosWakeHoldCancel(event)" onpointerleave="sosWakeHoldCancel(event)" onkeydown="sosWakeKeyDown(event)" onkeyup="sosWakeKeyUp(event)" oncontextmenu="return false" aria-label="骂醒我，长按 1.5 秒">
-          <span class="sos-calm-ico sos-wake-ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M13 2 5.5 13.2H11l-1 8.8 8-12.2h-5.4L13 2Z"/></svg></span>
-          <b>骂醒我</b><small id="sosWakeHint">长按 1.5 秒</small>
-          <svg class="sos-wake-border" aria-hidden="true" viewBox="0 0 100 68" preserveAspectRatio="none"><rect class="track" x="1.5" y="1.5" width="97" height="65" rx="12.5" pathLength="100" vector-effect="non-scaling-stroke"/><rect class="fill" id="sosWakeRingFill" x="1.5" y="1.5" width="97" height="65" rx="12.5" pathLength="100" vector-effect="non-scaling-stroke"/></svg>
+        <button type="button" class="sos-ico-item wake sos-wake-item" id="sosWakeBtn" onpointerdown="sosWakeHoldStart(event)" onpointerup="sosWakeHoldCancel(event)" onpointercancel="sosWakeHoldCancel(event)" onpointerleave="sosWakeHoldCancel(event)" onkeydown="sosWakeKeyDown(event)" onkeyup="sosWakeKeyUp(event)" oncontextmenu="return false" aria-label="骂醒我，长按 1.5 秒">
+          <span class="sos-ico-svg" aria-hidden="true"><img src="assets/xiaoxiaoxi/sos-icon-wake.webp?v=44" alt=""></span>
+          <b>骂醒我</b>
+          <small id="sosWakeHint">长按 1.5 秒</small>
+          <svg class="sos-wake-border" aria-hidden="true" viewBox="0 0 100 4" preserveAspectRatio="none"><line class="track" x1="0" y1="2" x2="100" y2="2" pathLength="100" vector-effect="non-scaling-stroke"/><line class="fill" id="sosWakeRingFill" x1="0" y1="2" x2="100" y2="2" pathLength="100" vector-effect="non-scaling-stroke"/></svg>
         </button>
-        <button type="button" class="sos-calm-item" onclick="openSosHotlineSheet()">
-          <span class="sos-calm-ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M6.6 4.6 8.3 4c.5-.2 1 .1 1.2.6l1.3 3c.2.5 0 1.1-.4 1.4l-1.3 1a11.3 11.3 0 0 0 5.9 5.9l1-1.3c.3-.4.9-.6 1.4-.4l3 1.3c.5.2.8.7.6 1.2l-.6 1.7c-.2.6-.8 1-1.4 1C10.3 17.4 6.6 13.7 5.6 5.6c0-.6.4-1.2 1-1z"/></svg></span>
-          <b>心理热线</b><small>12356</small>
+        <button type="button" class="sos-ico-item hotline" onclick="openSosHotlineSheet()">
+          <span class="sos-ico-svg" aria-hidden="true"><img src="assets/xiaoxiaoxi/sos-icon-hotline.webp?v=44" alt=""></span>
+          <b>心理热线</b>
+          <small>12356</small>
         </button>
       </div>
     </div>`;
