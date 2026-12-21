@@ -51,8 +51,8 @@ import java.nio.charset.StandardCharsets;
 import java.util.Locale;
 
 public class MainActivity extends Activity {
-    static final int VERSION_CODE = 18;
-    static final String VERSION_NAME = "4.15.1";
+    static final int VERSION_CODE = 19;
+    static final String VERSION_NAME = "4.16.0";
 
     private static final String APP_HOST = "appassets.androidplatform.net";
     private static final String START_URL = "https://" + APP_HOST + "/index.html";
@@ -75,6 +75,7 @@ public class MainActivity extends Activity {
             case 16: return "4.14.0";
             case 17: return "4.15.0";
             case 18: return "4.15.1";
+            case 19: return "4.16.0";
             default: return "";
         }
     }
@@ -112,6 +113,8 @@ public class MainActivity extends Activity {
                         "• 扩充每日金句与小小熄陪伴文案，补充长期纵欲与反复破戒对睡眠、精力、专注和情绪的影响提醒，以及可立即执行的小行动。";
             case 18:
                 return "• 修复部分手机内置浏览器中「请帮帮我」页底部「先稳住」入口被遮挡、显示不全的问题。";
+            case 19:
+                return "• 调整「请帮帮我」页「骂醒我」长按操作：新增长按起步确认，按住时实时显示进度，松手立即取消，减少误触。";
             default:
                 return "";
         }
