@@ -101,8 +101,7 @@ button{font-family:inherit;cursor:pointer;border:none;background:none;color:inhe
 .view{flex:1 0 auto;display:none;padding:10px 20px 22px;position:relative;z-index:2}
 #view-home.active{display:flex;flex-direction:column;justify-content:flex-start;gap:0}
 #view-home .hero-card{margin-top:0}
-#view-home .checkin-area{margin-top:auto;margin-bottom:auto}
-#view-home .quote-card{margin-top:auto}
+#view-home.active .hero-card{flex:1 1 auto;display:flex;flex-direction:column;justify-content:center}
 .view.active{display:block}
 @keyframes fadeIn{from{opacity:0}to{opacity:1}}
 
@@ -4897,8 +4896,8 @@ const DAILY_QUOTES = [
 ];
 const TRIGGERS = ["深夜独处","压力大","无聊","刷到刺激内容","情绪低落","其他"];
 /* 当前网页版本：每次发布同步更新这里与 dist/version.json 的 versionCode/versionName */
-const WEB_VERSION_CODE = 20;
-const WEB_VERSION_NAME = "4.17.0";
+const WEB_VERSION_CODE = 21;
+const WEB_VERSION_NAME = "4.17.1";
 
 /* ================= 账号层（v4.0 云端账号：token + 云端资料；游客仍可用本机数据） ================= */
 const DEV_MODE = /(^|\/)dev\.html$/.test(location.pathname) || /[?&]dev=1(&|$)/.test(location.search);
