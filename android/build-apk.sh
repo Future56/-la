@@ -12,7 +12,7 @@ export JAVA_HOME
 export PATH="$JAVA_HOME/bin:$PATH"
 
 VERSION_CODE="$(grep -oE 'VERSION_CODE[[:space:]]*=[[:space:]]*[0-9]+' "$ANDROID_DIR/java/com/zichi/quench/MainActivity.java" | grep -oE '[0-9]+$')"
-VERSION_NAME="$(grep -oE 'VERSION_NAME[[:space:]]*=[[:space:]]*"[^"]+"' "$ANDROID_DIR/java/com/zichi/quench/MainActivity.java" | head -1 | sed -E 's/.*"([^"]+)"/\1/')"
+VERSION_NAME="$(grep -oE 'VERSION_NAME[[:space:]]*=[[:space:]]*"[^"]+"' "$ANDROID_DIR/java/com/zichi/quench/MainActivity.java" | sed -n '1p' | sed -E 's/.*"([^"]+)"/\1/')"
 echo "Building 熄 QUENCH Android v$VERSION_NAME ($VERSION_CODE)"
 
 # 1) 同步网页资源到 APK assets
@@ -75,7 +75,7 @@ OUT_APK="$OUT_DIR/$APK_NAME"
   --key-pass "pass:$KEY_PASS" \
   --out "$OUT_APK" \
   "$DIST/aligned.apk"
-"$BT/apksigner" verify --verbose --print-certs "$OUT_APK" | head -12
+"$BT/apksigner" verify --verbose --print-certs "$OUT_APK" | sed -n '1,12p'
 
 # 5) 更新清单与热部署产物
 HOST="https://zichi-d6g4hl1uo44213fbe-1325799323.tcloudbaseapp.com"
@@ -130,8 +130,8 @@ assert upd['notes']==notes and ver['notes']==notes, 'manifest notes mismatch'
 assert upd['apkUrl'].endswith(f'/downloads/quench-v{name}.apk'), 'apkUrl mismatch'
 print('manifest verify ok')
 PYVERIFY
-"$BT/aapt2" dump badging "$OUT_APK" | head -1
-"$BT/apksigner" verify --print-certs "$OUT_APK" | grep -E 'Signer #1 certificate SHA-256 digest' | head -1
+"$BT/aapt2" dump badging "$OUT_APK" | sed -n '1p'
+"$BT/apksigner" verify --print-certs "$OUT_APK" | grep -E 'Signer #1 certificate SHA-256 digest' | sed -n '1p'
 md5sum "$OUT_APK" "$ROOT/dist/downloads/quench-v$VERSION_NAME.apk" "$ROOT/index.html" "$ROOT/dist/app-update.json" "$ROOT/dist/version.json"
 echo "BUILD_APK_OK v$VERSION_NAME/$VERSION_CODE"
 

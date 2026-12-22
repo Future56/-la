@@ -71,11 +71,15 @@ def main():
             page.on('response', lambda r: net_errors.append(f'{r.status} {r.url.split("/")[-1][:40]}') if r.status >= 400 else None)
             page.route('https://miaoda.feishu.cn/**', lambda r: r.fulfill(status=200, content_type='text/css', body=''))
             page.goto(f'{args.host}/index.html?release={args.code}&cb={cb}', wait_until='commit', timeout=15000)
-            page.wait_for_timeout(800)
-            if page.locator('#authGuest').is_visible():
+            # 新用户首启：先展示启动进入页（约 2s）后自动弹出注册/登录层；等它出现再点游客入口
+            page.wait_for_timeout(400)
+            try:
+                page.wait_for_selector('#authGuest', state='visible', timeout=5000)
                 page.locator('#authGuest').click()
+            except Exception:
+                pass
             page.wait_for_selector('.tabbar', state='visible', timeout=10000)
-            page.wait_for_timeout(300)
+            page.wait_for_timeout(400)
             v = page.evaluate("() => ({name:WEB_VERSION_NAME, code:WEB_VERSION_CODE, dev:DEV_MODE, poll:SOS_POLL_ACTIVE_MS})")
             check('online formal version', v['name'] == args.version and v['code'] == args.code and v['dev'] is False and v['poll'] == 2000, str(v))
             for view, label in [('view-home','首页'), ('view-friends','好友'), ('view-explore','探索'), ('view-me','我的')]:

@@ -51,8 +51,8 @@ import java.nio.charset.StandardCharsets;
 import java.util.Locale;
 
 public class MainActivity extends Activity {
-    static final int VERSION_CODE = 19;
-    static final String VERSION_NAME = "4.16.0";
+    static final int VERSION_CODE = 20;
+    static final String VERSION_NAME = "4.17.0";
 
     private static final String APP_HOST = "appassets.androidplatform.net";
     private static final String START_URL = "https://" + APP_HOST + "/index.html";
@@ -76,6 +76,7 @@ public class MainActivity extends Activity {
             case 17: return "4.15.0";
             case 18: return "4.15.1";
             case 19: return "4.16.0";
+            case 20: return "4.17.0";
             default: return "";
         }
     }
@@ -115,6 +116,10 @@ public class MainActivity extends Activity {
                 return "• 修复部分手机内置浏览器中「请帮帮我」页底部「先稳住」入口被遮挡、显示不全的问题。";
             case 19:
                 return "• 调整「请帮帮我」页「骂醒我」长按操作：新增长按起步确认，按住时实时显示进度，松手立即取消，减少误触。";
+            case 20:
+                return "• 新增启动进入页：首次打开时展示进入场景后进入注册流程，已注册用户快速通过，点击即可跳过。\n" +
+                        "• 修复从其他页签切回首页时出现的短暂闪动。\n" +
+                        "• 「探索」全新改版为《小小熄的欲望研究所》：新增冲动冲浪室、加码机器、失眠钟楼、羞耻镜湖、回声峡谷、线索迷宫六个可亲手操作的心理小实验，并新增心火碎片、守夜背包与「我的守夜灯塔」个人守夜计划。";
             default:
                 return "";
         }

@@ -9,6 +9,7 @@
 <link rel="icon" type="image/png" href="assets/xiquench-icon.png">
 <link rel="apple-touch-icon" href="assets/xiquench-icon.png">
 <title>熄 QUENCH</title>
+<link rel="preload" as="image" href="assets/xiaoxiaoxi/entry-room.webp">
 <link rel="stylesheet" href="https://miaoda.feishu.cn/fonts/css2?family=Noto+Serif+SC:wght@600;700;900&family=Noto+Sans+SC:wght@300;400;500;700;800&display=swap">
 <style>
 /* ============ 设计变量：白昼玻璃 ============ */
@@ -97,10 +98,11 @@ body{background:var(--bg1);color:var(--ink);font-family:var(--sans);position:fix
 button{font-family:inherit;cursor:pointer;border:none;background:none;color:inherit}
 ::-webkit-scrollbar{width:0}
 
-.view{flex:1 0 auto;display:none;padding:10px 20px 22px;position:relative;z-index:2;animation:fadeIn .35s ease both}
+.view{flex:1 0 auto;display:none;padding:10px 20px 22px;position:relative;z-index:2}
 #view-home.active{display:flex;flex-direction:column;justify-content:flex-start;gap:0}
 #view-home .hero-card{margin-top:0}
-#view-home .checkin-area{margin-bottom:auto}
+#view-home .checkin-area{margin-top:auto;margin-bottom:auto}
+#view-home .quote-card{margin-top:auto}
 .view.active{display:block}
 @keyframes fadeIn{from{opacity:0}to{opacity:1}}
 
@@ -3888,6 +3890,291 @@ body.sos-wake-open{overflow:hidden}
   #view-sos .sos-warm-note{margin-top:6px;padding-top:5px;line-height:1.45}
   #view-sos #sosPageBody>.sos-calm-icons{margin-top:4px}
 }
+
+/* ================= dev48 · 启动进入页 ================= */
+.entry-screen{position:fixed;inset:0;z-index:500;max-width:480px;margin:0 auto;overflow:hidden;background:#fdf8ec;opacity:1;visibility:visible;transition:opacity .38s ease,visibility .38s ease}
+.entry-screen.hide{opacity:0;visibility:hidden;pointer-events:none}
+.entry-art{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 100%;user-select:none;-webkit-user-drag:none;pointer-events:none}
+.entry-veil{position:absolute;inset:0;pointer-events:none;background:linear-gradient(180deg,rgba(254,248,236,.94) 0%,rgba(254,248,236,.6) 22%,rgba(254,248,236,0) 45%)}
+.entry-copy{position:relative;z-index:2;width:100%;padding:calc(42px + var(--safe-top,0px)) 26px 0;text-align:center;color:#142848;transition:transform .45s ease,opacity .45s ease}
+.entry-screen.hide .entry-copy{transform:translateY(-6px);opacity:.6}
+.entry-mark{display:flex;flex-direction:column;align-items:center}
+.entry-cn{font-family:var(--serif);font-size:1.98rem;line-height:1;font-weight:900;letter-spacing:.14em;text-indent:.14em;color:#10264a;text-shadow:0 1px 0 rgba(255,255,255,.5)}
+.entry-en{margin-top:7px;font-family:var(--sans);font-size:.56rem;font-weight:600;letter-spacing:.44em;text-indent:.44em;color:#566a88}
+.entry-lines{margin-top:clamp(18px,4vh,32px);display:flex;flex-direction:column;gap:4px;font-family:var(--serif);font-size:clamp(.82rem,3.6vw,.96rem);line-height:1.8;font-weight:600;letter-spacing:.16em;text-indent:.16em;color:#21385b}
+@media (max-height:680px){.entry-copy{padding-top:calc(26px + var(--safe-top,0px))}.entry-lines{margin-top:15px}.entry-cn{font-size:1.78rem}}
+
+/* ================= dev49 · 欲望研究所（探索） ================= */
+#view-explore{padding-left:18px;padding-right:18px}
+.lb-page{display:flex;flex-direction:column;gap:12px;padding-top:2px}
+.lb-h2{font-family:var(--serif);font-weight:700}
+.lb-card{background:var(--glass-strong);border:1px solid var(--glass-border);box-shadow:var(--shadow);border-radius:var(--r);backdrop-filter:blur(20px) saturate(160%)}
+/* ---- 大厅 ---- */
+.lb-building{position:relative;border-radius:28px;overflow:hidden;background:linear-gradient(180deg,#081a38 0%,#10294f 55%,#1a3a68 100%);box-shadow:0 16px 34px rgba(13,34,72,.24),inset 0 1px 0 rgba(255,255,255,.12);isolation:isolate}
+.lb-stars{position:absolute;inset:0;pointer-events:none;background-image:radial-gradient(1.4px 1.4px at 12% 14%,rgba(255,255,255,.8),transparent 60%),radial-gradient(1.2px 1.2px at 32% 8%,rgba(255,255,255,.55),transparent 60%),radial-gradient(1.6px 1.6px at 58% 16%,rgba(255,244,214,.75),transparent 60%),radial-gradient(1.1px 1.1px at 76% 7%,rgba(255,255,255,.5),transparent 60%),radial-gradient(1.5px 1.5px at 90% 20%,rgba(255,244,214,.6),transparent 60%),radial-gradient(1.1px 1.1px at 45% 22%,rgba(255,255,255,.45),transparent 60%),radial-gradient(1.3px 1.3px at 22% 26%,rgba(255,255,255,.5),transparent 60%),radial-gradient(1.2px 1.2px at 68% 28%,rgba(255,255,255,.4),transparent 60%);animation:lbTwinkle 4.5s ease-in-out infinite alternate}
+@keyframes lbTwinkle{from{opacity:.55}to{opacity:1}}
+.lb-beam{position:absolute;left:50%;top:-8px;width:190px;height:120px;transform:translateX(-50%);background:linear-gradient(180deg,rgba(255,222,150,.5),rgba(255,222,150,0) 82%);clip-path:polygon(46% 0,54% 0,100% 100%,0 100%);opacity:0;transition:opacity 1.2s ease;pointer-events:none}
+.lb-beam.on{opacity:.9;animation:lbBeamSway 7s ease-in-out infinite alternate}
+@keyframes lbBeamSway{from{transform:translateX(-50%) rotate(-4deg)}to{transform:translateX(-50%) rotate(4deg)}}
+.lb-hub-in{position:relative;padding:22px 16px 16px;display:flex;flex-direction:column;gap:14px}
+.lb-hub-head{display:flex;align-items:flex-start;justify-content:space-between;gap:10px}
+.lb-kicker{font-size:.6rem;font-weight:700;letter-spacing:.14em;color:#F4C87A}
+.lb-hub-title{font-family:var(--serif);font-size:1.52rem;font-weight:700;color:#FDF6E7;margin-top:5px;letter-spacing:.02em}
+.lb-hub-sub{font-size:.66rem;color:rgba(230,238,252,.72);margin-top:5px;line-height:1.5}
+.lb-chip{flex:none;display:inline-flex;align-items:center;gap:5px;padding:6px 11px;border-radius:999px;background:rgba(9,22,46,.55);border:1px solid rgba(255,255,255,.16);color:#F4E8C8;font-size:.66rem;font-weight:700}
+.lb-chip b{color:#FFD98F;font-size:.8rem}
+.lb-doors{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.lb-door{position:relative;display:flex;align-items:center;gap:10px;padding:13px 12px;border-radius:18px;background:rgba(9,22,46,.5);border:1px solid rgba(255,255,255,.1);text-align:left;transition:transform .16s ease,border-color .3s ease,background .3s ease;cursor:pointer;touch-action:manipulation}
+.lb-door:active{transform:scale(.965)}
+.lb-door-ico{flex:none;width:38px;height:38px;border-radius:12px;display:flex;align-items:center;justify-content:center;background:rgba(255,255,255,.07);color:var(--dc,#9CC0FF);transition:background .3s ease,box-shadow .3s ease}
+.lb-door-ico svg{width:21px;height:21px;display:block}
+.lb-door>span:nth-child(2){min-width:0;overflow:hidden}
+.lb-door-name{display:block;font-size:.8rem;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-weight:700;color:#EDF2FC}
+.lb-door-sub{display:block;font-size:.58rem;color:rgba(214,226,246,.62);margin-top:3px;line-height:1.35}
+.lb-door-state{position:absolute;top:12px;right:13px;width:7px;height:7px;border-radius:50%;background:rgba(214,226,246,.3);font-size:0;color:transparent;overflow:hidden;transition:background .3s ease,box-shadow .3s ease}
+.lb-door.done{background:rgba(255,214,140,.1);border-color:rgba(255,206,120,.42)}
+.lb-door.done .lb-door-ico{background:rgba(255,206,120,.2);box-shadow:0 0 16px rgba(255,196,100,.35);color:#FFD98F}
+.lb-door.done .lb-door-state{background:#FFD98F;box-shadow:0 0 9px rgba(255,214,140,.85)}
+.lb-door .lb-n2{position:absolute;bottom:7px;right:12px;font-size:.52rem;font-weight:700;color:#9CC0FF}
+.lb-guide{display:flex;align-items:center;gap:10px;padding:4px 2px 0}
+.lb-guide img{width:44px;height:44px;object-fit:contain;filter:drop-shadow(0 4px 8px rgba(4,14,32,.45));pointer-events:none}
+.lb-guide-bubble{flex:1;position:relative;background:rgba(255,251,240,.94);color:#3A4A68;font-size:.68rem;line-height:1.55;padding:9px 12px;border-radius:14px;border-bottom-left-radius:4px;box-shadow:0 6px 16px rgba(4,14,32,.3)}
+.lb-mute{flex:none;width:34px;height:34px;border-radius:12px;background:rgba(9,22,46,.55);border:1px solid rgba(255,255,255,.16);color:#D8E4F8;display:flex;align-items:center;justify-content:center;cursor:pointer;touch-action:manipulation}
+.lb-mute svg{width:17px;height:17px}
+.lb-shards{display:flex;align-items:center;gap:6px;font-size:.6rem;color:rgba(255,222,150,.85);font-weight:700}
+.lb-shards i{width:7px;height:7px;border-radius:50%;background:rgba(255,222,150,.18);display:inline-block}
+.lb-shards i.on{background:#FFDD96;box-shadow:0 0 8px rgba(255,214,130,.8)}
+/* ---- 背包 / 灯塔 ---- */
+.lb-pack{padding:15px 14px 13px}
+.lb-pack-head{display:flex;align-items:baseline;justify-content:space-between}
+.lb-pack-title{font-family:var(--serif);font-size:1rem;font-weight:700}
+.lb-pack-count{font-size:.68rem;font-weight:700;color:var(--brand)}
+.lb-pack-sub{font-size:.6rem;color:var(--faint);margin-top:4px;line-height:1.5}
+.lb-pack-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:11px}
+.lb-tool{position:relative;display:flex;flex-direction:column;align-items:center;gap:6px;padding:12px 6px 10px;border-radius:16px;border:1.4px dashed rgba(17,27,52,.14);background:rgba(255,255,255,.5);color:var(--sub);cursor:pointer;transition:transform .15s ease;touch-action:manipulation}
+.lb-tool:active{transform:scale(.95)}
+.lb-tool-ico{width:34px;height:34px;border-radius:11px;display:flex;align-items:center;justify-content:center;background:rgba(17,27,52,.05);color:#B7C0D2}
+.lb-tool-ico svg{width:19px;height:19px}
+.lb-tool-name{font-size:.62rem;font-weight:700;line-height:1.3;text-align:center}
+.lb-tool.got{border-style:solid;border-color:rgba(52,111,207,.3);background:linear-gradient(165deg,#FFFFFF,#EDF4FF);color:var(--ink)}
+.lb-tool.got .lb-tool-ico{background:var(--green-soft);color:var(--brand-deep)}
+.lb-lh{display:flex;align-items:center;gap:11px;padding:14px 15px;border-radius:20px;border:1px solid rgba(17,27,52,.1);background:rgba(255,255,255,.55);width:100%;text-align:left;cursor:pointer;touch-action:manipulation}
+.lb-lh:active{transform:scale(.985)}
+.lb-lh-ico{flex:none;width:40px;height:40px;border-radius:13px;display:flex;align-items:center;justify-content:center;background:rgba(17,27,52,.06);color:#B7C0D2}
+.lb-lh-ico svg{width:22px;height:22px}
+.lb-lh.on{background:linear-gradient(165deg,#FFF7E3,#FFEECA);border-color:rgba(226,164,60,.4);box-shadow:0 10px 24px rgba(226,164,60,.18)}
+.lb-lh.on .lb-lh-ico{background:rgba(255,206,120,.35);color:#B97F1E;box-shadow:0 0 18px rgba(255,196,100,.5)}
+.lb-lh-title{display:block;font-size:.86rem;font-weight:700;color:var(--ink)}
+.lb-lh-sub{display:block;font-size:.6rem;color:var(--faint);margin-top:3px;line-height:1.45}
+/* ---- 房间通用 ---- */
+.lb-top{display:flex;align-items:center;justify-content:space-between;gap:8px}
+.lb-back{display:inline-flex;align-items:center;gap:2px;padding:7px 13px 7px 10px;border-radius:999px;background:var(--glass-strong);border:1px solid var(--glass-border);box-shadow:var(--shadow);font-size:.74rem;font-weight:700;color:var(--ink);cursor:pointer;touch-action:manipulation}
+.lb-back:active{transform:scale(.95)}
+.lb-tag{font-size:.62rem;font-weight:700;letter-spacing:.12em;color:var(--faint)}
+.lb-mute2{width:34px;height:34px;border-radius:12px;background:var(--glass-strong);border:1px solid var(--glass-border);box-shadow:var(--shadow);color:var(--sub);display:flex;align-items:center;justify-content:center;cursor:pointer;touch-action:manipulation}
+.lb-mute2 svg{width:16px;height:16px}
+.lb-stage{position:relative;border-radius:26px;overflow:hidden;touch-action:none;user-select:none;-webkit-user-select:none;box-shadow:0 16px 34px rgba(13,34,72,.22),inset 0 1px 0 rgba(255,255,255,.1)}
+.lb-stage *{-webkit-tap-highlight-color:transparent}
+.lb-cap{display:flex;gap:9px;align-items:flex-start;padding:12px 14px;border-radius:18px;background:var(--glass-strong);border:1px solid var(--glass-border);box-shadow:var(--shadow)}
+.lb-cap img{flex:none;width:30px;height:30px;object-fit:contain}
+.lb-cap p{flex:1;font-family:var(--serif);font-size:.76rem;line-height:1.65;color:var(--ink)}
+.lb-cap p b{color:var(--brand-deep)}
+.lb-hint{text-align:center;font-size:.62rem;color:var(--faint);line-height:1.5;padding:0 8px}
+.lb-meter{display:flex;align-items:center;gap:8px;font-size:.6rem;font-weight:700;color:rgba(230,238,252,.85)}
+.lb-meter .bar{flex:1;height:7px;border-radius:99px;background:rgba(255,255,255,.14);overflow:hidden}
+.lb-meter .bar i{display:block;height:100%;border-radius:99px;background:linear-gradient(90deg,#FFB15C,#F65B22);transition:width .12s linear}
+.lb-meter .val{min-width:34px;text-align:right;font-variant-numeric:tabular-nums}
+.lb-shard{position:absolute;width:26px;height:26px;border-radius:50%;background:radial-gradient(circle,rgba(255,226,150,.0) 30%,rgba(255,226,150,.14) 70%,transparent);cursor:pointer;z-index:30}
+.lb-shard::after{content:"";position:absolute;left:50%;top:50%;width:6px;height:6px;border-radius:50%;background:rgba(255,228,158,.5);transform:translate(-50%,-50%);animation:lbShardPulse 2.2s ease-in-out infinite}
+@keyframes lbShardPulse{0%,100%{opacity:.35;transform:translate(-50%,-50%) scale(.8)}50%{opacity:.9;transform:translate(-50%,-50%) scale(1.25)}}
+.lb-shard.got{animation:lbShardGot .5s ease forwards}
+@keyframes lbShardGot{to{transform:scale(2.2);opacity:0}}
+.lb-spark{position:absolute;pointer-events:none;font-size:14px;color:#FFDD96;animation:lbSpark .8s ease-out forwards;z-index:31}
+@keyframes lbSpark{from{opacity:1;transform:translateY(0) scale(.6)}to{opacity:0;transform:translateY(-34px) scale(1.4)}}
+/* ---- 完成浮层 ---- */
+.lb-ovl{position:absolute;inset:0;z-index:40;display:flex;align-items:center;justify-content:center;padding:20px;background:rgba(7,17,36,.55);backdrop-filter:blur(6px);animation:lbFadeIn .4s ease}
+@keyframes lbFadeIn{from{opacity:0}to{opacity:1}}
+.lb-done{width:100%;max-width:300px;background:linear-gradient(170deg,#FFFDF6,#FFF4DC);border-radius:24px;padding:22px 18px 16px;text-align:center;box-shadow:0 24px 50px rgba(4,12,30,.45);animation:lbPop .45s cubic-bezier(.2,1.4,.4,1)}
+@keyframes lbPop{from{opacity:0;transform:scale(.86) translateY(14px)}to{opacity:1;transform:none}}
+.lb-done-kicker{font-size:.58rem;font-weight:700;letter-spacing:.14em;color:#C08A2E}
+.lb-done-title{font-family:var(--serif);font-size:1.14rem;font-weight:700;color:var(--ink);margin-top:7px;line-height:1.5}
+.lb-done-text{font-size:.68rem;line-height:1.75;color:#4A5A78;margin-top:9px;text-align:left}
+.lb-done-tool{display:flex;align-items:center;gap:9px;margin-top:12px;padding:10px 12px;border-radius:14px;background:rgba(52,111,207,.08);border:1px solid rgba(52,111,207,.22);text-align:left}
+.lb-done-tool .lb-door-ico{background:var(--green-soft);color:var(--brand-deep);width:32px;height:32px}
+.lb-done-tool b{display:block;font-size:.72rem;color:var(--ink)}
+.lb-done-tool span{display:block;font-size:.56rem;color:var(--sub);margin-top:2px;line-height:1.4}
+.lb-done-btns{display:flex;gap:8px;margin-top:14px}
+.lb-btn{flex:1;padding:11px 8px;border-radius:14px;font-size:.74rem;font-weight:700;cursor:pointer;touch-action:manipulation;transition:transform .14s ease}
+.lb-btn:active{transform:scale(.95)}
+.lb-btn.pri{background:linear-gradient(135deg,#3E77D6,#2856A8);color:#fff;box-shadow:0 8px 18px rgba(40,86,168,.32)}
+.lb-btn.ghost{background:rgba(17,27,52,.06);color:var(--sub)}
+/* ---- 房间1：冲浪室 ---- */
+.lb-surf{background:linear-gradient(180deg,#0A1E40 0%,#12305E 45%,#1B4A8A 78%,#0E2A52 100%);height:390px}
+.lb-surf-sky{position:absolute;inset:0 0 45% 0;background:radial-gradient(ellipse 90% 60% at 50% 0%,rgba(255,196,120,.16),transparent 70%)}
+.lb-surf-sea{position:absolute;left:-8%;right:-8%;bottom:0;height:46%;background:linear-gradient(180deg,#1D4F92,#0C2450);border-radius:46% 46% 0 0/30px 30px 0 0}
+.lb-surf-wave{position:absolute;left:50%;bottom:26%;width:120%;height:190px;transform:translateX(-50%) translateY(60%) scaleY(.12);transform-origin:50% 100%;background:linear-gradient(180deg,rgba(120,190,255,.0),rgba(96,166,240,.55) 38%,rgba(38,102,190,.85));border-radius:50% 50% 0 0/100% 100% 0 0;filter:blur(.4px)}
+.lb-surf-wave::before{content:"";position:absolute;left:0;right:0;top:-7px;height:16px;background:radial-gradient(ellipse at 50% 100%,rgba(235,248,255,.85),transparent 70%);opacity:.9}
+.lb-surf-mascot{position:absolute;left:50%;bottom:34%;width:74px;transform:translateX(-50%);transition:transform .1s linear;pointer-events:none;filter:drop-shadow(0 8px 14px rgba(4,14,32,.5))}
+.lb-surf-hud{position:absolute;left:14px;right:14px;top:13px;display:flex;flex-direction:column;gap:8px;z-index:5}
+.lb-surf-press{position:absolute;left:50%;bottom:16px;transform:translateX(-50%);padding:12px 30px;border-radius:999px;background:rgba(255,251,240,.94);color:#27436E;font-size:.8rem;font-weight:700;box-shadow:0 10px 24px rgba(4,14,32,.4);z-index:6;cursor:pointer}
+.lb-surf-press.holding{background:linear-gradient(135deg,#FFB15C,#F65B22);color:#fff}
+.lb-surge-tag{position:absolute;left:50%;top:38%;transform:translateX(-50%);padding:7px 14px;border-radius:999px;background:rgba(246,91,34,.92);color:#fff;font-size:.68rem;font-weight:700;z-index:6;animation:lbPop .3s ease;white-space:nowrap}
+/* ---- 房间2：加码机器 ---- */
+.lb-lever{background:linear-gradient(180deg,#160F2E 0%,#241845 60%,#1B1236 100%);height:390px}
+.lb-mac-glow{position:absolute;left:50%;top:20%;width:280px;height:280px;transform:translate(-50%,-30%);background:radial-gradient(circle,rgba(255,120,220,.16),transparent 65%);opacity:0;transition:opacity .3s}
+.lb-lever.flash .lb-mac-glow{opacity:1}
+.lb-mac-box{position:absolute;left:50%;top:44%;transform:translate(-50%,-50%);width:218px;padding:20px 16px 16px;border-radius:22px;background:linear-gradient(170deg,#3A2A6E,#241845);border:2px solid rgba(255,150,230,.28);box-shadow:0 18px 40px rgba(6,4,20,.6),inset 0 1px 0 rgba(255,255,255,.14)}
+.lb-mac-lights{display:flex;justify-content:center;gap:8px;margin-bottom:12px}
+.lb-mac-lights i{width:10px;height:10px;border-radius:50%;background:rgba(255,255,255,.14);transition:background .2s,box-shadow .2s}
+.lb-lever.flash .lb-mac-lights i{background:#FF9BE2;box-shadow:0 0 12px #FF9BE2}
+.lb-mac-screen{height:64px;border-radius:12px;background:#0D0820;display:flex;align-items:center;justify-content:center;gap:10px;font-size:1.5rem;letter-spacing:.3em;color:#FF9BE2;text-shadow:0 0 14px rgba(255,120,220,.7)}
+.lb-mac-bars{margin-top:12px;display:flex;flex-direction:column;gap:8px}
+.lb-mac-bars .lb-meter .bar i{transition:width .3s ease}
+.lb-mac-bars .like i{background:linear-gradient(90deg,#9BE8C0,#3FBF7F)!important}
+.lb-mac-lever{position:absolute;right:16px;top:40%;width:44px;height:130px;cursor:pointer;z-index:6}
+.lb-mac-lever .stick{position:absolute;left:50%;bottom:14px;width:7px;height:86px;border-radius:6px;background:linear-gradient(180deg,#C9D4EA,#5E6C8E);transform:translateX(-50%);transform-origin:50% 100%;transition:transform .18s ease}
+.lb-mac-lever .knob{position:absolute;left:50%;bottom:92px;width:30px;height:30px;border-radius:50%;background:radial-gradient(circle at 34% 30%,#FF8AD4,#D6339C 70%);transform:translateX(-50%);box-shadow:0 5px 14px rgba(214,51,156,.55);transition:transform .18s ease}
+.lb-mac-lever.down .stick{transform:translateX(-50%) rotate(16deg) scaleY(.82)}
+.lb-mac-lever.down .knob{transform:translateX(-50%) translateY(26px)}
+.lb-mac-ask{position:absolute;left:50%;top:44%;transform:translate(-50%,-50%);z-index:8;width:228px;padding:16px 14px 12px;border-radius:18px;background:rgba(255,251,240,.97);text-align:center;box-shadow:0 18px 40px rgba(4,8,20,.5);animation:lbPop .35s cubic-bezier(.2,1.4,.4,1)}
+.lb-mac-ask b{font-size:.82rem;color:var(--ink);display:block;line-height:1.5}
+.lb-mac-ask .row{display:flex;gap:8px;margin-top:11px}
+.lb-mac-curtain{position:absolute;inset:0;z-index:7;background:linear-gradient(180deg,#3A1D4E,#24122F);display:flex;align-items:center;justify-content:center;transition:transform .9s cubic-bezier(.7,0,.3,1)}
+.lb-mac-curtain.open{transform:translateY(-101%)}
+.lb-mac-empty{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px;background:#120B26;color:rgba(214,226,246,.8)}
+.lb-mac-empty .paper{font-size:1.6rem;opacity:.5;letter-spacing:.4em}
+.lb-mac-empty p{font-size:.68rem;line-height:1.7;text-align:center;padding:0 30px}
+/* ---- 房间3：失眠钟楼 ---- */
+.lb-tower{background:linear-gradient(180deg,#070F22 0%,#0D1B38 55%,#132647 100%);height:390px}
+.lb-tower-lamps{position:absolute;left:0;right:0;top:12px;display:flex;justify-content:center;gap:22px;z-index:5}
+.lb-lamp{display:flex;flex-direction:column;align-items:center;gap:4px;font-size:.54rem;font-weight:700;color:rgba(214,226,246,.6)}
+.lb-lamp i{width:16px;height:16px;border-radius:50%;background:radial-gradient(circle at 40% 35%,#FFF2C8,#FFC46B 70%);box-shadow:0 0 14px rgba(255,196,107,.75);transition:all .6s ease}
+.lb-lamp.off i{background:rgba(255,255,255,.1);box-shadow:none}
+.lb-tower-clock{position:absolute;left:50%;top:56px;transform:translateX(-50%);font-size:1.9rem;font-weight:800;color:#FFD98F;font-variant-numeric:tabular-nums;letter-spacing:.06em;text-shadow:0 0 18px rgba(255,196,107,.4);z-index:5}
+.lb-tower-feed{position:absolute;left:50%;bottom:14px;transform:translateX(-50%);width:196px;height:200px;border-radius:20px 20px 14px 14px;background:#0A0F1E;border:2px solid rgba(255,255,255,.12);overflow:hidden;z-index:4}
+.lb-tower-feed-in{display:flex;flex-direction:column;gap:8px;padding:10px}
+.lb-feed-item{height:52px;flex:none;border-radius:12px;background:linear-gradient(120deg,rgba(64,110,200,.35),rgba(150,90,220,.3));position:relative;overflow:hidden}
+.lb-feed-item::after{content:"";position:absolute;inset:0;background:linear-gradient(100deg,transparent 30%,rgba(255,255,255,.14) 50%,transparent 70%);animation:lbFeedShine 2.4s linear infinite}
+@keyframes lbFeedShine{from{transform:translateX(-100%)}to{transform:translateX(100%)}}
+.lb-tower-phone{position:absolute;right:16px;bottom:20px;width:34px;height:52px;border-radius:9px;background:linear-gradient(170deg,#3D5C9E,#22355E);border:2px solid rgba(160,200,255,.5);box-shadow:0 0 18px rgba(120,170,255,.55);z-index:7;cursor:grab}
+.lb-tower-drop{position:absolute;left:14px;bottom:20px;width:88px;height:56px;border-radius:14px;border:1.6px dashed rgba(255,222,150,.5);display:flex;align-items:center;justify-content:center;font-size:.58rem;font-weight:700;color:rgba(255,222,150,.85);z-index:6}
+.lb-tower-drop.hot{background:rgba(255,222,150,.16)}
+.lb-tower-game{position:absolute;inset:0;z-index:9;background:linear-gradient(180deg,#0E1E3E,#1A3A68);overflow:hidden}
+.lb-orb{position:absolute;width:26px;height:26px;border-radius:50%;background:radial-gradient(circle at 38% 32%,#FFF6D8,#FFCE7A 72%);box-shadow:0 0 16px rgba(255,206,120,.8);cursor:pointer}
+.lb-tower-score{position:absolute;left:0;right:0;top:16px;text-align:center;font-size:.74rem;font-weight:700;color:#FFE9BC;z-index:2}
+.lb-tower-morning{position:absolute;inset:0;z-index:8;display:none;flex-direction:column;align-items:center;justify-content:center;gap:10px;background:linear-gradient(180deg,#BFD8F2,#F2E4C8);color:#33456B}
+.lb-tower-morning.show{display:flex}
+.lb-tower-morning b{font-size:.92rem}
+.lb-tower-morning p{font-size:.66rem;line-height:1.7;text-align:center;padding:0 30px}
+/* ---- 房间4：羞耻镜湖 ---- */
+.lb-mirror{background:linear-gradient(180deg,#0C1B33 0%,#14304F 52%,#0E2438 100%);height:390px}
+.lb-mir-lake{position:absolute;left:8%;right:8%;top:18%;bottom:16%;border-radius:50%/46%;background:radial-gradient(ellipse at 50% 38%,#2E5F86,#12283F 78%);box-shadow:inset 0 0 40px rgba(6,16,30,.7)}
+.lb-mir-face{position:absolute;left:50%;top:44%;width:84px;transform:translate(-50%,-50%);opacity:.5;filter:blur(1px) saturate(.7);pointer-events:none;transition:opacity .5s}
+.lb-mir-fog{position:absolute;left:8%;right:8%;top:18%;bottom:16%;border-radius:50%/46%;background:radial-gradient(ellipse at 50% 45%,rgba(226,236,248,.92),rgba(200,216,236,.72) 70%);backdrop-filter:blur(2px);transition:opacity .15s linear;pointer-events:none}
+.lb-mir-ink{position:absolute;border-radius:50%;background:radial-gradient(circle,rgba(20,24,44,.85),rgba(20,24,44,0) 70%);pointer-events:none;transform:translate(-50%,-50%)}
+.lb-mir-hand{position:absolute;left:50%;top:52%;transform:translate(-50%,-50%);width:64px;height:64px;border-radius:50%;background:radial-gradient(circle at 40% 35%,#FFE9C2,#F2B45E 75%);display:none;align-items:center;justify-content:center;font-size:1.5rem;box-shadow:0 0 24px rgba(255,206,120,.7);z-index:8;cursor:pointer}
+.lb-mir-hand.show{display:flex;animation:lbHandFloat 2.2s ease-in-out infinite}
+@keyframes lbHandFloat{0%,100%{transform:translate(-50%,-50%) translateY(0)}50%{transform:translate(-50%,-50%) translateY(-7px)}}
+.lb-mir-ring{position:absolute;inset:-7px;border-radius:50%;border:3px solid rgba(255,222,150,.9);clip-path:inset(0 100% 0 0);pointer-events:none}
+.lb-mir-whisper{position:absolute;left:50%;bottom:9%;transform:translateX(-50%);width:86%;text-align:center;font-family:var(--serif);font-size:.8rem;color:#FDF3DC;line-height:1.7;opacity:0;transition:opacity 1s ease;z-index:6;text-shadow:0 2px 10px rgba(4,12,26,.6)}
+.lb-mir-whisper.show{opacity:1}
+/* ---- 房间5：回声峡谷 ---- */
+.lb-canyon{background:linear-gradient(180deg,#0A1428 0%,#17263F 55%,#0F1C30 100%);height:390px}
+.lb-can-walls{position:absolute;inset:0;pointer-events:none;background:linear-gradient(100deg,rgba(4,8,18,.85) 0%,transparent 26%,transparent 74%,rgba(4,8,18,.85) 100%)}
+.lb-can-fog{position:absolute;inset:0;background:radial-gradient(ellipse at 50% 60%,rgba(160,180,210,.3),rgba(120,140,175,.14) 60%,transparent);transition:opacity .8s ease;pointer-events:none}
+.lb-can-rings{position:absolute;left:50%;top:46%;transform:translate(-50%,-50%);pointer-events:none}
+.lb-can-rings i{position:absolute;left:50%;top:50%;border:1.6px solid rgba(150,200,255,.55);border-radius:50%;transform:translate(-50%,-50%) scale(0);opacity:0}
+.lb-can-rings.go i{animation:lbRing 1.5s ease-out forwards}
+.lb-can-rings.go i:nth-child(2){animation-delay:.25s}.lb-can-rings.go i:nth-child(3){animation-delay:.5s}
+.lb-can-rings i:nth-child(1){width:60px;height:60px}.lb-can-rings i:nth-child(2){width:110px;height:110px}.lb-can-rings i:nth-child(3){width:170px;height:170px}
+@keyframes lbRing{0%{transform:translate(-50%,-50%) scale(.2);opacity:0}18%{opacity:.9}100%{transform:translate(-50%,-50%) scale(1.5);opacity:0}}
+.lb-can-rings.calm i{border-color:rgba(255,222,150,.8);animation:lbRingCalm 2s ease-out forwards}
+@keyframes lbRingCalm{0%{transform:translate(-50%,-50%) scale(.4);opacity:0}25%{opacity:1}100%{transform:translate(-50%,-50%) scale(1.1);opacity:0}}
+.lb-can-shout{position:absolute;left:50%;bottom:88px;transform:translateX(-50%);padding:12px 28px;border-radius:999px;background:rgba(255,251,240,.94);color:#27436E;font-size:.78rem;font-weight:700;box-shadow:0 10px 24px rgba(4,14,32,.4);z-index:7;cursor:pointer;white-space:nowrap}
+.lb-can-words{position:absolute;left:0;right:0;bottom:20px;display:none;justify-content:center;gap:8px;z-index:8}
+.lb-can-words.show{display:flex}
+.lb-word{padding:8px 13px;border-radius:999px;background:rgba(238,244,255,.95);color:#33507E;font-size:.7rem;font-weight:700;box-shadow:0 6px 14px rgba(4,14,32,.35);cursor:grab;touch-action:none}
+.lb-can-echo{position:absolute;left:50%;top:20%;transform:translateX(-50%);width:84%;text-align:center;font-family:var(--serif);font-size:.82rem;color:#C9D8F2;line-height:1.7;text-shadow:0 2px 10px rgba(4,12,26,.7);z-index:5}
+.lb-can-bridge{position:absolute;left:14%;right:14%;bottom:66px;height:10px;border-radius:8px;background:rgba(255,222,150,.14);transition:all .8s ease;z-index:4}
+.lb-can-bridge.lit{background:linear-gradient(90deg,rgba(255,222,150,.85),rgba(255,196,100,.95),rgba(255,222,150,.85));box-shadow:0 0 20px rgba(255,206,120,.55)}
+.lb-lantern{position:absolute;left:50%;bottom:14px;transform:translateX(-50%);font-size:1.7rem;z-index:9;cursor:grab;display:none;filter:drop-shadow(0 0 12px rgba(255,206,120,.8))}
+.lb-lantern.show{display:block}
+/* ---- 房间6：线索迷宫 ---- */
+.lb-maze{background:linear-gradient(180deg,#0B1E3C 0%,#10294F 60%,#0C1D3A 100%);height:390px}
+.lb-maze-grid{position:absolute;left:50%;top:50%;transform:translate(-50%,-52%);display:grid;grid-template-columns:repeat(5,52px);grid-template-rows:repeat(5,52px);gap:5px}
+.lb-cell{border-radius:11px;background:rgba(255,255,255,.05);position:relative;transition:background .3s,box-shadow .3s}
+.lb-cell.path{background:rgba(255,255,255,.1)}
+.lb-cell.lit{background:rgba(255,222,150,.28);box-shadow:inset 0 0 12px rgba(255,206,120,.35)}
+.lb-cell .lab{font-size:.44rem;color:rgba(214,226,246,.55);position:absolute;left:4px;top:3px;font-weight:700;pointer-events:none}
+.lb-cell.phone{background:rgba(80,140,255,.22);box-shadow:0 0 16px rgba(110,170,255,.5)}
+.lb-cell.phone.dim{background:rgba(255,255,255,.06);box-shadow:none}
+.lb-cell.exit{background:rgba(120,220,160,.16)}
+.lb-maze-token{position:absolute;width:40px;height:40px;z-index:10;pointer-events:none;transition:left .18s ease,top .18s ease;filter:drop-shadow(0 4px 8px rgba(4,14,32,.5))}
+.lb-maze-token img{width:100%;height:100%;object-fit:contain}
+.lb-maze-item{position:absolute;width:30px;height:30px;border-radius:10px;background:rgba(255,251,240,.95);display:flex;align-items:center;justify-content:center;font-size:.95rem;z-index:11;cursor:grab;box-shadow:0 6px 14px rgba(4,14,32,.4)}
+.lb-maze-wp{position:absolute;left:50%;bottom:10px;transform:translateX(-50%);padding:9px 20px;border-radius:999px;background:linear-gradient(135deg,#FFB15C,#F65B22);color:#fff;font-size:.72rem;font-weight:700;box-shadow:0 10px 22px rgba(246,91,34,.45);z-index:12;cursor:pointer;display:none;white-space:nowrap}
+.lb-maze-wp.show{display:block;animation:lbPop .3s ease}
+.lb-maze-done-note{position:absolute;left:50%;top:14px;transform:translateX(-50%);font-size:.62rem;font-weight:700;color:#FFDD96;z-index:6;text-shadow:0 2px 8px rgba(4,12,26,.6)}
+/* ---- If-Then 画线 ---- */
+.lb-plan{background:linear-gradient(180deg,#10294F,#0B1E3C);height:390px}
+.lb-plan-nodes{position:absolute;left:0;right:0;top:78px;bottom:64px}
+.lb-plan-node{position:absolute;z-index:6;width:118px;padding:10px 10px;border-radius:14px;background:rgba(255,251,240,.95);font-size:.62rem;font-weight:700;color:#33507E;line-height:1.5;box-shadow:0 8px 18px rgba(4,14,32,.4);cursor:pointer}
+.lb-plan-node.trig{left:12px}.lb-plan-node.act{right:12px;background:rgba(230,240,255,.97);color:#2856A8}
+.lb-plan-node.sel{outline:2.4px solid #FFCE7A}
+.lb-plan-canvas{position:absolute;inset:0;z-index:5;touch-action:none}
+.lb-plan-lab{position:absolute;left:0;right:0;top:18px;text-align:center;font-size:.7rem;font-weight:700;color:#FFE9BC}
+.lb-plan-lab span{display:block;font-size:.56rem;font-weight:400;color:rgba(214,226,246,.65);margin-top:5px;line-height:1.5}
+/* ---- 工具练习浮层 ---- */
+.lb-tool-mask{position:fixed;inset:0;z-index:210;background:rgba(8,14,30,.55);backdrop-filter:blur(6px);display:flex;align-items:flex-end;justify-content:center;animation:lbFadeIn .25s ease}
+.lb-tool-sheet{width:100%;max-width:480px;max-height:86vh;overflow-y:auto;background:linear-gradient(180deg,#FFFDF7,#FDF6E8);border-radius:26px 26px 0 0;padding:18px 18px calc(22px + var(--safe-bottom,0px));box-shadow:0 -18px 44px rgba(6,14,30,.4)}
+.lb-tool-head{display:flex;align-items:center;justify-content:space-between}
+.lb-tool-title{font-family:var(--serif);font-size:1rem;font-weight:700}
+.lb-tool-x{width:32px;height:32px;border-radius:11px;background:rgba(17,27,52,.06);color:var(--sub);font-size:.9rem;display:flex;align-items:center;justify-content:center;cursor:pointer}
+.lb-tool-body{margin-top:12px}
+.lb-tool-desc{font-size:.68rem;color:var(--sub);line-height:1.7}
+.lb-practice{position:relative;margin-top:12px;height:220px;border-radius:20px;overflow:hidden;background:linear-gradient(180deg,#0D2242,#16345F);touch-action:none;user-select:none;-webkit-user-select:none}
+.lb-breath-line{position:absolute;left:8%;right:8%;top:50%;height:4px;border-radius:99px;background:linear-gradient(90deg,#7FB5FF,#FFCE7A);transform:translateY(-50%);box-shadow:0 0 16px rgba(140,190,255,.5)}
+.lb-breath-txt{position:absolute;left:0;right:0;top:26%;text-align:center;font-family:var(--serif);font-size:1rem;font-weight:700;color:#FDF3DC}
+.lb-breath-count{position:absolute;left:0;right:0;bottom:14px;text-align:center;font-size:.62rem;font-weight:700;color:rgba(214,226,246,.7)}
+.lb-flip{position:relative;margin-top:12px;height:180px;perspective:800px;cursor:pointer}
+.lb-flip-in{position:absolute;inset:0;transition:transform .6s cubic-bezier(.3,.8,.3,1);transform-style:preserve-3d}
+.lb-flip.flip .lb-flip-in{transform:rotateY(180deg)}
+.lb-flip-face{position:absolute;inset:0;border-radius:20px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;backface-visibility:hidden;padding:18px;text-align:center}
+.lb-flip-face.front{background:linear-gradient(160deg,#3A2A6E,#241845);color:#FF9BE2}
+.lb-flip-face.back{background:linear-gradient(160deg,#FFF7E3,#FFEECA);color:#7A5A1E;transform:rotateY(180deg)}
+.lb-flip-face b{font-family:var(--serif);font-size:.98rem;line-height:1.7}
+.lb-flip-face span{font-size:.62rem;opacity:.75;line-height:1.6}
+.lb-copy-line{display:flex;align-items:center;gap:9px;padding:11px 12px;border-radius:14px;background:rgba(52,111,207,.07);border:1px solid rgba(52,111,207,.2);margin-top:9px;cursor:pointer}
+.lb-copy-line:active{transform:scale(.98)}
+.lb-copy-line p{flex:1;font-size:.68rem;line-height:1.6;color:var(--ink)}
+.lb-copy-line span{flex:none;font-size:.6rem;font-weight:700;color:var(--brand)}
+.lb-plan-view{margin-top:12px;padding:14px;border-radius:18px;background:rgba(255,255,255,.7);border:1px solid rgba(226,164,60,.3)}
+.lb-plan-view .row{display:flex;gap:8px;align-items:flex-start;margin-top:8px;font-size:.7rem;line-height:1.6;color:var(--ink)}
+.lb-plan-view .k{flex:none;font-size:.58rem;font-weight:700;color:#C08A2E;padding-top:2px;letter-spacing:.08em}
+/* ---- 灯塔页 ---- */
+.lb-light-hero{position:relative;border-radius:26px;overflow:hidden;background:linear-gradient(180deg,#0B1E3C,#1B3A68);padding:26px 18px 20px;text-align:center;color:#FDF6E7}
+.lb-light-hero img{width:84px;filter:drop-shadow(0 10px 20px rgba(4,14,32,.5))}
+.lb-light-hero h2{font-family:var(--serif);font-size:1.3rem;margin-top:10px}
+.lb-light-hero p{font-size:.66rem;color:rgba(230,238,252,.75);margin-top:7px;line-height:1.6}
+.lb-light-beam{position:absolute;left:50%;top:-10px;width:200px;height:110px;transform:translateX(-50%);background:linear-gradient(180deg,rgba(255,222,150,.45),transparent 85%);clip-path:polygon(45% 0,55% 0,100% 100%,0 100%);animation:lbBeamSway 7s ease-in-out infinite alternate;pointer-events:none}
+.lb-plan-list{display:flex;flex-direction:column;gap:8px}
+.lb-plan-item{display:flex;align-items:center;gap:11px;padding:12px 13px;border-radius:18px;background:var(--glass-strong);border:1px solid var(--glass-border);box-shadow:var(--shadow)}
+.lb-plan-item .lb-door-ico{background:var(--green-soft);color:var(--brand-deep);width:36px;height:36px}
+.lb-plan-item .t{display:block;font-size:.58rem;font-weight:700;color:var(--faint);letter-spacing:.1em}
+.lb-plan-item .v{display:block;font-family:var(--serif);font-size:.78rem;font-weight:700;color:var(--ink);margin-top:3px;line-height:1.5}
+@media (max-width:360px){
+  #view-explore{padding-left:14px;padding-right:14px}
+  .lb-hub-title{font-size:1.32rem}
+  .lb-maze-grid{grid-template-columns:repeat(5,44px);grid-template-rows:repeat(5,44px)}
+  .lb-maze-token{width:34px;height:34px}
+  .lb-door-name{font-size:.76rem}
+}
+@media (max-height:700px){
+  .lb-surf,.lb-machine,.lb-tower,.lb-mirror,.lb-canyon,.lb-maze,.lb-plan{height:340px}
+}
+
+@media (max-height:700px){.entry-copy{padding-top:calc(28px + var(--safe-top,0px))}}
+
 </style>
 </head>
 <body data-mood="light">
@@ -4066,6 +4353,22 @@ body.sos-wake-open{overflow:hidden}
       <button data-view="view-me" aria-label="我的">
         <span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><g transform="translate(12 12.2) scale(.27) translate(-49 -62)"><path d="M14 60 C14 40 30 26 48 26 C62 26 71 36 74 48 C75 52 80 54 82 60 C85 68 79 75 70 74 C68 86 56 98 38 98 C23 98 14 83 14 60 Z" stroke-width="6.8" stroke-linejoin="round"/><circle cx="42" cy="55" r="4.5" fill="currentColor" stroke="none"/><circle cx="60" cy="55" r="4.5" fill="currentColor" stroke="none"/></g></svg></span><span>我的</span>
       </button>
+    </div>
+  </div>
+</div>
+
+<!-- ===== 启动进入页（dev48） ===== -->
+<div class="entry-screen" id="entryScreen" role="presentation" aria-label="熄 QUENCH">
+  <img class="entry-art" src="assets/xiaoxiaoxi/entry-room.webp" alt="" draggable="false">
+  <div class="entry-veil" aria-hidden="true"></div>
+  <div class="entry-copy">
+    <div class="entry-mark" aria-label="熄 QUENCH">
+      <div class="entry-cn">熄</div>
+      <div class="entry-en">QUENCH</div>
+    </div>
+    <div class="entry-lines">
+      <span>一个人守得住</span>
+      <span>两个人拉得住</span>
     </div>
   </div>
 </div>
@@ -4594,8 +4897,8 @@ const DAILY_QUOTES = [
 ];
 const TRIGGERS = ["深夜独处","压力大","无聊","刷到刺激内容","情绪低落","其他"];
 /* 当前网页版本：每次发布同步更新这里与 dist/version.json 的 versionCode/versionName */
-const WEB_VERSION_CODE = 19;
-const WEB_VERSION_NAME = "4.16.0";
+const WEB_VERSION_CODE = 20;
+const WEB_VERSION_NAME = "4.17.0";
 
 /* ================= 账号层（v4.0 云端账号：token + 云端资料；游客仍可用本机数据） ================= */
 const DEV_MODE = /(^|\/)dev\.html$/.test(location.pathname) || /[?&]dev=1(&|$)/.test(location.search);
@@ -4753,7 +5056,7 @@ function showView(viewId){
   if(viewId==="view-explore"){ renderExplore(); }
   if(viewId==="view-home"){
     if(homeStateChanged) renderHome();
-    requestAnimationFrame(fitHome);
+    else requestAnimationFrame(function(){ fitHome(); });
     if(typeof scheduleMascotIdle==="function") scheduleMascotIdle(5000 + Math.random()*3000);
   }
   const app=document.getElementById("appScroll");
@@ -4921,18 +5224,22 @@ function renderHome(){
       setTimeout(()=>{ if(card.isConnected) card.classList.remove("state-enter"); },650);
     }
   }
-  fitHome();
-  requestAnimationFrame(fitHome);
+  fitHome(true);
 }
 
 /* 首页任一状态（未打卡 / 已守住 / 已破戒）：内容一旦超出视口，自动收紧纵向留白，避免出现与其它页不一致的小幅滑动 */
-function fitHome(){
+let HOME_FIT_SIG="";
+function fitHome(force){
   const app=document.getElementById("appScroll");
   const v=document.getElementById("view-home");
   if(!app||!v) return;
-  v.classList.remove("fit-tight","fit-tight-2","fit-tight-3","fit-tight-4");
   if(!v.classList.contains("active")) return;
   if(!document.querySelector("#checkinArea .btn-row, #checkinArea .done-mask")) return;
+  const rec=DB.records[todayStr()];
+  const sig=[app.clientWidth,app.clientHeight,DB.goal,rec?rec.r:"none",currentMascotState(),document.getElementById("checkinArea").children.length].join("|");
+  if(!force && sig===HOME_FIT_SIG) return;
+  HOME_FIT_SIG=sig;
+  v.classList.remove("fit-tight","fit-tight-2","fit-tight-3","fit-tight-4");
   if(app.scrollHeight > app.clientHeight + 1) v.classList.add("fit-tight");
   if(app.scrollHeight > app.clientHeight + 1) v.classList.add("fit-tight-2");
   if(app.scrollHeight > app.clientHeight + 1) v.classList.add("fit-tight-3");
@@ -4961,7 +5268,7 @@ function syncViewportHeight(){
   const vv=window.visualViewport;
   const h=Math.round(vv ? vv.height : window.innerHeight);
   if(h>0) document.documentElement.style.setProperty("--app-h", h+"px");
-  requestAnimationFrame(fitHome);
+  requestAnimationFrame(function(){ fitHome(); });
 }
 function scheduleViewportSync(){
   if(vpRaf) return;
@@ -5662,7 +5969,7 @@ async function resetAllData(btn){
   suppressSync=true;
   try{
     if(AUTH.token) await api("dev.reset", {token:AUTH.token});
-    Object.keys(localStorage).filter(k=>k.indexOf(BASE_KEY)===0 || k.indexOf(exStorePrefix())===0).forEach(k=>localStorage.removeItem(k));
+    Object.keys(localStorage).filter(k=>k.indexOf(BASE_KEY)===0 || k.indexOf(exStorePrefix())===0 || k.indexOf('zichi_dev_islands_v1_')===0 || k.indexOf('zichi_islands_v1_')===0 || k.indexOf('zichi_dev_lab_v1_')===0 || k.indexOf('zichi_lab_v1_')===0).forEach(k=>localStorage.removeItem(k));
     localStorage.removeItem(KEY);
     location.reload();
   }catch(e){
@@ -6719,6 +7026,7 @@ function xqStopAll(){
   GK_RESET_ARMED=false;
 }
 function exOnLeave(){
+  if(typeof sxOnLeave==="function") sxOnLeave();
   xqStopAll();
   EX_MODE="home"; EX_UI={};
 }
@@ -8666,6 +8974,10 @@ function gkRender(){
 }
 
 function renderExplore(){
+  if(typeof sxRenderExplore==="function"){
+    sxRenderExplore();
+    return;
+  }
   xqEnsure();
   const body=document.getElementById("exploreBody"); if(!body) return;
   let html="";
@@ -11498,44 +11810,1202 @@ function dismissBubbleOnMove(){
 document.addEventListener("scroll",dismissBubbleOnMove,true);
 document.addEventListener("touchmove",dismissBubbleOnMove,{passive:true,capture:true});
 document.addEventListener("wheel",dismissBubbleOnMove,{passive:true,capture:true});
+/* ================= dev49 · 欲望研究所（探索重做） ================= */
+const LAB_ROOMS=[
+  {id:"surf", name:"冲动冲浪室", sub:"欲望像浪，不是命令", color:"#7FB5FF", tool:"冲浪呼吸线", toolDesc:"冲动上头时，跟着这条线呼吸 60 秒"},
+  {id:"lever",name:"加码机器",   sub:"新鲜感不是快乐",   color:"#FF9BE2", tool:"识别加码卡", toolDesc:"它又说「来点更大的」时，翻出这张卡"},
+  {id:"tower",name:"失眠钟楼",   sub:"今晚押走的，是明天", color:"#FFD98F", tool:"睡前防线演练", toolDesc:"30 秒，把手机拖出卧室"},
+  {id:"mirror",name:"羞耻镜湖",  sub:"越急越浑，慢擦才清", color:"#9ED0FF", tool:"擦镜子", toolDesc:"失手后的 45 秒，把自己捞回来"},
+  {id:"canyon",name:"回声峡谷",  sub:"说清的情绪会散",   color:"#FFAE88", tool:"点灯话术", toolDesc:"三句不尴尬的开口方式"},
+  {id:"maze", name:"线索迷宫",   sub:"改环境，省意志力",   color:"#C7E28A", tool:"我的 If-Then", toolDesc:"你亲手画的那条新路线"}
+];
+const LAB_WHISPER={
+  surf:"你没有赢过浪，你只是没有喂它。它自己退的。",
+  lever:"幕布后面什么都没有。所谓「更大的刺激」，只是同一间空房间。",
+  tower:"明早手慢半拍不是错觉——那是今晚预支的。",
+  mirror:"搞砸了一次，不等于你这个人搞砸了。",
+  canyon:"说清楚的那一刻，雾就开始散了。",
+  maze:"意志力会输，环境不会。把手机放远一点，比忍住省力得多。"
+};
+let LAB_DATA=null, LAB_DATA_KEY="";
+let LAB_UI={view:"hub",room:null,tool:null};
+let LAB_RT={};            // 运行时状态（不持久化）
+let labTimers=[], labRafs=[], labLoops=[];
+function labEsc(v){ return String(v==null?"":v).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;"); }
+function labRoom(id){ for(let i=0;i<LAB_ROOMS.length;i++) if(LAB_ROOMS[i].id===id) return LAB_ROOMS[i]; return null; }
+function labKey(){ return (DEV_MODE?"zichi_dev_lab_v1_":"zichi_lab_v1_") + (AUTH && AUTH.token && AUTH.profile ? (AUTH.profile.uid||"user") : "local"); }
+function labLoad(){
+  const key=labKey();
+  if(LAB_DATA && LAB_DATA_KEY===key) return LAB_DATA;
+  LAB_DATA_KEY=key;
+  LAB_DATA={v:1,rooms:{},shards:{},plan:null,muted:false};
+  LAB_ROOMS.forEach(r=>{ LAB_DATA.rooms[r.id]={done:0,night2:0}; });
+  try{
+    const raw=JSON.parse(localStorage.getItem(key)||"null");
+    if(raw && typeof raw==="object"){
+      if(raw.rooms) LAB_ROOMS.forEach(r=>{ const o=raw.rooms[r.id]; if(o){ LAB_DATA.rooms[r.id]={done:o.done?1:0,night2:o.night2?1:0}; } });
+      if(raw.shards && typeof raw.shards==="object") LAB_DATA.shards=raw.shards;
+      if(raw.plan && typeof raw.plan==="object") LAB_DATA.plan=raw.plan;
+      LAB_DATA.muted=!!raw.muted;
+    }
+  }catch(e){}
+  return LAB_DATA;
+}
+function labSave(){ try{ localStorage.setItem(LAB_DATA_KEY||labKey(), JSON.stringify(LAB_DATA)); }catch(e){} }
+function labDoneCount(){ let n=0; LAB_ROOMS.forEach(r=>{ if(LAB_DATA.rooms[r.id].done) n++; }); return n; }
+function labShardCount(){ let n=0; Object.keys(LAB_DATA.shards||{}).forEach(k=>{ if(LAB_DATA.shards[k]) n++; }); return n; }
+/* ---- 音频引擎（WebAudio 本地合成） ---- */
+const LabAudio={
+  ctx:null,master:null,
+  ensure(){
+    if(this.ctx){ if(this.ctx.state==="suspended"){ try{this.ctx.resume();}catch(e){} } return true; }
+    const AC=window.AudioContext||window.webkitAudioContext; if(!AC) return false;
+    try{
+      this.ctx=new AC();
+      this.master=this.ctx.createGain(); this.master.gain.value=LAB_DATA&&LAB_DATA.muted?0:0.85;
+      this.master.connect(this.ctx.destination);
+      return true;
+    }catch(e){ return false; }
+  },
+  applyMute(){ if(this.master) this.master.gain.setTargetAtTime(LAB_DATA&&LAB_DATA.muted?0:0.85, this.ctx.currentTime, .05); },
+  tone(freq,dur,type,gain,slide){
+    if(!this.ensure()) return;
+    try{
+      const t=this.ctx.currentTime, o=this.ctx.createOscillator(), g=this.ctx.createGain();
+      o.type=type||"sine"; o.frequency.setValueAtTime(freq,t);
+      if(slide) o.frequency.exponentialRampToValueAtTime(Math.max(30,slide),t+dur);
+      g.gain.setValueAtTime(0,t); g.gain.linearRampToValueAtTime(gain||.12,t+.012); g.gain.exponentialRampToValueAtTime(.0001,t+dur);
+      o.connect(g); g.connect(this.master); o.start(t); o.stop(t+dur+.03);
+    }catch(e){}
+  },
+  noise(dur,freq,gain,q){
+    if(!this.ensure()) return;
+    try{
+      const t=this.ctx.currentTime, len=Math.ceil(this.ctx.sampleRate*dur), buf=this.ctx.createBuffer(1,len,this.ctx.sampleRate), d=buf.getChannelData(0);
+      for(let i=0;i<len;i++) d[i]=Math.random()*2-1;
+      const s=this.ctx.createBufferSource(); s.buffer=buf;
+      const f=this.ctx.createBiquadFilter(); f.type="bandpass"; f.frequency.value=freq||800; f.Q.value=q||.8;
+      const g=this.ctx.createGain(); g.gain.setValueAtTime(0,t); g.gain.linearRampToValueAtTime(gain||.1,t+.02); g.gain.exponentialRampToValueAtTime(.0001,t+dur);
+      s.connect(f); f.connect(g); g.connect(this.master); s.start(t); s.stop(t+dur+.03);
+    }catch(e){}
+  },
+  loopNoise(freq,gain,lfoRate,lfoDepth){
+    if(!this.ensure()) return null;
+    try{
+      const len=this.ctx.sampleRate*2, buf=this.ctx.createBuffer(1,len,this.ctx.sampleRate), d=buf.getChannelData(0);
+      for(let i=0;i<len;i++) d[i]=Math.random()*2-1;
+      const s=this.ctx.createBufferSource(); s.buffer=buf; s.loop=true;
+      const f=this.ctx.createBiquadFilter(); f.type="lowpass"; f.frequency.value=freq;
+      const g=this.ctx.createGain(); g.gain.value=0;
+      const lfo=this.ctx.createOscillator(), lg=this.ctx.createGain();
+      lfo.frequency.value=lfoRate||.3; lg.gain.value=lfoDepth||gain*.5;
+      lfo.connect(lg); lg.connect(g.gain);
+      g.gain.setTargetAtTime(gain,this.ctx.currentTime,.4);
+      s.connect(f); f.connect(g); g.connect(this.master); s.start(); lfo.start();
+      const h={s,lfo,g};
+      labLoops.push(h);
+      return h;
+    }catch(e){ return null; }
+  },
+  stopLoops(){ labLoops.forEach(h=>{ try{ h.g.gain.setTargetAtTime(0,LabAudio.ctx.currentTime,.15); }catch(e){} try{ setTimeout(()=>{try{h.s.stop();h.lfo.stop();}catch(e){}},400); }catch(e){} }); labLoops=[]; }
+};
+function labTone(){ LabAudio.tone.apply(LabAudio,arguments); }
+function labNoise(){ LabAudio.noise.apply(LabAudio,arguments); }
+function labCleanup(){
+  labTimers.forEach(t=>clearTimeout(t)); labTimers=[];
+  labRafs.forEach(r=>cancelAnimationFrame(r)); labRafs=[];
+  LabAudio.stopLoops();
+  LAB_RT={};
+}
+function labTimer(fn,ms){ const t=setTimeout(fn,ms); labTimers.push(t); return t; }
+/* ---- 图标 ---- */
+function labIcon(id){
+  const a='fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"';
+  if(id==="surf") return '<svg viewBox="0 0 24 24" '+a+'><path d="M2.5 15.5c2.4 0 2.4 2.2 4.8 2.2s2.4-2.2 4.8-2.2 2.4 2.2 4.8 2.2 2.4-2.2 4.6-2.2"/><path d="M2.5 19.5c2.4 0 2.4 2 4.8 2s2.4-2 4.8-2 2.4 2 4.8 2 2.4-2 4.6-2"/><path d="M13 4.5c2.8.6 4.8 3 4.8 6-2.6-.4-4.6-2.4-4.8-6Z"/></svg>';
+  if(id==="lever") return '<svg viewBox="0 0 24 24" '+a+'><rect x="4" y="9" width="13" height="11" rx="2.4"/><path d="M7.5 12.5h2M12 12.5h2M7.5 15.5h6.5"/><path d="M17 11V6.5M17 6.5a2 2 0 1 1 4 .2"/></svg>';
+  if(id==="tower") return '<svg viewBox="0 0 24 24" '+a+'><path d="M8 21V8.5L12 4l4 4.5V21"/><path d="M6 21h12"/><circle cx="12" cy="12" r="2.6"/><path d="M12 10.4v1.8l1.2.8"/></svg>';
+  if(id==="mirror") return '<svg viewBox="0 0 24 24" '+a+'><ellipse cx="12" cy="9.6" rx="5.6" ry="6.8"/><path d="M12 16.4V21M8.4 21h7.2M9.6 8.4c.6-1.2 1.6-1.9 3-1.9"/></svg>';
+  if(id==="canyon") return '<svg viewBox="0 0 24 24" '+a+'><path d="M4 20 9 4l3 8 3-8 5 16"/><path d="M8 16.5h8"/></svg>';
+  if(id==="maze") return '<svg viewBox="0 0 24 24" '+a+'><path d="M4 4h16v16H4z"/><path d="M8 8h8v4h-5v4h5"/></svg>';
+  if(id==="light") return '<svg viewBox="0 0 24 24" '+a+'><path d="M9.2 21V8.2h5.6V21M8 8.2h8M10.2 8.2V4.8h3.6v3.4M6.8 21h10.4M4.5 6.8l3.1 1.8M19.5 6.8l-3.1 1.8M12 3.4v1.4"/></svg>';
+  if(id==="sound") return '<svg viewBox="0 0 24 24" '+a+'><path d="M4 9.5v5h3l4.5 3.8V5.7L7 9.5H4Z"/><path d="M15 9.2a4 4 0 0 1 0 5.6M17.6 6.8a7.2 7.2 0 0 1 0 10.4"/></svg>';
+  if(id==="mute") return '<svg viewBox="0 0 24 24" '+a+'><path d="M4 9.5v5h3l4.5 3.8V5.7L7 9.5H4Z"/><path d="m15.5 9.5 5 5M20.5 9.5l-5 5"/></svg>';
+  return '<svg viewBox="0 0 24 24" '+a+'><circle cx="12" cy="12" r="8"/></svg>';
+}
+function labMuteBtn(cls){
+  return '<button type="button" class="'+cls+'" onclick="labToggleMute(event)" aria-label="声音开关">'+(LAB_DATA.muted?labIcon("mute"):labIcon("sound"))+'</button>';
+}
+function labToggleMute(e){
+  if(e) e.stopPropagation();
+  LAB_DATA.muted=!LAB_DATA.muted; labSave();
+  if(LabAudio.ctx) LabAudio.applyMute();
+  labTone(LAB_DATA.muted?300:620,.12,"sine",.1);
+  labRenderExplore();
+}
+/* ---- 渲染入口 ---- */
+function labRenderExplore(){
+  labLoad();
+  const body=document.getElementById("exploreBody"); if(!body) return;
+  labCleanup();
+  let html="";
+  if(LAB_UI.view==="room") html=labRoomHtml(LAB_UI.room);
+  else if(LAB_UI.view==="lighthouse") html=labLighthouseHtml();
+  else { LAB_UI.view="hub"; html=labHubHtml(); }
+  body.innerHTML=html;
+  if(LAB_UI.view==="room") labBindRoom(LAB_UI.room);
+  else if(LAB_UI.view==="lighthouse") labBindLighthouse();
+}
+function labOnLeave(){ labCleanup(); LAB_UI={view:"hub",room:null,tool:null}; }
+function labGoHub(){ LAB_UI={view:"hub",room:null}; labRenderExplore(); exScrollTop(); }
+function labOpenRoom(id){ if(!labRoom(id)) return; LAB_UI={view:"room",room:id}; labRenderExplore(); exScrollTop(); }
+function labRoomHtml(id){
+  if(id==="surf") return labSurfHtml();
+  if(id==="lever") return labLeverHtml();
+  if(id==="tower") return labTowerHtml();
+  if(id==="mirror") return labMirrorHtml();
+  if(id==="canyon") return labCanyonHtml();
+  if(id==="maze") return labMazeHtml();
+  return "";
+}
+function labBindRoom(id){
+  const stage=document.getElementById("labStage");
+  if(stage) labBindShards(stage);
+  if(id==="surf") labBindSurf();
+  else if(id==="lever") labBindLever();
+  else if(id==="tower") labBindTower();
+  else if(id==="mirror") labBindMirror();
+  else if(id==="canyon") labBindCanyon();
+  else if(id==="maze") labBindMaze();
+}
+function labOpenLighthouse(){ LAB_UI={view:"lighthouse",room:null}; labRenderExplore(); exScrollTop(); }
+/* ---- 大厅 ---- */
+function labHubHtml(){
+  const done=labDoneCount(), all=done===LAB_ROOMS.length, shards=labShardCount();
+  const doors=LAB_ROOMS.map(function(r){
+    const st=LAB_DATA.rooms[r.id];
+    return '<button type="button" class="lb-door'+(st.done?" done":"")+'" style="--dc:'+r.color+'" onclick="labOpenRoom(\''+r.id+'\')" aria-label="'+r.name+'">'+
+      '<span class="lb-door-ico">'+labIcon(r.id)+'</span>'+
+      '<span><span class="lb-door-name">'+r.name+'</span><span class="lb-door-sub">'+r.sub+'</span></span>'+
+      '<span class="lb-door-state">'+(st.done?"已点亮":"未点亮")+'</span>'+
+      (st.done&&!st.night2?'<span class="lb-n2">第二夜 ›</span>':"")+
+      (st.night2?'<span class="lb-n2">Ⅱ 已通过</span>':"")+
+      '</button>';
+  }).join("");
+  const tools=LAB_ROOMS.map(function(r){
+    const got=LAB_DATA.rooms[r.id].done;
+    return '<button type="button" class="lb-tool'+(got?" got":"")+'" '+(got?'onclick="labOpenTool(\''+r.id+'\')"':'disabled aria-disabled="true"')+'>'+
+      '<span class="lb-tool-ico">'+labIcon(r.id)+'</span><span class="lb-tool-name">'+r.tool+'</span></button>';
+  }).join("");
+  let shardDots="";
+  for(let i=0;i<12;i++) shardDots+='<i class="'+(i<shards?"on":"")+'"></i>';
+  return '<div class="lb-page">'+
+    '<div class="lb-building"><div class="lb-stars"></div><div class="lb-beam'+(all?" on":"")+'"></div><div class="lb-hub-in">'+
+      '<div class="lb-hub-head"><div><div class="lb-kicker">小小熄的</div><div class="lb-hub-title">欲望研究所</div><div class="lb-hub-sub">六个房间，六次亲手做的小实验<br>结论不靠读，靠你的手验证</div></div>'+
+      '<div style="display:flex;flex-direction:column;gap:7px;align-items:flex-end">'+labMuteBtn("lb-mute")+'<span class="lb-chip"><b>'+done+'</b> / 6 已点亮</span></div></div>'+
+      '<div class="lb-guide"><img src="assets/xiaoxiaoxi/mascot-daily-wave.webp" alt="" draggable="false"><div class="lb-guide-bubble">'+(all?"六个房间都亮起来了。去屋顶看看你的灯塔吧。":(done===0?"欢迎来到研究所。今晚我们从「冲浪室」开始，好吗？":"不错，已经点亮 "+done+" 间了。剩下的房间，随你挑。"))+'</div></div>'+
+      '<div class="lb-doors">'+doors+'</div>'+
+      '<div class="lb-shards"><span style="white-space:nowrap">心火碎片</span>'+shardDots+'<span style="margin-left:2px">'+shards+'/12</span><span style="font-weight:400;color:rgba(214,226,246,.5)">藏在房间角落里，长按找找看</span></div>'+
+    '</div></div>'+
+    '<div class="lb-card lb-pack"><div class="lb-pack-head"><span class="lb-pack-title lb-h2">守夜背包</span><span class="lb-pack-count">'+done+' / 6</span></div>'+
+    '<div class="lb-pack-sub">每个房间留下的不是卡片，是一件能随时拿出来用的小工具。</div>'+
+    '<div class="lb-pack-grid">'+tools+'</div></div>'+
+    '<button type="button" class="lb-lh'+(all?" on":"")+'" onclick="labOpenLighthouse()"><span class="lb-lh-ico">'+labIcon("light")+'</span><span><span class="lb-lh-title">我的守夜灯塔</span><span class="lb-lh-sub">'+(all?"六束光都在，去看看你的守夜计划":"还差 "+(6-done)+" 个房间，集齐后点亮")+'</span></span></button>'+
+  '</div>';
+}
+/* ---- 房间框架 ---- */
+function labRoomShell(id,stageHtml,capHtml,hint){
+  const r=labRoom(id);
+  const spots=labShardSpots(id);
+  let shardHtml="";
+  spots.forEach(function(s,i){
+    const key=id+"_"+i;
+    if(LAB_DATA.shards[key]) return;
+    shardHtml+='<div class="lb-shard" data-shard="'+key+'" style="left:'+s[0]+'%;top:'+s[1]+'%"></div>';
+  });
+  return '<div class="lb-page">'+
+    '<div class="lb-top"><button type="button" class="lb-back" onclick="labGoHub()">‹ 研究所</button><span class="lb-tag">'+r.name+'</span>'+labMuteBtn("lb-mute2")+'</div>'+
+    '<div class="lb-stage lb-'+id+'" id="labStage">'+stageHtml+shardHtml+'</div>'+
+    '<div class="lb-cap"><img src="assets/xiaoxiaoxi/mascot-daily.webp" alt="" draggable="false"><p id="labCap">'+capHtml+'</p></div>'+
+    (hint?'<div class="lb-hint">'+hint+'</div>':"")+
+  '</div>';
+}
+function labShardSpots(id){
+  const n2=LAB_DATA.rooms[id] && LAB_DATA.rooms[id].done;
+  const base={surf:[[6,64],[90,30]],lever:[[5,20],[92,72]],tower:[[5,88],[90,10]],mirror:[[7,80],[90,78]],canyon:[[8,26],[90,50]],maze:[[4,10],[92,90]]}[id]||[[5,50],[90,50]];
+  return n2?base:[base[0]];
+}
+function labBindShards(stage){
+  stage.querySelectorAll(".lb-shard").forEach(function(el){
+    let t=null;
+    el.addEventListener("pointerdown",function(e){ e.stopPropagation(); t=setTimeout(function(){
+      const key=el.getAttribute("data-shard");
+      if(!LAB_DATA.shards[key]){ LAB_DATA.shards[key]=1; labSave(); labTone(980,.35,"sine",.14,1400); vibrate([10,30,10]); el.classList.add("got"); const sp=document.createElement("span"); sp.className="lb-spark"; sp.textContent="✦"; sp.style.left=el.style.left; sp.style.top=el.style.top; el.parentNode.appendChild(sp); setTimeout(()=>sp.remove(),850); showToast("拾到一枚心火碎片"); }
+    },560); });
+    ["pointerup","pointerleave","pointercancel"].forEach(ev=>el.addEventListener(ev,function(){ if(t){clearTimeout(t);t=null;} }));
+  });
+}
+function labSetCap(html){ const c=document.getElementById("labCap"); if(c) c.innerHTML=html; }
+function labComplete(id){
+  const r=labRoom(id), st=LAB_DATA.rooms[id];
+  const isN2=!!st.done;
+  if(isN2) st.night2=1; else st.done=1;
+  labSave();
+  labTone(523,.18,"sine",.14); labTimer(()=>labTone(659,.2,"sine",.14),130); labTimer(()=>labTone(784,.5,"sine",.16),270);
+  vibrate([14,40,14]);
+  const stage=document.getElementById("labStage"); if(!stage) return;
+  const ovl=document.createElement("div");
+  ovl.className="lb-ovl";
+  ovl.innerHTML='<div class="lb-done">'+
+    '<div class="lb-done-kicker">'+(isN2?"第二夜 · 也熬过来了":"房间点亮")+'</div>'+
+    '<div class="lb-done-title">'+r.name+'</div>'+
+    '<div class="lb-done-text">'+LAB_WHISPER[id]+'</div>'+
+    (isN2?"":'<div class="lb-done-tool"><span class="lb-door-ico">'+labIcon(id)+'</span><span><b>获得工具 · '+r.tool+'</b><span>'+r.toolDesc+'</span></span></div>')+
+    '<div class="lb-done-btns"><button type="button" class="lb-btn ghost" id="labDoneBack">回研究所</button><button type="button" class="lb-btn pri" id="labDoneAgain">'+(isN2?"再玩一次":"第二夜 ›")+'</button></div>'+
+  '</div>';
+  stage.appendChild(ovl);
+  document.getElementById("labDoneBack").onclick=function(){ labGoHub(); };
+  document.getElementById("labDoneAgain").onclick=function(){ labOpenRoom(id); };
+}
+/* ================= 房间 1：冲动冲浪室 ================= */
+function labSurfHtml(){
+  const n2=LAB_DATA.rooms.surf.done;
+  return labRoomShell("surf",
+    '<div class="lb-surf-sky"></div><div class="lb-surf-sea"></div>'+
+    '<div class="lb-surf-wave" id="labWave"></div>'+
+    '<img class="lb-surf-mascot" id="labSurfer" src="assets/xiaoxiaoxi/mascot-urge.webp" alt="" draggable="false">'+
+    '<div class="lb-surf-hud"><div class="lb-meter"><span>想要</span><span class="bar"><i id="labUrgeBar" style="width:0%"></i></span><span class="val" id="labUrgeVal">0%</span></div></div>'+
+    '<div class="lb-surf-press" id="labPress">按住，把浪推高</div>',
+    "海浪要来了。你可以<b>按住</b>把它推高——也可以<b>松手</b>，看它自己退。",
+    (n2?"第二夜：浪会骗人，中途它会突然回涨一次":"浪退到平静，房间就亮了"));
+}
+function labBindSurf(){
+  const stage=document.getElementById("labStage"), press=document.getElementById("labPress"),
+        wave=document.getElementById("labWave"), bar=document.getElementById("labUrgeBar"),
+        val=document.getElementById("labUrgeVal"), surfer=document.getElementById("labSurfer");
+  const n2=LAB_DATA.rooms.surf.done;
+  const rt=LAB_RT={urge:0,holding:false,released:false,maxed:false,surgeDone:false,surgeAt:n2?.68:.5,surging:false,done:false,lastT:performance.now(),ocean:null};
+  rt.ocean=LabAudio.loopNoise(300,.05,.25,.03);
+  function setHolding(h){
+    if(rt.done) return;
+    rt.holding=h;
+    press.classList.toggle("holding",h);
+    press.textContent=h?"浪在变高……":"松手了，看浪自己退";
+    if(h){ labNoise(.3,500,.08); vibrate(8); }
+    else if(rt.urge>.35){ rt.released=true; rt.maxed=true; }
+  }
+  press.addEventListener("pointerdown",function(e){ e.preventDefault(); try{press.setPointerCapture(e.pointerId);}catch(err){} setHolding(true); });
+  ["pointerup","pointercancel","lostpointercapture"].forEach(ev=>press.addEventListener(ev,function(){ setHolding(false); }));
+  let beatT=0;
+  function frame(now){
+    if(rt.done) return;
+    const dt=Math.min(.05,(now-rt.lastT)/1000); rt.lastT=now;
+    if(rt.holding){
+      rt.urge=Math.min(1,rt.urge+dt*(.3+rt.urge*.5));
+      if(rt.surging) rt.urge=Math.min(1,rt.urge+dt*.4);
+      if(rt.ocean) rt.ocean.g.gain.setTargetAtTime(.05+rt.urge*.22,LabAudio.ctx.currentTime,.1);
+      beatT+=dt;
+      const iv=1.1-rt.urge*.75;
+      if(rt.urge>.5&&beatT>iv){ beatT=0; labTone(62,.09,"sine",.16); labTimer(()=>labTone(55,.1,"sine",.13),110); }
+    }else if(rt.urge>0){
+      rt.urge=Math.max(0,rt.urge-dt*(n2?.075:.1));
+      if(rt.ocean) rt.ocean.g.gain.setTargetAtTime(.05+rt.urge*.14,LabAudio.ctx.currentTime,.2);
+      if(rt.released&&!rt.surgeDone&&rt.urge<rt.surgeAt&&rt.urge>.1){
+        rt.surgeDone=true; rt.surging=true;
+        rt.urge=Math.min(1,rt.urge+(n2?.3:.18));
+        const tag=document.createElement("div"); tag.className="lb-surge-tag"; tag.textContent="它突然又冲上来了！别按";
+        stage.appendChild(tag); labTimer(()=>tag.remove(),2200);
+        labNoise(.5,300,.14); vibrate([20,60,20]);
+        labSetCap("看，它就是这么骗人的。<b>撑住这几秒</b>，别喂它。");
+        labTimer(()=>{ rt.surging=false; },n2?2600:1800);
+      }
+      if(rt.released&&rt.surgeDone&&rt.urge<=.02&&!rt.done){
+        rt.done=true;
+        labSetCap("浪退干净了。你什么都没做——<b>这就对了</b>。");
+        labComplete("surf");
+        return;
+      }
+    }
+    const u=rt.urge;
+    wave.style.transform="translateX(-50%) translateY("+(60-u*52)+"%) scaleY("+(.12+u*.95)+")";
+    surfer.style.transform="translateX(-50%) translateY("+(-u*46)+"px) rotate("+(u*6-3)+"deg)";
+    bar.style.width=Math.round(u*100)+"%"; val.textContent=Math.round(u*100)+"%";
+    labRafs.push(requestAnimationFrame(frame));
+  }
+  labRafs.push(requestAnimationFrame(frame));
+}
+/* ================= 房间 2：加码机器 ================= */
+function labLeverHtml(){
+  return labRoomShell("lever",
+    '<div class="lb-mac-glow"></div>'+
+    '<div class="lb-mac-box"><div class="lb-mac-lights"><i></i><i></i><i></i><i></i><i></i></div>'+
+    '<div class="lb-mac-screen" id="labMacScreen">? ? ?</div>'+
+    '<div class="lb-mac-bars">'+
+      '<div class="lb-meter"><span>想要</span><span class="bar"><i id="labWantBar" style="width:8%"></i></span><span class="val" id="labWantVal">8%</span></div>'+
+      '<div class="lb-meter like"><span>喜欢</span><span class="bar"><i id="labLikeBar" style="width:80%"></i></span><span class="val" id="labLikeVal">80%</span></div>'+
+    '</div></div>'+
+    '<div class="lb-mac-lever" id="labLever"><span class="stick"></span><span class="knob"></span></div>'+
+    '<div class="lb-mac-empty" id="labMacEmpty" style="display:none"><span class="paper">✦ ✦ ✦</span><p>幕布拉开了。<br>后面是一间空房间，和一地彩纸。</p></div>'+
+    '<div class="lb-mac-curtain" id="labCurtain" style="display:none"></div>',
+    "研究所角落有台旧机器。<b>拉下摇杆</b>，看看它给你什么。",
+    "多拉几次，注意看「想要」和「喜欢」往哪边走");
+}
+function labBindLever(){
+  const stage=document.getElementById("labStage"), lever=document.getElementById("labLever"),
+        screen=document.getElementById("labMacScreen"),
+        wantB=document.getElementById("labWantBar"), wantV=document.getElementById("labWantVal"),
+        likeB=document.getElementById("labLikeBar"), likeV=document.getElementById("labLikeVal");
+  const n2=LAB_DATA.rooms.lever.done;
+  const rt=LAB_RT={pulls:0,want:8,like:80,busy:false,asked:false,done:false,needPulls:n2?5:3};
+  const SYMS=["✦","✧","❋","✺","◆","✿"];
+  function refresh(){
+    wantB.style.width=rt.want+"%"; wantV.textContent=rt.want+"%";
+    likeB.style.width=rt.like+"%"; likeV.textContent=rt.like+"%";
+  }
+  function pull(){
+    if(rt.busy||rt.done||rt.asked) return;
+    rt.busy=true;
+    lever.classList.add("down");
+    stage.classList.add("flash");
+    labNoise(.18,1400,.12,2); labTone(880,.14,"square",.05);
+    vibrate(12);
+    let spins=0;
+    const spinIv=setInterval(function(){
+      spins++;
+      screen.textContent=SYMS[Math.floor(Math.random()*6)]+" "+SYMS[Math.floor(Math.random()*6)]+" "+SYMS[Math.floor(Math.random()*6)];
+      labTone(500+Math.random()*500,.05,"square",.04);
+      if(spins>=(rt.pulls>=rt.needPulls?6:9)){
+        clearInterval(spinIv);
+        screen.textContent=SYMS[Math.floor(Math.random()*6)]+" "+SYMS[Math.floor(Math.random()*6)]+" "+SYMS[Math.floor(Math.random()*6)];
+        rt.pulls++;
+        rt.want=Math.min(100,rt.want+(rt.pulls>=rt.needPulls?20:24));
+        rt.like=Math.max(4,rt.like-(rt.pulls>=rt.needPulls?20:17));
+        refresh();
+        labTone(392,.3,"triangle",.1,196);
+        stage.classList.remove("flash");
+        lever.classList.remove("down");
+        rt.busy=false;
+        if(rt.pulls===1) labSetCap("灯光很炫吧。再看看那颗「喜欢」的心——<b>它小了</b>。");
+        if(rt.pulls===2) labSetCap("「想要」越来越高，「喜欢」越来越空。<b>再拉一次</b>。");
+        if(rt.pulls>=rt.needPulls&&!rt.asked){ rt.asked=true; labTimer(ask,450); }
+      }
+    },70);
+  }
+  function ask(){
+    const ask=document.createElement("div");
+    ask.className="lb-mac-ask";
+    ask.innerHTML="<b>它自己开口了：<br>「要不要来点更大的？」</b><div class='row'><button type='button' class='lb-btn ghost' id='labMacNo'>算了</button><button type='button' class='lb-btn pri' id='labMacYes'>来点更大的</button></div>";
+    stage.appendChild(ask);
+    document.getElementById("labMacYes").onclick=function(){
+      ask.remove();
+      stage.classList.add("flash"); labNoise(.5,900,.18); vibrate([20,40,20]);
+      rt.want=100; rt.like=4; refresh();
+      screen.textContent="✦ ✦ ✦";
+      labTone(300,.6,"sawtooth",.07,90);
+      labSetCap("更大的灯光，更空的房间。注意你现在的身体——<b>兴奋里是不是有点空？</b>");
+      labTimer(()=>{ stage.classList.remove("flash"); reveal(); },1400);
+    };
+    document.getElementById("labMacNo").onclick=function(){
+      ask.remove();
+      labSetCap("你没按。机器愣了一下。<b>它从没被人拒绝过。</b>");
+      labTimer(reveal,900);
+    };
+  }
+  function reveal(){
+    const curtain=document.getElementById("labCurtain"), empty=document.getElementById("labMacEmpty");
+    empty.style.display="flex";
+    curtain.style.display="flex";
+    requestAnimationFrame(()=>requestAnimationFrame(()=>curtain.classList.add("open")));
+    labTone(196,.8,"sine",.1,98);
+    labTimer(function(){
+      if(rt.done) return; rt.done=true;
+      labComplete("lever");
+    },1600);
+  }
+  let sy=0;
+  lever.addEventListener("pointerdown",function(e){ e.preventDefault(); sy=e.clientY; try{lever.setPointerCapture(e.pointerId);}catch(err){} });
+  lever.addEventListener("pointermove",function(e){ if(sy&&e.clientY-sy>36){ sy=0; pull(); } });
+  lever.addEventListener("pointerup",function(e){ if(sy){ sy=0; pull(); } });
+  lever.addEventListener("pointercancel",function(){ sy=0; });
+}
+/* ================= 房间 3：失眠钟楼 ================= */
+function labTowerHtml(){
+  let items="";
+  for(let i=0;i<14;i++) items+='<div class="lb-feed-item"></div>';
+  return labRoomShell("tower",
+    '<div class="lb-tower-lamps">'+
+      '<span class="lb-lamp" data-lamp="0"><i></i>专注</span>'+
+      '<span class="lb-lamp" data-lamp="1"><i></i>情绪</span>'+
+      '<span class="lb-lamp" data-lamp="2"><i></i>自控</span>'+
+    '</div>'+
+    '<div class="lb-tower-clock" id="labClock">23:30</div>'+
+    '<div class="lb-tower-feed" id="labFeed"><div class="lb-tower-feed-in" id="labFeedIn">'+items+'</div></div>'+
+    '<div class="lb-tower-drop" id="labDrop">客厅</div>'+
+    '<div class="lb-tower-phone" id="labPhone"></div>',
+    "23:30。楼上的「明天的你」点了三盏灯在等你睡。<b>手指在信息流上滑一滑</b>，或者……把右下角发光的手机，拖到「客厅」去。",
+    "滑一次 = 5 分钟。每过半小时，楼上会灭一盏灯");
+}
+function labBindTower(){
+  const stage=document.getElementById("labStage"), feed=document.getElementById("labFeed"),
+        clock=document.getElementById("labClock"), phone=document.getElementById("labPhone"),
+        drop=document.getElementById("labDrop");
+  const n2=LAB_DATA.rooms.tower.done;
+  const rt=LAB_RT={mins:0,lamps:3,done:false,acc:0,stepMin:n2?10:5,lastY:null,tickIv:null};
+  rt.tickIv=setInterval(function(){ labTone(1200,.03,"square",.03); },1000);
+  labTimers.push(rt.tickIv);
+  function fmt(){ const m=(23*60+30+rt.mins)%(24*60); return String(Math.floor(m/60)).padStart(2,"0")+":"+String(m%60).padStart(2,"0"); }
+  function advance(){
+    if(rt.done) return;
+    rt.mins+=rt.stepMin;
+    clock.textContent=fmt();
+    labTone(700,.06,"triangle",.06);
+    const lampAt=[60,120,180];
+    for(let i=0;i<3;i++){
+      if(rt.mins>=lampAt[i]&&rt.lamps===3-i){
+        rt.lamps--;
+        const el=stage.querySelector('.lb-lamp[data-lamp="'+i+'"]');
+        if(el) el.classList.add("off");
+        labTone(392,.5,"sine",.1,196);
+        vibrate(16);
+        const msgs=["一盏灯灭了。楼上「明天的你」揉了揉眼睛。","又灭一盏。你感到眼皮沉，手指却停不下来。","最后一盏也灭了。房间只剩手机的蓝光。"];
+        labSetCap(msgs[2-rt.lamps]||msgs[2]);
+      }
+    }
+    if(rt.mins>=180){ morning(); }
+  }
+  let lastY=null;
+  feed.addEventListener("pointerdown",function(e){ lastY=e.clientY; });
+  feed.addEventListener("pointermove",function(e){
+    if(lastY==null||rt.done) return;
+    rt.acc+=Math.abs(e.clientY-lastY); lastY=e.clientY;
+    if(rt.acc>70){ rt.acc=0; advance(); const fi=document.getElementById("labFeedIn"); fi.appendChild(fi.children[0]); fi.scrollTop=0; }
+  });
+  ["pointerup","pointercancel"].forEach(ev=>feed.addEventListener(ev,function(){ lastY=null; }));
+  /* 拖手机出卧室 */
+  let dragging=false,ox=0,oy=0;
+  phone.addEventListener("pointerdown",function(e){ e.preventDefault(); dragging=true; ox=e.clientX-phone.offsetLeft; oy=e.clientY-phone.offsetTop; try{phone.setPointerCapture(e.pointerId);}catch(err){} labNoise(.15,600,.07); });
+  phone.addEventListener("pointermove",function(e){
+    if(!dragging||rt.done) return;
+    phone.style.left=(e.clientX-ox)+"px"; phone.style.top=(e.clientY-oy)+"px"; phone.style.right="auto"; phone.style.bottom="auto";
+    const dr=drop.getBoundingClientRect(), pr=phone.getBoundingClientRect();
+    const hot=pr.left<dr.right&&pr.right>dr.left&&pr.top<dr.bottom&&pr.bottom>dr.top;
+    drop.classList.toggle("hot",hot);
+    if(hot){
+      dragging=false; rt.done=true;
+      phone.style.transition="all .4s ease"; phone.style.left=(dr.left-stage.getBoundingClientRect().left+dr.width/2-17)+"px"; phone.style.top=(dr.top-stage.getBoundingClientRect().top+dr.height/2-26)+"px"; phone.style.boxShadow="none"; phone.style.opacity=".55";
+      labTone(523,.3,"sine",.12); labTimer(()=>labTone(659,.4,"sine",.12),180);
+      labNoise(1.2,3200,.05,3);
+      labSetCap("信息流自己暗下去了。你听——<b>好像有鸟叫，是清晨。</b>手机在客厅，你在床上，今晚就这么简单。");
+      labTimer(function(){ labComplete("tower"); },2400);
+    }
+  });
+  ["pointerup","pointercancel"].forEach(ev=>phone.addEventListener(ev,function(){ dragging=false; drop.classList.remove("hot"); }));
+  function morning(){
+    if(rt.done) return;
+    feed.style.display="none"; phone.style.display="none"; drop.style.display="none";
+    labSetCap("02:30，你终于放下手机。画面一转——<b>天亮了</b>。接住那些光点，试试你明早的手速。");
+    const game=document.createElement("div"); game.className="lb-tower-game";
+    game.innerHTML='<div class="lb-tower-score" id="labScore">明早反应测试 · 接住光点</div>';
+    stage.appendChild(game);
+    const lampsLeft=rt.lamps;
+    const speed=[1,1.35,1.8,2.4][lampsLeft];
+    let caught=0,missed=0,alive=true;
+    const iv=setInterval(function(){
+      if(!alive) return;
+      const orb=document.createElement("div"); orb.className="lb-orb";
+      const x=10+Math.random()*80;
+      orb.style.left=x+"%"; orb.style.top="-30px";
+      game.appendChild(orb);
+      const t0=performance.now(), dur=2600/speed;
+      function fall(now){
+        if(!alive) return;
+        const p=(now-t0)/dur;
+        if(p>=1){ if(orb.parentNode){ orb.remove(); missed++; } return; }
+        orb.style.top=(-30+p*400)+"px";
+        labRafs.push(requestAnimationFrame(fall));
+      }
+      orb.addEventListener("pointerdown",function(){ caught++; orb.remove(); labTone(880,.12,"sine",.12); vibrate(6); });
+      labRafs.push(requestAnimationFrame(fall));
+    },820/speed);
+    labTimers.push(iv);
+    labTimer(function(){
+      alive=false; clearInterval(iv);
+      game.querySelectorAll(".lb-orb").forEach(o=>o.remove());
+      game.remove();
+      const m=document.createElement("div"); m.className="lb-tower-morning show";
+      const score=lampsLeft===3?"满分清醒":(lampsLeft===2?"还行，但有点钝":(lampsLeft===1?"手明显慢了半拍":"光点快得根本接不住"));
+      m.innerHTML="<b>"+score+"</b><p>接到 "+caught+" 个，漏了 "+missed+" 个。<br>灯灭得越多，明早的光点越快——<br>那不是游戏变难了，是你的状态被今晚预支了。</p>";
+      stage.appendChild(m);
+      labTone(392,.5,"sine",.1);
+      rt.done=true;
+      labTimer(function(){ labComplete("tower"); },2600);
+    },8000);
+  }
+}
+/* ================= 房间 4：羞耻镜湖 ================= */
+function labMirrorHtml(){
+  return labRoomShell("mirror",
+    '<div class="lb-mir-lake" id="labLake"></div>'+
+    '<img class="lb-mir-face" id="labFace" src="assets/xiaoxiaoxi/mascot-relapse.webp" alt="" draggable="false">'+
+    '<div class="lb-mir-fog" id="labFog"></div>'+
+    '<div class="lb-mir-hand" id="labHand">🖐<span class="lb-mir-ring" id="labHandRing"></span></div>'+
+    '<div class="lb-mir-whisper" id="labWhisper">我搞砸了。这很难受。<br>但这难受，不等于我没救。</div>',
+    "湖上全是雾，雾后面是上次失手后的你。<b>用手指把雾擦掉</b>——但小心，越急，湖越浑。",
+    "快速乱擦会让墨迹蔓延；慢慢地、匀速地擦，雾才会散");
+}
+function labBindMirror(){
+  const stage=document.getElementById("labStage"), fog=document.getElementById("labFog"),
+        face=document.getElementById("labFace"), hand=document.getElementById("labHand"),
+        ring=document.getElementById("labHandRing"), whisper=document.getElementById("labWhisper");
+  const n2=LAB_DATA.rooms.mirror.done;
+  const rt=LAB_RT={fog:n2?1.15:1,inks:0,rushing:0,hinted:false,phase:0,done:false,holdStart:0,lastX:null,lastY:null,lastT:0};
+  LabAudio.loopNoise(1400,.03,.18,.02);
+  function applyFog(){
+    fog.style.opacity=Math.min(1,Math.max(0,rt.fog)).toFixed(3);
+    face.style.opacity=(0.5+(1-Math.min(1,rt.fog))*.5).toFixed(2);
+    if(rt.fog<=.08&&rt.phase===0){
+      rt.phase=1;
+      hand.classList.add("show");
+      labTone(660,.4,"sine",.12);
+      labSetCap("雾散了。湖心伸出了一只手——<b>按住它</b>，别松。");
+    }
+  }
+  applyFog();
+  stage.addEventListener("pointermove",function(e){
+    if(rt.phase!==0||rt.done) return;
+    const now=performance.now();
+    if(rt.lastX!=null){
+      const dt=Math.max(1,now-rt.lastT);
+      const dist=Math.hypot(e.clientX-rt.lastX,e.clientY-rt.lastY);
+      const speed=dist/dt; /* px/ms */
+      if(speed>1.15){
+        rt.fog=Math.min(1.2,rt.fog+.028);
+        rt.rushing++;
+        if(rt.rushing%5===0&&rt.inks<9){
+          rt.inks++;
+          const ink=document.createElement("div"); ink.className="lb-mir-ink";
+          const r=stage.getBoundingClientRect();
+          const size=26+Math.random()*30;
+          ink.style.width=ink.style.height=size+"px";
+          ink.style.left=((e.clientX-r.left)/r.width*100)+"%";
+          ink.style.top=((e.clientY-r.top)/r.height*100)+"%";
+          stage.appendChild(ink);
+          labNoise(.25,240,.08);
+          labTimer(()=>{ ink.style.transition="opacity 3s"; ink.style.opacity="0"; labTimer(()=>ink.remove(),3100); },60);
+        }
+        if(!rt.hinted&&rt.rushing>8){
+          rt.hinted=true;
+          labSetCap("看，<b>越急越浑</b>。那些「又失败了」「没救了」，就是你骂自己时溅开的墨。慢一点——<b>匀速地擦</b>。");
+          labTone(196,.5,"sine",.09);
+        }
+      }else if(speed>.08){
+        rt.fog=Math.max(0,rt.fog-.011);
+        if(Math.random()<.05) labTone(2200+Math.random()*600,.12,"sine",.025);
+      }
+      applyFog();
+    }
+    rt.lastX=e.clientX; rt.lastY=e.clientY; rt.lastT=now;
+  });
+  stage.addEventListener("pointerleave",function(){ rt.lastX=null; });
+  let holdRaf=0;
+  hand.addEventListener("pointerdown",function(e){
+    if(rt.done||rt.phase!==1) return;
+    e.preventDefault();
+    rt.holdStart=performance.now();
+    try{hand.setPointerCapture(e.pointerId);}catch(err){}
+    labTone(440,.3,"sine",.08,660);
+    function tick(){
+      const p=Math.min(1,(performance.now()-rt.holdStart)/2000);
+      ring.style.clipPath="inset(0 "+((1-p)*100)+"% 0 0)";
+      if(p>=1){
+        rt.done=true;
+        hand.style.transform="translate(-50%,-50%) scale(1.25)";
+        face.style.opacity="1"; face.style.filter="none";
+        whisper.classList.add("show");
+        labTone(523,.3,"sine",.13); labTimer(()=>labTone(659,.3,"sine",.13),160); labTimer(()=>labTone(784,.6,"sine",.15),330);
+        vibrate([12,40,12]);
+        labSetCap("你把自己拉上来了。记住这个手感——<b>失手后，先捞人，再说事。</b>");
+        labTimer(function(){ labComplete("mirror"); },2600);
+        return;
+      }
+      holdRaf=requestAnimationFrame(tick); labRafs.push(holdRaf);
+    }
+    tick();
+  });
+  ["pointerup","pointercancel","lostpointercapture"].forEach(ev=>hand.addEventListener(ev,function(){
+    if(rt.done||rt.phase!==1) return;
+    cancelAnimationFrame(holdRaf); ring.style.clipPath="inset(0 100% 0 0)";
+  }));
+}
+/* ================= 房间 5：回声峡谷 ================= */
+function labCanyonHtml(){
+  return labRoomShell("canyon",
+    '<div class="lb-can-walls"></div><div class="lb-can-fog" id="labFog"></div>'+
+    '<div class="lb-can-echo" id="labEcho">「反正没人懂你。」<br><span style="font-size:.62rem;opacity:.7">——峡谷先开口了</span></div>'+
+    '<div class="lb-can-rings" id="labRings"><i></i><i></i><i></i></div>'+
+    '<div class="lb-can-bridge" id="labBridge"></div>'+
+    '<div class="lb-can-shout" id="labShout">按住，把心里那句喊出来</div>'+
+    '<div class="lb-can-words" id="labWords">'+
+      '<span class="lb-word" data-w="孤独">孤独</span><span class="lb-word" data-w="压力">压力</span><span class="lb-word" data-w="无聊">无聊</span><span class="lb-word" data-w="很累">很累</span>'+
+    '</div>'+
+    '<div class="lb-lantern" id="labLantern">🏮</div>',
+    "峡谷里风声很大。<b>按住喊出来</b>，听听回声怎么答你。",
+    "不需要麦克风——按住，就是喊了");
+}
+function labBindCanyon(){
+  const stage=document.getElementById("labStage"), fog=document.getElementById("labFog"),
+        rings=document.getElementById("labRings"), echo=document.getElementById("labEcho"),
+        shout=document.getElementById("labShout"), words=document.getElementById("labWords"),
+        bridge=document.getElementById("labBridge"), lantern=document.getElementById("labLantern");
+  const n2=LAB_DATA.rooms.canyon.done;
+  const rt=LAB_RT={phase:0,fogLvl:.3,done:false,needHold:n2?2200:1400};
+  LabAudio.loopNoise(900,.06,.12,.045);
+  let holdT0=0,holdRaf=0;
+  shout.addEventListener("pointerdown",function(e){
+    if(rt.phase!==0||rt.done) return;
+    e.preventDefault();
+    try{shout.setPointerCapture(e.pointerId);}catch(err){}
+    holdT0=performance.now();
+    rings.classList.remove("go"); void rings.offsetWidth; rings.classList.add("go");
+    labNoise(.5,700,.12);
+    function tick(){
+      const p=(performance.now()-holdT0)/rt.needHold;
+      rt.fogLvl=Math.min(.62,rt.fogLvl+.004);
+      fog.style.opacity=rt.fogLvl.toFixed(3);
+      shout.style.transform="translateX(-50%) scale("+(1+Math.min(.12,p*.12))+")";
+      if(p>=1){
+        rt.phase=1;
+        shout.style.display="none";
+        words.classList.add("show");
+        echo.innerHTML="回声越来越大，雾越来越浓。<br>岩壁上浮出几个词——<b>把你今晚真正的那个，拖进峡谷里</b>。";
+        labTone(392,.5,"sine",.1,262);
+        labSetCap("憋着的时候，回声只会重复那句难听的。<b>把情绪说清楚</b>，试试。");
+        vibrate(14);
+        return;
+      }
+      holdRaf=requestAnimationFrame(tick); labRafs.push(holdRaf);
+    }
+    tick();
+  });
+  ["pointerup","pointercancel","lostpointercapture"].forEach(ev=>shout.addEventListener(ev,function(){
+    if(rt.phase!==0) return;
+    cancelAnimationFrame(holdRaf);
+    shout.style.transform="translateX(-50%)";
+    rt.fogLvl=Math.max(.3,rt.fogLvl-.12); fog.style.opacity=rt.fogLvl.toFixed(3);
+  }));
+  words.querySelectorAll(".lb-word").forEach(function(w){
+    let sx=0,sy=0,dragging=false;
+    w.addEventListener("pointerdown",function(e){ e.preventDefault(); dragging=true; sx=e.clientX; sy=e.clientY; try{w.setPointerCapture(e.pointerId);}catch(err){} w.style.zIndex=20; labTone(600,.08,"sine",.07); });
+    w.addEventListener("pointermove",function(e){
+      if(!dragging) return;
+      w.style.transform="translate("+(e.clientX-sx)+"px,"+(e.clientY-sy)+"px)";
+    });
+    w.addEventListener("pointerup",function(e){
+      if(!dragging) return; dragging=false;
+      const wr=w.getBoundingClientRect(), sr=stage.getBoundingClientRect();
+      const cx=(wr.left+wr.width/2-sr.left)/sr.width, cy=(wr.top+wr.height/2-sr.top)/sr.height;
+      if(Math.abs(cx-.5)<.2&&Math.abs(cy-.46)<.25){
+        w.style.display="none";
+        rt.phase=2;
+        rings.classList.remove("go"); void rings.offsetWidth; rings.classList.add("calm");
+        fog.style.opacity=".06";
+        bridge.classList.add("lit");
+        const word=w.getAttribute("data-w");
+        echo.innerHTML="「我听见了。你现在<b style='color:#FFDD96'>"+word+"</b>。<br>你需要什么？」<br><span style='font-size:.62rem;opacity:.7'>——回声变了，桥亮了</span>";
+        labTone(523,.3,"sine",.12); labTimer(()=>labTone(784,.5,"sine",.13),200);
+        vibrate([10,30,10]);
+        labSetCap("说清楚的那一刻，雾就开始散了。最后一步——<b>把灯笼往上推</b>，让夜里的人看见你。");
+        lantern.classList.add("show");
+      }else{
+        w.style.transition="transform .3s ease"; w.style.transform="";
+        labTimer(()=>{ w.style.transition=""; },320);
+      }
+    });
+    w.addEventListener("pointercancel",function(){ dragging=false; w.style.transform=""; });
+  });
+  let ly=0,ldrag=false;
+  lantern.addEventListener("pointerdown",function(e){ e.preventDefault(); ldrag=true; ly=e.clientY; try{lantern.setPointerCapture(e.pointerId);}catch(err){} });
+  lantern.addEventListener("pointermove",function(e){
+    if(!ldrag) return;
+    const dy=Math.min(0,e.clientY-ly);
+    lantern.style.transform="translateX(-50%) translateY("+dy+"px)";
+  });
+  lantern.addEventListener("pointerup",function(e){
+    if(!ldrag) return; ldrag=false;
+    const dy=ly-e.clientY;
+    if(dy>70&&rt.phase===2&&!rt.done){
+      rt.done=true;
+      lantern.style.transition="transform 1.6s ease,opacity 1.6s ease";
+      lantern.style.transform="translateX(-50%) translateY(-300px)";
+      lantern.style.opacity="0";
+      labTone(659,.4,"sine",.12); labTimer(()=>labTone(880,.5,"sine",.12),240); labTimer(()=>labTone(1046,.8,"sine",.12),480);
+      echo.innerHTML="灯升上去了。<br>总有一盏，会被看见。";
+      labSetCap("你不需要想好怎么开口。<b>「我现在很难熬」</b>，五个字就够了。");
+      labTimer(function(){ labComplete("canyon"); },2200);
+    }else{
+      lantern.style.transition="transform .3s ease"; lantern.style.transform="translateX(-50%)";
+      labTimer(()=>{ lantern.style.transition=""; },320);
+    }
+  });
+  lantern.addEventListener("pointercancel",function(){ ldrag=false; lantern.style.transform="translateX(-50%)"; });
+}
+/* ================= 房间 6：线索迷宫 ================= */
+const LAB_MAZE_PATH=[[0,4],[1,4],[2,4],[3,4],[4,4],[4,3],[4,2],[4,1],[3,1],[2,1],[1,1],[0,1],[0,0]];
+function labMazeHtml(){
+  const phoneIdx=8, exitIdx=12;
+  let cells="";
+  for(let r=0;r<5;r++) for(let c=0;c<5;c++){
+    const onPath=LAB_MAZE_PATH.some(p=>p[0]===c&&p[1]===r);
+    const isPhone=c===3&&r===1, isExit=c===0&&r===0;
+    cells+='<div class="lb-cell'+(onPath?" path":"")+(isPhone?" phone":"")+(isExit?" exit":"")+'" data-c="'+c+'" data-r="'+r+'">'+(isPhone?'<span class="lab">手机</span>':"")+(isExit?'<span class="lab">床</span>':"")+(c===1&&r===4?'<span class="lab">客厅</span>':"")+'</div>';
+  }
+  return labRoomShell("maze",
+    '<div class="lb-maze-grid" id="labGrid">'+cells+'</div>'+
+    '<div class="lb-maze-token" id="labToken"><img src="assets/xiaoxiaoxi/mascot-daily.webp" alt="" draggable="false"></div>'+
+    '<div class="lb-maze-item" id="labCharger" style="display:none">🔌</div>'+
+    '<div class="lb-maze-item" id="labMuteSw" style="display:none">🔕</div>'+
+    '<div class="lb-maze-wp" id="labWillpower">靠意志力忍一下</div>',
+    "深夜回家路线图：从左下角出发，<b>拖动小小熄</b>走到「床」。小心——手机在半路上发着蓝光。",
+    "沿着发光的格子走；看见「靠意志力」的按钮时……你可以点它试试");
+}
+function labMazeTokenPos(token,idx){
+  const grid=document.getElementById("labGrid");
+  const cell=grid.querySelector('.lb-cell[data-c="'+LAB_MAZE_PATH[idx][0]+'"][data-r="'+LAB_MAZE_PATH[idx][1]+'"]');
+  if(!cell) return;
+  const stage=document.getElementById("labStage").getBoundingClientRect();
+  const cr=cell.getBoundingClientRect();
+  token.style.left=(cr.left-stage.left+cr.width/2-20)+"px";
+  token.style.top=(cr.top-stage.top+cr.height/2-20)+"px";
+}
+function labBindMaze(){
+  const stage=document.getElementById("labStage"), grid=document.getElementById("labGrid"),
+        token=document.getElementById("labToken"), wp=document.getElementById("labWillpower"),
+        charger=document.getElementById("labCharger"), muteSw=document.getElementById("labMuteSw");
+  const rt=LAB_RT={idx:0,wpUsed:false,chargerDone:false,muteDone:false,phoneDim:false,done:false};
+  LabAudio.loopNoise(400,.03,.5,.015);
+  requestAnimationFrame(()=>labMazeTokenPos(token,0));
+  function cellAt(c,r){ return grid.querySelector('.lb-cell[data-c="'+c+'"][data-r="'+r+'"]'); }
+  function moveTo(idx,silent){
+    rt.idx=idx;
+    labMazeTokenPos(token,idx);
+    if(!silent){ labNoise(.08,900,.05); vibrate(4); }
+    const near=Math.abs(idx-8)<=1;
+    if(near&&!rt.phoneDim&&!rt.wpUsed&&!rt.done){
+      wp.classList.add("show");
+    }
+    if(idx===12&&!rt.done){
+      rt.done=true;
+      labTone(523,.25,"sine",.12); labTimer(()=>labTone(784,.5,"sine",.14),180);
+      labSetCap("到了。今晚没碰手机——不是你忍住了，是<b>路变了</b>。最后，把你的新路线画出来。");
+      labTimer(showPlan,1500);
+    }
+  }
+  /* 拖小小熄走格子：指针进入相邻路径格即移动 */
+  let dragging=false;
+  function tokenHit(e){
+    const tr=token.getBoundingClientRect();
+    return e.clientX>=tr.left-18&&e.clientX<=tr.right+18&&e.clientY>=tr.top-18&&e.clientY<=tr.bottom+18;
+  }
+  stage.addEventListener("pointerdown",function(e){
+    if(rt.done) return;
+    if(tokenHit(e)){ dragging=true; e.preventDefault(); }
+  });
+  stage.addEventListener("pointermove",function(e){
+    if(!dragging||rt.done) return;
+    [-1,1].forEach(function(d){
+      const next=rt.idx+d;
+      if(next<0||next>=LAB_MAZE_PATH.length) return;
+      const cell=cellAt(LAB_MAZE_PATH[next][0],LAB_MAZE_PATH[next][1]);
+      if(!cell) return;
+      const cr=cell.getBoundingClientRect();
+      if(e.clientX>=cr.left-4&&e.clientX<=cr.right+4&&e.clientY>=cr.top-4&&e.clientY<=cr.bottom+4){
+        if(next===8&&!rt.phoneDim&&!rt.wpUsed){ wp.classList.add("show"); }
+        moveTo(next);
+      }
+    });
+  });
+  ["pointerup","pointercancel"].forEach(ev=>stage.addEventListener(ev,function(){ dragging=false; }));
+  /* 意志力陷阱（故意失败一次） */
+  wp.addEventListener("click",function(){
+    if(rt.wpUsed) return;
+    rt.wpUsed=true;
+    wp.classList.remove("show");
+    rt.idx=8; moveTo(8,true);
+    token.style.transition="left .5s cubic-bezier(.5,-0.4,.6,1.4),top .5s cubic-bezier(.5,-0.4,.6,1.4)";
+    labMazeTokenPos(token,8);
+    labTone(880,.5,"sawtooth",.08,180); vibrate([24,60,24]);
+    labSetCap("看见没——手机像<b>磁铁</b>一样把你吸了过去。这不是你不坚定，是「忍」在环境面前本来就脆。这次，<b>改环境</b>：把充电器拖到「客厅」，再把通知拨成静音。");
+    labTimer(function(){
+      token.style.transition="left .18s ease,top .18s ease";
+      rt.idx=0; moveTo(0,true);
+      const sr=stage.getBoundingClientRect();
+      charger.style.display="flex"; muteSw.style.display="flex";
+      charger.style.left=(sr.width-46)+"px"; charger.style.top=(sr.height-52)+"px";
+      muteSw.style.left=(sr.width-46)+"px"; muteSw.style.top=(sr.height-96)+"px";
+    },2100);
+  });
+  /* 拖充电器到客厅 */
+  let cdrag=false,cx0=0,cy0=0;
+  charger.addEventListener("pointerdown",function(e){ e.preventDefault(); cdrag=true; cx0=e.clientX; cy0=e.clientY; try{charger.setPointerCapture(e.pointerId);}catch(err){} labTone(500,.07,"sine",.07); });
+  charger.addEventListener("pointermove",function(e){
+    if(!cdrag) return;
+    charger.style.transform="translate("+(e.clientX-cx0)+"px,"+(e.clientY-cy0)+"px)";
+  });
+  charger.addEventListener("pointerup",function(e){
+    if(!cdrag) return; cdrag=false;
+    const target=cellAt(1,4);
+    const tr=target.getBoundingClientRect(), cr=charger.getBoundingClientRect();
+    if(cr.left<tr.right&&cr.right>tr.left&&cr.top<tr.bottom&&cr.bottom>tr.top){
+      rt.chargerDone=true;
+      charger.style.transition="transform .3s"; charger.style.transform="";
+      const sr=stage.getBoundingClientRect();
+      charger.style.left=(tr.left-sr.left+11)+"px"; charger.style.top=(tr.top-sr.top+11)+"px";
+      labTone(659,.25,"sine",.1); vibrate(10);
+      target.style.boxShadow="inset 0 0 14px rgba(255,206,120,.5)";
+      checkEnv();
+    }else{
+      charger.style.transition="transform .3s"; charger.style.transform="";
+      labTimer(()=>{ charger.style.transition=""; },320);
+    }
+  });
+  charger.addEventListener("pointercancel",function(){ cdrag=false; charger.style.transform=""; });
+  muteSw.addEventListener("click",function(){
+    if(rt.muteDone) return;
+    rt.muteDone=true;
+    muteSw.textContent="✓"; muteSw.style.background="#DFF2E4";
+    labTone(440,.2,"sine",.1); vibrate(8);
+    checkEnv();
+  });
+  function checkEnv(){
+    if(rt.chargerDone&&rt.muteDone&&!rt.phoneDim){
+      rt.phoneDim=true;
+      const ph=cellAt(3,1); ph.classList.add("dim");
+      LAB_MAZE_PATH.forEach(function(p,i){ if(i>=7) cellAt(p[0],p[1]).classList.add("lit"); });
+      labTone(523,.2,"sine",.11); labTimer(()=>labTone(659,.2,"sine",.11),140); labTimer(()=>labTone(784,.35,"sine",.12),280);
+      labSetCap("手机暗了，后半段路自己亮了起来。<b>环境改一点，意志力就省一点</b>——现在，走到床去。");
+    }
+  }
+  function showPlan(){
+    labOpenPlan(false);
+  }
+}
+/* ---- If-Then 画路线 ---- */
+const LAB_TRIGGERS=["躺上床还想刷手机","半夜醒来手痒","一个人在房间无聊"];
+const LAB_ACTIONS=["把手机放到客厅充电","先去喝杯水再回来","出门走 5 分钟"];
+function labOpenPlan(redraw){
+  const body=document.getElementById("exploreBody"); if(!body) return;
+  LAB_UI={view:"room",room:"maze"};
+  let trigHtml="",actHtml="";
+  LAB_TRIGGERS.forEach(function(t,i){ trigHtml+='<button type="button" class="lb-plan-node trig" data-t="'+i+'" style="top:'+(i*72)+'px">当我<br>'+t+'</button>'; });
+  LAB_ACTIONS.forEach(function(a,i){ actHtml+='<button type="button" class="lb-plan-node act" data-a="'+i+'" style="top:'+(i*72)+'px">我就<br>'+a+'</button>'; });
+  body.innerHTML='<div class="lb-page">'+
+    '<div class="lb-top"><button type="button" class="lb-back" onclick="labGoHub()">‹ 研究所</button><span class="lb-tag">线索迷宫 · 画路线</span>'+labMuteBtn("lb-mute2")+'</div>'+
+    '<div class="lb-stage lb-plan" id="labStage">'+
+      '<div class="lb-plan-lab">画出你的 If-Then<span>左手选一个「当我」，右手选一个「我就」，再用手指把它们连起来</span></div>'+
+      '<div class="lb-plan-nodes">'+trigHtml+actHtml+'</div>'+
+      '<canvas class="lb-plan-canvas" id="labPlanCv"></canvas>'+
+    '</div>'+
+    '<div class="lb-cap"><img src="assets/xiaoxiaoxi/mascot-daily.webp" alt="" draggable="false"><p id="labCap">这条线就是你在迷宫里走出来的新路——<b>画出来的，就是你的</b>。</p></div>'+
+  '</div>';
+  exScrollTop();
+  const stage=document.getElementById("labStage"), cv=document.getElementById("labPlanCv"), ctx=cv.getContext("2d");
+  let selT=LAB_DATA.plan?LAB_DATA.plan.t:null, selA=LAB_DATA.plan?LAB_DATA.plan.a:null;
+  let drawing=false,x0=0,y0=0;
+  function fit(){ cv.width=stage.clientWidth; cv.height=stage.clientHeight; }
+  fit();
+  function markSel(){
+    stage.querySelectorAll(".lb-plan-node").forEach(n=>n.classList.remove("sel"));
+    if(selT!=null){ const n=stage.querySelector('.trig[data-t="'+selT+'"]'); if(n) n.classList.add("sel"); }
+    if(selA!=null){ const n=stage.querySelector('.act[data-a="'+selA+'"]'); if(n) n.classList.add("sel"); }
+  }
+  markSel();
+  stage.querySelectorAll(".trig").forEach(n=>n.addEventListener("click",function(){ selT=+n.getAttribute("data-t"); markSel(); labTone(600,.08,"sine",.08); }));
+  stage.querySelectorAll(".act").forEach(n=>n.addEventListener("click",function(){ selA=+n.getAttribute("data-a"); markSel(); labTone(700,.08,"sine",.08); }));
+  function pos(e){ const r=stage.getBoundingClientRect(); return [e.clientX-r.left,e.clientY-r.top]; }
+  cv.addEventListener("pointerdown",function(e){
+    e.preventDefault();
+    if(selT==null||selA==null){ labSetCap("先<b>点选</b>一个「当我」和一个「我就」，再画线。"); return; }
+    drawing=true; const p=pos(e); x0=p[0]; y0=p[1];
+    try{cv.setPointerCapture(e.pointerId);}catch(err){}
+  });
+  cv.addEventListener("pointermove",function(e){
+    if(!drawing) return;
+    const p=pos(e);
+    ctx.clearRect(0,0,cv.width,cv.height);
+    ctx.strokeStyle="rgba(255,206,120,.95)"; ctx.lineWidth=3.4; ctx.lineCap="round";
+    ctx.shadowColor="rgba(255,196,100,.8)"; ctx.shadowBlur=10;
+    ctx.beginPath(); ctx.moveTo(x0,y0);
+    ctx.quadraticCurveTo((x0+p[0])/2,y0+(p[1]-y0)*.18,p[0],p[1]);
+    ctx.stroke();
+  });
+  cv.addEventListener("pointerup",function(e){
+    if(!drawing) return; drawing=false;
+    const p=pos(e), len=Math.hypot(p[0]-x0,p[1]-y0);
+    if(len<70){ ctx.clearRect(0,0,cv.width,cv.height); return; }
+    /* 画成功：定格发光路线 */
+    ctx.strokeStyle="#FFCE7A";
+    ctx.setLineDash([1,7]); ctx.lineWidth=4;
+    ctx.beginPath(); ctx.moveTo(x0,y0);
+    ctx.quadraticCurveTo((x0+p[0])/2,y0+(p[1]-y0)*.18,p[0],p[1]);
+    ctx.stroke(); ctx.setLineDash([]);
+    LAB_DATA.plan={t:selT,a:selA,drawn:true};
+    labSave();
+    labTone(523,.2,"sine",.12); labTimer(()=>labTone(659,.2,"sine",.12),150); labTimer(()=>labTone(880,.5,"sine",.14),300);
+    vibrate([10,30,10]);
+    labSetCap("「如果"+LAB_TRIGGERS[selT]+"，我就"+LAB_ACTIONS[selA]+"。」<b>这句话已经存进你的守夜计划了。</b>");
+    if(!LAB_DATA.rooms.maze.done){
+      labTimer(function(){ labComplete("maze"); },1800);
+    }else{
+      labTimer(function(){ labGoHub(); },1800);
+    }
+  });
+}
+/* ================= 守夜背包：工具练习 ================= */
+function labOpenTool(id){
+  const r=labRoom(id); if(!r||!LAB_DATA.rooms[id].done) return;
+  const old=document.getElementById("labToolMask"); if(old) old.remove();
+  const mask=document.createElement("div");
+  mask.className="lb-tool-mask"; mask.id="labToolMask";
+  let bodyHtml="";
+  if(id==="surf"){
+    bodyHtml='<div class="lb-practice" id="labBreath"><div class="lb-breath-line" id="labBreathLine"></div><div class="lb-breath-txt" id="labBreathTxt">吸气…</div><div class="lb-breath-count" id="labBreathCount">60 秒 · 浪会自己退</div></div>';
+  }else if(id==="lever"){
+    bodyHtml='<div class="lb-flip" id="labFlip"><div class="lb-flip-in">'+
+      '<div class="lb-flip-face front"><b>「要不要来点更大的？」</b><span>它又在问了。点卡片，翻面。</span></div>'+
+      '<div class="lb-flip-face back"><b>新鲜感不是快乐。<br>加码只会更空。</b><span>幕布后面，永远是同一间空房间。</span></div>'+
+    '</div></div>';
+  }else if(id==="tower"){
+    bodyHtml='<div class="lb-practice" id="labDrill"><div class="lb-tower-drop" id="labDrillDrop" style="left:50%;top:16px;transform:translateX(-50%);bottom:auto">客厅</div><div class="lb-tower-phone" id="labDrillPhone" style="left:50%;bottom:24px;right:auto;transform:translateX(-50%)"></div><div class="lb-breath-count" id="labDrillTxt" style="color:#FFE9BC">把手机拖进「客厅」，防线就布好了</div></div>';
+  }else if(id==="mirror"){
+    bodyHtml='<div class="lb-practice" id="labRub"><div class="lb-mir-fog" id="labRubFog" style="left:6%;right:6%;top:10%;bottom:10%"></div><div class="lb-breath-txt" id="labRubTxt" style="top:38%">慢慢地、匀速地擦</div><div class="lb-breath-count" id="labRubCount">45 秒 · 先捞人，再说事</div></div>';
+  }else if(id==="canyon"){
+    bodyHtml='<div class="lb-tool-desc" style="margin-top:10px">点一下就能复制，直接发给那个你信得过的人：</div>'+
+      '<div class="lb-copy-line" data-copy="我现在有点难熬，能陪我聊两句吗？不用劝我，陪着就行。"><p>「我现在有点难熬，能陪我聊两句吗？不用劝我，陪着就行。」</p><span>复制</span></div>'+
+      '<div class="lb-copy-line" data-copy="今晚状态不太好，我先说一声，怕自己又躲起来。"><p>「今晚状态不太好，我先说一声，怕自己又躲起来。」</p><span>复制</span></div>'+
+      '<div class="lb-copy-line" data-copy="在吗？不需要解决问题，陪我待五分钟就好。"><p>「在吗？不需要解决问题，陪我待五分钟就好。」</p><span>复制</span></div>';
+  }else if(id==="maze"){
+    const p=LAB_DATA.plan;
+    bodyHtml='<div class="lb-plan-view"><div style="font-size:.6rem;font-weight:700;color:#C08A2E;letter-spacing:.1em">我的 If-Then</div>'+
+      (p?'<div class="row"><span class="k">当我</span><span>'+labEsc(LAB_TRIGGERS[p.t])+'</span></div><div class="row"><span class="k">我就</span><span>'+labEsc(LAB_ACTIONS[p.a])+'</span></div>'
+        :'<div class="row"><span>还没画过路线，去线索迷宫走一遍吧。</span></div>')+
+      '</div><button type="button" class="lb-btn pri" style="width:100%;margin-top:10px" id="labRedraw">重新画一次</button>';
+  }
+  mask.innerHTML='<div class="lb-tool-sheet">'+
+    '<div class="lb-tool-head"><span class="lb-tool-title lb-h2">'+r.tool+'</span><button type="button" class="lb-tool-x" id="labToolX">✕</button></div>'+
+    '<div class="lb-tool-desc" style="margin-top:8px">'+r.toolDesc+'</div>'+
+    '<div class="lb-tool-body">'+bodyHtml+'</div></div>';
+  document.body.appendChild(mask);
+  document.getElementById("labToolX").onclick=function(){ mask.remove(); };
+  mask.addEventListener("pointerdown",function(e){ if(e.target===mask) mask.remove(); });
+  if(id==="surf") labBindBreath(mask);
+  if(id==="lever"){ document.getElementById("labFlip").addEventListener("click",function(){ this.classList.toggle("flip"); labTone(this.classList.contains("flip")?660:440,.12,"sine",.09); }); }
+  if(id==="tower") labBindDrill(mask);
+  if(id==="mirror") labBindRub(mask);
+  if(id==="canyon"){
+    mask.querySelectorAll(".lb-copy-line").forEach(function(el){
+      el.addEventListener("click",function(){
+        const txt=el.getAttribute("data-copy");
+        try{ navigator.clipboard.writeText(txt); }catch(e){}
+        labTone(880,.14,"sine",.1); vibrate(8);
+        const sp=el.querySelector("span"); sp.textContent="已复制 ✓"; labTimer(()=>{ sp.textContent="复制"; },1600);
+      });
+    });
+  }
+  if(id==="maze"){ const rb=document.getElementById("labRedraw"); if(rb) rb.onclick=function(){ mask.remove(); labOpenPlan(true); }; }
+}
+function labBindBreath(mask){
+  const line=mask.querySelector("#labBreathLine"), txt=mask.querySelector("#labBreathTxt"), cnt=mask.querySelector("#labBreathCount");
+  const t0=performance.now(); let lastPhase="";
+  LabAudio.loopNoise(500,.05,.22,.03);
+  function frame(now){
+    if(!document.body.contains(mask)) return;
+    const t=(now-t0)/1000;
+    if(t>=60){ txt.textContent="浪退了。你赢的方式是——没喂它。"; cnt.textContent="练完了，随时可以再来"; return; }
+    const cyc=t%10, inhale=cyc<4;
+    const p=inhale?cyc/4:(cyc-4)/6;
+    const w=inhale?(0.25+0.75*p):(1-0.75*p);
+    line.style.transform="translateY(-50%) scaleX("+w.toFixed(3)+")";
+    line.style.background=inhale?"linear-gradient(90deg,#7FB5FF,#A9D0FF)":"linear-gradient(90deg,#FFCE7A,#FFB15C)";
+    const ph=inhale?"吸气…":"呼气……";
+    if(ph!==lastPhase){ lastPhase=ph; txt.textContent=ph; }
+    cnt.textContent=Math.ceil(60-t)+" 秒 · 浪会自己退";
+    labRafs.push(requestAnimationFrame(frame));
+  }
+  labRafs.push(requestAnimationFrame(frame));
+}
+function labBindDrill(mask){
+  const area=mask.querySelector("#labDrill"), phone=mask.querySelector("#labDrillPhone"), drop=mask.querySelector("#labDrillDrop"), txt=mask.querySelector("#labDrillTxt");
+  let dragging=false,ox=0,oy=0;
+  phone.addEventListener("pointerdown",function(e){ e.preventDefault(); dragging=true; const r=phone.getBoundingClientRect(); ox=e.clientX-r.left; oy=e.clientY-r.top; try{phone.setPointerCapture(e.pointerId);}catch(err){} });
+  phone.addEventListener("pointermove",function(e){
+    if(!dragging) return;
+    const ar=area.getBoundingClientRect();
+    phone.style.left=(e.clientX-ar.left-ox)+"px"; phone.style.top=(e.clientY-ar.top-oy)+"px"; phone.style.bottom="auto"; phone.style.transform="none";
+    const dr=drop.getBoundingClientRect(), pr=phone.getBoundingClientRect();
+    drop.classList.toggle("hot",pr.left<dr.right&&pr.right>dr.left&&pr.top<dr.bottom&&pr.bottom>dr.top);
+  });
+  phone.addEventListener("pointerup",function(){
+    if(!dragging) return; dragging=false;
+    if(drop.classList.contains("hot")){
+      drop.classList.remove("hot");
+      phone.style.opacity=".5"; phone.style.boxShadow="none";
+      txt.textContent="防线布好了。明早的三盏灯，都在。";
+      labTone(523,.25,"sine",.12); labTimer(()=>labTone(784,.4,"sine",.13),180);
+      vibrate([10,30,10]);
+    }
+  });
+  phone.addEventListener("pointercancel",function(){ dragging=false; });
+}
+function labBindRub(mask){
+  const area=mask.querySelector("#labRub"), fog=mask.querySelector("#labRubFog"), txt=mask.querySelector("#labRubTxt"), cnt=mask.querySelector("#labRubCount");
+  let fogLvl=1,lx=null,ly=null,lt=0;
+  const t0=performance.now();
+  area.addEventListener("pointermove",function(e){
+    const now=performance.now();
+    if(lx!=null){
+      const dt=Math.max(1,now-lt), dist=Math.hypot(e.clientX-lx,e.clientY-ly), sp=dist/dt;
+      if(sp>1.15) fogLvl=Math.min(1,fogLvl+.02);
+      else if(sp>.06) fogLvl=Math.max(0,fogLvl-.012);
+      fog.style.opacity=fogLvl.toFixed(3);
+      if(fogLvl<.05) txt.textContent="看，慢下来，就清了。";
+    }
+    lx=e.clientX; ly=e.clientY; lt=now;
+  });
+  function frame(now){
+    if(!document.body.contains(mask)) return;
+    const t=(now-t0)/1000;
+    if(t>=45){ cnt.textContent="练完了。失手后的第一句话，对它说人话。"; return; }
+    cnt.textContent=Math.ceil(45-t)+" 秒 · 先捞人，再说事";
+    labRafs.push(requestAnimationFrame(frame));
+  }
+  labRafs.push(requestAnimationFrame(frame));
+}
+/* ================= 守夜灯塔 ================= */
+function labLighthouseHtml(){
+  const all=labDoneCount()===6;
+  const items=LAB_ROOMS.map(function(r){
+    const got=LAB_DATA.rooms[r.id].done;
+    return '<div class="lb-plan-item" style="'+(got?"":"opacity:.45")+'"><span class="lb-door-ico">'+labIcon(r.id)+'</span><span><span class="t">'+r.name+'</span><span class="v">'+(got?LAB_WHISPER[r.id]:"还没点亮")+'</span></span></div>';
+  }).join("");
+  const p=LAB_DATA.plan;
+  const planItem=p?'<div class="lb-plan-item"><span class="lb-door-ico">'+labIcon("maze")+'</span><span><span class="t">我的 If-Then</span><span class="v">如果'+labEsc(LAB_TRIGGERS[p.t])+'，我就'+labEsc(LAB_ACTIONS[p.a])+'。</span></span></div>':"";
+  return '<div class="lb-page">'+
+    '<div class="lb-top"><button type="button" class="lb-back" onclick="labGoHub()">‹ 研究所</button><span class="lb-tag">屋顶 · 守夜灯塔</span>'+labMuteBtn("lb-mute2")+'</div>'+
+    '<div class="lb-light-hero"><div class="lb-light-beam"></div><img src="assets/xiaoxiaoxi/mascot-daily-wave.webp" alt="" draggable="false">'+
+    '<h2>'+(all?"我的守夜灯塔":"灯塔还没点亮")+'</h2><p>'+(all?"六束光都在这儿了。它们不是道理，是你亲手做过一遍的事。":"点亮六个房间后，这里会升起属于你的光。")+'</p></div>'+
+    '<div class="lb-plan-list">'+items+(all?planItem:"")+'</div>'+
+    (all?'<button type="button" class="lb-btn pri" style="width:100%" onclick="showView(\'view-sos\')">撑不住的时候，去「请帮帮我」</button><div style="text-align:center;font-size:.6rem;color:var(--faint);padding:2px 0 4px">已自动保存在这台设备</div>':"")+
+  '</div>';
+}
+function labBindLighthouse(){
+  if(labDoneCount()===6){
+    LabAudio.loopNoise(600,.04,.16,.03);
+    labTone(392,.6,"sine",.1); labTimer(()=>labTone(523,.6,"sine",.1),250); labTimer(()=>labTone(659,.9,"sine",.12),520);
+  }
+}
+/* ---- 兼容入口（renderExplore/exOnLeave 调这里） ---- */
+function sxRenderExplore(){ labRenderExplore(); }
+function sxOnLeave(){ labOnLeave(); }
+
+/* ================= 启动进入页与首屏加载 ================= */
+const ENTRY_FIRST_MS = 2000;
+const ENTRY_RETURN_MS = 500;
+let ENTRY_DONE = false;
+function entryWait(ms){
+  return new Promise(function(resolve){
+    let done=false;
+    const el=document.getElementById("entryScreen");
+    const finish=function(){
+      if(done) return; done=true;
+      clearTimeout(timer);
+      if(el) el.removeEventListener("pointerdown", finish, true);
+      resolve();
+    };
+    const timer=setTimeout(finish, Math.max(0, ms));
+    if(el) el.addEventListener("pointerdown", finish, true);
+  });
+}
+function hideEntryScreen(){
+  const el=document.getElementById("entryScreen");
+  if(!el) return;
+  el.classList.add("hide");
+  setTimeout(function(){ try{ el.style.display="none"; }catch(e){} }, 460);
+}
 async function boot(){
+  const started=performance.now();
+  const returning=!!(AUTH.token || AUTH.guest);
+  const firstGate=!returning;
+  let needAuthMode="";
   startFriendBadgePolling();
   startSosPolling();
   syncNativeSession();
   startNotifyPolling();
   setTimeout(consumeNativeRoute, 300);
   renderHome(); renderMe();
+
+  let syncTask=null;
   if(AUTH.token && AUTH.profile){
-    try{
-      const me=await api("auth.me",{token:AUTH.token});
-      if(me && me.profile){ AUTH.profile=me.profile; saveAuth(); }
-      const p=AUTH.profile||{};
-      let recRes=null;
-      try{ recRes=await api("checkin.sync",{token:AUTH.token, records:recordsPayload()}); }catch(e){}
-      suppressSync=true;
-      if(recRes && recRes.records && typeof recRes.records==="object") DB.records=recRes.records;
-      if(p.nickname) DB.name=p.nickname;
-      DB.avatar=p.avatar||null;
-      DB.onCall=p.onCall!==false;
-      DB.privacy=Object.assign({showStatus:true,showStreak:true,showHistory:true}, p.privacy||{});
-      localStorage.setItem(KEY, JSON.stringify(DB));
-      suppressSync=false;
-      cloudReady=true;
+    syncTask=(async function(){
+      try{
+        const me=await api("auth.me",{token:AUTH.token});
+        if(me && me.profile){ AUTH.profile=me.profile; saveAuth(); }
+        const p=AUTH.profile||{};
+        let recRes=null;
+        try{ recRes=await api("checkin.sync",{token:AUTH.token, records:recordsPayload()}); }catch(e){}
+        suppressSync=true;
+        if(recRes && recRes.records && typeof recRes.records==="object") DB.records=recRes.records;
+        if(p.nickname) DB.name=p.nickname;
+        DB.avatar=p.avatar||null;
+        DB.onCall=p.onCall!==false;
+        DB.privacy=Object.assign({showStatus:true,showStreak:true,showHistory:true}, p.privacy||{});
+        localStorage.setItem(KEY, JSON.stringify(DB));
+        suppressSync=false;
+        cloudReady=true;
+        return "ok";
+      }catch(e){
+        suppressSync=false; cloudReady=false;
+        if(e && e.code==="UNAUTHORIZED") return "unauthorized";
+        return "error";
+      }
+    })();
+    const cap=firstGate?1800:1200;
+    let timedOut=false;
+    const result=await Promise.race([
+      syncTask,
+      new Promise(function(res){ setTimeout(function(){ timedOut=true; res("timeout"); }, cap); })
+    ]);
+    if(result==="unauthorized"){
+      AUTH.token=null; AUTH.profile=null; AUTH.guest=false; saveAuth();
+      needAuthMode="login";
+    }else if(result==="ok"){
       renderHome(); renderMe();
       if(document.getElementById("view-me").classList.contains("active")) renderRecords();
       refreshFriendNotifications(true);
-    }catch(e){
-      cloudReady=false;
-      if(e && e.code==="UNAUTHORIZED"){
-        AUTH.token=null; AUTH.profile=null; saveAuth(); openAuth("login");
-      }
+    }
+    if(timedOut){
+      syncTask.then(function(r){
+        if(!ENTRY_DONE) return;
+        if(r==="unauthorized"){
+          AUTH.token=null; AUTH.profile=null; AUTH.guest=false; saveAuth();
+          openAuth("login");
+        }else if(r==="ok"){
+          renderHome(); renderMe();
+          if(document.getElementById("view-me").classList.contains("active")) renderRecords();
+        }
+      });
     }
   }else if(!AUTH.guest){
-    openAuth("register");
+    needAuthMode="register";
   }
+
+  const minMs=firstGate?ENTRY_FIRST_MS:ENTRY_RETURN_MS;
+  const remain=Math.max(0, minMs-(performance.now()-started));
+  await entryWait(remain);
+  ENTRY_DONE=true;
+  hideEntryScreen();
+  if(needAuthMode) setTimeout(function(){ openAuth(needAuthMode); }, 180);
   if(DB.pendingComfort && !DB.records[todayStr()]){
     DB.pendingComfort=false; save();
-    setTimeout(()=>showTheater("comfort"), 600);
+    setTimeout(function(){ showTheater("comfort"); }, 800);
   }
 }
 boot();
